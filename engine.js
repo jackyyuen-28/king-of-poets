@@ -1,0 +1,1956 @@
+/* ============================================================================
+   THE KING OF POETS — CORE COMBAT, AUDIO, UI & STAGE GIMMICK ENGINE
+   ============================================================================ */
+'use strict';
+
+(function(){
+  const D = window.POET_DATA;
+  const STAGES_API = window.POET_STAGES;
+  const SPRITES = window.POET_SPRITES;
+
+  const cv = document.getElementById('game');
+  const ctx = cv.getContext('2d');
+  const W = 1280, H = 720, FLOOR = 612;
+  const LEFT_WALL = 54, RIGHT_WALL = W - 54;
+
+  // === AUDIO ENGINE (Multi-Voice Arcade Synth + Optional Voice Recitation) ===
+  const SND = {
+    ac: null, muted: false, bgmOn: true, bgmTimer: 0, step: 0, buf: null,
+    init(){
+      if(this.ac) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      this.ac = new AC();
+      const len = Math.floor(this.ac.sampleRate * 0.8);
+      this.buf = this.ac.createBuffer(1, len, this.ac.sampleRate);
+      const ch = this.buf.getChannelData(0);
+      for(let i=0; i<len; i++) ch[i] = Math.random()*2 - 1;
+    },
+    resume(){ if(this.ac && this.ac.state === 'suspended') this.ac.resume(); },
+    tone(freq, dur, type, vol){
+      if(!this.ac || this.muted) return;
+      const t0 = this.ac.currentTime;
+      const o = this.ac.createOscillator(), g = this.ac.createGain();
+      o.type = type || 'square';
+      o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(vol || 0.2, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(this.ac.destination);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+    },
+    noise(dur, vol, filt, sweep){
+      if(!this.ac || this.muted || !this.buf) return;
+      const t0 = this.ac.currentTime;
+      const s = this.ac.createBufferSource(); s.buffer = this.buf;
+      const f = this.ac.createBiquadFilter(); f.type = 'bandpass';
+      f.frequency.setValueAtTime(filt || 1200, t0);
+      if(sweep) f.frequency.exponentialRampToValueAtTime(Math.max(50, sweep), t0 + dur);
+      const g = this.ac.createGain();
+      g.gain.setValueAtTime(vol || 0.2, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      s.connect(f); f.connect(g); g.connect(this.ac.destination);
+      s.start(t0); s.stop(t0 + dur + 0.02);
+    },
+    updateBGM(dt, fast){
+      if(!this.ac || this.muted || !this.bgmOn) return;
+      const tempo = fast ? 0.105 : 0.135;
+      this.bgmTimer -= dt;
+      if(this.bgmTimer <= 0){
+        this.bgmTimer = tempo;
+        const s = this.step % 16;
+        const bass = [110,110,220,110, 130.8,130.8,146.8,164.8, 110,110,220,110, 196,174.6,164.8,146.8];
+        const lead = [440,0,523.2,587.3, 659.2,0,587.3,523.2, 440,0,392,440, 523.2,587.3,659.2,784];
+        this.tone(bass[s], tempo*0.85, 'sawtooth', 0.045);
+        if(lead[s] > 0) this.tone(lead[s], tempo*0.95, 'square', 0.032);
+        if(s % 4 === 0) this.tone(85, 0.06, 'sine', 0.09);
+        if(s % 8 === 4) this.noise(0.06, 0.06, 1600, 400);
+        this.step++;
+      }
+    }
+  };
+
+  const sfx = {
+    hit(){ SND.noise(0.11, 0.35, 1100, 320); SND.tone(190, 0.09, 'square', 0.2); },
+    heavy(){ SND.noise(0.24, 0.45, 520, 120); SND.tone(95, 0.24, 'sawtooth', 0.28); },
+    throw(){ SND.noise(0.26, 0.5, 380, 90); SND.tone(135, 0.28, 'sawtooth', 0.3); },
+    block(){ SND.tone(1420, 0.07, 'square', 0.16); SND.noise(0.06, 0.14, 3000, 2800); },
+    whiff(){ SND.noise(0.08, 0.1, 2200, 800); },
+    jump(){ SND.tone(290, 0.1, 'sine', 0.13); },
+    roll(){ SND.noise(0.12, 0.14, 900, 320); },
+    land(){ SND.noise(0.07, 0.12, 360, 200); },
+    shoot(){ SND.tone(720, 0.15, 'sawtooth', 0.16); SND.noise(0.12, 0.12, 1800, 520); },
+    striker(){ SND.tone(587, 0.09, 'square', 0.2); SND.tone(880, 0.15, 'square', 0.2); },
+    orb(){ SND.tone(660, 0.09, 'triangle', 0.2); SND.tone(990, 0.16, 'triangle', 0.22); },
+    super(){ SND.tone(523, 0.14, 'square', 0.28); SND.tone(110, 0.75, 'sawtooth', 0.28); SND.noise(0.7, 0.32, 900, 150); },
+    ko(){ SND.tone(420, 0.85, 'sawtooth', 0.35); SND.noise(0.9, 0.35, 650, 80); },
+    select(){ SND.tone(860, 0.07, 'square', 0.16); },
+    move(){ SND.tone(540, 0.04, 'square', 0.11); },
+    deny(){ SND.tone(160, 0.13, 'square', 0.16); },
+    round(){ SND.tone(330, 0.15, 'square', 0.18); SND.tone(440, 0.22, 'square', 0.18); }
+  };
+
+  function say(text){
+    if(SND.muted || !('speechSynthesis' in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US'; u.volume = 0.75; u.rate = 1.05;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  // === GLOBAL GAME STATE ===
+  let scene = 'title'; // title | select | stageSelect | codex | fight
+  let gameMode = 'team3v3'; // arcade1v1 | team3v3 | quick1v1
+  let vsHuman = false;
+  let aiDiff = 'NORMAL'; // EASY | NORMAL | HARD
+  let time = 0;
+
+  let p1Team = [], p2Team = [], p1Idx = 0, p2Idx = 0;
+  let p1Wins = 0, p2Wins = 0; // For 1v1 Best-of-3 rounds
+  let arcadeStageNum = 0; // 0..3 in 1P Arcade ladder
+  let p1 = null, p2 = null, striker = null;
+
+  let cursor = 0;
+  let filterMov = 'all';
+  let stageCursor = 0;
+  let currentStage = D.STAGES[0];
+  let codexIdx = 0;
+  let coverIdx = 0, coverTimer = 0;
+
+  let projectiles = [], particles = [], hazards = [], popups = [], museOrbs = [];
+  let gState = {}; // Stage gimmick dynamic state
+  let round = 1, roundTimer = 99, fightPhase = 'intro', phaseTimer = 0;
+  let koWinner = null, matchWinner = null, p1Score = 0;
+  let announce = { text:'', sub:'', t:0, max:1 };
+  let poemCard = null, cine = null, superFX = null;
+  let shakeT = 0, shakeMag = 0, hitStop = 0;
+  let paused = false;
+
+  const keys = {}, pressed = {};
+  let mouseX = -1, mouseY = -1;
+  let hitBoxes = [];
+
+  // === HELPERS ===
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+  function shake(mag, dur){ shakeMag = Math.max(shakeMag, mag); shakeT = Math.max(shakeT, dur); }
+  function ann(text, dur, sub){ announce = { text, sub: sub||'', t: dur, max: dur }; }
+  function spawnParticles(x, y, n, color, speed, life, glyph){
+    for(let i=0; i<n; i++){
+      const a = Math.random()*Math.PI*2, s = speed*(0.3 + Math.random());
+      particles.push({
+        x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s - 80,
+        life: life*(0.6 + Math.random()*0.7), max: life,
+        color, sz: 4 + Math.random()*7, glyph: glyph && Math.random()<0.38 ? glyph : null
+      });
+    }
+  }
+  function spawnPopup(x, y, textEn, textZh, color, big){
+    let py = y;
+    for(const existing of popups){
+      if(Math.abs(existing.x - x) < 220 && Math.abs(existing.y - py) < 32){
+        py = Math.min(py, existing.y - 32);
+      }
+    }
+    if(popups.length >= 5) popups.shift();
+    popups.push({ x, y: Math.max(125, py), vy: big ? -65 : -45, textEn: textEn||'', textZh: textZh||'', color: color||'#ffd166', life: 1.15, max: 1.15, big: !!big });
+  }
+  function displayTitle(c){
+    return c.fullName.includes(c.nameZh) ? c.fullName : `${c.fullName} · ${c.nameZh}`;
+  }
+  function wrapText(text, x, y, maxW, lh){
+    if(!text) return y;
+    const isZh = text.indexOf(' ') < 0;
+    const tokens = isZh ? text.split('') : text.split(' ');
+    const sep = isZh ? '' : ' ';
+    let line = '', yy = y;
+    for(let i=0; i<tokens.length; i++){
+      const test = line + tokens[i] + sep;
+      if(ctx.measureText(test).width > maxW && line !== ''){
+        ctx.fillText(line.trim(), x, yy);
+        line = tokens[i] + sep;
+        yy += lh;
+      } else line = test;
+    }
+    if(line.trim()) ctx.fillText(line.trim(), x, yy);
+    return yy + lh;
+  }
+
+  function filteredChars(){
+    if(filterMov === 'all') return D.CHARS;
+    return D.CHARS.filter(c => c.movement === filterMov);
+  }
+
+  // === TOP BAR & MODAL CONTROLS ===
+  const btnMode = document.getElementById('btn-mode');
+  const lblMode = document.getElementById('lbl-mode');
+  const btnDiff = document.getElementById('btn-diff');
+  const lblDiff = document.getElementById('lbl-diff');
+  const btnBgm  = document.getElementById('btn-bgm');
+  const btnSfx  = document.getElementById('btn-sfx');
+  const btnMoves = document.getElementById('btn-moves');
+  const btnTouch = document.getElementById('btn-touch');
+  const touchPad = document.getElementById('touch-pad');
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modalBody = document.getElementById('modal-body');
+  const btnCloseModal = document.getElementById('btn-close-modal');
+
+  function syncTopBar(){
+    if(lblMode) lblMode.textContent = vsHuman ? '1P vs 2P' : '1P vs CPU';
+    if(lblDiff) lblDiff.textContent = aiDiff;
+    if(btnBgm)  btnBgm.textContent = SND.bgmOn ? 'BGM: ON' : 'BGM: OFF';
+    if(btnSfx)  btnSfx.textContent = SND.muted ? 'SFX: OFF' : 'SFX: ON';
+  }
+
+  function openMoveModal(){
+    const c1 = (scene === 'fight' && p1) ? p1.char : D.CHARS[coverIdx];
+    const c2 = (scene === 'fight' && p2) ? p2.char : null;
+    let html = `
+      <div class="guide-grid">
+        <div class="guide-box">
+          <h3>CONTROLS · 街機操作指南</h3>
+          <div class="move-row"><span class="move-key">A / D · W · S</span><span>Move, Jump, Crouch/Block (or hold Back)</span></div>
+          <div class="move-row"><span class="move-key">J · K · S+K</span><span>Light · Heavy · Low Sweep Launcher</span></div>
+          <div class="move-row"><span class="move-key">L · ; (or S+L)</span><span>Signature Special 1 &amp; Special 2</span></div>
+          <div class="move-row"><span class="move-key">U · I</span><span>Guard-Break Throw · Invincible Roll</span></div>
+          <div class="move-row"><span class="move-key">O</span><span>3v3 Striker Assist / 1v1 EX Burst (33% Meter)</span></div>
+          <div class="move-row"><span class="move-key">SPACE</span><span>MAX Desperation Poetry Super (100% Meter)</span></div>
+        </div>
+        <div class="guide-box">
+          <h3>POETIC COMBAT GIMMICKS · 詩意戰鬥機制</h3>
+          <div class="move-row"><span class="move-key">Chain Cancel</span><span>Link <b>J → K → L/; → SPACE</b> seamlessly!</span></div>
+          <div class="move-row"><span class="move-key">Enjambment (I)</span><span>Press <b>I</b> mid-combo (25% Meter) to dash-cancel recovery!</span></div>
+          <div class="move-row"><span class="move-key">Stanza Forms</span><span>2=Couplet · 3=Tercet · 4=Quatrain · 6=Sonnet · 8=Epic!</span></div>
+          <div class="move-row"><span class="move-key">Muse Orbs</span><span>Collect floating Rhyme/Metaphor/Elegy orbs mid-fight!</span></div>
+          <div class="move-row"><span class="move-key">Stage Gimmick</span><span>Every one of the 12 stages has an active environmental mechanic!</span></div>
+        </div>
+      </div>`;
+
+    [c1, c2].filter(Boolean).forEach((c, idx)=>{
+      html += `
+        <div class="guide-box" style="margin-bottom:10px; border-color:${c.accentCol}">
+          <h3 style="color:${c.accentCol}">${idx===0?'1P':'2P'} MOVESET: ${displayTitle(c)} (${c.style})</h3>
+          <div class="move-row"><span class="move-key">[J] Light</span><span><b>${c.moves.light.nameZh}</b> (${c.moves.light.name}) — ${c.moves.light.poemZh}</span></div>
+          <div class="move-row"><span class="move-key">[K] Heavy</span><span><b>${c.moves.heavy.nameZh}</b> (${c.moves.heavy.name}) — ${c.moves.heavy.poemZh}</span></div>
+          <div class="move-row"><span class="move-key">[L] Special 1</span><span><b>${c.moves.special.nameZh}</b> (${c.moves.special.name}) — ${c.moves.special.poemZh}</span></div>
+          <div class="move-row"><span class="move-key">[;] / S+L Sp 2</span><span><b>${c.moves.special2.nameZh}</b> (${c.moves.special2.name}) — ${c.moves.special2.poemZh}</span></div>
+          <div class="move-row"><span class="move-key">[SPACE] Super</span><span><b>${c.moves.super.nameZh}</b> (${c.moves.super.name}) — ${c.moves.super.poemZh}</span></div>
+        </div>`;
+    });
+
+    modalBody.innerHTML = html;
+    modalOverlay.classList.remove('hidden');
+    if(scene === 'fight') paused = true;
+  }
+
+  function closeMoveModal(){
+    modalOverlay.classList.add('hidden');
+    if(scene === 'fight') paused = false;
+  }
+
+  btnMode.addEventListener('click', ()=>{ SND.init(); SND.resume(); vsHuman = !vsHuman; sfx.select(); syncTopBar(); });
+  btnDiff.addEventListener('click', ()=>{
+    SND.init(); SND.resume();
+    aiDiff = aiDiff === 'EASY' ? 'NORMAL' : (aiDiff === 'NORMAL' ? 'HARD' : 'EASY');
+    sfx.select(); syncTopBar();
+  });
+  btnBgm.addEventListener('click', ()=>{ SND.init(); SND.resume(); SND.bgmOn = !SND.bgmOn; sfx.select(); syncTopBar(); });
+  btnSfx.addEventListener('click', ()=>{
+    SND.init(); SND.resume(); SND.muted = !SND.muted;
+    if(SND.muted && 'speechSynthesis' in window) speechSynthesis.cancel();
+    syncTopBar();
+  });
+  btnMoves.addEventListener('click', ()=>{ SND.init(); SND.resume(); openMoveModal(); });
+  btnCloseModal.addEventListener('click', closeMoveModal);
+  btnTouch.addEventListener('click', ()=>{
+    const isHidden = touchPad.classList.toggle('hidden');
+    btnTouch.textContent = isHidden ? 'Pad: OFF' : 'Pad: ON';
+  });
+
+  // On-screen touch/pointer pad bindings
+  document.querySelectorAll('.pad-btn').forEach(btn=>{
+    const code = btn.getAttribute('data-key');
+    const down = e => { e.preventDefault(); SND.init(); SND.resume(); if(!keys[code]) pressed[code] = true; keys[code] = true; };
+    const up   = e => { e.preventDefault(); keys[code] = false; };
+    btn.addEventListener('pointerdown', down);
+    btn.addEventListener('pointerup', up);
+    btn.addEventListener('pointerleave', up);
+    btn.addEventListener('pointercancel', up);
+  });
+
+  // === INPUT LISTENERS ===
+  function getCanvasCoords(e){
+    const r = cv.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top)  * (H / r.height)
+    };
+  }
+  cv.addEventListener('mousemove', e=>{ const p = getCanvasCoords(e); mouseX = p.x; mouseY = p.y; });
+  cv.addEventListener('mousedown', e=>{
+    SND.init(); SND.resume();
+    const p = getCanvasCoords(e); mouseX = p.x; mouseY = p.y;
+    for(let i=hitBoxes.length-1; i>=0; i--){
+      const b = hitBoxes[i];
+      if(p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h){
+        b.onClick();
+        return;
+      }
+    }
+  });
+
+  window.addEventListener('keydown', e=>{
+    if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code)) e.preventDefault();
+    if(e.repeat) return;
+    keys[e.code] = true;
+    pressed[e.code] = true;
+    SND.init(); SND.resume();
+
+    if(e.code === 'KeyM'){ SND.muted = !SND.muted; if(SND.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); syncTopBar(); }
+    if(e.code === 'KeyB'){ SND.bgmOn = !SND.bgmOn; syncTopBar(); }
+    if(e.code === 'KeyT' && scene !== 'fight'){ vsHuman = !vsHuman; sfx.select(); syncTopBar(); }
+    if(e.code === 'KeyH'){
+      if(modalOverlay.classList.contains('hidden')) openMoveModal(); else closeMoveModal();
+    }
+    if(e.code === 'Escape'){
+      if(!modalOverlay.classList.contains('hidden')) closeMoveModal();
+      else if(scene === 'fight') paused = !paused;
+    }
+  });
+  window.addEventListener('keyup', e=>{ keys[e.code] = false; });
+
+  // === FIGHTER CREATION & MATCH FLOW ===
+  function makeFighter(id, x, facing, isCPU){
+    const c = D.charById(id);
+    return {
+      char: c, x, y: FLOOR, vx: 0, vy: 0, facing,
+      hp: 100, maxHp: 100, displayHp: 100, meter: 40,
+      combo: 0, comboTimer: 0, wordIdx: 0,
+      onGround: true, crouching: false, blocking: false,
+      hitstun: 0, invuln: 0, freeze: 0, counter: 0, rollT: 0,
+      attack: null, state: 'idle', anim: Math.random()*10,
+      buffDmg: 1, buffSpeed: 1, buffTime: 0, buffColor: null, enjabGlow: 0,
+      isCPU,
+      in: { left:false, right:false, down:false, jump:false, block:false },
+      act: { light:false, heavy:false, special:false, special2:false, super:false, jump:false, throw:false, roll:false, striker:false },
+      aiTimer: 0, aiPlan: 'approach', trail: []
+    };
+  }
+
+  function initStageGimmick(){
+    gState = {
+      tideTimer: 8.5, tideActive: false, tideX: -120, tideDir: 1, tideHitP1: false, tideHitP2: false,
+      jazzTimer: 0, jazzPulse: false,
+      spotX: W/2, spotDir: 1,
+      clockTimer: 10,
+      solarTimer: 0, solarPhase: false,
+      orbTimer: 7.5,
+      echoZones: []
+    };
+  }
+
+  function spawnActiveFighters(){
+    const id1 = p1Team[p1Idx] || D.CHARS[0].id;
+    const id2 = p2Team[p2Idx] || D.CHARS[1].id;
+    const m1 = p1 ? Math.min(100, p1.meter + 25) : 40;
+    const m2 = p2 ? Math.min(100, p2.meter + 25) : 40;
+
+    p1 = makeFighter(id1, 340, 1, false);
+    p2 = makeFighter(id2, W - 340, -1, !vsHuman);
+    p1.meter = m1; p2.meter = m2;
+
+    // Team Synergy passive bonuses in 3v3
+    if(gameMode === 'team3v3'){
+      const syn1 = D.getSynergy(p1Team);
+      if(syn1.bonus.includes('Vitality')){ p1.maxHp = 112; p1.hp = 112; p1.displayHp = 112; }
+    }
+
+    projectiles = []; particles = []; hazards = []; popups = []; museOrbs = [];
+    striker = null; superFX = null; cine = null; poemCard = null;
+    roundTimer = 99;
+    fightPhase = 'intro'; phaseTimer = 1.9;
+    initStageGimmick();
+    ann('ROUND ' + round, 1.0, p1.char.name + '  VS  ' + p2.char.name);
+    say('Round ' + round);
+    sfx.round();
+  }
+
+  function startMatch(team1, team2, stgIdx, mode){
+    gameMode = mode;
+    p1Team = team1.slice(); p2Team = team2.slice();
+    p1Idx = 0; p2Idx = 0; p1Wins = 0; p2Wins = 0;
+    round = 1;
+    currentStage = D.STAGES[stgIdx % D.STAGES.length];
+    p1 = null; p2 = null; paused = false;
+    scene = 'fight';
+    spawnActiveFighters();
+  }
+
+  function buildArcadeOpponent(stageNum){
+    const pool = D.CHARS.filter(c => c.id !== p1Team[0] && c.id !== 'borges');
+    const opp = stageNum >= 3 ? D.charById('borges') : pool[(stageNum * 5 + Math.floor(Math.random()*pool.length)) % pool.length];
+    p2Team = [opp.id];
+    const stgIdx = stageNum >= 3 ? 10 : (opp.homeStage || stageNum);
+    startMatch(p1Team, p2Team, stgIdx, 'arcade1v1');
+  }
+
+  // === COMBAT HIT, STANZA COMBO & SPECIALS ===
+  function inMeleeRange(f, o, range){
+    const dx = (o.x - f.x) * f.facing;
+    if(dx < -35 || dx > range) return false;
+    if(Math.abs(o.y - f.y) > 155) return false;
+    return true;
+  }
+
+  function applyHit(atk, def, dmg, kb, opts){
+    opts = opts || {};
+    if(!def || def.state === 'ko') return false;
+
+    if(def.counter > 0 && !opts.unblockable){
+      def.counter = 0; def.invuln = 0.45; def.attack = null;
+      def.buffDmg = 1.6; def.buffTime = 3.5; def.buffColor = '#ffd166';
+      spawnParticles(def.x, def.y - 110, 34, '#ffd166', 400, 0.85, '反');
+      spawnPopup(def.x, def.y - 175, 'PARRY COUNTER!', '詩意當身反擊！', '#ffd166', true);
+      hitStop = 0.16; shake(18, 0.4); sfx.heavy(); say('Still I rise!');
+      const m = def.char.moves.special;
+      poemCard = { title: m.name.toUpperCase(), titleZh: m.nameZh, line: m.poem, lineZh: m.poemZh, src: m.src, t: 3.4, color: '#ffd166' };
+      atk.hp -= 18; atk.hitstun = 0.55; atk.vx = (atk.x > def.x ? 1 : -1)*360; atk.vy = -290; atk.onGround = false; atk.attack = null;
+      def.meter = Math.min(100, def.meter + 32);
+      checkKO(atk, def);
+      return true;
+    }
+
+    if(def.invuln > 0) return false;
+
+    const facingHit = (def.facing > 0 && atk.x < def.x) || (def.facing < 0 && atk.x > def.x);
+    const blocked = def.blocking && facingHit && !opts.unblockable && (opts.isLow ? def.crouching : true);
+
+    // Stage multipliers
+    let stageMult = 1;
+    if(currentStage.gimmickId === 'fever4am' && atk.hp <= 40) stageMult = 1.25;
+    if(currentStage.gimmickId === 'sunstone' && gState.solarPhase && (opts.isSpecial || opts.isSuper)) stageMult = 1.25;
+    if(currentStage.gimmickId === 'jazzbeat' && gState.jazzPulse) stageMult = 1.20;
+
+    let actual;
+    if(blocked){
+      const chip = currentStage.gimmickId === 'roots' ? 0 : 0.16;
+      actual = chip === 0 ? 0 : Math.max(1, dmg * chip);
+      def.hitstun = Math.max(def.hitstun, 0.14);
+      def.vx = Math.sign(def.x - atk.x) * 110;
+      sfx.block();
+      spawnParticles(def.x + def.facing*26, def.y - 105, 10, '#5ce1e6', 200, 0.35, '禦');
+      spawnPopup(def.x, def.y - 155, currentStage.gimmickId === 'roots' ? 'PERFECT ROOTS GUARD!' : 'GUARD', '防禦', '#5ce1e6', false);
+      shake(3, 0.08);
+    } else {
+      const atkCombo = Number.isFinite(atk.combo) ? atk.combo : 0;
+      const comboScale = Math.max(0.55, 1 - atkCombo * 0.05);
+      actual = (Number(dmg) || 0) * (atk.buffDmg || 1) * stageMult * comboScale;
+      if(!Number.isFinite(actual)) actual = 0;
+      const snowStunMod = currentStage.gimmickId === 'whitesnow' ? 0.88 : 1;
+      def.hitstun = Math.max(def.hitstun, (opts.stun || 0.34) * snowStunMod);
+      def.vx = Math.sign(def.x - atk.x) * (kb || 140);
+      if(opts.launch || !def.onGround){ def.vy = opts.launch || -240; def.onGround = false; }
+      def.attack = null;
+
+      atk.combo = atkCombo + 1;
+      atk.comboTimer = 2.4;
+      if(atk === p1) p1Score += Math.round(actual * 140 * (1 + atk.combo*0.1));
+
+      sfx.hit();
+      if(dmg >= 12 || opts.isSuper){ sfx.heavy(); hitStop = Math.max(hitStop, 0.085); }
+      else hitStop = Math.max(hitStop, 0.04);
+
+      const words = atk.char.words || ['VERSE! 詩', 'RHYME! 韻'];
+      const wStr = words[(atk.wordIdx || 0) % words.length];
+      atk.wordIdx = (atk.wordIdx || 0) + 1;
+
+      // Check Stanza Form achievement!
+      const stanza = [...D.STANZA_FORMS].reverse().find(s => atk.combo >= s.min);
+      if(stanza && atk.combo === stanza.min){
+        spawnPopup(atk.x, atk.y - 190, stanza.en + ' (' + atk.combo + ' HITS)', stanza.zh + '連段！', stanza.col, true);
+        atk.meter = clamp((atk.meter || 0) + 8, 0, 100);
+      } else {
+        spawnPopup(def.x + (Math.random()-0.5)*26, def.y - 165, wStr, '-' + Math.round(actual), atk.char.accentCol, dmg >= 12);
+      }
+
+      spawnParticles(def.x, def.y - 105, dmg>=12 ? 24 : 14, atk.char.accentCol, 360, 0.55, '詩');
+      spawnParticles(def.x, def.y - 105, 8, '#ffffff', 250, 0.3);
+      shake(dmg >= 12 ? 12 : 5, 0.18);
+
+      // Mossbawn Stage Gimmick: Heavy hits erupt nearby peat tremor!
+      if(currentStage.gimmickId === 'bogtremor' && dmg >= 14 && !opts.fromStage){
+        hazards.push({ type:'pillar', x: def.x, y: FLOOR, t: 0.05, life: 0.9, owner: atk, dmg: 5, color: '#e0b370', hit: false, fromStage: true });
+      }
+    }
+
+    def.hp = clamp((def.hp || 0) - actual, 0, def.maxHp || 100);
+    const beatMult = (currentStage.gimmickId === 'jazzbeat' && gState.jazzPulse) ? 1.5 : 1;
+    if(Number.isFinite(atk.meter)) atk.meter = clamp(atk.meter + (actual*0.65 + (blocked ? 3 : 5)) * beatMult, 0, 100);
+    if(Number.isFinite(def.meter)) def.meter = clamp(def.meter + actual*0.48, 0, 100);
+
+    if(!blocked && (opts.showPoem || dmg >= 12)){
+      const m = opts.moveObj || (atk.attack ? atk.attack.m : atk.char.moves.heavy);
+      if(m) poemCard = { title: m.name.toUpperCase(), titleZh: m.nameZh, line: m.poem, lineZh: m.poemZh, src: m.src, t: 3.4, color: atk.char.accentCol };
+    }
+
+    checkKO(def, atk);
+    return true;
+  }
+
+  function checkKO(def, atk){
+    if(def.hp <= 0 && def.state !== 'ko'){
+      def.hp = 0; def.state = 'ko';
+      def.vy = -510; def.vx = Math.sign(def.x - (atk ? atk.x : W/2)) * 340;
+      def.attack = null; hitStop = 0.24;
+      sfx.ko(); shake(26, 0.8);
+      spawnParticles(def.x, def.y - 110, 55, def.char.accentCol, 480, 1.1, '絕');
+      koWinner = (def === p1) ? p2 : p1;
+      fightPhase = 'ko'; phaseTimer = 2.3;
+      ann('K.O. · 詩意決殺', 2.2, koWinner.char.fullName + '  ' + koWinner.char.nameZh);
+      say('K. O.');
+    }
+  }
+
+  function doThrow(f, o){
+    if(!f || !o || f.attack || f.hitstun>0 || f.state==='ko' || f.rollT>0) return;
+    if(Math.abs(o.x - f.x) < 105 && Math.abs(o.y - f.y) < 85 && o.state !== 'ko'){
+      f.attack = { kind:'throw', t:0, startup:0.04, active:0.15, recovery:0.22, fired:true, hit:true, m: f.char.moves.heavy };
+      o.x = f.x + f.facing * 52;
+      sfx.throw();
+      applyHit(f, o, 16, 360, { unblockable:true, stun:0.65, launch:-430, showPoem:true, moveObj: f.char.moves.heavy });
+      spawnPopup(f.x, f.y - 190, 'STANZA THROW! 破防詩摔', f.char.nameZh, '#ffae00', true);
+    } else {
+      f.attack = { kind:'light', t:0, startup:0.06, active:0.08, recovery:0.18, fired:true, hit:true, m: f.char.moves.light };
+      sfx.whiff();
+    }
+  }
+
+  function doRollOrBreak(f){
+    if(!f || f.state==='ko' || f.hitstun>0 || f.rollT>0 || !f.onGround) return;
+    // Enjambment Dash-Cancel (Line Break) if mid-attack and meter >= 25!
+    if(f.attack && f.meter >= 25){
+      f.meter -= 25;
+      f.attack = null;
+      f.rollT = 0.22; f.invuln = 0.16; f.vx = f.facing * 640; f.enjabGlow = 0.45;
+      sfx.roll();
+      spawnParticles(f.x, f.y - 90, 18, '#ffd166', 280, 0.45, '跨');
+      spawnPopup(f.x, f.y - 165, 'ENJAMBMENT CANCEL!', '跨行取消連段！', '#ffd166', true);
+      return;
+    }
+    if(!f.attack){
+      f.rollT = 0.30; f.invuln = 0.26;
+      const dir = f.in.left ? -1 : (f.in.right ? 1 : f.facing);
+      f.vx = dir * 560;
+      sfx.roll();
+      spawnPopup(f.x, f.y - 140, 'EVADE ROLL', '緊急閃避', '#5ce1e6', false);
+    }
+  }
+
+  function callStrikerOrBurst(f, o, isP1){
+    if(fightPhase !== 'fight' || f.state === 'ko' || f.meter < 33){ sfx.deny(); return; }
+    if(gameMode === 'team3v3' && !striker){
+      const team = isP1 ? p1Team : p2Team;
+      const idx = isP1 ? p1Idx : p2Idx;
+      const bench = team.filter((_, i) => i !== idx);
+      if(bench.length > 0){
+        f.meter -= 33;
+        const stChar = D.charById(bench[0]);
+        striker = {
+          char: stChar, owner: f, target: o,
+          x: f.x - f.facing*150, y: FLOOR - 280,
+          vx: f.facing * 520, vy: 560, facing: f.facing, phase: 'enter', t: 0
+        };
+        sfx.striker();
+        spawnPopup(f.x, f.y - 200, 'STRIKER ASSIST! 詩友援護', stChar.nameZh, '#80ed99', true);
+        return;
+      }
+    }
+    // 1v1 EX MUSE BURST (Push-wave + Power Aura!)
+    f.meter -= 33;
+    f.invuln = 0.35; f.buffDmg = 1.28; f.buffSpeed = 1.18; f.buffTime = 5.0; f.buffColor = '#5ce1e6';
+    sfx.striker();
+    spawnParticles(f.x, f.y - 100, 32, '#5ce1e6', 420, 0.7, '靈');
+    spawnPopup(f.x, f.y - 185, 'MUSE OVERDRIVE!', '詩神覺醒爆發！', '#5ce1e6', true);
+    if(Math.abs(o.x - f.x) < 165) applyHit(f, o, 8, 320, { stun: 0.45, launch: -260 });
+  }
+
+  function buildSpecialAction(f, o, m){
+    const sp = m.spType || 'fast_proj';
+    const col = m.color || f.char.accentCol;
+    const gl = m.glyph || '詩';
+    const base = { kind: 'special', t: 0, fired: false, hit: false, m, active: 0.1, recovery: 0.30 };
+
+    if(sp === 'bounce_wave'){
+      return Object.assign(base, { startup:0.15, onFire(f){
+        projectiles.push({ shape:'orb', x:f.x+f.facing*48, y:f.y-125, vx:410*f.facing, vy:-240, g:520, bounce:true, dmg:m.dmg, r:26, color:col, glyph:gl, owner:f, life:2.8, slow:true, spin:6, moveObj:m });
+        projectiles.push({ shape:'wave', x:f.x+f.facing*42, y:FLOOR-24, vx:580*f.facing, vy:0, g:0, dmg:6, r:22, color:'#2ec4b6', glyph:'波', owner:f, life:1.5, moveObj:m });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'antiair_pillar'){
+      return Object.assign(base, { startup:0.12, recovery:0.28, onFire(f, o){
+        const px = clamp(f.x + f.facing*110, LEFT_WALL+40, RIGHT_WALL-40);
+        hazards.push({ type:'pillar', x:px, y:FLOOR, t:0.06, life:1.15, owner:f, dmg:m.dmg, color:col, hit:false, moveObj:m });
+        f.vy = -420; f.onGround = false; f.vx = f.facing*180;
+        sfx.heavy();
+      }});
+    }
+    if(sp === 'dash_bees'){
+      return Object.assign(base, { startup:0.11, recovery:0.26, dash:true, dashTime:0.26, dashSpeed:860, dashDmg:m.dmg, dashHit:false, onFire(f){
+        f.vx = f.facing * 860;
+        for(let i=0; i<3; i++){
+          projectiles.push({ shape:'swarm', x:f.x, y:f.y-110-i*26, vx:(460+i*65)*f.facing, vy:0, dmg:4, r:14, color:col, glyph:gl, owner:f, life:1.8, waveMove:true, moveObj:m });
+        }
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'dash_upper'){
+      return Object.assign(base, { startup:0.10, recovery:0.28, dash:true, dashTime:0.25, dashSpeed:520, dashDmg:m.dmg, dashHit:false, onFire(f){
+        f.vx = f.facing * 520; f.vy = -560; f.onGround = false; f.invuln = 0.16;
+        spawnParticles(f.x, f.y-60, 18, col, 280, 0.5, gl);
+        sfx.jump();
+      }});
+    }
+    if(sp === 'text_wave'){
+      return Object.assign(base, { startup:0.16, onFire(f){
+        projectiles.push({ shape:'textwave', text: m.name.toUpperCase() + '!', x:f.x+f.facing*58, y:f.y-110, vx:490*f.facing, vy:0, dmg:m.dmg, r:36, color:col, glyph:gl, owner:f, life:2.2, grow:true, moveObj:m });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'counter'){
+      return Object.assign(base, { startup:0.05, recovery:0.35, onFire(f){
+        f.counter = 0.85; f.invuln = 0.85;
+        spawnParticles(f.x, f.y-110, 24, col, 210, 0.6, gl);
+        sfx.select();
+      }});
+    }
+    if(sp === 'wall_trap'){
+      return Object.assign(base, { startup:0.17, onFire(f){
+        hazards.push({ type:'wall', x: clamp(f.x + f.facing*140, LEFT_WALL+50, RIGHT_WALL-50), y:FLOOR, t:0, life:4.5, owner:f, dmg:6, color:col, cd:0, moveObj:m });
+        projectiles.push({ shape:'orb', x:f.x+f.facing*52, y:f.y-108, vx:560*f.facing, vy:0, dmg:m.dmg, r:19, color:col, glyph:gl, owner:f, life:1.7, moveObj:m });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'grow_arc'){
+      return Object.assign(base, { startup:0.16, onFire(f){
+        projectiles.push({ shape:'prism', x:f.x+f.facing*48, y:f.y-120, vx:340*f.facing, vy:-220, g:420, dmg:m.dmg, r:17, color:col, glyph:gl, owner:f, life:2.6, grow:true, spin:9, moveObj:m });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'teleport_strike'){
+      return Object.assign(base, { startup:0.14, recovery:0.24, dash:true, dashTime:0.20, dashSpeed:420, dashDmg:m.dmg, dashHit:false, onFire(f, o){
+        spawnParticles(f.x, f.y-90, 18, col, 240, 0.45, gl);
+        f.x = clamp(o.x - o.facing * 88, LEFT_WALL+40, RIGHT_WALL-40);
+        f.facing = (o.x > f.x) ? 1 : -1;
+        f.vx = f.facing * 260;
+        spawnParticles(f.x, f.y-90, 22, col, 300, 0.5, gl);
+        sfx.roll();
+      }});
+    }
+    if(sp === 'bog_trap'){
+      return Object.assign(base, { startup:0.17, onFire(f, o){
+        const tx = clamp(f.x + f.facing*160, LEFT_WALL+60, RIGHT_WALL-60);
+        hazards.push({ type:'bog', x:tx, y:FLOOR, t:0, life:5.2, owner:f, dmg:4, color:col, cd:0, moveObj:m });
+        sfx.heavy();
+      }});
+    }
+    if(sp === 'boulder_arc'){
+      return Object.assign(base, { startup:0.16, onFire(f){
+        for(let i=0; i<2; i++){
+          projectiles.push({ shape:'orb', x:f.x+f.facing*(65+i*35), y:f.y-95, vx:(310+i*90)*f.facing, vy:-390-i*60, g:680, dmg:m.dmg*0.65, r:20, color:col, glyph:gl, owner:f, life:2.2, spin:8, moveObj:m });
+        }
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'boomerang'){
+      return Object.assign(base, { startup:0.15, onFire(f){
+        projectiles.push({ shape:'prism', x:f.x+f.facing*50, y:f.y-112, vx:660*f.facing, vy:0, boomerang:true, accel:-780*f.facing, dmg:m.dmg, r:25, color:col, glyph:gl, owner:f, life:2.4, spin:14, moveObj:m });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'rage_dash'){
+      return Object.assign(base, { startup:0.12, recovery:0.26, dash:true, dashTime:0.25, dashSpeed:840, dashDmg:m.dmg, dashHit:false, onFire(f){
+        f.vx = f.facing * 840;
+        f.buffDmg = Math.max(f.buffDmg, 1.35); f.buffSpeed = Math.max(f.buffSpeed, 1.18); f.buffTime = 5.5; f.buffColor = col;
+        spawnParticles(f.x, f.y-110, 28, col, 320, 0.7, gl);
+        sfx.super();
+      }});
+    }
+    if(sp === 'crystal_fan'){
+      return Object.assign(base, { startup:0.14, onFire(f){
+        f.vx = -f.facing * 180;
+        for(let k=-2; k<=2; k++){
+          projectiles.push({ shape:'prism', x:f.x+f.facing*48, y:f.y-108+k*14, vx:580*f.facing, vy:k*58, dmg:m.dmg, r:14, color:col, glyph:gl, owner:f, life:1.8, spin:10, moveObj:m });
+        }
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'table_rush'){
+      return Object.assign(base, { startup:0.14, onFire(f, o){
+        projectiles.push({ shape:'table', x:f.x+f.facing*48, y:f.y-85, vx:680*f.facing, vy:0, dmg:m.dmg, r:26, color:col, glyph:gl, owner:f, life:1.8, moveObj:m });
+        hazards.push({ type:'pillar', x:clamp(o.x, LEFT_WALL+50, RIGHT_WALL-50), y:FLOOR, t:0, life:1.0, owner:f, dmg:7, color:col, hit:false, moveObj:m });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'heal_vine'){
+      return Object.assign(base, { startup:0.15, onFire(f){
+        f.hp = Math.min(f.maxHp, f.hp + 7);
+        spawnPopup(f.x, f.y - 165, '+7 HP PHOTOSYNTHESIS', '植物光合療癒', '#80ed99', false);
+        projectiles.push({ shape:'orb', x:f.x+f.facing*48, y:f.y-105, vx:540*f.facing, vy:0, dmg:m.dmg, r:22, color:col, glyph:gl, owner:f, life:2.1, slow:true, moveObj:m });
+        sfx.orb();
+      }});
+    }
+
+    // Default fast_proj
+    return Object.assign(base, { startup:0.14, onFire(f){
+      projectiles.push({ shape:'orb', x:f.x+f.facing*50, y:f.y-110, vx:660*f.facing, vy:0, dmg:m.dmg, r:20, color:col, glyph:gl, owner:f, life:1.9, spin:8, moveObj:m });
+      sfx.shoot();
+    }});
+  }
+
+  function doAttack(f, o, kind){
+    if(!f || !o || f.state === 'ko' || f.hitstun > 0 || f.rollT > 0 || fightPhase !== 'fight') return;
+
+    // Chain Cancel rules! Light -> Heavy/Sweep/Special/Super; Heavy/Sweep -> Special/Super
+    if(f.attack){
+      const a = f.attack;
+      if(!a.fired) return;
+      const canLightCancel = a.kind === 'light' && (kind === 'heavy' || kind === 'sweep' || kind === 'special' || kind === 'special2' || kind === 'super');
+      const canHeavyCancel = (a.kind === 'heavy' || a.kind === 'sweep') && (kind === 'special' || kind === 'special2' || kind === 'super');
+      if(!canLightCancel && !canHeavyCancel) return;
+    }
+
+    if(kind === 'light'){
+      const m = f.char.moves.light;
+      f.attack = { kind:'light', t:0, startup:m.startup, active:m.active, recovery:m.recovery, fired:false, hit:false, melee:true, m };
+      f.vx *= 0.3;
+    } else if(kind === 'heavy'){
+      const m = f.char.moves.heavy;
+      f.attack = { kind:'heavy', t:0, startup:m.startup, active:m.active, recovery:m.recovery, fired:false, hit:false, melee:true, m };
+      f.vx *= 0.2;
+    } else if(kind === 'sweep'){
+      const m = f.char.moves.heavy;
+      f.attack = { kind:'sweep', t:0, startup:0.11, active:0.10, recovery:0.24, fired:false, hit:false, melee:true, isLow:true, launch:-310, m };
+      f.vx = f.facing * 120;
+    } else if(kind === 'special'){
+      const m = f.char.moves.special;
+      f.attack = buildSpecialAction(f, o, m);
+      spawnPopup(f.x, f.y - 188, m.name, m.nameZh, m.color || f.char.accentCol, true);
+    } else if(kind === 'special2'){
+      const m = f.char.moves.special2;
+      f.attack = buildSpecialAction(f, o, m);
+      spawnPopup(f.x, f.y - 188, m.name, m.nameZh, m.color || f.char.accentCol, true);
+    } else if(kind === 'super'){
+      if(f.meter < 100){ sfx.deny(); return; }
+      f.meter = 0;
+      const sm = f.char.moves.super;
+      f.attack = {
+        kind:'super', t:0, startup:0.26, active:0.12, recovery:0.50, fired:false, hit:false, m: sm,
+        onFire(f, o){
+          applyHit(f, o, sm.dmg, 360, { unblockable:true, stun:0.9, launch:-430, showPoem:true, isSuper:true, moveObj:sm });
+          for(let i=-2; i<=2; i++){
+            hazards.push({ type:'pillar', x: clamp(o.x + i*105, LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:0, life:1.7, owner:f, dmg: i===0 ? 6 : 3, color: sm.color || f.char.accentCol, hit:false, moveObj:sm });
+          }
+          if(currentStage.gimmickId === 'echo'){
+            gState.echoZones.push({ x: o.x, color: sm.color || f.char.accentCol, life: 12 });
+          }
+          spawnParticles(o.x, o.y-120, 60, sm.color || f.char.accentCol, 500, 1.2, '極');
+          shake(26, 0.8);
+        }
+      };
+      cine = { t:1.2, max:1.2, f, line:sm.poem, lineZh:sm.poemZh, name:sm.name, nameZh:sm.nameZh };
+      superFX = { id:f.char.id, f, o, t:0, dur:2.3, color: sm.color || f.char.accentCol };
+      sfx.super(); shake(16, 0.7); say(sm.poem.replace(/"/g,''));
+      poemCard = { title:sm.name.toUpperCase(), titleZh:sm.nameZh, line:sm.poem, lineZh:sm.poemZh, src:sm.src, t:4.4, color: sm.color || f.char.accentCol };
+    }
+  }
+
+  // === STAGE GIMMICKS & MUSE ORBS ===
+  function updateStageGimmick(dt){
+    if(fightPhase !== 'fight') return;
+
+    // 1. Isla Negra Pacific Tide
+    if(currentStage.gimmickId === 'tide'){
+      if(!gState.tideActive){
+        gState.tideTimer -= dt;
+        if(gState.tideTimer <= 0){
+          gState.tideActive = true;
+          gState.tideDir = Math.random() < 0.5 ? 1 : -1;
+          gState.tideX = gState.tideDir > 0 ? -90 : W + 90;
+          gState.tideHitP1 = gState.tideHitP2 = false;
+          ann('PACIFIC TIDE! · 太平洋浪湧', 1.1, 'JUMP OVER THE WAVE!');
+        }
+      } else {
+        gState.tideX += gState.tideDir * 580 * dt;
+        [[p1,'tideHitP1'],[p2,'tideHitP2']].forEach(([f, flag])=>{
+          if(f && !gState[flag] && f.onGround && Math.abs(f.x - gState.tideX) < 68){
+            gState[flag] = true;
+            f.vx = gState.tideDir * 480; f.vy = -210; f.onGround = false;
+            spawnPopup(f.x, f.y - 150, 'TIDE PUSH!', '海浪衝擊', '#5ce1e6', false);
+          }
+        });
+        if(gState.tideX < -130 || gState.tideX > W + 130){
+          gState.tideActive = false; gState.tideTimer = 11.5;
+        }
+      }
+    }
+
+    // 2. Six Gallery Jazz Beat Pulse
+    if(currentStage.gimmickId === 'jazzbeat'){
+      gState.jazzTimer = (gState.jazzTimer + dt) % 6.0;
+      gState.jazzPulse = gState.jazzTimer > 4.2;
+    }
+
+    // 3. Harlem Apollo Spotlight
+    if(currentStage.gimmickId === 'spotlight'){
+      gState.spotX += gState.spotDir * 145 * dt;
+      if(gState.spotX > W - 180){ gState.spotX = W - 180; gState.spotDir = -1; }
+      if(gState.spotX < 180){ gState.spotX = 180; gState.spotDir = 1; }
+      [p1, p2].forEach(f=>{
+        if(f && f.state !== 'ko' && Math.abs(f.x - gState.spotX) < 115){
+          f.meter = Math.min(100, f.meter + 6.5 * dt);
+        }
+      });
+    }
+
+    // 4. Kraków Clockwork Orb Surge
+    if(currentStage.gimmickId === 'clockwork'){
+      gState.clockTimer -= dt;
+      if(gState.clockTimer <= 0){
+        gState.clockTimer = 14;
+        spawnMuseOrb();
+        spawnPopup(W/2, 220, 'NOTHING TWICE CHIME!', '時鐘敲響 · 靈感降臨', '#9bf6ff', true);
+      }
+    }
+
+    // 5. Coyoacán Sunstone Gold Phase
+    if(currentStage.gimmickId === 'sunstone'){
+      gState.solarTimer = (gState.solarTimer + dt) % 10.0;
+      gState.solarPhase = gState.solarTimer > 6.2;
+    }
+
+    // 6. Seoul Snow Healing
+    if(currentStage.gimmickId === 'whitesnow'){
+      [p1, p2].forEach(f=>{
+        if(f && f.state !== 'ko' && f.hp < 45) f.hp = Math.min(f.maxHp, f.hp + 1.2*dt);
+      });
+    }
+
+    // 7. Wasteland Echo Zones
+    if(gState.echoZones && gState.echoZones.length){
+      for(let i=gState.echoZones.length-1; i>=0; i--){
+        const z = gState.echoZones[i];
+        z.life -= dt;
+        [p1, p2].forEach(f=>{
+          if(f && Math.abs(f.x - z.x) < 110){ f.buffSpeed = Math.max(f.buffSpeed, 1.22); }
+        });
+        if(z.life <= 0) gState.echoZones.splice(i, 1);
+      }
+    }
+
+    // Muse Word Orbs spawning
+    gState.orbTimer -= dt;
+    if(gState.orbTimer <= 0 && museOrbs.length < 2){
+      gState.orbTimer = 9.5 + Math.random()*3.5;
+      spawnMuseOrb();
+    }
+    for(let i=museOrbs.length-1; i>=0; i--){
+      const ob = museOrbs[i];
+      ob.t += dt; ob.life -= dt;
+      ob.y = ob.baseY + Math.sin(ob.t * 3.5) * 14;
+      for(const f of [p1, p2]){
+        if(f && f.state !== 'ko' && Math.abs(f.x - ob.x) < 48 && Math.abs((f.y - 75) - ob.y) < 68){
+          applyMuseOrb(f, ob);
+          museOrbs.splice(i, 1);
+          break;
+        }
+      }
+      if(museOrbs[i] && ob.life <= 0) museOrbs.splice(i, 1);
+    }
+  }
+
+  function spawnMuseOrb(){
+    const tpl = D.MUSE_ORBS[Math.floor(Math.random()*D.MUSE_ORBS.length)];
+    museOrbs.push({
+      tpl, x: 240 + Math.random()*(W - 480),
+      baseY: FLOOR - 85 - Math.random()*110, y: FLOOR - 120,
+      t: 0, life: 11
+    });
+  }
+
+  function applyMuseOrb(f, ob){
+    const tp = ob.tpl;
+    sfx.orb();
+    spawnParticles(ob.x, ob.y, 20, tp.col, 260, 0.5, '靈');
+    spawnPopup(f.x, f.y - 175, tp.label + ' · ' + tp.desc, '', tp.col, true);
+    if(tp.id === 'meter') f.meter = Math.min(100, f.meter + 35);
+    else if(tp.id === 'power'){ f.buffDmg = Math.max(f.buffDmg, 1.35); f.buffTime = 6.0; f.buffColor = tp.col; }
+    else if(tp.id === 'speed'){ f.buffSpeed = Math.max(f.buffSpeed, 1.25); f.buffTime = 6.0; f.buffColor = tp.col; }
+    else if(tp.id === 'heal'){ f.hp = Math.min(f.maxHp, f.hp + 14); }
+  }
+
+  // === FIGHTER UPDATE & AI ===
+  function updateFighter(f, o, dt){
+    f.anim += dt;
+    f.displayHp += (f.hp - f.displayHp) * Math.min(1, dt * 8);
+    if(f.comboTimer > 0){ f.comboTimer -= dt; if(f.comboTimer <= 0){ f.combo = 0; f.wordIdx = 0; } }
+    if(f.enjabGlow > 0) f.enjabGlow -= dt;
+
+    if(f.state === 'ko'){
+      f.vy += 1950*dt; f.y += f.vy*dt; f.x += f.vx*dt; f.vx *= 0.96;
+      if(f.y >= FLOOR){ f.y = FLOOR; f.vy = 0; f.vx *= 0.8; }
+      f.x = clamp(f.x, LEFT_WALL, RIGHT_WALL);
+      return;
+    }
+
+    if(f.hitstun > 0) f.hitstun -= dt;
+    if(f.invuln > 0)  f.invuln  -= dt;
+    if(f.counter > 0) f.counter -= dt;
+    if(f.rollT > 0){
+      f.rollT -= dt;
+      f.trail.push({ x:f.x, y:f.y, t:0.18 });
+      if(f.rollT <= 0) f.vx = 0;
+    }
+    if(f.buffTime > 0){
+      f.buffTime -= dt;
+      if(f.buffTime <= 0){ f.buffDmg = 1; f.buffSpeed = 1; f.buffColor = null; }
+    }
+
+    if(f.attack){
+      const a = f.attack;
+      a.t += dt;
+      if(!a.fired && a.t >= a.startup){
+        a.fired = true;
+        if(a.onFire) a.onFire(f, o);
+        else if(a.melee) sfx.whiff();
+      }
+      if(a.melee && !a.hit && a.t >= a.startup && a.t < a.startup + a.active){
+        if(inMeleeRange(f, o, a.kind === 'sweep' ? 128 : a.m.range)){
+          a.hit = true;
+          const dmg = a.kind === 'sweep' ? 12 : a.m.dmg;
+          const kb  = a.kind === 'sweep' ? 180 : a.m.kb;
+          applyHit(f, o, dmg, kb, { stun: 0.34, isLow: a.isLow, launch: a.launch, moveObj: a.m });
+        }
+      }
+      if(a.dash && a.fired){
+        if(!a.dashHit && inMeleeRange(f, o, 110)){
+          a.dashHit = true;
+          applyHit(f, o, a.dashDmg, 280, { stun:0.46, launch:-240, showPoem:true, isSpecial:true, moveObj:a.m });
+          spawnParticles(o.x, o.y - 110, 22, f.char.accentCol, 340, 0.55, '閃');
+          shake(12, 0.25);
+        }
+        if(a.t > a.startup + a.dashTime) f.vx *= 0.5;
+      }
+      if(a.t >= a.startup + a.active + a.recovery) f.attack = null;
+    }
+
+    // Hold Back OR Hold Down (S) to block!
+    const holdingBack = (f.facing > 0 && f.in.left) || (f.facing < 0 && f.in.right);
+    const threatNear = o && (o.attack || projectiles.some(p => p.owner === o && Math.abs(p.x - f.x) < 230));
+    const autoBackBlock = holdingBack && threatNear && f.onGround;
+
+    if(f.hitstun > 0){
+      f.vx *= Math.pow(0.02, dt); f.state = 'hit'; f.blocking = false; f.crouching = false;
+    } else if(f.rollT <= 0){
+      f.crouching = f.in.down && f.onGround && !f.attack;
+      f.blocking = (f.in.block || autoBackBlock) && f.onGround && !f.attack;
+
+      if(!f.attack){
+        let move = 0;
+        if(!f.crouching && !f.in.block){
+          if(f.in.left) move -= 1;
+          if(f.in.right) move += 1;
+        }
+        const feverSpd = (currentStage.gimmickId === 'fever4am' && f.hp <= 40) ? 1.18 : 1;
+        const spd = 290 * f.buffSpeed * feverSpd * (0.88 + f.char.stats[1]*0.06);
+        if(f.onGround){
+          if(move !== 0){ f.vx = move*spd; f.state = 'walk'; }
+          else { f.vx *= Math.pow(0.001, dt); if(Math.abs(f.vx)<6) f.vx=0; f.state = f.blocking ? 'block' : 'idle'; }
+        } else {
+          if(move !== 0) f.vx = move*spd*0.88;
+        }
+
+        if(f.act.jump && f.onGround && !f.in.block){
+          f.vy = currentStage.gimmickId === 'typhoon' ? -920 : -830;
+          f.onGround = false; f.state = 'jump'; sfx.jump();
+        }
+      }
+
+      if(f.act.roll) doRollOrBreak(f);
+      else if(f.act.throw) doThrow(f, o);
+      else if(f.act.striker) callStrikerOrBurst(f, o, f === p1);
+      else if(f.act.super) doAttack(f, o, 'super');
+      else if(f.act.special2 || (f.in.down && f.act.special)) doAttack(f, o, 'special2');
+      else if(f.act.special) doAttack(f, o, 'special');
+      else if(f.act.heavy && f.in.down && f.onGround) doAttack(f, o, 'sweep');
+      else if(f.act.heavy) doAttack(f, o, 'heavy');
+      else if(f.act.light) doAttack(f, o, 'light');
+    }
+
+    f.act.light = f.act.heavy = f.act.special = f.act.special2 = f.act.super = f.act.jump = f.act.throw = f.act.roll = f.act.striker = false;
+
+    const grav = currentStage.gimmickId === 'typhoon' ? 1680 : 2020;
+    f.vy += grav * dt;
+    f.y  += f.vy * dt;
+    f.x  += f.vx * dt;
+
+    if(f.y >= FLOOR){
+      if(!f.onGround){ sfx.land(); spawnParticles(f.x, FLOOR, 6, '#d9ccb8', 110, 0.25); }
+      f.y = FLOOR; f.vy = 0; f.onGround = true;
+      if(f.state === 'jump') f.state = 'idle';
+    } else {
+      f.onGround = false;
+      if(f.state === 'idle' || f.state === 'walk') f.state = 'jump';
+    }
+
+    f.x = clamp(f.x, LEFT_WALL, RIGHT_WALL);
+    if(!f.attack && f.hitstun <= 0 && f.rollT <= 0 && Math.abs(o.x - f.x) > 14){
+      f.facing = (o.x > f.x) ? 1 : -1;
+    }
+
+    if((f.attack && f.attack.dash && f.attack.fired) || f.buffTime > 0 || f.enjabGlow > 0){
+      f.trail.push({ x:f.x, y:f.y, t:0.18 });
+      if(f.trail.length > 7) f.trail.shift();
+    }
+    for(let i=f.trail.length-1; i>=0; i--){
+      f.trail[i].t -= dt;
+      if(f.trail[i].t <= 0) f.trail.splice(i, 1);
+    }
+  }
+
+  function updateAI(f, o, dt){
+    if(!o || f.state==='ko' || o.state==='ko' || f.hitstun>0 || f.rollT>0) return;
+    f.aiTimer -= dt;
+    const dist = Math.abs(o.x - f.x);
+    const dir = (o.x > f.x) ? 1 : -1;
+    const react = aiDiff === 'HARD' ? 0.14 : (aiDiff === 'EASY' ? 0.42 : 0.28);
+    const aggro = aiDiff === 'HARD' ? 0.80 : (aiDiff === 'EASY' ? 0.32 : 0.52);
+
+    if(f.aiTimer <= 0){
+      f.aiTimer = react + Math.random()*0.14;
+      const r = Math.random();
+
+      if(o.attack && dist < 160 && Math.random() < aggro){
+        f.aiPlan = Math.random() < 0.7 ? 'block' : 'roll';
+      } else if(dist > 340){
+        if(r < 0.25 && f.meter >= 100) f.aiPlan = 'super';
+        else if(r < 0.52) f.aiPlan = 'special';
+        else if(r < 0.65 && f.meter >= 40) f.aiPlan = 'striker';
+        else f.aiPlan = 'approach';
+      } else if(dist > 145){
+        if(r < 0.22 && f.meter >= 100) f.aiPlan = 'super';
+        else if(r < 0.45) f.aiPlan = Math.random()<0.5 ? 'special' : 'special2';
+        else if(r < 0.58) f.aiPlan = 'jump';
+        else f.aiPlan = 'approach';
+      } else {
+        if(o.blocking && r < 0.4) f.aiPlan = 'throw';
+        else if(r < 0.30) f.aiPlan = 'light';
+        else if(r < 0.52) f.aiPlan = 'heavy';
+        else if(r < 0.65) f.aiPlan = 'sweep';
+        else if(r < 0.80) f.aiPlan = Math.random()<0.5 ? 'special' : 'special2';
+        else if(r < 0.90 && f.meter >= 100) f.aiPlan = 'super';
+        else f.aiPlan = 'block';
+      }
+    }
+
+    f.in.left = f.in.right = f.in.down = f.in.block = false;
+    switch(f.aiPlan){
+      case 'approach': f.in[dir>0?'right':'left'] = true; break;
+      case 'jump':     if(f.onGround) f.act.jump = true; f.in[dir>0?'right':'left'] = true; break;
+      case 'block':    f.in.block = true; f.in.down = true; break;
+      case 'roll':     f.act.roll = true; f.aiPlan = 'light'; break;
+      case 'throw':    f.act.throw = true; f.aiPlan = 'approach'; break;
+      case 'striker':  f.act.striker = true; f.aiPlan = 'approach'; break;
+      case 'light':    f.act.light = true; f.aiPlan = Math.random() < aggro ? 'heavy' : 'approach'; break;
+      case 'heavy':    f.act.heavy = true; f.aiPlan = Math.random() < aggro ? 'special' : 'approach'; break;
+      case 'sweep':    f.in.down = true; f.act.heavy = true; f.aiPlan = 'approach'; break;
+      case 'special':  f.act.special = true; f.aiPlan = 'approach'; break;
+      case 'special2': f.act.special2 = true; f.aiPlan = 'approach'; break;
+      case 'super':    f.act.super = true; f.aiPlan = 'approach'; break;
+    }
+  }
+
+  function updateProjectilesAndHazards(dt){
+    for(let i=projectiles.length-1; i>=0; i--){
+      const p = projectiles[i];
+      p.life -= dt;
+      if(p.boomerang) p.vx += p.accel*dt;
+      if(p.waveMove) p.vy = Math.sin(time*18 + i)*150;
+      p.vy += (p.g || 0)*dt;
+      p.x += p.vx*dt; p.y += p.vy*dt;
+      if(p.bounce && p.y >= FLOOR - p.r){ p.y = FLOOR - p.r; p.vy = -Math.abs(p.vy)*0.78; sfx.land(); }
+      if(p.spin) p.rot = (p.rot || 0) + p.spin*dt;
+      if(p.grow) p.r += 16*dt;
+
+      // Babel Stage Mirror Portals! Reflect projectiles!
+      if(currentStage.gimmickId === 'mirrors' && !p.reflected){
+        if(p.x < 110 || p.x > W - 110){
+          p.vx = -p.vx; p.reflected = true; p.owner = (p.owner === p1) ? p2 : p1;
+          spawnParticles(p.x, p.y, 12, '#9bf6ff', 220, 0.4, '鏡');
+          sfx.block();
+        }
+      }
+
+      const target = (p.owner === p1) ? p2 : p1;
+      if(target && target.state !== 'ko'){
+        if(Math.abs(p.x - target.x) < 42 + p.r && Math.abs(p.y - (target.y - 95)) < 88){
+          applyHit(p.owner, target, p.dmg, 185, { stun:0.38, showPoem:true, isSpecial:true, moveObj:p.moveObj });
+          if(p.slow){ target.buffSpeed = 0.62; target.buffTime = Math.max(target.buffTime, 2.2); target.buffColor = '#9fd8ff'; }
+          spawnParticles(p.x, p.y, 18, p.color, 290, 0.5, p.glyph || '✦');
+          projectiles.splice(i, 1);
+          continue;
+        }
+      }
+      if(p.life <= 0 || p.x < -80 || p.x > W + 80 || p.y > FLOOR + 55) projectiles.splice(i, 1);
+    }
+
+    for(let i=hazards.length-1; i>=0; i--){
+      const h = hazards[i];
+      h.t += dt; h.life -= dt;
+      if(h.cd > 0) h.cd -= dt;
+      const target = (h.owner === p1) ? p2 : p1;
+
+      if(h.type === 'pillar'){
+        if(h.t > 0.14 && !h.hit && target && Math.abs(target.x - h.x) < 88){
+          h.hit = true;
+          applyHit(h.owner, target, h.dmg, 280, { unblockable:true, stun:0.75, launch:-450, showPoem:true, isSpecial:true, fromStage:h.fromStage, moveObj:h.moveObj });
+          spawnParticles(h.x, FLOOR, 30, h.color, 380, 0.9, '巔');
+          shake(16, 0.4);
+        }
+      } else if(h.type === 'wall'){
+        if(target && Math.abs(target.x - h.x) < 58 && h.cd <= 0 && target.state !== 'ko'){
+          h.cd = 0.55;
+          applyHit(h.owner, target, h.dmg, 160, { stun:0.25, isSpecial:true, moveObj:h.moveObj });
+        }
+      } else if(h.type === 'bog'){
+        if(target && Math.abs(target.x - h.x) < 96 && target.onGround && h.cd <= 0 && target.state !== 'ko'){
+          h.cd = 0.6;
+          target.hp = Math.max(0, target.hp - h.dmg);
+          spawnParticles(target.x, FLOOR - 8, 6, h.color, 110, 0.35, '泥');
+          checkKO(target, h.owner);
+        }
+        if(target && Math.abs(target.x - h.x) < 96) target.buffSpeed = Math.min(target.buffSpeed, 0.66);
+      }
+      if(h.life <= 0) hazards.splice(i, 1);
+    }
+
+    if(striker){
+      striker.t += dt;
+      striker.x += striker.vx*dt; striker.y += striker.vy*dt;
+      if(striker.y >= FLOOR){
+        striker.y = FLOOR; striker.vy = 0; striker.vx = 0;
+        if(striker.phase === 'enter'){
+          striker.phase = 'attack';
+          const dummy = { char: striker.char, x: striker.x, y: striker.y, facing: striker.facing, hp:100, maxHp:100, vx:0, buffDmg:1, buffSpeed:1, combo:0, wordIdx:0, meter:0 };
+          const sp = buildSpecialAction(dummy, striker.target, striker.char.moves.special);
+          if(sp.onFire) sp.onFire(dummy, striker.target);
+          if(Math.abs(striker.target.x - striker.x) < 175){
+            applyHit(striker.owner, striker.target, 12, 260, { stun:0.5, launch:-300, showPoem:true, moveObj: striker.char.moves.special });
+          }
+          spawnParticles(striker.x, striker.y - 100, 28, striker.char.accentCol, 340, 0.65, '援');
+        }
+      }
+      if(striker.t > 1.05) striker = null;
+    }
+  }
+
+  function updateParticles(dt){
+    for(let i=particles.length-1; i>=0; i--){
+      const p = particles[i];
+      p.life -= dt; p.vy += 880*dt; p.x += p.vx*dt; p.y += p.vy*dt; p.vx *= Math.pow(0.22, dt);
+      if(p.life <= 0 || p.y > FLOOR + 35) particles.splice(i, 1);
+    }
+    for(let i=popups.length-1; i>=0; i--){
+      const pp = popups[i];
+      pp.life -= dt; pp.y += pp.vy*dt; pp.vy *= 0.92;
+      if(pp.life <= 0) popups.splice(i, 1);
+    }
+    if(superFX){ superFX.t += dt; if(superFX.t >= superFX.dur) superFX = null; }
+  }
+
+  // === MAIN UPDATE LOOP ===
+  function update(dt){
+    time += dt;
+    const lowHp = p1 && p2 && (p1.hp < 30 || p2.hp < 30) && scene === 'fight';
+    SND.updateBGM(dt, lowHp);
+
+    coverTimer += dt;
+    if(coverTimer > 5.5){ coverTimer = 0; coverIdx = (coverIdx + 1) % D.CHARS.length; }
+    if(shakeT > 0){ shakeT -= dt; if(shakeT <= 0) shakeMag = 0; }
+    if(announce.t > 0) announce.t -= dt;
+    if(poemCard){ poemCard.t -= dt; if(poemCard.t <= 0) poemCard = null; }
+    if(cine){ cine.t -= dt; if(cine.t <= 0) cine = null; }
+
+    if(!modalOverlay.classList.contains('hidden')){
+      for(const k in pressed) delete pressed[k];
+      return;
+    }
+
+    if(scene === 'title'){
+      if(pressed['ArrowRight'] || pressed['KeyD']){ coverIdx = (coverIdx+1)%D.CHARS.length; coverTimer=0; sfx.move(); }
+      if(pressed['ArrowLeft']  || pressed['KeyA']){ coverIdx = (coverIdx+D.CHARS.length-1)%D.CHARS.length; coverTimer=0; sfx.move(); }
+      if(pressed['Enter'] || pressed['Space']){
+        sfx.select(); gameMode = 'team3v3'; scene = 'select'; p1Team = []; p2Team = []; cursor = 0;
+      }
+      if(pressed['KeyC']){ sfx.select(); scene = 'codex'; codexIdx = coverIdx; }
+      for(const k in pressed) delete pressed[k];
+      return;
+    }
+
+    if(scene === 'codex'){
+      if(pressed['Escape'] || pressed['KeyC']){ sfx.select(); scene = 'title'; }
+      if(pressed['ArrowRight'] || pressed['KeyD']){ codexIdx = (codexIdx + 1) % D.CHARS.length; sfx.move(); }
+      if(pressed['ArrowLeft']  || pressed['KeyA']){ codexIdx = (codexIdx + D.CHARS.length - 1) % D.CHARS.length; sfx.move(); }
+      for(const k in pressed) delete pressed[k];
+      return;
+    }
+
+    if(scene === 'select'){
+      const list = filteredChars();
+      cursor = clamp(cursor, 0, list.length - 1);
+      const COLS = 6;
+      if(pressed['ArrowRight'] || pressed['KeyD']){ cursor = (cursor + 1) % list.length; sfx.move(); }
+      if(pressed['ArrowLeft']  || pressed['KeyA']){ cursor = (cursor + list.length - 1) % list.length; sfx.move(); }
+      if(pressed['ArrowDown']  || pressed['KeyS']){ cursor = (cursor + COLS) % list.length; sfx.move(); }
+      if(pressed['ArrowUp']    || pressed['KeyW']){ cursor = (cursor + list.length - COLS) % list.length; sfx.move(); }
+      if(pressed['Enter'] || pressed['Space'] || pressed['KeyJ']) pickPoetFromSelect(list[cursor]);
+      if(pressed['Escape']){
+        if(p1Team.length > 0){ p1Team.pop(); sfx.deny(); }
+        else { scene = 'title'; sfx.select(); }
+      }
+      for(const k in pressed) delete pressed[k];
+      return;
+    }
+
+    if(scene === 'stageSelect'){
+      const COLS = 4;
+      if(pressed['ArrowRight'] || pressed['KeyD']){ stageCursor = (stageCursor + 1) % D.STAGES.length; sfx.move(); }
+      if(pressed['ArrowLeft']  || pressed['KeyA']){ stageCursor = (stageCursor + D.STAGES.length - 1) % D.STAGES.length; sfx.move(); }
+      if(pressed['ArrowDown']  || pressed['KeyS']){ stageCursor = (stageCursor + COLS) % D.STAGES.length; sfx.move(); }
+      if(pressed['ArrowUp']    || pressed['KeyW']){ stageCursor = (stageCursor + D.STAGES.length - COLS) % D.STAGES.length; sfx.move(); }
+      if(pressed['Enter'] || pressed['Space'] || pressed['KeyJ']){
+        sfx.select();
+        startMatch(p1Team, p2Team, stageCursor, gameMode);
+      }
+      if(pressed['Escape']){ scene = 'select'; p1Team.pop(); sfx.select(); }
+      for(const k in pressed) delete pressed[k];
+      return;
+    }
+
+    if(scene === 'fight'){
+      if(paused){
+        for(const k in pressed) delete pressed[k];
+        return;
+      }
+      if(hitStop > 0){
+        hitStop -= dt; updateParticles(dt*0.25);
+        for(const k in pressed) delete pressed[k];
+        return;
+      }
+
+      if(fightPhase === 'intro'){
+        phaseTimer -= dt;
+        if(phaseTimer <= 0.85 && !p1.introDone){
+          p1.introDone = p2.introDone = true;
+          ann('POETIC DUEL · BEGIN!', 0.85, currentStage.gimmick.split('(')[0]);
+          say('Fight!'); sfx.select();
+        }
+        if(phaseTimer <= 0) fightPhase = 'fight';
+      } else if(fightPhase === 'fight'){
+        roundTimer -= dt;
+        if(roundTimer <= 0){
+          roundTimer = 0;
+          koWinner = (p1.hp >= p2.hp) ? p1 : p2;
+          fightPhase = 'ko'; phaseTimer = 1.8;
+          ann('TIME OVER · 詩鐘已盡', 1.6);
+        }
+      } else if(fightPhase === 'ko'){
+        phaseTimer -= dt;
+        if(phaseTimer <= 0){
+          if(gameMode === 'team3v3'){
+            if(koWinner === p1) p2Idx++; else p1Idx++;
+            if(p1Idx >= p1Team.length || p2Idx >= p2Team.length){
+              matchWinner = (p2Idx >= p2Team.length) ? p1 : p2;
+              fightPhase = 'over';
+              say(matchWinner === p1 ? 'Player One Team Wins!' : 'Opposing Team Claims Victory!');
+            } else { round++; spawnActiveFighters(); }
+          } else {
+            if(koWinner === p1) p1Wins++; else p2Wins++;
+            if(p1Wins >= 2 || p2Wins >= 2){
+              if(gameMode === 'arcade1v1' && p1Wins >= 2 && arcadeStageNum < 3){
+                arcadeStageNum++;
+                round = 1; p1Wins = 0; p2Wins = 0;
+                buildArcadeOpponent(arcadeStageNum);
+              } else {
+                matchWinner = (p1Wins >= 2) ? p1 : p2;
+                fightPhase = 'over';
+                say(matchWinner === p1 ? 'Victory!' : 'Defeat!');
+              }
+            } else { round++; spawnActiveFighters(); }
+          }
+        }
+      } else if(fightPhase === 'over'){
+        if(pressed['Enter'] || pressed['Space'] || pressed['Escape']){ scene = 'title'; sfx.select(); }
+      }
+
+      const sdt = cine ? dt*0.16 : dt;
+
+      if(fightPhase === 'fight' && p1.state !== 'ko'){
+        p1.in.left  = !!keys['KeyA'];
+        p1.in.right = !!keys['KeyD'];
+        p1.in.down  = !!keys['KeyS'];
+        p1.in.block = !!keys['KeyS'];
+        if(pressed['KeyW']) p1.act.jump = true;
+        if(pressed['KeyJ']) p1.act.light = true;
+        if(pressed['KeyK']) p1.act.heavy = true;
+        if(pressed['KeyL']) p1.act.special = true;
+        if(pressed['Semicolon']) p1.act.special2 = true;
+        if(pressed['KeyU']) p1.act.throw = true;
+        if(pressed['KeyI']) p1.act.roll = true;
+        if(pressed['KeyO']) p1.act.striker = true;
+        if(pressed['Space']) p1.act.super = true;
+      } else { p1.in.left = p1.in.right = p1.in.down = p1.in.block = false; }
+
+      if(fightPhase === 'fight' && p2.state !== 'ko'){
+        if(vsHuman){
+          p2.in.left  = !!keys['ArrowLeft'];
+          p2.in.right = !!keys['ArrowRight'];
+          p2.in.down  = !!keys['ArrowDown'];
+          p2.in.block = !!keys['ArrowDown'];
+          if(pressed['ArrowUp']) p2.act.jump = true;
+          if(pressed['Digit1'] || pressed['Numpad1']) p2.act.light = true;
+          if(pressed['Digit2'] || pressed['Numpad2']) p2.act.heavy = true;
+          if(pressed['Digit3'] || pressed['Numpad3']) p2.act.special = true;
+          if(pressed['Digit4'] || pressed['Numpad4']) p2.act.special2 = true;
+          if(pressed['Digit5'] || pressed['Numpad5']) p2.act.throw = true;
+          if(pressed['Digit6'] || pressed['Numpad6']) p2.act.striker = true;
+          if(pressed['Digit0'] || pressed['Numpad0'] || pressed['Enter']) p2.act.super = true;
+        } else {
+          updateAI(p2, p1, sdt);
+        }
+      }
+
+      updateFighter(p1, p2, sdt);
+      updateFighter(p2, p1, sdt);
+      updateStageGimmick(sdt);
+
+      // Pushbox collision
+      if(p1.state !== 'ko' && p2.state !== 'ko' && p1.rollT <= 0 && p2.rollT <= 0){
+        const dx = p2.x - p1.x, minD = 68;
+        if(Math.abs(dx) < minD){
+          const push = (minD - Math.abs(dx)) / 2 * Math.sign(dx || 1);
+          p1.x = clamp(p1.x - push, LEFT_WALL, RIGHT_WALL);
+          p2.x = clamp(p2.x + push, LEFT_WALL, RIGHT_WALL);
+        }
+      }
+
+      updateProjectilesAndHazards(sdt);
+      updateParticles(dt);
+      for(const k in pressed) delete pressed[k];
+    }
+  }
+
+  function pickPoetFromSelect(chosen){
+    const needCount = gameMode === 'team3v3' ? 3 : (vsHuman ? 2 : 1);
+    if(gameMode === 'team3v3'){
+      if(p1Team.includes(chosen.id)){ sfx.deny(); return; }
+      p1Team.push(chosen.id);
+      sfx.select(); say(chosen.fullName);
+      if(p1Team.length === 3){
+        p2Team = [];
+        const pool = D.CHARS.map(c=>c.id).filter(id=>!p1Team.includes(id) && id !== 'borges');
+        while(p2Team.length < 2 && pool.length > 0){
+          p2Team.push(pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
+        }
+        p2Team.push(p1Team.includes('borges') ? pool[0] : 'borges');
+        stageCursor = D.charById(p1Team[0]).homeStage || 0;
+        scene = 'stageSelect';
+      }
+    } else if(gameMode === 'arcade1v1'){
+      p1Team = [chosen.id];
+      arcadeStageNum = 0;
+      sfx.select(); say(chosen.fullName);
+      buildArcadeOpponent(0);
+    } else {
+      // Quick 1v1
+      if(p1Team.length === 0){
+        p1Team = [chosen.id]; sfx.select(); say(chosen.fullName);
+        if(!vsHuman){
+          const pool = D.CHARS.filter(c=>c.id !== chosen.id);
+          p2Team = [pool[Math.floor(Math.random()*pool.length)].id];
+          stageCursor = chosen.homeStage || 0;
+          scene = 'stageSelect';
+        }
+      } else {
+        p2Team = [chosen.id]; sfx.select();
+        stageCursor = chosen.homeStage || 0;
+        scene = 'stageSelect';
+      }
+    }
+  }
+
+  // === UI DRAWING HELPERS ===
+  function addBtn(x, y, w, h, label, sub, col, onClick, active){
+    const hovered = mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
+    hitBoxes.push({ x, y, w, h, onClick });
+    ctx.save();
+    ctx.fillStyle = active ? 'rgba(255, 190, 60, 0.25)' : (hovered ? 'rgba(255, 255, 255, 0.16)' : 'rgba(11, 17, 36, 0.88)');
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill();
+    ctx.strokeStyle = hovered || active ? '#ffd166' : (col || 'rgba(255,255,255,0.28)');
+    ctx.lineWidth = hovered || active ? 3 : 2;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = hovered || active ? '#ffd166' : '#ffffff';
+    ctx.font = 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(label, x + w/2, y + (sub ? h*0.46 : h*0.6));
+    if(sub){
+      ctx.fillStyle = '#a8b8d0';
+      ctx.font = '12px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText(sub, x + w/2, y + h*0.78);
+    }
+    ctx.restore();
+  }
+
+  function drawPanel(x, y, w, h, bg, border){
+    ctx.save();
+    ctx.fillStyle = bg || 'rgba(10, 15, 32, 0.88)';
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 10); ctx.fill();
+    ctx.strokeStyle = border || 'rgba(255, 194, 71, 0.55)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawOutlinedText(txt, x, y, font, fill, stroke, align){
+    ctx.save();
+    ctx.font = font; ctx.textAlign = align || 'left';
+    ctx.strokeStyle = stroke || '#000'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+    ctx.strokeText(txt, x, y);
+    ctx.fillStyle = fill || '#fff';
+    ctx.fillText(txt, x, y);
+    ctx.restore();
+  }
+
+  // === SCENE RENDERERS ===
+  function renderTitle(){
+    const feat = D.CHARS[coverIdx];
+    const stg = D.STAGES[feat.homeStage || 0];
+    STAGES_API.drawStage(ctx, stg, time, gState);
+
+    // Showcase poet standing dynamically on right side
+    const demo = { char: feat, x: 965, y: FLOOR, facing: -1, state:'idle', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:true };
+    SPRITES.drawFighter(ctx, demo, time, FLOOR);
+
+    // Cinematic dark vignette over left side
+    const vg = ctx.createLinearGradient(0, 0, W, 0);
+    vg.addColorStop(0, 'rgba(6, 9, 22, 0.92)');
+    vg.addColorStop(0.62, 'rgba(6, 9, 22, 0.72)');
+    vg.addColorStop(1, 'rgba(6, 9, 22, 0.25)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+
+    // Title Logo
+    drawOutlinedText('THE KING OF POETS', 56, 96, 'italic 900 58px "Impact", "Segoe UI", sans-serif', '#ffd166', '#050710');
+    drawOutlinedText('當代詩皇爭霸戰 · CONTEMPORARY WORLD POETRY EDITION', 58, 134, 'bold 20px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
+
+    // Mode Buttons (Mouse & Keyboard Accessible!)
+    addBtn(56, 166, 265, 62, '3v3 KOF TEAM BATTLE', '三人詩隊接力 · 隊友援護 [ENTER]', '#ffd166', ()=>{
+      sfx.select(); gameMode='team3v3'; scene='select'; p1Team=[]; p2Team=[]; cursor=0;
+    }, true);
+    addBtn(335, 166, 250, 62, '1P ARCADE TOURNAMENT', '單人街機四連戰 · 挑戰波赫士', '#ff9f43', ()=>{
+      sfx.select(); gameMode='arcade1v1'; vsHuman=false; syncTopBar(); scene='select'; p1Team=[]; p2Team=[]; cursor=0;
+    });
+    addBtn(56, 240, 265, 58, 'QUICK 1v1 VERSUS', vsHuman ? '1P vs 2P 雙人同機對決' : '1P vs CPU 自由單挑選關', '#5ce1e6', ()=>{
+      sfx.select(); gameMode='quick1v1'; scene='select'; p1Team=[]; p2Team=[]; cursor=0;
+    });
+    addBtn(335, 240, 250, 58, 'POETRY CODEX · 詩人圖鑑', '24 位當代世界詩人 · 詩學檔案 [C]', '#d5b8ff', ()=>{
+      sfx.select(); scene='codex'; codexIdx=coverIdx;
+    });
+
+    // Featured Contemporary Poet Card
+    drawPanel(56, 320, 660, 345, 'rgba(8, 13, 28, 0.9)', feat.accentCol);
+    SPRITES.drawPortrait(ctx, feat, 76, 340, 148, 178, false, 'idle');
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = feat.accentCol; ctx.font = 'bold 13px monospace';
+    ctx.fillText(`${feat.country} · ${feat.years} · ${feat.archetype}`, 242, 360);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(displayTitle(feat), 242, 392);
+
+    ctx.fillStyle = '#d9e4f5'; ctx.font = '14px Georgia, serif';
+    let ny = wrapText(feat.bio, 242, 420, 455, 20);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '14px "Segoe UI", "Noto Sans TC", sans-serif';
+    ny = wrapText(feat.bioZh, 242, ny + 4, 455, 21);
+
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText('✦ 詩學知識: ' + feat.knowledgeZh, 76, 548);
+    ctx.fillStyle = '#ff8fa3';
+    ctx.fillText(`★ 專屬特技: ${feat.moves.special.nameZh} & ${feat.moves.special2.nameZh}`, 76, 578);
+    ctx.fillStyle = '#ffd166';
+    ctx.fillText(`★ 超必殺詩篇: ${feat.moves.super.nameZh} — ${feat.moves.super.poemZh}`, 76, 606);
+
+    addBtn(76, 624, 150, 30, '◀ PREV POET', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+D.CHARS.length-1)%D.CHARS.length; coverTimer=0; sfx.move(); });
+    addBtn(238, 624, 150, 30, 'NEXT POET ▶', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+1)%D.CHARS.length; coverTimer=0; sfx.move(); });
+    ctx.fillStyle = '#9aa8c4'; ctx.font = '12px monospace'; ctx.textAlign = 'right';
+    ctx.fillText(`FEATURED ${coverIdx+1} / ${D.CHARS.length}`, 696, 644);
+  }
+
+  function renderSelect(){
+    const list = filteredChars();
+    cursor = clamp(cursor, 0, list.length - 1);
+    const sel = list[cursor];
+
+    STAGES_API.drawStage(ctx, D.STAGES[sel.homeStage || 0], time, gState);
+    ctx.fillStyle = 'rgba(6, 9, 20, 0.82)'; ctx.fillRect(0, 0, W, H);
+
+    // Header + Back button
+    addBtn(24, 16, 110, 40, '◀ BACK', '', '#ff6b6b', ()=>{
+      if(p1Team.length > 0){ p1Team.pop(); sfx.deny(); } else { scene='title'; sfx.select(); }
+    });
+    const promptTxt = gameMode === 'team3v3'
+      ? `3v3 TEAM SELECT · 請挑選 3 位詩人 (${p1Team.length}/3)`
+      : (gameMode === 'arcade1v1' ? '1P ARCADE · 選擇你的當代詩人戰士' : (p1Team.length===0 ? 'QUICK 1v1 · 選擇 1P 詩人' : 'QUICK 1v1 · 選擇 2P 對手'));
+    drawOutlinedText(promptTxt, W/2, 44, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+
+    // Movement Filter Tabs
+    D.MOVEMENTS.forEach((mv, idx)=>{
+      addBtn(24 + idx*248, 66, 238, 34, `${mv.labelZh}`, '', mv.color, ()=>{
+        filterMov = mv.id; cursor = 0; sfx.move();
+      }, filterMov === mv.id);
+    });
+
+    // Selected Poet Preview Card (Top Area)
+    drawPanel(24, 112, W - 48, 224, 'rgba(10, 16, 36, 0.94)', sel.accentCol);
+    SPRITES.drawPortrait(ctx, sel, 40, 128, 155, 192, false, 'attack');
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = sel.accentCol; ctx.font = 'bold 24px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(displayTitle(sel), 215, 146);
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px monospace';
+    ctx.fillText(`${sel.country} (${sel.years}) · ${sel.archetype}`, 215, 168);
+
+    // Stat Bars
+    const statLabels = ['POWER 威力', 'SPEED 速度', 'RANGE 距離', 'POETRY 奇策'];
+    sel.stats.forEach((v, si)=>{
+      const sx = 215 + si*165, sy = 186;
+      ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 11px monospace'; ctx.fillText(statLabels[si], sx, sy);
+      for(let b=0; b<5; b++){
+        ctx.fillStyle = b < v ? sel.accentCol : '#1f2942';
+        ctx.fillRect(sx + b*26, sy + 6, 22, 8);
+      }
+    });
+
+    ctx.fillStyle = '#ffffff'; ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
+    wrapText(sel.bioZh, 215, 224, 660, 20);
+
+    ctx.fillStyle = '#80ed99'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
+    ctx.fillText(`[L] 特技1: ${sel.moves.special.nameZh}  |  [;] 特技2: ${sel.moves.special2.nameZh}`, 215, 278);
+    ctx.fillStyle = '#ffd166';
+    ctx.fillText(`[SPACE] 超必殺: ${sel.moves.super.nameZh} — ${sel.moves.super.poemZh}`, 215, 304);
+
+    // 3v3 Team Slots + Synergy on Right Side of Preview
+    if(gameMode === 'team3v3'){
+      for(let s=0; s<3; s++){
+        const sx = 915 + s*110, sy = 128;
+        drawPanel(sx, sy, 102, 130, '#141e38', p1Team[s] ? '#80ed99' : '#3a4868');
+        if(p1Team[s]){
+          const tc = D.charById(p1Team[s]);
+          SPRITES.drawPortrait(ctx, tc, sx+6, sy+6, 90, 92, false, 'idle');
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(tc.nameZh, sx+51, sy+118);
+        } else {
+          ctx.fillStyle = '#6c7a89'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(`SLOT ${s+1}`, sx+51, sy+70);
+        }
+      }
+      ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+      ctx.fillText('TEAM SYNERGY: ' + D.getSynergy(p1Team).name.split('·')[1], 1080, 282);
+    }
+    addBtn(915, 290, 325, 36, 'CONFIRM & SELECT POET [ENTER]', '', '#ffd166', ()=>pickPoetFromSelect(sel), true);
+
+    // 24-Poet Roster Grid (6 columns x 4 rows)
+    const cols = 6, gx = 24, gy = 348, cw = 200, ch = 84, gap = 6;
+    list.forEach((c, i)=>{
+      const col = i % cols, row = Math.floor(i / cols);
+      const x = gx + col*(cw + gap), y = gy + row*(ch + gap);
+      const isCur = (i === cursor);
+      const pickedIdx = p1Team.indexOf(c.id);
+      const hovered = mouseX >= x && mouseX <= x + cw && mouseY >= y && mouseY <= y + ch;
+
+      hitBoxes.push({ x, y, w:cw, h:ch, onClick: ()=>{ cursor = i; pickPoetFromSelect(c); } });
+      if(hovered && cursor !== i) cursor = i;
+
+      drawPanel(x, y, cw, ch,
+        pickedIdx >= 0 ? '#183d2e' : (isCur ? '#243563' : 'rgba(12, 18, 38, 0.92)'),
+        pickedIdx >= 0 ? '#80ed99' : (isCur ? '#ffd166' : 'rgba(255,255,255,0.16)'));
+      SPRITES.drawPortrait(ctx, c, x+6, y+6, 58, 72, false, 'idle');
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = isCur ? '#ffd166' : '#ffffff';
+      ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
+      ctx.fillText(c.nameZh, x+72, y+28);
+      ctx.fillStyle = c.id === 'borges' ? '#ff6b6b' : c.accentCol;
+      ctx.font = 'bold 11px "Segoe UI", sans-serif';
+      ctx.fillText(c.name, x+72, y+48);
+      ctx.fillStyle = '#9aa8c4'; ctx.font = '10px monospace';
+      ctx.fillText(pickedIdx >= 0 ? `★ PICK #${pickedIdx+1}` : c.years, x+72, y+68);
+    });
+  }
+
+  function renderStageSelect(){
+    const stg = D.STAGES[stageCursor];
+    STAGES_API.drawStage(ctx, stg, time, gState);
+    ctx.fillStyle = 'rgba(6, 9, 20, 0.65)'; ctx.fillRect(0, 0, W, H);
+
+    addBtn(24, 16, 110, 40, '◀ BACK', '', '#ff6b6b', ()=>{ scene='select'; p1Team.pop(); sfx.select(); });
+    drawOutlinedText('STAGE SELECT · 選擇詩歌歷史戰場與場地機關', W/2, 46, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+
+    drawPanel(24, 72, W-48, 152, 'rgba(10, 15, 32, 0.92)', stg.accent);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = stg.accent; ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+    ctx.fillText(`${stageCursor+1}. ${stg.name}  ·  ${stg.nameZh}`, 46, 108);
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+    ctx.fillText(`代表詩人: ${stg.poet}   |   舞台機關: ${stg.gimmick}`, 46, 136);
+    ctx.fillStyle = '#d9e4f5'; ctx.font = '14px Georgia, serif';
+    wrapText(stg.lore, 46, 164, 1180, 20);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '14.5px "Noto Sans TC", sans-serif';
+    wrapText(stg.loreZh, 46, 194, 1180, 20);
+
+    const cols = 4, gx = 24, gy = 240, cw = 302, ch = 128, gap = 8;
+    D.STAGES.forEach((s, i)=>{
+      const col = i%cols, row = Math.floor(i/cols);
+      const x = gx + col*(cw+gap), y = gy + row*(ch+gap);
+      const act = (i === stageCursor);
+      const hovered = mouseX >= x && mouseX <= x + cw && mouseY >= y && mouseY <= y + ch;
+      if(hovered && stageCursor !== i) stageCursor = i;
+      hitBoxes.push({ x, y, w:cw, h:ch, onClick: ()=>{ stageCursor = i; sfx.select(); startMatch(p1Team, p2Team, stageCursor, gameMode); } });
+
+      drawPanel(x, y, cw, ch, act ? '#243563' : 'rgba(10, 16, 36, 0.90)', act ? '#ffd166' : 'rgba(255,255,255,0.18)');
+      ctx.textAlign = 'left';
+      ctx.fillStyle = act ? '#ffd166' : '#ffffff'; ctx.font = 'bold 15px "Noto Sans TC", sans-serif';
+      ctx.fillText(`${i+1}. ${s.nameZh}`, x+14, y+30);
+      ctx.fillStyle = s.accent; ctx.font = 'bold 11.5px monospace';
+      ctx.fillText(s.name, x+14, y+52);
+      ctx.fillStyle = '#a8b8d0'; ctx.font = '12px "Noto Sans TC", sans-serif';
+      ctx.fillText(s.poet, x+14, y+76);
+      ctx.fillStyle = '#80ed99'; ctx.font = '11.5px "Noto Sans TC", sans-serif';
+      ctx.fillText(s.gimmick.split('(')[0], x+14, y+102);
+    });
+
+    addBtn(W/2 - 200, 654, 400, 48, 'FIGHT ON THIS STAGE · 開戰 [ENTER]', '', '#ffd166', ()=>{
+      sfx.select(); startMatch(p1Team, p2Team, stageCursor, gameMode);
+    }, true);
+  }
+
+  function renderCodex(){
+    const c = D.CHARS[codexIdx];
+    STAGES_API.drawStage(ctx, D.STAGES[c.homeStage || 0], time, gState);
+    ctx.fillStyle = 'rgba(6, 9, 20, 0.86)'; ctx.fillRect(0, 0, W, H);
+
+    addBtn(24, 16, 120, 40, '◀ TITLE', '', '#ff6b6b', ()=>{ scene='title'; sfx.select(); });
+    drawOutlinedText(`CONTEMPORARY POETRY CODEX · 當代世界詩人圖鑑 (${codexIdx+1}/${D.CHARS.length})`, W/2, 46, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+
+    addBtn(24, 68, 140, 36, '◀ PREV POET', '', c.accentCol, ()=>{ codexIdx=(codexIdx+D.CHARS.length-1)%D.CHARS.length; sfx.move(); });
+    addBtn(W-164, 68, 140, 36, 'NEXT POET ▶', '', c.accentCol, ()=>{ codexIdx=(codexIdx+1)%D.CHARS.length; sfx.move(); });
+
+    drawPanel(24, 116, W-48, 570, 'rgba(10, 16, 36, 0.94)', c.accentCol);
+    SPRITES.drawPortrait(ctx, c, 48, 140, 220, 265, false, 'idle');
+
+    // Also render standing HD sprite on bottom-left of card
+    const demo = { char: c, x: 158, y: 650, facing: 1, state:'idle', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:true };
+    SPRITES.drawFighter(ctx, demo, time, 650);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = c.accentCol; ctx.font = 'bold 30px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(displayTitle(c), 300, 162);
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 15px monospace';
+    ctx.fillText(`${c.country} (${c.years}) · ${c.archetype} · ${c.style}`, 300, 190);
+
+    ctx.fillStyle = '#ffffff'; ctx.font = '15px Georgia, serif';
+    let cy = wrapText(c.bio, 300, 224, 920, 22);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
+    cy = wrapText(c.bioZh, 300, cy + 4, 920, 23);
+
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+    cy = wrapText('✦ LITERARY TRIVIA: ' + c.knowledge + ' / ' + c.knowledgeZh, 300, cy + 12, 920, 21);
+
+    const mList = [
+      ['[J] Light', c.moves.light],
+      ['[K] Heavy', c.moves.heavy],
+      ['[L] Special 1', c.moves.special],
+      ['[;] Special 2', c.moves.special2],
+      ['[SPACE] MAX Super', c.moves.super]
+    ];
+    let my = cy + 18;
+    mList.forEach(([tag, mv], idx)=>{
+      ctx.fillStyle = idx >= 2 ? '#ffd166' : c.accentCol;
+      ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
+      ctx.fillText(`${tag}: ${mv.nameZh} (${mv.name}) — ${mv.poem}  ${mv.poemZh}`, 300, my);
+      my += 26;
+    });
+  }
+
+  function renderFight(){
+    const p1Bench = gameMode === 'team3v3' ? p1Team.filter((_, i)=>i!==p1Idx).map(D.charById) : [];
+    const p2Bench = gameMode === 'team3v3' ? p2Team.filter((_, i)=>i!==p2Idx).map(D.charById) : [];
+
+    STAGES_API.drawStage(ctx, currentStage, time, gState, p1Bench, p2Bench);
+
+    // Draw Wasteland Echo Zones
+    if(gState.echoZones){
+      gState.echoZones.forEach(z=>{
+        ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = z.color;
+        ctx.beginPath(); ctx.ellipse(z.x, FLOOR+4, 110, 14, 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
+      });
+    }
+
+    // Draw Hazards
+    for(const h of hazards){
+      if(h.type === 'pillar'){
+        const rise = Math.min(1, Math.max(0, h.t / 0.16));
+        const hh = 290 * rise;
+        if(hh > 0){
+          ctx.fillStyle = '#3d3528'; ctx.fillRect(h.x - 44, FLOOR - hh, 88, hh);
+          ctx.fillStyle = h.color; ctx.fillRect(h.x - 34, FLOOR - hh + 6, 68, hh - 6);
+        }
+      } else if(h.type === 'wall'){
+        ctx.fillStyle = '#4a3520'; ctx.fillRect(h.x - 14, FLOOR - 155, 28, 155);
+        ctx.fillStyle = '#52b788'; ctx.beginPath(); ctx.arc(h.x, FLOOR - 165, 52, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = h.color; ctx.font = 'bold 20px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('詩牆', h.x, FLOOR - 80);
+      } else if(h.type === 'bog'){
+        ctx.fillStyle = h.color; ctx.beginPath(); ctx.ellipse(h.x, FLOOR+4, 96, 15, 0, 0, Math.PI*2); ctx.fill();
+      }
+    }
+
+    // Draw Floating Muse Word Orbs
+    for(const ob of museOrbs){
+      ctx.save();
+      ctx.translate(ob.x, ob.y);
+      const rg = ctx.createRadialGradient(0, 0, 4, 0, 0, 32);
+      rg.addColorStop(0, '#ffffff'); rg.addColorStop(0.45, ob.tpl.col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(ob.tpl.label, 0, -24);
+      ctx.restore();
+    }
+
+    // Fighters + Striker
+    if(p2) SPRITES.drawFighter(ctx, p2, time, FLOOR);
+    if(p1) SPRITES.drawFighter(ctx, p1, time, FLOOR);
+    if(striker){
+      SPRITES.drawFighter(ctx, { char: striker.char, x: striker.x, y: striker.y, facing: striker.facing, state:'jump', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:false }, time, FLOOR);
+    }
+
+    // Projectiles
+    for(const p of projectiles){
+      ctx.save(); ctx.translate(p.x, p.y); if(p.spin) ctx.rotate(p.rot || 0);
+      if(p.shape === 'textwave'){
+        drawPanel(-p.r*1.8, -22, p.r*3.6, 44, '#120a24', p.color);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 19px "Impact", "Noto Sans TC", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(p.text || 'HOWL!', 0, 0);
+      } else if(p.shape === 'table'){
+        ctx.fillStyle = '#8c5828'; ctx.fillRect(-32, -20, 64, 12); ctx.fillRect(-24, -8, 8, 26); ctx.fillRect(16, -8, 8, 26);
+        ctx.fillStyle = '#70d6ff'; ctx.fillRect(-8, -32, 16, 12);
+      } else {
+        ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#09070f'; ctx.lineWidth = 3; ctx.stroke();
+        if(p.glyph){
+          ctx.fillStyle = '#09070f'; ctx.font = `bold ${Math.max(14, Math.floor(p.r*1.1))}px "Noto Sans TC", sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.glyph, 0, 1);
+        }
+      }
+      ctx.restore();
+    }
+
+    // Particles & Popups
+    for(const p of particles){
+      ctx.save(); ctx.globalAlpha = clamp(p.life/p.max, 0, 1);
+      if(p.glyph){ ctx.fillStyle = p.color; ctx.font = 'bold 20px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(p.glyph, p.x, p.y); }
+      else { ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.sz, p.sz); }
+      ctx.restore();
+    }
+    for(const pp of popups){
+      ctx.save(); ctx.globalAlpha = clamp(pp.life/pp.max, 0, 1);
+      const lbl = pp.textZh ? `${pp.textEn} · ${pp.textZh}` : pp.textEn;
+      const fontStr = (pp.big ? 'italic bold 19px ' : 'bold 14px ') + '"Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.font = fontStr;
+      const tw = ctx.measureText(lbl).width;
+      const px = clamp(pp.x, 18 + tw/2, W - 18 - tw/2);
+      const py = Math.max(122, pp.y);
+      drawOutlinedText(lbl, px, py, fontStr, pp.color, '#000', 'center');
+      ctx.restore();
+    }
+
+    // Super Flash Spectacle
+    if(superFX){
+      const p = 1 - (superFX.t / superFX.dur);
+      ctx.save(); ctx.globalAlpha = clamp(p*0.8, 0, 0.8);
+      const ox = superFX.o ? superFX.o.x : W/2;
+      const g = ctx.createLinearGradient(ox-95, 0, ox+95, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, superFX.color); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(ox-95, 0, 190, FLOOR);
+      ctx.restore();
+    }
+
+    drawFightHUD();
+  }
+
+  function drawFightHUD(){
+    // Top Angled KOF Portraits
+    ctx.save();
+    drawPanel(20, 14, 92, 92, '#0b1636', '#5ce1e6');
+    SPRITES.drawPortrait(ctx, p1.char, 24, 18, 84, 84, false, p1.attack ? 'attack' : 'idle');
+
+    drawPanel(W - 112, 14, 92, 92, '#360b16', '#ff595e');
+    SPRITES.drawPortrait(ctx, p2.char, W - 108, 18, 84, 84, true, p2.attack ? 'attack' : 'idle');
+
+    // HP Bars
+    const hbW = 450, hbH = 26, hbY = 34;
+    const p1X = 124, p2X = W - 124 - hbW;
+    [[p1X, p1, true], [p2X, p2, false]].forEach(([bx, f, isLeft])=>{
+      ctx.fillStyle = '#121829'; ctx.fillRect(bx, hbY, hbW, hbH);
+      const pct = clamp(f.hp/f.maxHp, 0, 1), disp = clamp(f.displayHp/f.maxHp, 0, 1);
+      ctx.fillStyle = '#d90429';
+      ctx.fillRect(isLeft ? bx + hbW*(1-disp) : bx, hbY, hbW*disp, hbH);
+      ctx.fillStyle = pct < 0.28 ? '#ff3b30' : '#4cd928';
+      ctx.fillRect(isLeft ? bx + hbW*(1-pct) : bx, hbY, hbW*pct, hbH);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5; ctx.strokeRect(bx, hbY, hbW, hbH);
+    });
+
+    // Center Timer & Active Stage Gimmick Badge
+    drawOutlinedText(String(Math.ceil(roundTimer)).padStart(2,'0'), W/2, 66, 'bold 54px "Impact", sans-serif', '#ffd166', '#140800', 'center');
+    drawPanel(W/2 - 190, 76, 380, 24, 'rgba(10,16,32,0.85)', currentStage.accent);
+    ctx.textAlign = 'center'; ctx.fillStyle = currentStage.accent; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
+    ctx.fillText('STAGE GIMMICK: ' + currentStage.gimmick.split('(')[0], W/2, 92);
+
+    // Names & Team/Round Pips
+    drawOutlinedText(`${p1.char.name} · ${p1.char.nameZh} [${p1.char.country}]`, 126, 82, 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif', '#e0ecff', '#000', 'left');
+    drawOutlinedText(`[${p2.char.country}] ${p2.char.nameZh} · ${p2.char.name}`, W - 126, 82, 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif', '#ffe0dc', '#000', 'right');
+
+    // Bottom Muse Meter Gauges
+    const gy = H - 44;
+    [[34, p1, true], [W - 344, p2, false]].forEach(([gx, f, isLeft])=>{
+      const safeM = Number.isFinite(f.meter) ? clamp(f.meter, 0, 100) : 0;
+      drawPanel(gx, gy - 6, 310, 32, 'rgba(10, 15, 32, 0.9)', safeM >= 100 ? '#ffd166' : '#5ce1e6');
+      ctx.fillStyle = '#1b243b'; ctx.fillRect(gx + 10, gy + 2, 195, 16);
+      const mp = safeM / 100;
+      ctx.fillStyle = safeM >= 100 ? (Math.sin(time*16)>0 ? '#ffd166' : '#ff4d00') : '#ff8c00';
+      ctx.fillRect(isLeft ? gx + 10 : gx + 10 + 195*(1-mp), gy + 2, 195*mp, 16);
+      for(let s=0; s<3; s++){
+        ctx.fillStyle = safeM >= (s+1)*33 ? '#80ed99' : '#141a2b';
+        ctx.fillRect(gx + 214 + s*30, gy + 2, 24, 16);
+      }
+      drawOutlinedText(safeM >= 100 ? 'MAX SUPER READY [SPACE]!' : `MUSE ${Math.floor(safeM)}%`, gx + 108, gy + 14, 'bold 10.5px monospace', '#ffffff', '#000', 'center');
+    });
+
+    // Stanza Combo Counters
+    if(p1.combo >= 2){
+      const st = [...D.STANZA_FORMS].reverse().find(s=>p1.combo>=s.min);
+      drawOutlinedText(`${p1.combo} HITS · ${st ? st.en : ''}`, 36, 175, 'italic bold 32px "Impact", sans-serif', st ? st.col : '#ffd166', '#2b0000', 'left');
+    }
+    if(p2.combo >= 2){
+      const st = [...D.STANZA_FORMS].reverse().find(s=>p2.combo>=s.min);
+      drawOutlinedText(`${p2.combo} HITS · ${st ? st.en : ''}`, W-36, 175, 'italic bold 32px "Impact", sans-serif', st ? st.col : '#ffd166', '#2b0000', 'right');
+    }
+
+    // Non-intrusive Live Verse Toast
+    if(poemCard && !cine){
+      drawPanel(W/2 - 330, H - 96, 660, 74, 'rgba(8, 12, 26, 0.90)', poemCard.color || '#ffae00');
+      ctx.textAlign = 'left';
+      ctx.fillStyle = poemCard.color || '#ffd166'; ctx.font = 'bold 12px monospace';
+      ctx.fillText(`VERSE · ${poemCard.title} (${poemCard.titleZh}) — ${poemCard.src}`, W/2 - 314, H - 74);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'italic 13.5px Georgia, serif';
+      ctx.fillText(poemCard.line, W/2 - 314, H - 53);
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+      ctx.fillText(poemCard.lineZh, W/2 - 314, H - 32);
+    }
+
+    // Center Round / KO Announce
+    if(announce.t > 0){
+      drawOutlinedText(announce.text, W/2, 280, 'italic 900 66px "Impact", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+      if(announce.sub) drawOutlinedText(announce.sub, W/2, 326, 'bold 24px "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+    }
+
+    // Super Move Cut-In
+    if(cine){
+      ctx.fillStyle = 'rgba(4, 8, 20, 0.84)'; ctx.fillRect(0, 0, W, H);
+      drawPanel(140, 170, W - 280, 270, '#0a1228', cine.f.char.accentCol);
+      SPRITES.drawPortrait(ctx, cine.f.char, 170, 195, 180, 220, false, 'super');
+      ctx.textAlign = 'left';
+      ctx.fillStyle = cine.f.char.accentCol; ctx.font = 'italic bold 20px "Impact", sans-serif';
+      ctx.fillText('MAX DESPERATION SUPER · 超必殺詩篇', 380, 218);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px "Noto Sans TC", sans-serif';
+      ctx.fillText(`${cine.name} · ${cine.nameZh}`, 380, 258);
+      ctx.fillStyle = '#ffd166'; ctx.font = 'italic 19px Georgia, serif';
+      const ny = wrapText(cine.line, 380, 298, 720, 24);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
+      wrapText(cine.lineZh, 380, ny + 6, 720, 26);
+    }
+
+    // Victory Screen
+    if(fightPhase === 'over' && matchWinner){
+      ctx.fillStyle = 'rgba(5, 8, 18, 0.85)'; ctx.fillRect(0, 0, W, H);
+      drawPanel(160, 100, W - 320, 500, '#0e162e', '#ffd166');
+      SPRITES.drawPortrait(ctx, matchWinner.char, W/2 - 80, 125, 160, 185, false, 'idle');
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffd166'; ctx.font = 'italic bold 42px "Impact", "Noto Sans TC", sans-serif';
+      ctx.fillText(matchWinner === p1 ? '1P VICTORY! · 詩壇桂冠誕生' : 'OPPONENT VICTORY! · 對手勝出', W/2, 355);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'italic 18px Georgia, serif';
+      ctx.fillText(matchWinner.char.moves.super.poem, W/2, 398);
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
+      ctx.fillText(matchWinner.char.moves.super.poemZh, W/2, 432);
+      ctx.fillStyle = '#5ce1e6'; ctx.font = '14px monospace';
+      ctx.fillText(`SCORE: ${p1Score}  ·  — ${displayTitle(matchWinner.char)}`, W/2, 468);
+
+      addBtn(W/2 - 230, 505, 210, 54, 'REMATCH · 再戰', '', '#80ed99', ()=>{
+        sfx.select(); startMatch(p1Team, p2Team, stageCursor, gameMode);
+      });
+      addBtn(W/2 + 20, 505, 210, 54, 'MAIN TITLE · 主選單', '', '#ffd166', ()=>{
+        sfx.select(); scene = 'title';
+      }, true);
+    }
+
+    if(paused && modalOverlay.classList.contains('hidden')){
+      ctx.fillStyle = 'rgba(5, 8, 18, 0.72)'; ctx.fillRect(0, 0, W, H);
+      drawPanel(W/2 - 200, H/2 - 85, 400, 170, '#0e162e', '#ffd166');
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffd166'; ctx.font = 'italic bold 42px "Impact", sans-serif';
+      ctx.fillText('PAUSED · 暫停', W/2, H/2 - 25);
+      addBtn(W/2 - 165, H/2 + 12, 155, 44, 'RESUME [ESC]', '', '#80ed99', ()=>{ paused = false; });
+      addBtn(W/2 + 10, H/2 + 12, 155, 44, 'QUIT TO TITLE', '', '#ff6b6b', ()=>{ paused = false; scene = 'title'; });
+    }
+    ctx.restore();
+  }
+
+  function render(){
+    hitBoxes = [];
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    if(shakeT > 0){
+      ctx.translate(Math.round((Math.random()-0.5)*shakeMag), Math.round((Math.random()-0.5)*shakeMag));
+    }
+    if(scene === 'title') renderTitle();
+    else if(scene === 'select') renderSelect();
+    else if(scene === 'stageSelect') renderStageSelect();
+    else if(scene === 'codex') renderCodex();
+    else if(scene === 'fight') renderFight();
+    ctx.restore();
+  }
+
+  let lastT = performance.now();
+  function loop(now){
+    let dt = (now - lastT) / 1000;
+    lastT = now;
+    if(dt > 0.05) dt = 0.05;
+    if(dt < 0) dt = 0;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  syncTopBar();
+  requestAnimationFrame(loop);
+})();

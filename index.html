@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>THE KING OF POETS · 當代詩皇爭霸戰 — Contemporary Poetry Arcade Fighter</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="arcade-shell">
+  <header id="topbar">
+    <div class="brand">
+      <span class="badge">NEOGEO · SNK TRIBUTE</span>
+      <span class="title">THE KING OF POETS · 當代詩皇爭霸戰</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-mode" class="ui-btn" title="Switch 1P vs CPU / 1P vs 2P (T)">Mode: <span id="lbl-mode">1P vs CPU</span></button>
+      <button id="btn-diff" class="ui-btn" title="AI Difficulty">AI: <span id="lbl-diff">NORMAL</span></button>
+      <button id="btn-bgm" class="ui-btn" title="Toggle Music (B)">BGM: ON</button>
+      <button id="btn-sfx" class="ui-btn" title="Toggle Sound & Voice (M)">SFX: ON</button>
+      <button id="btn-moves" class="ui-btn accent" title="Command List & Poetry Guide (H)">Command List / 招式表</button>
+      <button id="btn-touch" class="ui-btn" title="Toggle On-Screen Gamepad">Pad: OFF</button>
+    </div>
+  </header>
+
+  <main id="stage-wrap">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- Optional On-Screen Touch / Mouse Gamepad for public web players -->
+    <div id="touch-pad" class="hidden" aria-hidden="true">
+      <div class="pad-left">
+        <button class="pad-btn dir" data-key="KeyA">◀</button>
+        <div class="pad-col">
+          <button class="pad-btn dir" data-key="KeyW">▲</button>
+          <button class="pad-btn dir" data-key="KeyS">▼</button>
+        </div>
+        <button class="pad-btn dir" data-key="KeyD">▶</button>
+      </div>
+      <div class="pad-right">
+        <button class="pad-btn atk" data-key="KeyJ">J<small>Light</small></button>
+        <button class="pad-btn atk" data-key="KeyK">K<small>Heavy</small></button>
+        <button class="pad-btn sp" data-key="KeyL">L<small>Special</small></button>
+        <button class="pad-btn sp2" data-key="Semicolon">;<small>Anti-Air</small></button>
+        <button class="pad-btn util" data-key="KeyU">U<small>Throw</small></button>
+        <button class="pad-btn util" data-key="KeyI">I<small>Roll</small></button>
+        <button class="pad-btn util" data-key="KeyO">O<small>Assist</small></button>
+        <button class="pad-btn sup" data-key="Space">MAX<small>Super</small></button>
+      </div>
+    </div>
+
+    <!-- Command List / How-to-Play Modal -->
+    <div id="modal-overlay" class="hidden">
+      <div id="modal-card">
+        <div class="modal-head">
+          <h2>COMMAND LIST &amp; CONTEMPORARY POETRY MECHANICS · 招式與詩意系統</h2>
+          <button id="btn-close-modal" class="ui-btn">✕ CLOSE [ESC]</button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="controls-bar">
+    <span><b>1P:</b> A/D Move · W Jump · S Crouch/Block · <b>J</b> Light · <b>K</b> Heavy (S+K Sweep) · <b>L</b> Special 1 · <b>;</b> or <b>S+L</b> Special 2 · <b>U</b> Throw · <b>I</b> Roll/Break · <b>O</b> Striker/EX · <b>SPACE</b> MAX Super</span>
+    <span><b>2P:</b> Arrows + 1/2/3/4/5/6/0 · <b>Click</b> any menu button!</span>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script src="stages.js"></script>
+<script src="sprites.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
