@@ -22,8 +22,10 @@ window.POET_SPRITES = (function(){
 
   const RASTER_SPRITES = {};
   const RASTER_SPRITE_IDS = [
-    'neruda','plath','angelou','darwish','szymborska','beidao',
-    'hankang','ginsberg','thomas','heaney','walcott','kimhyesoon','tanikawa'
+    'neruda','angelou','darwish','szymborska','heaney','paz',
+    'plath','ginsberg','thomas','celan','gluck','holub',
+    'beidao','hankang','kimhyesoon','tanikawa','xixi','walcott',
+    'carson','vuong','harjo','limon','gorman','borges'
   ];
   const POSE_MAP_STD = { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 };
   RASTER_SPRITE_IDS.forEach(id => {
