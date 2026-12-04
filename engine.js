@@ -55,31 +55,119 @@
     return map[id] || 'sunstone';
   }
 
-  // === AUDIO ENGINE (Multi-Voice Arcade Synth + Optional Voice Recitation) ===
+  // === POET CULTURAL BGM ENGINE + ARCHETYPE PASSIVES & ELEMENTS ===
+  const MOV_PASSIVES = {
+    giants:   { name:'LAUREATE CROWN · 桂冠護佑', desc:'4+ hit Stanza heals +4 HP & buffs next Special +20% DMG' },
+    beat:     { name:'ARIEL OVERDRIVE · 狂飆覺醒', desc:'Below 45 HP: +15% Speed & +25% POW Meter gain' },
+    eastasia: { name:'INK PARRY · 行氣拆招',      desc:'Block within 0.22s of impact: 0 chip, +20% POW & stuns foe' },
+    vanguard: { name:'MYTHIC ECHO · 星辰連環',   desc:'3 Special hits halve [O] Striker/EX cost to 15% POW + double blast' }
+  };
+
+  function getCharElement(id){
+    if(['plath','thomas','paz','carson','gorman'].includes(id)) return 'burn';
+    if(['celan','hankang','szymborska','beidao','gluck'].includes(id)) return 'frost';
+    if(['ginsberg','harjo','angelou','tanikawa','limon'].includes(id)) return 'rhythm';
+    return 'spirit';
+  }
+
+  const BGM_THEMES = {
+    arcade: {
+      label: 'ARCADE KOF MAIN · 詩皇爭霸主旋律', bpm: 138,
+      bass: [110,0,110,220, 130.8,0,146.8,164.8, 110,0,196,110, 146.8,164.8,196,164.8],
+      lead: [440,523.2,659.2,0, 587.3,523.2,493.9,523.2, 440,0,392,440, 523.2,659.2,784,659.2],
+      pad:  [220,261.6,329.6], bassWave:'sawtooth', leadWave:'square', leadCut:2200
+    },
+    latin: {
+      label: 'ANDES & SUNSTONE · 拉美高原銅管韻律', bpm: 132,
+      bass: [130.8,130.8,196,146.8, 164.8,0,196,130.8, 174.6,174.6,220,196, 146.8,196,246.9,196],
+      lead: [523.2,659.2,784,0, 659.2,587.3,523.2,440, 587.3,698.5,880,784, 659.2,587.3,523.2,0],
+      pad:  [261.6,329.6,392], bassWave:'triangle', leadWave:'sawtooth', leadCut:1900
+    },
+    jazzbeat: {
+      label: 'SIX GALLERY BEBOP · 1955薩克斯爵士夜', bpm: 144,
+      bass: [174.6,220,261.6,293.7, 233.1,293.7,349.2,261.6, 261.6,311.1,349.2,392, 349.2,293.7,261.6,220],
+      lead: [523.2,622.3,698.5,739.9, 784,0,698.5,622.3, 523.2,466.2,523.2,0, 784,739.9,698.5,587.3],
+      pad:  [261.6,311.1,392,466.2], bassWave:'triangle', leadWave:'sawtooth', leadCut:1450
+    },
+    eastasia: {
+      label: 'PENTATONIC VANGUARD · 東亞五聲電子', bpm: 136,
+      bass: [146.8,0,146.8,220, 164.8,0,196,220, 146.8,146.8,246.9,220, 196,164.8,146.8,110],
+      lead: [587.3,659.2,784,880, 987.8,880,784,659.2, 587.3,0,440,587.3, 659.2,784,880,1174.7],
+      pad:  [293.7,392,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2600
+    },
+    celtic: {
+      label: 'MOSSBAWN DORIAN REEL · 愛爾蘭凱爾特戰曲', bpm: 148,
+      bass: [146.8,146.8,220,146.8, 130.8,130.8,196,130.8, 146.8,146.8,220,261.6, 196,174.6,164.8,146.8],
+      lead: [587.3,659.2,698.5,784, 880,784,698.5,659.2, 587.3,523.2,587.3,698.5, 784,659.2,587.3,440],
+      pad:  [293.7,349.2,440], bassWave:'triangle', leadWave:'square', leadCut:1800
+    },
+    levant: {
+      label: 'MAQAM HIJAZ · 地中海希賈茲烏德琴', bpm: 134,
+      bass: [146.8,0,220,146.8, 155.6,0,220,146.8, 146.8,220,233.1,220, 155.6,146.8,130.8,146.8],
+      lead: [587.3,622.3,739.9,784, 880,784,739.9,622.3, 587.3,739.9,880,932.3, 880,784,739.9,587.3],
+      pad:  [293.7,370,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2100
+    },
+    babel: {
+      label: 'BABEL ALEPH FUGUE · 巴別圖書館大鍵琴', bpm: 142,
+      bass: [130.8,261.6,196,261.6, 138.6,261.6,207.7,261.6, 116.5,233.1,174.6,233.1, 123.5,246.9,196,146.8],
+      lead: [523.2,622.3,784,622.3, 554.4,698.5,830.6,698.5, 466.2,587.3,698.5,587.3, 493.9,587.3,784,987.8],
+      pad:  [261.6,311.1,392], bassWave:'square', leadWave:'sawtooth', leadCut:2500
+    },
+    nocturne: {
+      label: '4 A.M. ARIEL CONCERTO · 凌晨四點狂飆鋼琴', bpm: 150,
+      bass: [164.8,164.8,329.6,164.8, 146.8,146.8,293.7,146.8, 130.8,130.8,261.6,130.8, 123.5,146.8,164.8,246.9],
+      lead: [659.2,784,987.8,784, 587.3,739.9,880,739.9, 523.2,659.2,784,659.2, 493.9,622.3,739.9,987.8],
+      pad:  [329.6,392,493.9], bassWave:'sawtooth', leadWave:'triangle', leadCut:2400
+    }
+  };
+
+  function themeForChar(id){
+    if(['neruda','paz'].includes(id)) return 'latin';
+    if(['ginsberg','harjo','angelou','gorman'].includes(id)) return 'jazzbeat';
+    if(['beidao','hankang','kimhyesoon','tanikawa','xixi'].includes(id)) return 'eastasia';
+    if(['heaney','thomas','walcott'].includes(id)) return 'celtic';
+    if(['darwish','carson'].includes(id)) return 'levant';
+    if(['borges','celan','szymborska','holub'].includes(id)) return 'babel';
+    return 'nocturne';
+  }
+
+  // Optional external AI music files (dropped in assets/bgm/<theme>.mp3 or .wav)
+  const EXTERNAL_BGM_FILES = {};
+
   const SND = {
-    ac: null, muted: false, bgmOn: true, bgmTimer: 0, step: 0, buf: null,
+    ac: null, master: null, muted: false, bgmOn: true, bgmTimer: 0, step: 0, buf: null,
+    curTheme: 'arcade', audioEl: null,
     init(){
       if(this.ac) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if(!AC) return;
       this.ac = new AC();
+      this.master = this.ac.createGain();
+      this.master.gain.value = 0.72;
+      this.master.connect(this.ac.destination);
       const len = Math.floor(this.ac.sampleRate * 0.8);
       this.buf = this.ac.createBuffer(1, len, this.ac.sampleRate);
       const ch = this.buf.getChannelData(0);
       for(let i=0; i<len; i++) ch[i] = Math.random()*2 - 1;
     },
     resume(){ if(this.ac && this.ac.state === 'suspended') this.ac.resume(); },
-    tone(freq, dur, type, vol){
-      if(!this.ac || this.muted) return;
+    voice(freq, dur, type, vol, cutoff){
+      if(!this.ac || this.muted || !freq) return;
       const t0 = this.ac.currentTime;
       const o = this.ac.createOscillator(), g = this.ac.createGain();
-      o.type = type || 'square';
+      o.type = type || 'triangle';
       o.frequency.setValueAtTime(freq, t0);
-      g.gain.setValueAtTime(vol || 0.2, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol || 0.12, t0 + 0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      o.connect(g); g.connect(this.ac.destination);
-      o.start(t0); o.stop(t0 + dur + 0.02);
+      if(cutoff){
+        const f = this.ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(cutoff, t0);
+        o.connect(f); f.connect(g);
+      } else { o.connect(g); }
+      g.connect(this.master || this.ac.destination);
+      o.start(t0); o.stop(t0 + dur + 0.025);
     },
+    tone(freq, dur, type, vol){ this.voice(freq, dur, type, vol); },
     noise(dur, vol, filt, sweep){
       if(!this.ac || this.muted || !this.buf) return;
       const t0 = this.ac.currentTime;
@@ -90,22 +178,48 @@
       const g = this.ac.createGain();
       g.gain.setValueAtTime(vol || 0.2, t0);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      s.connect(f); f.connect(g); g.connect(this.ac.destination);
+      s.connect(f); f.connect(g); g.connect(this.master || this.ac.destination);
       s.start(t0); s.stop(t0 + dur + 0.02);
     },
-    updateBGM(dt, fast){
+    setTheme(key){
+      if(!BGM_THEMES[key] || this.curTheme === key) return;
+      this.curTheme = key;
+      this.step = 0;
+      if(this.audioEl){ try{ this.audioEl.pause(); }catch(e){} this.audioEl = null; }
+      if(EXTERNAL_BGM_FILES[key] && this.bgmOn && !this.muted){
+        try{
+          const a = new Audio(EXTERNAL_BGM_FILES[key]);
+          a.loop = true; a.volume = 0.42; a.play().catch(()=>{});
+          this.audioEl = a;
+        }catch(e){}
+      }
+    },
+    updateBGM(dt, fast, themeKey){
+      if(themeKey) this.setTheme(themeKey);
+      if(this.audioEl){
+        if(!this.bgmOn || this.muted){ this.audioEl.pause(); return; }
+        if(this.audioEl.paused) this.audioEl.play().catch(()=>{});
+        return;
+      }
       if(!this.ac || this.muted || !this.bgmOn) return;
-      const tempo = fast ? 0.105 : 0.135;
+      const th = BGM_THEMES[this.curTheme] || BGM_THEMES.arcade;
+      const bpm = fast ? th.bpm * 1.18 : th.bpm;
+      const stepDur = (60 / bpm) * 0.5;
       this.bgmTimer -= dt;
       if(this.bgmTimer <= 0){
-        this.bgmTimer = tempo;
+        this.bgmTimer = stepDur;
         const s = this.step % 16;
-        const bass = [110,110,220,110, 130.8,130.8,146.8,164.8, 110,110,220,110, 196,174.6,164.8,146.8];
-        const lead = [440,0,523.2,587.3, 659.2,0,587.3,523.2, 440,0,392,440, 523.2,587.3,659.2,784];
-        this.tone(bass[s], tempo*0.85, 'sawtooth', 0.045);
-        if(lead[s] > 0) this.tone(lead[s], tempo*0.95, 'square', 0.032);
-        if(s % 4 === 0) this.tone(85, 0.06, 'sine', 0.09);
-        if(s % 8 === 4) this.noise(0.06, 0.06, 1600, 400);
+        const bar = Math.floor(this.step / 16) % 2;
+        const bassF = th.bass[s];
+        const leadF = th.lead[s];
+        if(bassF > 0) this.voice(bassF, stepDur * 0.9, th.bassWave, 0.052, 900);
+        if(leadF > 0) this.voice(leadF * (bar === 1 && s % 4 === 0 ? 1.0 : 1.0), stepDur * 0.92, th.leadWave, 0.030, th.leadCut);
+        if(s % 8 === 0 && th.pad){
+          th.pad.forEach(pf => this.voice(pf, stepDur * 3.8, 'sine', 0.016, 1200));
+        }
+        if(s % 4 === 0) this.voice(76, 0.065, 'sine', 0.085);
+        if(s % 8 === 4) this.noise(0.055, 0.052, 1900, 480);
+        else if(this.curTheme === 'jazzbeat' && s % 2 === 1) this.noise(0.03, 0.025, 5800, 5200);
         this.step++;
       }
     }
@@ -265,8 +379,10 @@
           <h3>POETIC COMBAT GIMMICKS · 詩意戰鬥機制</h3>
           <div class="move-row"><span class="move-key">Chain Cancel</span><span>Link <b>J → K → L/; → SPACE</b> seamlessly!</span></div>
           <div class="move-row"><span class="move-key">Enjambment (I)</span><span>Press <b>I</b> mid-combo (25% Meter) to dash-cancel recovery!</span></div>
-          <div class="move-row"><span class="move-key">Stanza Forms</span><span>2=Couplet · 3=Tercet · 4=Quatrain · 6=Sonnet · 8=Epic!</span></div>
-          <div class="move-row"><span class="move-key">Muse Orbs</span><span>Collect floating Rhyme/Metaphor/Elegy orbs mid-fight!</span></div>
+          <div class="move-row"><span class="move-key">Verse Clash</span><span>Colliding projectiles/attacks clash for +15% POW &amp; spawn Orbs!</span></div>
+          <div class="move-row"><span class="move-key">Guard Crush</span><span>Heavy blocks drain Guard bar; 0 Guard stuns defender wide open!</span></div>
+          <div class="move-row"><span class="move-key">School Passive</span><span>Each movement (Laureate/Beat/East Asia/Mythic) has a unique passive!</span></div>
+          <div class="move-row"><span class="move-key">Epiphany &amp; Climax</span><span>3 Muse Orbs = Epiphany; &le;35s triggers Final Stanza Overdrive!</span></div>
           <div class="move-row"><span class="move-key">Stage Gimmick</span><span>Every one of the 12 stages has an active environmental mechanic!</span></div>
         </div>
       </div>`;
@@ -388,7 +504,8 @@
       char: c, x, y: FLOOR, vx: 0, vy: 0, facing,
       hp: 100, maxHp: 100, displayHp: 100, meter: 40,
       combo: 0, comboTimer: 0, wordIdx: 0,
-      onGround: true, crouching: false, blocking: false,
+      onGround: true, crouching: false, blocking: false, blockStartT: -9, wasBlocking: false,
+      guardHp: 100, burnT: 0, burnAcc: 0, specCharge: 0, museCount: 0, laureateReady: false,
       hitstun: 0, invuln: 0, freeze: 0, counter: 0, rollT: 0, dashT: 0, dashDir: 1,
       attack: null, state: 'idle', anim: Math.random()*10,
       buffDmg: 1, buffSpeed: 1, buffTime: 0, buffColor: null, enjabGlow: 0,
@@ -407,7 +524,9 @@
       clockTimer: 10,
       solarTimer: 0, solarPhase: false,
       orbTimer: 7.5,
-      echoZones: []
+      echoZones: [],
+      climaxTriggered: false,
+      suddenDeath: false
     };
   }
 
@@ -494,20 +613,41 @@
     if(currentStage.gimmickId === 'jazzbeat' && gState.jazzPulse) stageMult = 1.20;
 
     let actual;
-    if(blocked){
+    const isEastParry = blocked && def.char.movement === 'eastasia' && (time - (def.blockStartT || -9)) <= 0.22;
+    if(isEastParry){
+      actual = 0;
+      def.hitstun = 0; def.guardHp = Math.min(100, def.guardHp + 18);
+      def.meter = clamp((def.meter || 0) + 20, 0, 100);
+      atk.hitstun = Math.max(atk.hitstun, 0.24); atk.attack = null;
+      sfx.select();
+      spawnSpark(def.x + def.facing*34, def.y - 135, '#80ed99', true, true);
+      spawnPopup(def.x, def.y - 245, 'INK PARRY! +20% POW', '行氣拆招！', '#80ed99', true);
+      hitStop = Math.max(hitStop, 0.08);
+    } else if(blocked){
       const chip = currentStage.gimmickId === 'roots' ? 0 : 0.16;
       actual = chip === 0 ? 0 : Math.max(1, dmg * chip);
-      def.hitstun = Math.max(def.hitstun, 0.14);
-      def.vx = Math.sign(def.x - atk.x) * 110;
-      sfx.block();
-      spawnSpark(def.x + def.facing*34, def.y - 135, '#5ce1e6', false, true);
-      spawnParticles(def.x + def.facing*30, def.y - 135, 10, '#5ce1e6', 220, 0.35);
-      spawnPopup(def.x, def.y - 245, currentStage.gimmickId === 'roots' ? 'ROOTS GUARD!' : 'GUARD', '', '#5ce1e6', false);
-      shake(3, 0.08);
+      def.guardHp = Math.max(0, (def.guardHp || 100) - (dmg >= 12 ? 26 : 12));
+      if(def.guardHp <= 0){
+        def.guardHp = 100; def.blocking = false; def.hitstun = 0.95; def.attack = null;
+        def.vx = Math.sign(def.x - atk.x) * 260;
+        sfx.heavy(); hitStop = 0.14; shake(14, 0.35);
+        spawnSpark(def.x, def.y - 135, '#ff4d6d', true, false);
+        spawnPopup(def.x, def.y - 245, 'GUARD CRUSH!', '防禦崩潰！', '#ff4d6d', true);
+      } else {
+        def.hitstun = Math.max(def.hitstun, 0.14);
+        def.vx = Math.sign(def.x - atk.x) * 110;
+        sfx.block();
+        spawnSpark(def.x + def.facing*34, def.y - 135, '#5ce1e6', false, true);
+        spawnParticles(def.x + def.facing*30, def.y - 135, 10, '#5ce1e6', 220, 0.35);
+        spawnPopup(def.x, def.y - 245, currentStage.gimmickId === 'roots' ? 'ROOTS GUARD!' : 'GUARD', '', '#5ce1e6', false);
+        shake(3, 0.08);
+      }
     } else {
       const atkCombo = Number.isFinite(atk.combo) ? atk.combo : 0;
       const comboScale = Math.max(0.55, 1 - atkCombo * 0.05);
-      actual = (Number(dmg) || 0) * (atk.buffDmg || 1) * stageMult * comboScale;
+      const laureateMult = (atk.laureateReady && (opts.isSpecial || opts.isSuper)) ? 1.20 : 1;
+      if(laureateMult > 1) atk.laureateReady = false;
+      actual = (Number(dmg) || 0) * (atk.buffDmg || 1) * stageMult * comboScale * laureateMult;
       if(!Number.isFinite(actual)) actual = 0;
       const snowStunMod = currentStage.gimmickId === 'whitesnow' ? 0.88 : 1;
       def.hitstun = Math.max(def.hitstun, (opts.stun || 0.34) * snowStunMod);
@@ -526,6 +666,35 @@
       const stanza = [...D.STANZA_FORMS].reverse().find(s => atk.combo >= s.min);
       if(stanza && atk.combo === stanza.min){
         atk.meter = clamp((atk.meter || 0) + 8, 0, 100);
+        if(atk.char.movement === 'giants' && atk.combo === 4){
+          atk.hp = Math.min(atk.maxHp, atk.hp + 4);
+          atk.laureateReady = true;
+          spawnPopup(atk.x, atk.y - 230, 'LAUREATE CROWN! +4 HP', '桂冠護佑 · 詩勢增強', '#ffd166', true);
+        }
+      }
+
+      // Movement & Elemental Special Gimmicks
+      if(opts.isSpecial){
+        if(atk.char.movement === 'vanguard' && atk.specCharge < 3){
+          atk.specCharge = (atk.specCharge || 0) + 1;
+          if(atk.specCharge === 3) spawnPopup(atk.x, atk.y - 230, 'MYTHIC ECHO READY! [O]', '星辰連環充能完畢', '#d5b8ff', true);
+        }
+        const elem = getCharElement(atk.char.id);
+        if(elem === 'burn'){
+          def.burnT = Math.max(def.burnT || 0, 1.8);
+          spawnParticles(def.x, def.y - 120, 10, '#ff595e', 240, 0.45, '焰');
+        } else if(elem === 'frost'){
+          def.buffSpeed = Math.min(def.buffSpeed || 1, 0.68);
+          def.buffTime = Math.max(def.buffTime || 0, 2.2);
+          def.buffColor = '#9bf6ff';
+          spawnParticles(def.x, def.y - 120, 10, '#9bf6ff', 220, 0.45, '霜');
+        } else if(elem === 'rhythm' && def.meter > 0){
+          const stolen = Math.min(def.meter, 6);
+          def.meter -= stolen; atk.meter = Math.min(100, atk.meter + stolen);
+          spawnParticles(def.x, def.y - 120, 8, '#fcbf49', 240, 0.4, '韻');
+        } else if(elem === 'spirit'){
+          def.hitstun += 0.06;
+        }
       }
 
       spawnSpark(def.x, def.y - 135, atk.char.accentCol, dmg >= 12 || opts.isSuper, false);
@@ -543,8 +712,10 @@
 
     def.hp = clamp((def.hp || 0) - actual, 0, def.maxHp || 100);
     const beatMult = (currentStage.gimmickId === 'jazzbeat' && gState.jazzPulse) ? 1.5 : 1;
-    if(Number.isFinite(atk.meter)) atk.meter = clamp(atk.meter + (actual*0.65 + (blocked ? 3 : 5)) * beatMult, 0, 100);
-    if(Number.isFinite(def.meter)) def.meter = clamp(def.meter + actual*0.48, 0, 100);
+    const climaxMult = gState.climaxTriggered ? 1.3 : 1;
+    const rageMeterMult = (atk.char.movement === 'beat' && atk.hp <= 45) ? 1.25 : 1;
+    if(Number.isFinite(atk.meter)) atk.meter = clamp(atk.meter + (actual*0.65 + (blocked ? 3 : 5)) * beatMult * climaxMult * rageMeterMult, 0, 100);
+    if(Number.isFinite(def.meter)) def.meter = clamp(def.meter + actual*0.48 * climaxMult, 0, 100);
 
     if(!blocked && (opts.showPoem || dmg >= 12)){
       const m = opts.moveObj || (atk.attack ? atk.attack.m : atk.char.moves.heavy);
@@ -605,13 +776,16 @@
   }
 
   function callStrikerOrBurst(f, o, isP1){
-    if(fightPhase !== 'fight' || f.state === 'ko' || f.meter < 33){ sfx.deny(); return; }
+    const mythicReady = f.char.movement === 'vanguard' && f.specCharge >= 3;
+    const cost = mythicReady ? 15 : 33;
+    if(fightPhase !== 'fight' || f.state === 'ko' || f.meter < cost){ sfx.deny(); return; }
+    if(mythicReady) f.specCharge = 0;
     if(gameMode === 'team3v3' && !striker){
       const team = isP1 ? p1Team : p2Team;
       const idx = isP1 ? p1Idx : p2Idx;
       const bench = team.filter((_, i) => i !== idx);
       if(bench.length > 0){
-        f.meter -= 33;
+        f.meter -= cost;
         const stChar = D.charById(bench[0]);
         striker = {
           char: stChar, owner: f, target: o,
@@ -619,17 +793,20 @@
           vx: f.facing * 520, vy: 560, facing: f.facing, phase: 'enter', t: 0
         };
         sfx.striker();
-        spawnPopup(f.x, f.y - 200, 'STRIKER ASSIST! 詩友援護', stChar.nameZh, '#80ed99', true);
+        spawnPopup(f.x, f.y - 200, mythicReady ? 'MYTHIC STRIKER! 15%' : 'STRIKER ASSIST! 詩友援護', stChar.nameZh, '#80ed99', true);
         return;
       }
     }
     // 1v1 EX MUSE BURST (Push-wave + Power Aura!)
-    f.meter -= 33;
-    f.invuln = 0.35; f.buffDmg = 1.28; f.buffSpeed = 1.18; f.buffTime = 5.0; f.buffColor = '#5ce1e6';
+    f.meter -= cost;
+    f.invuln = 0.35; f.buffDmg = mythicReady ? 1.4 : 1.28; f.buffSpeed = 1.18; f.buffTime = 5.0; f.buffColor = '#5ce1e6';
     sfx.striker();
     spawnParticles(f.x, f.y - 100, 32, '#5ce1e6', 420, 0.7, '靈');
-    spawnPopup(f.x, f.y - 185, 'MUSE OVERDRIVE!', '詩神覺醒爆發！', '#5ce1e6', true);
-    if(Math.abs(o.x - f.x) < 165) applyHit(f, o, 8, 320, { stun: 0.45, launch: -260 });
+    spawnPopup(f.x, f.y - 185, mythicReady ? 'MYTHIC OVERDRIVE! 雙倍爆氣' : 'MUSE OVERDRIVE!', '詩神覺醒爆發！', '#5ce1e6', true);
+    if(mythicReady){
+      projectiles.push({ shape:'prism', x:f.x+f.facing*45, y:f.y-115, vx:640*f.facing, vy:0, dmg:10, r:22, color:'#d5b8ff', glyph:'星', owner:f, life:1.6, spin:12, moveObj:f.char.moves.special });
+    }
+    if(Math.abs(o.x - f.x) < 165) applyHit(f, o, mythicReady ? 12 : 8, 320, { stun: 0.45, launch: -260 });
   }
 
   function buildSpecialAction(f, o, m){
@@ -871,13 +1048,13 @@
       });
     }
 
-    // 4. Kraków Clockwork Orb Surge
+    // 4. Kraków Clockwork Orb Surge (Double Orbs!)
     if(currentStage.gimmickId === 'clockwork'){
       gState.clockTimer -= dt;
       if(gState.clockTimer <= 0){
         gState.clockTimer = 14;
-        spawnMuseOrb();
-        spawnPopup(W/2, 220, 'NOTHING TWICE CHIME!', '時鐘敲響 · 靈感降臨', '#9bf6ff', true);
+        spawnMuseOrb(); spawnMuseOrb();
+        spawnPopup(W/2, 220, 'NOTHING TWICE CHIME! ×2', '時鐘雙鳴 · 雙倍靈感降臨', '#9bf6ff', true);
       }
     }
 
@@ -906,10 +1083,10 @@
       }
     }
 
-    // Muse Word Orbs spawning
-    gState.orbTimer -= dt;
-    if(gState.orbTimer <= 0 && museOrbs.length < 2){
-      gState.orbTimer = 9.5 + Math.random()*3.5;
+    // Muse Word Orbs spawning (faster in Final Climax!)
+    gState.orbTimer -= dt * (gState.climaxTriggered ? 1.65 : 1);
+    if(gState.orbTimer <= 0 && museOrbs.length < 3){
+      gState.orbTimer = 9.0 + Math.random()*3.0;
       spawnMuseOrb();
     }
     for(let i=museOrbs.length-1; i>=0; i--){
@@ -945,6 +1122,16 @@
     else if(tp.id === 'power'){ f.buffDmg = Math.max(f.buffDmg, 1.35); f.buffTime = 6.0; f.buffColor = tp.col; }
     else if(tp.id === 'speed'){ f.buffSpeed = Math.max(f.buffSpeed, 1.25); f.buffTime = 6.0; f.buffColor = tp.col; }
     else if(tp.id === 'heal'){ f.hp = Math.min(f.maxHp, f.hp + 14); }
+    f.museCount = (f.museCount || 0) + 1;
+    if(f.museCount >= 3){
+      f.museCount = 0;
+      f.hp = Math.min(f.maxHp, f.hp + 8);
+      f.meter = Math.min(100, f.meter + 35);
+      f.buffDmg = Math.max(f.buffDmg, 1.25); f.buffTime = Math.max(f.buffTime, 5.5); f.buffColor = '#ffd166';
+      sfx.super();
+      spawnSpark(f.x, f.y - 130, '#ffd166', true, false);
+      spawnPopup(f.x, f.y - 220, 'POETIC EPIPHANY! 3×ORBS', '靈感大爆發！攻血氣全滿', '#ffd166', true);
+    }
   }
 
   // === FIGHTER UPDATE & AI ===
@@ -978,6 +1165,18 @@
     if(f.buffTime > 0){
       f.buffTime -= dt;
       if(f.buffTime <= 0){ f.buffDmg = 1; f.buffSpeed = 1; f.buffColor = null; }
+    }
+    if(f.burnT > 0){
+      f.burnT -= dt;
+      f.burnAcc = (f.burnAcc || 0) + dt;
+      if(f.burnAcc >= 0.45){
+        f.burnAcc = 0;
+        if(f.hp > 1) f.hp = Math.max(1, f.hp - 1);
+        spawnParticles(f.x, f.y - 120, 4, '#ff595e', 120, 0.35, '焰');
+      }
+    }
+    if(!f.blocking && (f.guardHp || 100) < 100){
+      f.guardHp = Math.min(100, (f.guardHp || 100) + 12 * dt);
     }
 
     if(f.attack){
@@ -1014,10 +1213,13 @@
     const autoBackBlock = holdingBack && threatNear && f.onGround;
 
     if(f.hitstun > 0){
-      f.vx *= Math.pow(0.02, dt); f.state = 'hit'; f.blocking = false; f.crouching = false;
+      f.vx *= Math.pow(0.02, dt); f.state = 'hit'; f.blocking = false; f.wasBlocking = false; f.crouching = false;
     } else if(f.rollT <= 0){
       f.crouching = f.in.down && f.onGround && !f.attack;
-      f.blocking = (f.in.block || autoBackBlock) && f.onGround && !f.attack;
+      const nowBlock = (f.in.block || autoBackBlock) && f.onGround && !f.attack;
+      if(nowBlock && !f.wasBlocking) f.blockStartT = time;
+      f.wasBlocking = nowBlock;
+      f.blocking = nowBlock;
 
       if(!f.attack && f.dashT <= 0){
         let move = 0;
@@ -1026,7 +1228,8 @@
           if(f.in.right) move += 1;
         }
         const feverSpd = (currentStage.gimmickId === 'fever4am' && f.hp <= 40) ? 1.18 : 1;
-        const spd = 310 * f.buffSpeed * feverSpd * (0.88 + f.char.stats[1]*0.06);
+        const beatOverSpd = (f.char.movement === 'beat' && f.hp <= 45) ? 1.15 : 1;
+        const spd = 310 * f.buffSpeed * feverSpd * beatOverSpd * (0.88 + f.char.stats[1]*0.06);
         if(f.onGround){
           if(move !== 0){ f.vx = move*spd; f.state = 'walk'; }
           else { f.vx *= Math.pow(0.001, dt); if(Math.abs(f.vx)<6) f.vx=0; f.state = f.blocking ? 'block' : 'idle'; }
@@ -1168,6 +1371,30 @@
       if(p.life <= 0 || p.x < -80 || p.x > W + 80 || p.y > FLOOR + 55) projectiles.splice(i, 1);
     }
 
+    // Projectile vs Projectile VERSE CLASH!
+    for(let i = projectiles.length - 1; i >= 0; i--){
+      const a = projectiles[i]; if(!a) continue;
+      for(let j = i - 1; j >= 0; j--){
+        const b = projectiles[j]; if(!b || a.owner === b.owner) continue;
+        if(Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r + 22){
+          const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+          spawnSpark(cx, cy, '#ffd166', true, true);
+          spawnParticles(cx, cy, 24, '#ffd166', 320, 0.55, '鋒');
+          spawnPopup(cx, cy - 60, 'VERSE CLASH! +15% POW', '詩行交鋒抵銷！', '#ffd166', true);
+          if(a.owner) a.owner.meter = Math.min(100, a.owner.meter + 15);
+          if(b.owner) b.owner.meter = Math.min(100, b.owner.meter + 15);
+          if(museOrbs.length < 3){
+            museOrbs.push({ tpl: D.MUSE_ORBS[0], x: clamp(cx, 180, W-180), baseY: FLOOR - 115, y: FLOOR - 115, t: 0, life: 10 });
+          }
+          hitStop = Math.max(hitStop, 0.12); sfx.block(); shake(10, 0.22);
+          projectiles.splice(i, 1);
+          projectiles.splice(j, 1);
+          i--;
+          break;
+        }
+      }
+    }
+
     for(let i=hazards.length-1; i>=0; i--){
       const h = hazards[i];
       h.t += dt; h.life -= dt;
@@ -1236,11 +1463,17 @@
     if(superFX){ superFX.t += dt; if(superFX.t >= superFX.dur) superFX = null; }
   }
 
+  function activeThemeForScene(){
+    if(scene !== 'fight' || !p1) return 'arcade';
+    if(p2 && p2.char.id === 'borges') return 'babel';
+    return themeForChar(p1.char.id);
+  }
+
   // === MAIN UPDATE LOOP ===
   function update(dt){
     time += dt;
-    const lowHp = p1 && p2 && (p1.hp < 30 || p2.hp < 30) && scene === 'fight';
-    SND.updateBGM(dt, lowHp);
+    const lowHp = p1 && p2 && (p1.hp < 30 || p2.hp < 30 || gState.climaxTriggered) && scene === 'fight';
+    SND.updateBGM(dt, lowHp, activeThemeForScene());
 
     coverTimer += dt;
     if(coverTimer > 5.5){ coverTimer = 0; coverIdx = (coverIdx + 1) % D.CHARS.length; }
@@ -1326,11 +1559,25 @@
         if(phaseTimer <= 0) fightPhase = 'fight';
       } else if(fightPhase === 'fight'){
         roundTimer -= dt;
+        if(roundTimer <= 35 && !gState.climaxTriggered){
+          gState.climaxTriggered = true;
+          ann('FINAL STANZA CLIMAX!', 1.25, '終章高潮 · +30% 集氣與靈感加快！');
+          spawnMuseOrb();
+          sfx.round();
+        }
         if(roundTimer <= 0){
-          roundTimer = 0;
-          koWinner = (p1.hp >= p2.hp) ? p1 : p2;
-          fightPhase = 'ko'; phaseTimer = 1.8;
-          ann('TIME OVER · 詩鐘已盡', 1.6);
+          if(Math.abs(p1.hp - p2.hp) < 0.5 && !gState.suddenDeath){
+            gState.suddenDeath = true;
+            roundTimer = 12;
+            p1.meter = 100; p2.meter = 100;
+            ann('SUDDEN DEATH VERSE! +12s', 1.5, '平局延長戰 · 雙方 MAX 氣滿！');
+            sfx.super();
+          } else {
+            roundTimer = 0;
+            koWinner = (p1.hp >= p2.hp) ? p1 : p2;
+            fightPhase = 'ko'; phaseTimer = 1.8;
+            ann('TIME OVER · 詩鐘已盡', 1.6);
+          }
         }
       } else if(fightPhase === 'ko'){
         phaseTimer -= dt;
@@ -1401,6 +1648,18 @@
       updateFighter(p1, p2, sdt);
       updateFighter(p2, p1, sdt);
       updateStageGimmick(sdt);
+
+      // Simultaneous Melee Poem Clash!
+      if(p1.attack && p2.attack && p1.attack.melee && p2.attack.melee && !p1.attack.hit && !p2.attack.hit &&
+         p1.attack.t >= p1.attack.startup && p2.attack.t >= p2.attack.startup && Math.abs(p1.x - p2.x) < 118){
+        p1.attack.hit = true; p2.attack.hit = true;
+        p1.vx = -p1.facing * 260; p2.vx = -p2.facing * 260;
+        p1.meter = Math.min(100, p1.meter + 12); p2.meter = Math.min(100, p2.meter + 12);
+        const mx = (p1.x + p2.x) / 2;
+        spawnSpark(mx, FLOOR - 135, '#ffd166', true, true);
+        spawnPopup(mx, FLOOR - 235, 'MELEE CLASH! +12% POW', '兵刃詩行交鋒！', '#ffd166', true);
+        hitStop = 0.14; sfx.block(); shake(10, 0.22);
+      }
 
       // Pushbox collision
       if(p1.state !== 'ko' && p2.state !== 'ko' && p1.rollT <= 0 && p2.rollT <= 0){
@@ -1639,8 +1898,11 @@
     }
     ctx.textAlign = 'right'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
     ctx.fillText(D.getSynergy(p1Team).name, W - 36, 650);
+    const pas = MOV_PASSIVES[sel.movement];
     ctx.fillStyle = '#5ce1e6';
-    ctx.fillText(sel.archetype, W - 36, 670);
+    ctx.fillText(pas ? `${pas.name}` : sel.archetype, W - 36, 670);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '11px "Noto Sans TC", sans-serif';
+    ctx.fillText(`♫ ${BGM_THEMES[themeForChar(sel.id)].label}`, W - 36, 688);
 
     // CENTRAL COMPACT KOF XIII ICON GRID (6x4 = 24 Poets)
     const cols = 6, cw = 76, ch = 76, gap = 8;
@@ -2005,16 +2267,26 @@
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5; ctx.strokeRect(bx, hbY, hbW, hbH);
     });
 
-    // Center Arcade TIME Counter & Gimmick Strip
+    // Center Arcade TIME Counter, Gimmick & Cultural OST Pill
     drawOutlinedText('TIME', W/2, 26, 'bold 14px "Impact", sans-serif', '#fff3b0', '#000', 'center');
-    drawOutlinedText(String(Math.ceil(roundTimer)).padStart(2,'0'), W/2, 72, '900 54px "Impact", sans-serif', '#ff9f1c', '#1a0600', 'center');
-    drawPanel(W/2 - 185, 80, 370, 22, 'rgba(8,12,24,0.84)', currentStage.accent);
+    drawOutlinedText(String(Math.ceil(roundTimer)).padStart(2,'0'), W/2, 72, '900 54px "Impact", sans-serif', gState.climaxTriggered ? '#ff4d6d' : '#ff9f1c', '#1a0600', 'center');
+    drawPanel(W/2 - 195, 80, 390, 38, 'rgba(8,12,24,0.86)', currentStage.accent);
     ctx.textAlign = 'center'; ctx.fillStyle = currentStage.accent; ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
     ctx.fillText('STAGE: ' + currentStage.gimmick.split('(')[0], W/2, 95);
+    const ostLabel = (BGM_THEMES[SND.curTheme] || BGM_THEMES.arcade).label;
+    ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 10.5px "Noto Sans TC", sans-serif';
+    ctx.fillText(`♫ ${ostLabel}${gState.climaxTriggered ? ' · CLIMAX!' : ''}`, W/2, 111);
 
-    // Classic Arcade Blue/Red Nameplates below HP Bar
-    drawOutlinedText(`${p1.char.name} · ${p1.char.nameZh}`, 124, 82, 'bold 19px "Impact", "Noto Sans TC", sans-serif', '#9bf6ff', '#001233', 'left');
-    drawOutlinedText(`${p2.char.nameZh} · ${p2.char.name}`, W - 124, 82, 'bold 19px "Impact", "Noto Sans TC", sans-serif', '#ff8fa3', '#330000', 'right');
+    // Classic Arcade Blue/Red Nameplates below HP Bar + Guard Gauge
+    drawOutlinedText(`${p1.char.name} · ${p1.char.nameZh}`, 124, 78, 'bold 17px "Impact", "Noto Sans TC", sans-serif', '#9bf6ff', '#001233', 'left');
+    drawOutlinedText(`${p2.char.nameZh} · ${p2.char.name}`, W - 124, 78, 'bold 17px "Impact", "Noto Sans TC", sans-serif', '#ff8fa3', '#330000', 'right');
+    [[124, p1, true], [W - 124 - 92, p2, false]].forEach(([gx, f, isLeft])=>{
+      const gp = clamp((f.guardHp || 100)/100, 0, 1);
+      ctx.fillStyle = '#0d1526'; ctx.fillRect(gx, 88, 92, 6);
+      ctx.fillStyle = gp < 0.3 ? '#ff4d6d' : '#5ce1e6';
+      ctx.fillRect(isLeft ? gx : gx + 92*(1-gp), 88, 92*gp, 6);
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1; ctx.strokeRect(gx, 88, 92, 6);
+    });
 
     // Bottom Classic POW / MUSE Gauges
     const gy = H - 40;

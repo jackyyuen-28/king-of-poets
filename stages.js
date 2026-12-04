@@ -184,6 +184,31 @@ window.POET_STAGES = (function(){
         ctx.stroke();
         ctx.restore();
       });
+    },
+
+    victoria(ctx, time){
+      // Harbour Typhoon swift diagonal wind streaks
+      ctx.save();
+      ctx.strokeStyle = 'rgba(112, 214, 255, 0.28)';
+      ctx.lineWidth = 2;
+      for(let i=0; i<10; i++){
+        const wx = ((i*155 + time*340) % (W + 180)) - 90;
+        const wy = 110 + (i*53) % 420;
+        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 65, wy + 18); ctx.stroke();
+      }
+      ctx.restore();
+    },
+
+    wasteland(ctx, time){
+      // Starlight twilight stardust motes
+      ctx.save();
+      for(let i=0; i<22; i++){
+        const sx = (i*83 + Math.sin(time*1.4 + i)*28) % W;
+        const sy = 100 + ((i*67 + time*22) % 450);
+        ctx.fillStyle = i%2===0 ? 'rgba(255, 195, 110, 0.55)' : 'rgba(200, 214, 240, 0.55)';
+        ctx.beginPath(); ctx.arc(sx, sy, 2.5, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
     }
   };
 
