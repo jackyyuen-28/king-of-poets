@@ -7,10 +7,10 @@
 window.POET_STAGES = (function(){
   const W = 1280, H = 720, FLOOR = 636;
 
-  // Preload 10 bespoke hand-painted Capcom-style stage backgrounds
+  // Preload 11 bespoke hand-painted Capcom/SNK-style stage backgrounds
   const PAINTED_IDS = [
     'islanegra', 'sixgallery', 'londonflat', 'apollo', 'galilee',
-    'krakow', 'mossbawn', 'coyoacan', 'seoul', 'babel'
+    'krakow', 'mossbawn', 'coyoacan', 'victoria', 'seoul', 'babel'
   ];
   const stageImages = {};
   PAINTED_IDS.forEach(id => {

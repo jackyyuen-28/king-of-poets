@@ -11,7 +11,7 @@
   const cv = document.getElementById('game');
   const ctx = cv.getContext('2d');
   const W = 1280, H = 720, FLOOR = 636;
-  const LEFT_WALL = 68, RIGHT_WALL = W - 68;
+  const LEFT_WALL = 96, RIGHT_WALL = W - 96;
 
   // === AUDIO ENGINE (Multi-Voice Arcade Synth + Optional Voice Recitation) ===
   const SND = {
@@ -1526,102 +1526,136 @@
     const list = filteredChars();
     cursor = clamp(cursor, 0, list.length - 1);
     const sel = list[cursor];
+    const p2Preview = D.charById('plath');
 
-    STAGES_API.drawStage(ctx, D.STAGES[sel.homeStage || 0], time, gState);
-    ctx.fillStyle = 'rgba(6, 9, 20, 0.82)'; ctx.fillRect(0, 0, W, H);
+    // KOF XIII Deep Royal Navy Cyber-Ring Backdrop
+    const bg = ctx.createRadialGradient(W/2, H/2, 40, W/2, H/2, 760);
+    bg.addColorStop(0, '#0a225c'); bg.addColorStop(0.55, '#040c29'); bg.addColorStop(1, '#020412');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-    // Header + Back button
-    addBtn(24, 16, 110, 40, '◀ BACK', '', '#ff6b6b', ()=>{
+    ctx.save();
+    ctx.strokeStyle = 'rgba(92, 225, 230, 0.16)'; ctx.lineWidth = 2;
+    [175, 255, 345].forEach(r => { ctx.beginPath(); ctx.arc(W/2, 340, r, 0, Math.PI*2); ctx.stroke(); });
+    ctx.restore();
+
+    // Top KOF XIII Header Bars: PLAYER 1 (Red), MEMBER SELECT (Gold/Silver), PLAYER 2 (Blue)
+    addBtn(18, 14, 92, 34, '◀ BACK', '', '#ff6b6b', ()=>{
       if(p1Team.length > 0){ p1Team.pop(); sfx.deny(); } else { scene='title'; sfx.select(); }
     });
-    const promptTxt = gameMode === 'team3v3'
-      ? `3v3 TEAM SELECT · 請挑選 3 位詩人 (${p1Team.length}/3)`
-      : (gameMode === 'arcade1v1' ? '1P ARCADE · 選擇你的當代詩人戰士' : (p1Team.length===0 ? 'QUICK 1v1 · 選擇 1P 詩人' : 'QUICK 1v1 · 選擇 2P 對手'));
-    drawOutlinedText(promptTxt, W/2, 44, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+    const p1G = ctx.createLinearGradient(120, 0, 440, 0);
+    p1G.addColorStop(0, '#c90016'); p1G.addColorStop(1, '#ff4d6d');
+    ctx.fillStyle = p1G; ctx.fillRect(120, 22, 310, 32);
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.strokeRect(120, 22, 310, 32);
+    drawOutlinedText('PLAYER 1', 275, 45, 'bold 21px Georgia, serif', '#ffffff', '#000', 'center');
 
-    // Movement Filter Tabs
-    D.MOVEMENTS.forEach((mv, idx)=>{
-      addBtn(24 + idx*248, 66, 238, 34, `${mv.labelZh}`, '', mv.color, ()=>{
-        filterMov = mv.id; cursor = 0; sfx.move();
-      }, filterMov === mv.id);
-    });
+    const p2G = ctx.createLinearGradient(W-430, 0, W-120, 0);
+    p2G.addColorStop(0, '#00b4d8'); p2G.addColorStop(1, '#00509e');
+    ctx.fillStyle = p2G; ctx.fillRect(W - 430, 22, 310, 32);
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.strokeRect(W - 430, 22, 310, 32);
+    drawOutlinedText(vsHuman ? 'PLAYER 2' : 'CPU RIVAL', W - 275, 45, 'bold 21px Georgia, serif', '#ffffff', '#000', 'center');
 
-    // Selected Poet Preview Card (Top Area)
-    drawPanel(24, 112, W - 48, 224, 'rgba(10, 16, 36, 0.94)', sel.accentCol);
-    SPRITES.drawPortrait(ctx, sel, 40, 128, 155, 192, false, 'attack');
+    drawOutlinedText('MEMBER SELECT', W/2, 54, '900 42px Georgia, "Times New Roman", serif', '#f5f2eb', '#001233', 'center');
 
-    ctx.textAlign = 'left';
-    ctx.fillStyle = sel.accentCol; ctx.font = 'bold 24px "Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText(displayTitle(sel), 215, 146);
-    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px monospace';
-    ctx.fillText(`${sel.country} (${sel.years}) · ${sel.archetype}`, 215, 168);
+    // LEFT HUGE KOF XIII 1P PORTRAIT + BIO/MOVES STRIP
+    drawPanel(36, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', '#ff4d6d');
+    SPRITES.drawPortrait(ctx, sel, 42, 78, 316, 384, false, 'attack');
+    // Nameplate (KOF XIII beveled metallic bar)
+    drawPanel(36, 474, 328, 44, '#140818', '#ffffff');
+    drawOutlinedText(displayTitle(sel), 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
 
-    // Stat Bars
-    const statLabels = ['POWER 威力', 'SPEED 速度', 'RANGE 距離', 'POETRY 奇策'];
-    sel.stats.forEach((v, si)=>{
-      const sx = 215 + si*165, sy = 186;
-      ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 11px monospace'; ctx.fillText(statLabels[si], sx, sy);
-      for(let b=0; b<5; b++){
-        ctx.fillStyle = b < v ? sel.accentCol : '#1f2942';
-        ctx.fillRect(sx + b*26, sy + 6, 22, 8);
+    // 1P 3-Slot Team Boxes (Bottom Left)
+    const slotCount = gameMode === 'team3v3' ? 3 : 1;
+    for(let s=0; s<3; s++){
+      const sx = 36 + s*112, sy = 526;
+      const filled = p1Team[s] ? D.charById(p1Team[s]) : null;
+      drawPanel(sx, sy, 102, 104, '#1c0914', filled ? '#ffd166' : (s < slotCount ? '#c90016' : '#24293d'));
+      if(filled){
+        SPRITES.drawPortrait(ctx, filled, sx+4, sy+4, 94, 78, false, 'idle');
+        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 11px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(filled.nameZh.split('·').pop(), sx+51, sy+96);
+      } else {
+        drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#ff4d6d' : '#3a425c', '#000', 'center');
       }
-    });
-
-    ctx.fillStyle = '#ffffff'; ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
-    wrapText(sel.bioZh, 215, 224, 660, 20);
-
-    ctx.fillStyle = '#80ed99'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
-    ctx.fillText(`[L] 特技1: ${sel.moves.special.nameZh}  |  [;] 特技2: ${sel.moves.special2.nameZh}`, 215, 278);
-    ctx.fillStyle = '#ffd166';
-    ctx.fillText(`[SPACE] 超必殺: ${sel.moves.super.nameZh} — ${sel.moves.super.poemZh}`, 215, 304);
-
-    // 3v3 Team Slots + Synergy on Right Side of Preview
-    if(gameMode === 'team3v3'){
-      for(let s=0; s<3; s++){
-        const sx = 915 + s*110, sy = 128;
-        drawPanel(sx, sy, 102, 130, '#141e38', p1Team[s] ? '#80ed99' : '#3a4868');
-        if(p1Team[s]){
-          const tc = D.charById(p1Team[s]);
-          SPRITES.drawPortrait(ctx, tc, sx+6, sy+6, 90, 92, false, 'idle');
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(tc.nameZh, sx+51, sy+118);
-        } else {
-          ctx.fillStyle = '#6c7a89'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
-          ctx.fillText(`SLOT ${s+1}`, sx+51, sy+70);
-        }
-      }
-      ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
-      ctx.fillText('TEAM SYNERGY: ' + D.getSynergy(p1Team).name.split('·')[1], 1080, 282);
     }
-    addBtn(915, 290, 325, 36, 'CONFIRM & SELECT POET [ENTER]', '', '#ffd166', ()=>pickPoetFromSelect(sel), true);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
+    ctx.fillText(`[L] ${sel.moves.special.nameZh}  ·  [;] ${sel.moves.special2.nameZh}`, 36, 650);
+    ctx.fillStyle = '#ffd166';
+    ctx.fillText(`[SPACE] ${sel.moves.super.nameZh}`, 36, 670);
 
-    // 24-Poet Roster Grid (6 columns x 4 rows)
-    const cols = 6, gx = 24, gy = 348, cw = 200, ch = 84, gap = 6;
+    // RIGHT HUGE KOF XIII 2P / RIVAL PORTRAIT
+    const rightC = (p1Team.length > 0 && gameMode !== 'team3v3') ? p2Preview : D.charById(D.CHARS[(cursor+1)%D.CHARS.length].id);
+    drawPanel(W - 364, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', '#5ce1e6');
+    SPRITES.drawPortrait(ctx, rightC, W - 358, 78, 316, 384, true, 'idle');
+    drawPanel(W - 364, 474, 328, 44, '#081428', '#ffffff');
+    drawOutlinedText(displayTitle(rightC), W - 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+
+    // 2P / CPU 3-Slot Team Boxes (Bottom Right)
+    for(let s=0; s<3; s++){
+      const sx = W - 364 + s*112, sy = 526;
+      drawPanel(sx, sy, 102, 104, '#09182e', s < slotCount ? '#00b4d8' : '#24293d');
+      drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#5ce1e6' : '#3a425c', '#000', 'center');
+    }
+    ctx.textAlign = 'right'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+    ctx.fillText(D.getSynergy(p1Team).name, W - 36, 650);
+    ctx.fillStyle = '#5ce1e6';
+    ctx.fillText(sel.archetype, W - 36, 670);
+
+    // CENTRAL COMPACT KOF XIII ICON GRID (6x4 = 24 Poets)
+    const cols = 6, cw = 76, ch = 76, gap = 8;
+    const gridW = cols*cw + (cols-1)*gap; // 496px centered!
+    const gx = Math.floor((W - gridW) / 2), gy = 86;
     list.forEach((c, i)=>{
       const col = i % cols, row = Math.floor(i / cols);
       const x = gx + col*(cw + gap), y = gy + row*(ch + gap);
       const isCur = (i === cursor);
       const pickedIdx = p1Team.indexOf(c.id);
       const hovered = mouseX >= x && mouseX <= x + cw && mouseY >= y && mouseY <= y + ch;
-
       hitBoxes.push({ x, y, w:cw, h:ch, onClick: ()=>{ cursor = i; pickPoetFromSelect(c); } });
       if(hovered && cursor !== i) cursor = i;
 
-      drawPanel(x, y, cw, ch,
-        pickedIdx >= 0 ? '#183d2e' : (isCur ? '#243563' : 'rgba(12, 18, 38, 0.92)'),
-        pickedIdx >= 0 ? '#80ed99' : (isCur ? '#ffd166' : 'rgba(255,255,255,0.16)'));
-      SPRITES.drawPortrait(ctx, c, x+6, y+6, 58, 72, false, 'idle');
+      ctx.save();
+      // Fiery orange/gold bevel tile like KOF XIII
+      ctx.fillStyle = pickedIdx >= 0 ? '#1d4d32' : (isCur ? '#ff9f1c' : '#3a1a08');
+      ctx.fillRect(x - 2, y - 2, cw + 4, ch + 4);
+      SPRITES.drawPortrait(ctx, c, x, y, cw, ch, false, isCur ? 'attack' : 'idle');
+      ctx.strokeStyle = isCur ? '#ffffff' : (pickedIdx >= 0 ? '#80ed99' : '#ff7b00');
+      ctx.lineWidth = isCur ? 3.5 : 2;
+      ctx.strokeRect(x, y, cw, ch);
 
-      ctx.textAlign = 'left';
+      // Tiny corner tag: P-1 / #1 / short name
+      ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.fillRect(x, y + ch - 18, cw, 18);
       ctx.fillStyle = isCur ? '#ffd166' : '#ffffff';
-      ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
-      ctx.fillText(c.nameZh, x+72, y+28);
-      ctx.fillStyle = c.id === 'borges' ? '#ff6b6b' : c.accentCol;
-      ctx.font = 'bold 11px "Segoe UI", sans-serif';
-      ctx.fillText(c.name, x+72, y+48);
-      ctx.fillStyle = '#9aa8c4'; ctx.font = '10px monospace';
-      ctx.fillText(pickedIdx >= 0 ? `★ PICK #${pickedIdx+1}` : c.years, x+72, y+68);
+      ctx.font = 'bold 10px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(c.nameZh.split('·').pop(), x + cw/2, y + ch - 5);
+      if(isCur){
+        ctx.fillStyle = '#c90016'; ctx.fillRect(x, y, 28, 16);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 10px monospace'; ctx.fillText('P-1', x+14, y+12);
+      }
+      if(pickedIdx >= 0){
+        ctx.fillStyle = '#80ed99'; ctx.fillRect(x + cw - 24, y, 24, 16);
+        ctx.fillStyle = '#000'; ctx.font = 'bold 10px monospace'; ctx.fillText(`#${pickedIdx+1}`, x+cw-12, y+12);
+      }
+      ctx.restore();
     });
+
+    // Movement Filters + Confirm Button under Central Grid
+    const shortLabels = ['全部24位', '世界桂冠', '垮掉自白', '東亞當代', '廿一世紀'];
+    D.MOVEMENTS.forEach((mv, idx)=>{
+      const bw = 96, bx = gx + idx*100, by = 432;
+      addBtn(bx, by, bw, 32, shortLabels[idx] || mv.labelZh.slice(0, 4), '', mv.color, ()=>{
+        filterMov = mv.id; cursor = 0; sfx.move();
+      }, filterMov === mv.id);
+    });
+
+    addBtn(gx + 60, 480, gridW - 120, 48, `SELECT ${sel.nameZh} [ENTER]`,
+      gameMode === 'team3v3' ? `Select ${3 - p1Team.length} more poet(s)` : 'Proceed to Stage Select',
+      '#ffd166', ()=>pickPoetFromSelect(sel), true);
+
+    drawPanel(gx, 540, gridW, 130, 'rgba(6, 12, 32, 0.88)', 'rgba(92,225,230,0.45)');
+    ctx.textAlign = 'left'; ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
+    wrapText(sel.bioZh, gx + 16, 566, gridW - 32, 19);
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+    wrapText('✦ ' + sel.knowledgeZh, gx + 16, 618, gridW - 32, 18);
   }
 
   function renderStageSelect(){
@@ -1855,27 +1889,34 @@
       ctx.restore();
     }
 
+    // KOF '98 Additive Flame & Energy Hit-Sparks
     for(const sp of hitSparks){
       const prog = sp.t / sp.dur;
       const alpha = Math.max(0, 1 - prog);
-      const rad = (sp.big ? 92 : 58) * (0.35 + prog*0.85);
+      const rad = (sp.big ? 115 : 74) * (0.35 + prog*0.9);
       ctx.save();
       ctx.translate(sp.x, sp.y);
+      ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = alpha;
-      // Expanding Shockwave Ring
-      ctx.strokeStyle = sp.color; ctx.lineWidth = sp.big ? 6*(1-prog) : 4*(1-prog);
-      ctx.beginPath(); ctx.arc(0, 0, rad*0.85, 0, Math.PI*2); ctx.stroke();
-      // 10-point Capcom Radial Starburst
+      // Glowing radial bloom
+      const fg = ctx.createRadialGradient(0, 0, 2, 0, 0, rad);
+      fg.addColorStop(0, '#ffffff');
+      fg.addColorStop(0.35, sp.isGuard ? '#5ce1e6' : '#ffbe0b');
+      fg.addColorStop(0.7, sp.isGuard ? 'rgba(0,150,255,0.4)' : 'rgba(255,60,0,0.45)');
+      fg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI*2); ctx.fill();
+
+      // Dynamic KOF starburst spikes
       ctx.rotate(sp.rot);
-      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = sp.color; ctx.lineWidth = 2.5;
+      ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      for(let k=0; k<20; k++){
-        const ang = (k/20)*Math.PI*2;
-        const r = k%2===0 ? rad : rad*0.22;
+      for(let k=0; k<24; k++){
+        const ang = (k/24)*Math.PI*2;
+        const r = k%2===0 ? rad * (0.75 + (k%4)*0.12) : rad*0.14;
         if(k===0) ctx.moveTo(Math.cos(ang)*r, Math.sin(ang)*r);
         else ctx.lineTo(Math.cos(ang)*r, Math.sin(ang)*r);
       }
-      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.closePath(); ctx.fill();
       ctx.restore();
     }
 
@@ -1906,65 +1947,83 @@
   }
 
   function drawFightHUD(){
-    // Top Angled KOF Portraits
+    // Classic KOF '96/'98 Arcade Top HUD
     ctx.save();
-    drawPanel(20, 14, 92, 92, '#0b1636', '#5ce1e6');
-    SPRITES.drawPortrait(ctx, p1.char, 24, 18, 84, 84, false, p1.attack ? 'attack' : 'idle');
+    // Main Corner Portraits
+    ctx.fillStyle = '#0028b8'; ctx.fillRect(20, 14, 88, 88);
+    SPRITES.drawPortrait(ctx, p1.char, 23, 17, 82, 82, false, p1.attack ? 'attack' : 'idle');
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.strokeRect(20, 14, 88, 88);
 
-    drawPanel(W - 112, 14, 92, 92, '#360b16', '#ff595e');
-    SPRITES.drawPortrait(ctx, p2.char, W - 108, 18, 84, 84, true, p2.attack ? 'attack' : 'idle');
+    ctx.fillStyle = '#c91818'; ctx.fillRect(W - 108, 14, 88, 88);
+    SPRITES.drawPortrait(ctx, p2.char, W - 105, 17, 82, 82, true, p2.attack ? 'attack' : 'idle');
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.strokeRect(W - 108, 14, 88, 88);
 
-    // HP Bars
-    const hbW = 450, hbH = 26, hbY = 34;
-    const p1X = 124, p2X = W - 124 - hbW;
+    // Small Square Teammate Icons Tucked Under Main Portraits (Exact KOF '98 Layout!)
+    if(gameMode === 'team3v3'){
+      const p1Subs = p1Team.map((id, i)=>({ id, i })).filter(x=>x.i !== p1Idx);
+      p1Subs.forEach((sub, idx)=>{
+        const bx = 20 + idx*46, by = 108;
+        ctx.fillStyle = sub.i < p1Idx ? '#222' : '#0028b8'; ctx.fillRect(bx, by, 40, 40);
+        SPRITES.drawPortrait(ctx, D.charById(sub.id), bx+2, by+2, 36, 36, false, 'idle');
+        if(sub.i < p1Idx){ ctx.fillStyle='rgba(0,0,0,0.68)'; ctx.fillRect(bx,by,40,40); }
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, 40, 40);
+      });
+      const p2Subs = p2Team.map((id, i)=>({ id, i })).filter(x=>x.i !== p2Idx);
+      p2Subs.forEach((sub, idx)=>{
+        const bx = W - 60 - idx*46, by = 108;
+        ctx.fillStyle = sub.i < p2Idx ? '#222' : '#c91818'; ctx.fillRect(bx, by, 40, 40);
+        SPRITES.drawPortrait(ctx, D.charById(sub.id), bx+2, by+2, 36, 36, true, 'idle');
+        if(sub.i < p2Idx){ ctx.fillStyle='rgba(0,0,0,0.68)'; ctx.fillRect(bx,by,40,40); }
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, 40, 40);
+      });
+    }
+
+    // Golden-Bevel KOF HP Bars
+    const hbW = 456, hbH = 26, hbY = 34;
+    const p1X = 120, p2X = W - 120 - hbW;
     [[p1X, p1, true], [p2X, p2, false]].forEach(([bx, f, isLeft])=>{
-      ctx.fillStyle = '#121829'; ctx.fillRect(bx, hbY, hbW, hbH);
+      ctx.fillStyle = '#180c08'; ctx.fillRect(bx, hbY, hbW, hbH);
       const pct = clamp(f.hp/f.maxHp, 0, 1), disp = clamp(f.displayHp/f.maxHp, 0, 1);
-      ctx.fillStyle = '#d90429';
+      ctx.fillStyle = '#c91818';
       ctx.fillRect(isLeft ? bx + hbW*(1-disp) : bx, hbY, hbW*disp, hbH);
-      ctx.fillStyle = pct < 0.28 ? '#ff3b30' : '#4cd928';
+      const hg = ctx.createLinearGradient(0, hbY, 0, hbY + hbH);
+      if(pct < 0.28){ hg.addColorStop(0, '#ff8fa3'); hg.addColorStop(1, '#d90429'); }
+      else { hg.addColorStop(0, '#fff7ae'); hg.addColorStop(0.5, '#ffd166'); hg.addColorStop(1, '#e85d04'); }
+      ctx.fillStyle = hg;
       ctx.fillRect(isLeft ? bx + hbW*(1-pct) : bx, hbY, hbW*pct, hbH);
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5; ctx.strokeRect(bx, hbY, hbW, hbH);
     });
 
-    // Center Timer & Active Stage Gimmick Badge
-    drawOutlinedText(String(Math.ceil(roundTimer)).padStart(2,'0'), W/2, 66, 'bold 54px "Impact", sans-serif', '#ffd166', '#140800', 'center');
-    drawPanel(W/2 - 190, 76, 380, 24, 'rgba(10,16,32,0.85)', currentStage.accent);
-    ctx.textAlign = 'center'; ctx.fillStyle = currentStage.accent; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
-    ctx.fillText('STAGE GIMMICK: ' + currentStage.gimmick.split('(')[0], W/2, 92);
+    // Center Arcade TIME Counter & Gimmick Strip
+    drawOutlinedText('TIME', W/2, 26, 'bold 14px "Impact", sans-serif', '#fff3b0', '#000', 'center');
+    drawOutlinedText(String(Math.ceil(roundTimer)).padStart(2,'0'), W/2, 72, '900 54px "Impact", sans-serif', '#ff9f1c', '#1a0600', 'center');
+    drawPanel(W/2 - 185, 80, 370, 22, 'rgba(8,12,24,0.84)', currentStage.accent);
+    ctx.textAlign = 'center'; ctx.fillStyle = currentStage.accent; ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+    ctx.fillText('STAGE: ' + currentStage.gimmick.split('(')[0], W/2, 95);
 
-    // Names & Clean 3v3 Team Status Pips
-    drawOutlinedText(`${p1.char.name} · ${p1.char.nameZh}`, 126, 82, 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif', '#e0ecff', '#000', 'left');
-    drawOutlinedText(`${p2.char.nameZh} · ${p2.char.name}`, W - 126, 82, 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif', '#ffe0dc', '#000', 'right');
-    if(gameMode === 'team3v3'){
-      p1Team.forEach((id, i)=>{
-        const tc = D.charById(id);
-        const shortZh = tc.nameZh.split('·').pop();
-        const col = i < p1Idx ? '#6c757d' : (i === p1Idx ? '#80ed99' : '#d9e2ec');
-        drawOutlinedText((i < p1Idx ? '✕ ' : (i === p1Idx ? '▶ ' : '• ')) + shortZh, 126 + i*108, 105, 'bold 12px "Noto Sans TC", sans-serif', col, '#000', 'left');
-      });
-      p2Team.forEach((id, i)=>{
-        const tc = D.charById(id);
-        const shortZh = tc.nameZh.split('·').pop();
-        const col = i < p2Idx ? '#6c757d' : (i === p2Idx ? '#ff8fa3' : '#d9e2ec');
-        drawOutlinedText((i < p2Idx ? '✕ ' : (i === p2Idx ? '◀ ' : '• ')) + shortZh, W - 126 - i*108, 105, 'bold 12px "Noto Sans TC", sans-serif', col, '#000', 'right');
-      });
-    }
+    // Classic Arcade Blue/Red Nameplates below HP Bar
+    drawOutlinedText(`${p1.char.name} · ${p1.char.nameZh}`, 124, 82, 'bold 19px "Impact", "Noto Sans TC", sans-serif', '#9bf6ff', '#001233', 'left');
+    drawOutlinedText(`${p2.char.nameZh} · ${p2.char.name}`, W - 124, 82, 'bold 19px "Impact", "Noto Sans TC", sans-serif', '#ff8fa3', '#330000', 'right');
 
-    // Bottom Muse Meter Gauges
-    const gy = H - 44;
-    [[34, p1, true], [W - 344, p2, false]].forEach(([gx, f, isLeft])=>{
+    // Bottom Classic POW / MUSE Gauges
+    const gy = H - 40;
+    [[30, p1, true], [W - 350, p2, false]].forEach(([gx, f, isLeft])=>{
       const safeM = Number.isFinite(f.meter) ? clamp(f.meter, 0, 100) : 0;
-      drawPanel(gx, gy - 6, 310, 32, 'rgba(10, 15, 32, 0.9)', safeM >= 100 ? '#ffd166' : '#5ce1e6');
-      ctx.fillStyle = '#1b243b'; ctx.fillRect(gx + 10, gy + 2, 195, 16);
+      drawOutlinedText('POW', isLeft ? gx + 24 : gx + 296, gy + 16, 'italic 900 20px "Impact", sans-serif', '#ff4d4d', '#000', 'center');
+      const bx = isLeft ? gx + 54 : gx + 10;
+      ctx.fillStyle = '#0d111d'; ctx.fillRect(bx, gy, 180, 18);
       const mp = safeM / 100;
-      ctx.fillStyle = safeM >= 100 ? (Math.sin(time*16)>0 ? '#ffd166' : '#ff4d00') : '#ff8c00';
-      ctx.fillRect(isLeft ? gx + 10 : gx + 10 + 195*(1-mp), gy + 2, 195*mp, 16);
+      ctx.fillStyle = safeM >= 100 ? (Math.sin(time*16)>0 ? '#fff3b0' : '#ff4d00') : '#ff8c00';
+      ctx.fillRect(isLeft ? bx : bx + 180*(1-mp), gy, 180*mp, 18);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.strokeRect(bx, gy, 180, 18);
+      const sx0 = isLeft ? bx + 188 : bx + 188;
       for(let s=0; s<3; s++){
-        ctx.fillStyle = safeM >= (s+1)*33 ? '#80ed99' : '#141a2b';
-        ctx.fillRect(gx + 214 + s*30, gy + 2, 24, 16);
+        const px = isLeft ? bx + 188 + s*24 : gx + 10 + s*24;
+        ctx.fillStyle = safeM >= (s+1)*33 ? '#80ed99' : '#182032';
+        ctx.fillRect(px, gy, 20, 18);
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(px, gy, 20, 18);
       }
-      drawOutlinedText(safeM >= 100 ? 'MAX SUPER READY [SPACE]!' : `MUSE ${Math.floor(safeM)}%`, gx + 108, gy + 14, 'bold 10.5px monospace', '#ffffff', '#000', 'center');
+      drawOutlinedText(safeM >= 100 ? 'MAX READY!' : `${Math.floor(safeM)}%`, bx + 90, gy + 13, 'bold 11px monospace', '#ffffff', '#000', 'center');
     });
 
     // Stanza Combo Counters

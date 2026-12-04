@@ -6,6 +6,25 @@
 
 window.POET_SPRITES = (function(){
 
+  // Preload KOF XIII / Capcom-level Raster Portraits & Transparent Sprite Sheets
+  const RASTER_PORTRAIT_IDS = ['neruda', 'plath'];
+  const portraitImages = {};
+  RASTER_PORTRAIT_IDS.forEach(id => {
+    const img = new Image();
+    img.src = `assets/portraits/${id}.jpg`;
+    portraitImages[id] = img;
+  });
+
+  const RASTER_SPRITES = {};
+  (function(){
+    const nerudaImg = new Image();
+    nerudaImg.src = 'assets/sprites/neruda.png';
+    RASTER_SPRITES.neruda = {
+      img: nerudaImg, cellW: 340, cellH: 340,
+      map: { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 }
+    };
+  })();
+
   // Color helpers for authentic 2-tone & 3-tone cel-shading
   function hexToRgb(hex){
     const h = (hex || '#888888').replace('#','');
@@ -186,6 +205,24 @@ window.POET_SPRITES = (function(){
 
   // === 2000s BENGUS / ALPHA 3 HEROIC PORTRAIT RENDERER ===
   function drawPortrait(ctx, c, x, y, w, h, flip, expr){
+    const rImg = portraitImages[c.id];
+    if(rImg && rImg.complete && rImg.naturalWidth > 0){
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.translate(x + w/2, y + h/2);
+      if(flip) ctx.scale(-1, 1);
+      // Cover fit so square portraits fill both square icons and tall KOF XIII panels cleanly
+      const scale = Math.max(w / rImg.naturalWidth, h / rImg.naturalHeight);
+      const dw = rImg.naturalWidth * scale, dh = rImg.naturalHeight * scale;
+      ctx.drawImage(rImg, -dw/2, -dh/2, dw, dh);
+      if(expr === 'attack' || expr === 'super'){
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = 'rgba(255, 190, 90, 0.16)';
+        ctx.fillRect(-w/2, -h/2, w, h);
+      }
+      ctx.restore();
+      return;
+    }
     ctx.save();
     ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
 
@@ -574,8 +611,57 @@ window.POET_SPRITES = (function(){
 
     // Ground Contact Shadow
     const airRatio = Math.max(0.35, 1 - (floorY - y) / 420);
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.50)';
-    ctx.beginPath(); ctx.ellipse(x, floorY + 6, 48 * airRatio, 13 * airRatio, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+    ctx.beginPath(); ctx.ellipse(x, floorY + 6, 52 * airRatio, 14 * airRatio, 0, 0, Math.PI*2); ctx.fill();
+
+    // If character has a real KOF/SF raster sprite sheet, render it!
+    const rs = RASTER_SPRITES[c.id];
+    if(rs && rs.img.complete && rs.img.naturalWidth > 0){
+      let frameIdx = rs.map.idle;
+      if(f.attack){
+        frameIdx = rs.map[f.attack.kind] !== undefined ? rs.map[f.attack.kind] : 1;
+      } else if(f.hitstun > 0) frameIdx = rs.map.hit;
+      else if(f.blocking) frameIdx = rs.map.block;
+
+      // Afterimage trails for dashes/EX
+      for(const tr of f.trail){
+        ctx.save();
+        ctx.globalAlpha = tr.t * 1.4;
+        ctx.translate(tr.x, tr.y);
+        ctx.scale(f.facing, 1);
+        ctx.drawImage(rs.img, frameIdx*rs.cellW, 0, rs.cellW, rs.cellH, -155, -295, 310, 310);
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.translate(x, y);
+      if(f.state === 'ko'){ ctx.rotate(f.facing * -1.45); ctx.translate(-35, -38); }
+      else if(f.rollT > 0){ ctx.translate(0, -105); ctx.rotate(f.facing * (0.30 - f.rollT) * 20); ctx.translate(0, 105); }
+      else if(f.hitstun > 0){ ctx.rotate(f.facing * -0.14); }
+      ctx.scale(f.facing, 1);
+
+      // Subtle breathing / walk bob / crouch squash so even 4-pose sheet animates vibrantly
+      let sx = 1, sy = 1, bobY = 0;
+      if(f.crouching || f.blocking){ sy = 0.80; sx = 1.08; }
+      else if(f.state === 'walk'){ bobY = -Math.abs(Math.sin(f.anim*13))*10; sx = 1 + Math.sin(f.anim*13)*0.03; }
+      else if(!f.attack && f.state === 'idle'){ sy = 1 + Math.sin(f.anim*5.5)*0.025; }
+      if(f.dashT > 0){ ctx.rotate(0.24); }
+
+      ctx.scale(sx, sy);
+      ctx.drawImage(rs.img, frameIdx*rs.cellW, 0, rs.cellW, rs.cellH, -162, -304 + bobY, 324, 324);
+
+      if(f.hitstun > 0 && Math.floor(time*30)%2 === 0){
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 0.35;
+        ctx.drawImage(rs.img, frameIdx*rs.cellW, 0, rs.cellW, rs.cellH, -162, -304 + bobY, 324, 324);
+      }
+      if(f.blocking){
+        ctx.strokeStyle = '#5ce1e6'; ctx.fillStyle = 'rgba(92,225,230,0.22)'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(42, -145, 58, -1.15, 1.15); ctx.stroke(); ctx.fill();
+      }
+      ctx.restore();
+      return;
+    }
 
     // Afterimage Dash / EX Ghosts
     for(const tr of f.trail){
