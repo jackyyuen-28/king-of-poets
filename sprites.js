@@ -6,8 +6,13 @@
 
 window.POET_SPRITES = (function(){
 
-  // Preload KOF XIII / Capcom-level Raster Portraits & Transparent Sprite Sheets
-  const RASTER_PORTRAIT_IDS = ['neruda', 'plath'];
+  // Preload KOF XIII / Capcom-level Raster Portraits (all 24 poets) & Transparent Sprite Sheets
+  const RASTER_PORTRAIT_IDS = [
+    'neruda','angelou','darwish','szymborska','heaney','paz',
+    'plath','ginsberg','thomas','celan','gluck','holub',
+    'beidao','hankang','kimhyesoon','tanikawa','xixi','walcott',
+    'carson','vuong','harjo','limon','gorman','borges'
+  ];
   const portraitImages = {};
   RASTER_PORTRAIT_IDS.forEach(id => {
     const img = new Image();
@@ -16,14 +21,16 @@ window.POET_SPRITES = (function(){
   });
 
   const RASTER_SPRITES = {};
-  (function(){
-    const nerudaImg = new Image();
-    nerudaImg.src = 'assets/sprites/neruda.png';
-    RASTER_SPRITES.neruda = {
-      img: nerudaImg, cellW: 340, cellH: 340,
-      map: { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 }
-    };
-  })();
+  const RASTER_SPRITE_IDS = [
+    'neruda','plath','angelou','darwish','szymborska','beidao',
+    'hankang','ginsberg','thomas','heaney','walcott','kimhyesoon','tanikawa'
+  ];
+  const POSE_MAP_STD = { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 };
+  RASTER_SPRITE_IDS.forEach(id => {
+    const img = new Image();
+    img.src = `assets/sprites/${id}.png`;
+    RASTER_SPRITES[id] = { img, cellW: 340, cellH: 340, map: POSE_MAP_STD };
+  });
 
   // Color helpers for authentic 2-tone & 3-tone cel-shading
   function hexToRgb(hex){

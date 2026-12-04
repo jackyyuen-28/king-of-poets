@@ -13,6 +13,48 @@
   const W = 1280, H = 720, FLOOR = 636;
   const LEFT_WALL = 96, RIGHT_WALL = W - 96;
 
+  // Preload 16 KOF/SF3 Illustrated Move & VFX Sprites (transparent PNGs)
+  const VFX_NAMES = [
+    'onion','phoenix','butterflies','raven','sunstone','crane','stele','desk',
+    'ice','iris','hitspark','guardspark','pillar','bogpillar','saxwave','aleph'
+  ];
+  const VFX_IMGS = {};
+  VFX_NAMES.forEach(n => {
+    const im = new Image();
+    im.src = `assets/vfx/${n}.png`;
+    VFX_IMGS[n] = im;
+  });
+
+  function pickProjectileVfx(p){
+    const id = p.owner && p.owner.char ? p.owner.char.id : '';
+    const gl = p.glyph || '';
+    if(gl === '蔥') return 'onion';
+    if(p.shape === 'table' || id === 'beidao') return 'desk';
+    if(p.shape === 'textwave' || id === 'harjo' || id === 'ginsberg') return 'saxwave';
+    if(gl === '鶴' || gl === '燕' || id === 'xixi') return 'crane';
+    if(gl === '鴉' || gl === '蠅' || id === 'kimhyesoon' || id === 'holub') return 'raven';
+    if(gl === '蝶' || id === 'vuong') return 'butterflies';
+    if(gl === '鳶' || gl === '冬' || gl === '蔓' || gl === '雪' || id === 'gluck' || id === 'hankang') return 'iris';
+    if(gl === '晶' || gl === '沙' || id === 'celan' || id === 'szymborska') return 'ice';
+    if(gl === '蜂' || id === 'plath') return 'phoenix';
+    if(gl === '星' || gl === '宙' || gl === '鏡' || id === 'borges' || id === 'tanikawa') return 'aleph';
+    if(gl === '海' || gl === '波' || id === 'walcott') return 'ice';
+    if(gl === '碑' || id === 'darwish') return 'stele';
+    return 'sunstone';
+  }
+
+  function pickSuperVfx(id){
+    const map = {
+      neruda:'onion', plath:'phoenix', angelou:'sunstone', darwish:'stele',
+      szymborska:'ice', heaney:'bogpillar', paz:'sunstone', ginsberg:'saxwave',
+      thomas:'sunstone', celan:'ice', gluck:'iris', holub:'ice',
+      beidao:'desk', hankang:'iris', kimhyesoon:'raven', tanikawa:'aleph',
+      xixi:'crane', walcott:'ice', carson:'phoenix', vuong:'butterflies',
+      harjo:'saxwave', limon:'sunstone', gorman:'phoenix', borges:'aleph'
+    };
+    return map[id] || 'sunstone';
+  }
+
   // === AUDIO ENGINE (Multi-Voice Arcade Synth + Optional Voice Recitation) ===
   const SND = {
     ac: null, muted: false, bgmOn: true, bgmTimer: 0, step: 0, buf: null,
@@ -1765,48 +1807,58 @@
       });
     }
 
-    // Draw Hazards (Richly detailed carved steles, energy pillars, and glowing bogs)
+    // Draw Hazards (Illustrated VFX sprites: lightning pillars, calligraphy steles, peat eruptions, wild iris)
     for(const h of hazards){
       if(h.type === 'pillar'){
         const rise = Math.min(1, Math.max(0, h.t / 0.16));
-        const hh = 310 * rise;
-        if(hh > 0){
-          const pg = ctx.createLinearGradient(h.x - 48, 0, h.x + 48, 0);
-          pg.addColorStop(0, 'rgba(0,0,0,0)'); pg.addColorStop(0.25, h.color); pg.addColorStop(0.5, '#ffffff'); pg.addColorStop(0.75, h.color); pg.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = pg; ctx.fillRect(h.x - 48, FLOOR - hh, 96, hh);
-          ctx.fillStyle = 'rgba(255,255,255,0.65)';
-          ctx.beginPath(); ctx.ellipse(h.x, FLOOR + 2, 58*rise, 12, 0, 0, Math.PI*2); ctx.fill();
+        const im = VFX_IMGS.pillar;
+        if(im && im.complete && im.naturalWidth > 0 && rise > 0){
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, h.life * 1.4);
+          const pw = 180, ph = 330 * rise;
+          ctx.drawImage(im, h.x - pw*0.5, FLOOR - ph + 8, pw, ph);
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha *= 0.45;
+          ctx.drawImage(im, h.x - pw*0.55, FLOOR - ph + 8, pw*1.1, ph);
+          ctx.restore();
         }
       } else if(h.type === 'wall'){
-        // Carved Glowing Calligraphy Stele + Floating Olive Aura
-        ctx.save();
-        const sg = ctx.createLinearGradient(h.x - 24, FLOOR - 180, h.x + 24, FLOOR);
-        sg.addColorStop(0, '#d9ccb8'); sg.addColorStop(1, '#7a6b58');
-        ctx.fillStyle = sg; ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.roundRect(h.x - 22, FLOOR - 175, 44, 175, [22, 22, 2, 2]); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = h.color; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.ellipse(h.x, FLOOR - 90, 42, 78, 0, 0, Math.PI*2); ctx.stroke();
-        ctx.fillStyle = '#382a1e'; ctx.font = 'bold 20px "Noto Sans TC", serif'; ctx.textAlign = 'center';
-        ctx.fillText('碑', h.x, FLOOR - 110); ctx.fillText('詩', h.x, FLOOR - 75);
-        ctx.restore();
+        const im = VFX_IMGS.stele;
+        if(im && im.complete && im.naturalWidth > 0){
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, h.life * 1.2);
+          ctx.drawImage(im, h.x - 76, FLOOR - 196, 152, 200);
+          ctx.restore();
+        }
       } else if(h.type === 'bog'){
-        const bg = ctx.createRadialGradient(h.x, FLOOR+4, 10, h.x, FLOOR+4, 96);
-        bg.addColorStop(0, h.color); bg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = bg; ctx.beginPath(); ctx.ellipse(h.x, FLOOR+4, 96, 16, 0, 0, Math.PI*2); ctx.fill();
+        const oid = h.owner && h.owner.char ? h.owner.char.id : '';
+        const im = oid === 'gluck' ? VFX_IMGS.iris : VFX_IMGS.bogpillar;
+        if(im && im.complete && im.naturalWidth > 0){
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, h.life * 1.1);
+          if(oid === 'gluck'){
+            const s = 155 + Math.sin(time*6)*8;
+            ctx.drawImage(im, h.x - s*0.5, FLOOR - s*0.82, s, s);
+          } else {
+            ctx.drawImage(im, h.x - 102, FLOOR - 192, 204, 200);
+          }
+          ctx.restore();
+        }
       }
     }
 
-    // Draw Floating Muse Word Orbs
+    // Draw Floating Muse Word Orbs (Illustrated Aleph / Crane Spirits)
     for(const ob of museOrbs){
       ctx.save();
       ctx.translate(ob.x, ob.y);
-      const rg = ctx.createRadialGradient(0, 0, 4, 0, 0, 32);
-      rg.addColorStop(0, '#ffffff'); rg.addColorStop(0.45, ob.tpl.col); rg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI*2); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI*2); ctx.stroke();
-      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(ob.tpl.label, 0, -24);
+      const im = ob.tpl.id === 'speed' ? VFX_IMGS.crane : VFX_IMGS.aleph;
+      if(im && im.complete && im.naturalWidth > 0){
+        ctx.save();
+        ctx.rotate(Math.sin(ob.t*2.4)*0.12);
+        ctx.drawImage(im, -38, -38, 76, 76);
+        ctx.restore();
+      }
+      drawOutlinedText(ob.tpl.label, 0, -40, 'bold 12px "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
       ctx.restore();
     }
 
@@ -1817,106 +1869,54 @@
       SPRITES.drawFighter(ctx, { char: striker.char, x: striker.x, y: striker.y, facing: striker.facing, state:'jump', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:false }, time, FLOOR);
     }
 
-    // Illustrated 2000s Projectiles
+    // Illustrated 2000s KOF/SF3 Raster Projectiles
     for(const p of projectiles){
-      ctx.save(); ctx.translate(p.x, p.y); if(p.spin) ctx.rotate(p.rot || 0);
-      if(p.shape === 'textwave'){
-        // Jagged manga shockwave shout bubble
-        ctx.fillStyle = '#120a24'; ctx.strokeStyle = p.color; ctx.lineWidth = 4;
-        ctx.beginPath();
-        const rw = p.r*1.9, rh = 28;
-        ctx.moveTo(-rw, 0); ctx.lineTo(-rw*0.8, -rh); ctx.lineTo(-rw*0.3, -rh*0.65); ctx.lineTo(0, -rh*1.2);
-        ctx.lineTo(rw*0.35, -rh*0.65); ctx.lineTo(rw*0.85, -rh); ctx.lineTo(rw, 0);
-        ctx.lineTo(rw*0.85, rh); ctx.lineTo(rw*0.35, rh*0.65); ctx.lineTo(0, rh*1.2);
-        ctx.lineTo(-rw*0.3, rh*0.65); ctx.lineTo(-rw*0.8, rh); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#ffffff'; ctx.font = 'italic 900 18px "Impact", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(p.text || 'HOWL!', 0, 0);
-      } else if(p.shape === 'table'){
-        // Mahogany writing desk with glowing inkwell
-        ctx.fillStyle = '#7c4820'; ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2.5;
-        ctx.fillRect(-36, -22, 72, 13); ctx.strokeRect(-36, -22, 72, 13);
-        ctx.fillRect(-28, -9, 9, 28); ctx.fillRect(19, -9, 9, 28);
-        ctx.fillStyle = '#70d6ff'; ctx.fillRect(-9, -35, 18, 13); ctx.strokeRect(-9, -35, 18, 13);
-      } else if(p.shape === 'swarm'){
-        // Flapping Monarch Butterfly / Midnight Raven / Bee
-        const dir = Math.sign(p.vx) || 1;
-        ctx.scale(dir, 1);
-        const flap = Math.sin(time*26 + p.x*0.05) * 0.65;
-        ctx.fillStyle = p.color; ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.ellipse(-4, -5, p.r*0.9, p.r*0.45, -0.5 + flap, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(4, 3, p.r*0.75, p.r*0.4, 0.4 - flap, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#14101c'; ctx.beginPath(); ctx.ellipse(0, 0, p.r*0.5, 4, 0, 0, Math.PI*2); ctx.fill();
-      } else if(p.shape === 'prism'){
-        // Carved spinning Sunstone / Mirror Crystal / Paper Crane
-        ctx.fillStyle = p.color; ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        for(let k=0; k<8; k++){
-          const ang = (k/8)*Math.PI*2;
-          const rad = k%2===0 ? p.r : p.r*0.58;
-          if(k===0) ctx.moveTo(Math.cos(ang)*rad, Math.sin(ang)*rad);
-          else ctx.lineTo(Math.cos(ang)*rad, Math.sin(ang)*rad);
-        }
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, p.r*0.28, 0, Math.PI*2); ctx.fill();
-      } else if(p.glyph === '蔥'){
-        // Luminous layered Crystal Onion!
-        const og = ctx.createRadialGradient(0, 0, 3, 0, 0, p.r*1.25);
-        og.addColorStop(0, '#ffffff'); og.addColorStop(0.5, '#f3c65f'); og.addColorStop(1, 'rgba(46,196,182,0)');
-        ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, p.r*1.25, 0, Math.PI*2); ctx.fill();
-        ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2.4;
-        ctx.fillStyle = 'rgba(243, 198, 95, 0.85)';
-        ctx.beginPath(); ctx.moveTo(0, -p.r*1.15); ctx.quadraticCurveTo(p.r*1.1, 0, 0, p.r); ctx.quadraticCurveTo(-p.r*1.1, 0, 0, -p.r*1.15); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = '#2ec4b6'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.ellipse(0, 0, p.r*0.45, p.r*0.82, 0, 0, Math.PI*2); ctx.stroke();
-      } else {
-        // Luminous energy wave / orb with glowing core & trailing rings
-        const og = ctx.createRadialGradient(0, 0, 2, 0, 0, p.r*1.4);
-        og.addColorStop(0, '#ffffff'); og.addColorStop(0.45, p.color); og.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, p.r*1.4, 0, Math.PI*2); ctx.fill();
-        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, p.r*0.5, 0, Math.PI*2); ctx.fill();
-        ctx.strokeStyle = p.color; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(0, 0, p.r*0.85, 0, Math.PI*2); ctx.stroke();
+      const key = pickProjectileVfx(p);
+      const im = VFX_IMGS[key];
+      const sz = key === 'saxwave' ? Math.max(118, p.r*3.0) : Math.max(88, p.r*3.7);
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      if(p.spin && key !== 'desk' && key !== 'saxwave') ctx.rotate(p.rot || 0);
+      else if(Math.abs(p.vx) > 10) ctx.scale(Math.sign(p.vx), 1);
+
+      if(im && im.complete && im.naturalWidth > 0){
+        ctx.drawImage(im, -sz*0.5, -sz*0.5, sz, sz);
+        // Additive energy glow pass
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 0.24;
+        ctx.drawImage(im, -sz*0.54, -sz*0.54, sz*1.08, sz*1.08);
+      }
+      if(p.shape === 'textwave' && p.text){
+        ctx.restore();
+        ctx.save();
+        ctx.translate(p.x, p.y - sz*0.42);
+        drawOutlinedText(p.text, 0, 0, 'italic 900 16px "Impact", sans-serif', '#ffffff', '#120a24', 'center');
       }
       ctx.restore();
     }
 
-    // Particles, 2000s Capcom Hit Sparks & Clean Popups
+    // Particles
     for(const p of particles){
       ctx.save(); ctx.globalAlpha = clamp(p.life/p.max, 0, 1);
-      if(p.glyph){ ctx.fillStyle = p.color; ctx.font = 'bold 20px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(p.glyph, p.x, p.y); }
+      if(p.glyph){ drawOutlinedText(p.glyph, p.x, p.y, 'bold 18px "Noto Sans TC", sans-serif', p.color, '#000', 'center'); }
       else { ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.sz, p.sz); }
       ctx.restore();
     }
 
-    // KOF '98 Additive Flame & Energy Hit-Sparks
+    // Illustrated KOF Flame & Cyan Guard Hit-Sparks
     for(const sp of hitSparks){
       const prog = sp.t / sp.dur;
       const alpha = Math.max(0, 1 - prog);
-      const rad = (sp.big ? 115 : 74) * (0.35 + prog*0.9);
+      const sz = (sp.big ? 230 : 155) * (0.45 + prog * 0.85);
+      const im = sp.isGuard ? VFX_IMGS.guardspark : VFX_IMGS.hitspark;
       ctx.save();
       ctx.translate(sp.x, sp.y);
+      ctx.rotate(sp.rot);
       ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = alpha;
-      // Glowing radial bloom
-      const fg = ctx.createRadialGradient(0, 0, 2, 0, 0, rad);
-      fg.addColorStop(0, '#ffffff');
-      fg.addColorStop(0.35, sp.isGuard ? '#5ce1e6' : '#ffbe0b');
-      fg.addColorStop(0.7, sp.isGuard ? 'rgba(0,150,255,0.4)' : 'rgba(255,60,0,0.45)');
-      fg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI*2); ctx.fill();
-
-      // Dynamic KOF starburst spikes
-      ctx.rotate(sp.rot);
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      for(let k=0; k<24; k++){
-        const ang = (k/24)*Math.PI*2;
-        const r = k%2===0 ? rad * (0.75 + (k%4)*0.12) : rad*0.14;
-        if(k===0) ctx.moveTo(Math.cos(ang)*r, Math.sin(ang)*r);
-        else ctx.lineTo(Math.cos(ang)*r, Math.sin(ang)*r);
+      if(im && im.complete && im.naturalWidth > 0){
+        ctx.drawImage(im, -sz*0.5, -sz*0.5, sz, sz);
       }
-      ctx.closePath(); ctx.fill();
       ctx.restore();
     }
 
@@ -1932,14 +1932,25 @@
       ctx.restore();
     }
 
-    // Super Flash Spectacle
+    // Illustrated MAX Super Spectacle
     if(superFX){
       const p = 1 - (superFX.t / superFX.dur);
-      ctx.save(); ctx.globalAlpha = clamp(p*0.8, 0, 0.8);
       const ox = superFX.o ? superFX.o.x : W/2;
-      const g = ctx.createLinearGradient(ox-95, 0, ox+95, 0);
-      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, superFX.color); g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = g; ctx.fillRect(ox-95, 0, 190, FLOOR);
+      const sKey = pickSuperVfx(superFX.id);
+      const sIm = VFX_IMGS[sKey];
+      const pIm = VFX_IMGS.pillar;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = clamp(p * 0.9, 0, 0.9);
+      if(pIm && pIm.complete && pIm.naturalWidth > 0){
+        ctx.drawImage(pIm, ox - 140, 0, 280, FLOOR);
+      }
+      if(sIm && sIm.complete && sIm.naturalWidth > 0){
+        const scale = 290 + (superFX.t * 45);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = clamp(p * 1.15, 0, 1);
+        ctx.drawImage(sIm, ox - scale*0.5, FLOOR - 180 - scale*0.5, scale, scale);
+      }
       ctx.restore();
     }
 
