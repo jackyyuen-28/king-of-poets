@@ -10,8 +10,8 @@
 
   const cv = document.getElementById('game');
   const ctx = cv.getContext('2d');
-  const W = 1280, H = 720, FLOOR = 612;
-  const LEFT_WALL = 54, RIGHT_WALL = W - 54;
+  const W = 1280, H = 720, FLOOR = 636;
+  const LEFT_WALL = 68, RIGHT_WALL = W - 68;
 
   // === AUDIO ENGINE (Multi-Voice Arcade Synth + Optional Voice Recitation) ===
   const SND = {
@@ -118,7 +118,7 @@
   let codexIdx = 0;
   let coverIdx = 0, coverTimer = 0;
 
-  let projectiles = [], particles = [], hazards = [], popups = [], museOrbs = [];
+  let projectiles = [], particles = [], hazards = [], popups = [], museOrbs = [], hitSparks = [];
   let gState = {}; // Stage gimmick dynamic state
   let round = 1, roundTimer = 99, fightPhase = 'intro', phaseTimer = 0;
   let koWinner = null, matchWinner = null, p1Score = 0;
@@ -127,7 +127,7 @@
   let shakeT = 0, shakeMag = 0, hitStop = 0;
   let paused = false;
 
-  const keys = {}, pressed = {};
+  const keys = {}, pressed = {}, tapTimes = {};
   let mouseX = -1, mouseY = -1;
   let hitBoxes = [];
 
@@ -135,6 +135,9 @@
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
   function shake(mag, dur){ shakeMag = Math.max(shakeMag, mag); shakeT = Math.max(shakeT, dur); }
   function ann(text, dur, sub){ announce = { text, sub: sub||'', t: dur, max: dur }; }
+  function spawnSpark(x, y, color, big, isGuard){
+    hitSparks.push({ x, y, color: isGuard ? '#5ce1e6' : (color || '#ffd166'), big: !!big, isGuard: !!isGuard, t: 0, dur: big ? 0.30 : 0.22, rot: Math.random()*Math.PI });
+  }
   function spawnParticles(x, y, n, color, speed, life, glyph){
     for(let i=0; i<n; i++){
       const a = Math.random()*Math.PI*2, s = speed*(0.3 + Math.random());
@@ -304,6 +307,23 @@
     if(e.repeat) return;
     keys[e.code] = true;
     pressed[e.code] = true;
+    const nowMs = performance.now();
+    if(scene === 'fight' && fightPhase === 'fight'){
+      if(e.code === 'KeyD' || e.code === 'KeyA'){
+        if(nowMs - (tapTimes[e.code] || 0) < 250 && p1 && p1.onGround && !p1.attack && p1.hitstun <= 0){
+          p1.dashT = 0.20; p1.dashDir = (e.code === 'KeyD' ? 1 : -1); sfx.roll();
+          spawnParticles(p1.x, FLOOR - 6, 8, '#e8dfd1', 160, 0.3);
+        }
+        tapTimes[e.code] = nowMs;
+      }
+      if(vsHuman && (e.code === 'ArrowRight' || e.code === 'ArrowLeft')){
+        if(nowMs - (tapTimes[e.code] || 0) < 250 && p2 && p2.onGround && !p2.attack && p2.hitstun <= 0){
+          p2.dashT = 0.20; p2.dashDir = (e.code === 'ArrowRight' ? 1 : -1); sfx.roll();
+          spawnParticles(p2.x, FLOOR - 6, 8, '#e8dfd1', 160, 0.3);
+        }
+        tapTimes[e.code] = nowMs;
+      }
+    }
     SND.init(); SND.resume();
 
     if(e.code === 'KeyM'){ SND.muted = !SND.muted; if(SND.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); syncTopBar(); }
@@ -327,7 +347,7 @@
       hp: 100, maxHp: 100, displayHp: 100, meter: 40,
       combo: 0, comboTimer: 0, wordIdx: 0,
       onGround: true, crouching: false, blocking: false,
-      hitstun: 0, invuln: 0, freeze: 0, counter: 0, rollT: 0,
+      hitstun: 0, invuln: 0, freeze: 0, counter: 0, rollT: 0, dashT: 0, dashDir: 1,
       attack: null, state: 'idle', anim: Math.random()*10,
       buffDmg: 1, buffSpeed: 1, buffTime: 0, buffColor: null, enjabGlow: 0,
       isCPU,
@@ -365,7 +385,7 @@
       if(syn1.bonus.includes('Vitality')){ p1.maxHp = 112; p1.hp = 112; p1.displayHp = 112; }
     }
 
-    projectiles = []; particles = []; hazards = []; popups = []; museOrbs = [];
+    projectiles = []; particles = []; hazards = []; popups = []; museOrbs = []; hitSparks = [];
     striker = null; superFX = null; cine = null; poemCard = null;
     roundTimer = 99;
     fightPhase = 'intro'; phaseTimer = 1.9;
@@ -397,8 +417,8 @@
   // === COMBAT HIT, STANZA COMBO & SPECIALS ===
   function inMeleeRange(f, o, range){
     const dx = (o.x - f.x) * f.facing;
-    if(dx < -35 || dx > range) return false;
-    if(Math.abs(o.y - f.y) > 155) return false;
+    if(dx < -38 || dx > (range + 24)) return false;
+    if(Math.abs(o.y - f.y) > 180) return false;
     return true;
   }
 
@@ -438,8 +458,9 @@
       def.hitstun = Math.max(def.hitstun, 0.14);
       def.vx = Math.sign(def.x - atk.x) * 110;
       sfx.block();
-      spawnParticles(def.x + def.facing*26, def.y - 105, 10, '#5ce1e6', 200, 0.35, '禦');
-      spawnPopup(def.x, def.y - 155, currentStage.gimmickId === 'roots' ? 'PERFECT ROOTS GUARD!' : 'GUARD', '防禦', '#5ce1e6', false);
+      spawnSpark(def.x + def.facing*34, def.y - 135, '#5ce1e6', false, true);
+      spawnParticles(def.x + def.facing*30, def.y - 135, 10, '#5ce1e6', 220, 0.35);
+      spawnPopup(def.x, def.y - 245, currentStage.gimmickId === 'roots' ? 'ROOTS GUARD!' : 'GUARD', '', '#5ce1e6', false);
       shake(3, 0.08);
     } else {
       const atkCombo = Number.isFinite(atk.combo) ? atk.combo : 0;
@@ -457,25 +478,20 @@
       if(atk === p1) p1Score += Math.round(actual * 140 * (1 + atk.combo*0.1));
 
       sfx.hit();
-      if(dmg >= 12 || opts.isSuper){ sfx.heavy(); hitStop = Math.max(hitStop, 0.085); }
-      else hitStop = Math.max(hitStop, 0.04);
+      if(dmg >= 12 || opts.isSuper){ sfx.heavy(); hitStop = Math.max(hitStop, 0.095); }
+      else hitStop = Math.max(hitStop, 0.045);
 
-      const words = atk.char.words || ['VERSE! 詩', 'RHYME! 韻'];
-      const wStr = words[(atk.wordIdx || 0) % words.length];
-      atk.wordIdx = (atk.wordIdx || 0) + 1;
-
-      // Check Stanza Form achievement!
       const stanza = [...D.STANZA_FORMS].reverse().find(s => atk.combo >= s.min);
       if(stanza && atk.combo === stanza.min){
-        spawnPopup(atk.x, atk.y - 190, stanza.en + ' (' + atk.combo + ' HITS)', stanza.zh + '連段！', stanza.col, true);
         atk.meter = clamp((atk.meter || 0) + 8, 0, 100);
-      } else {
-        spawnPopup(def.x + (Math.random()-0.5)*26, def.y - 165, wStr, '-' + Math.round(actual), atk.char.accentCol, dmg >= 12);
       }
 
-      spawnParticles(def.x, def.y - 105, dmg>=12 ? 24 : 14, atk.char.accentCol, 360, 0.55, '詩');
-      spawnParticles(def.x, def.y - 105, 8, '#ffffff', 250, 0.3);
-      shake(dmg >= 12 ? 12 : 5, 0.18);
+      spawnSpark(def.x, def.y - 135, atk.char.accentCol, dmg >= 12 || opts.isSuper, false);
+      spawnPopup(def.x + (Math.random()-0.5)*28, def.y - 250, '-' + Math.round(actual), '', dmg >= 12 ? '#ffd166' : '#ffffff', dmg >= 12);
+
+      spawnParticles(def.x, def.y - 135, dmg>=12 ? 22 : 12, atk.char.accentCol, 380, 0.55, '詩');
+      spawnParticles(def.x, def.y - 135, 8, '#ffffff', 260, 0.3);
+      shake(dmg >= 12 ? 14 : 6, 0.18);
 
       // Mossbawn Stage Gimmick: Heavy hits erupt nearby peat tremor!
       if(currentStage.gimmickId === 'bogtremor' && dmg >= 14 && !opts.fromStage){
@@ -911,6 +927,12 @@
       f.trail.push({ x:f.x, y:f.y, t:0.18 });
       if(f.rollT <= 0) f.vx = 0;
     }
+    if(f.dashT > 0){
+      f.dashT -= dt;
+      f.vx = f.dashDir * 680;
+      f.trail.push({ x:f.x, y:f.y, t:0.16 });
+      if(f.dashT <= 0) f.vx *= 0.3;
+    }
     if(f.buffTime > 0){
       f.buffTime -= dt;
       if(f.buffTime <= 0){ f.buffDmg = 1; f.buffSpeed = 1; f.buffColor = null; }
@@ -955,14 +977,14 @@
       f.crouching = f.in.down && f.onGround && !f.attack;
       f.blocking = (f.in.block || autoBackBlock) && f.onGround && !f.attack;
 
-      if(!f.attack){
+      if(!f.attack && f.dashT <= 0){
         let move = 0;
         if(!f.crouching && !f.in.block){
           if(f.in.left) move -= 1;
           if(f.in.right) move += 1;
         }
         const feverSpd = (currentStage.gimmickId === 'fever4am' && f.hp <= 40) ? 1.18 : 1;
-        const spd = 290 * f.buffSpeed * feverSpd * (0.88 + f.char.stats[1]*0.06);
+        const spd = 310 * f.buffSpeed * feverSpd * (0.88 + f.char.stats[1]*0.06);
         if(f.onGround){
           if(move !== 0){ f.vx = move*spd; f.state = 'walk'; }
           else { f.vx *= Math.pow(0.001, dt); if(Math.abs(f.vx)<6) f.vx=0; f.state = f.blocking ? 'block' : 'idle'; }
@@ -1093,7 +1115,7 @@
 
       const target = (p.owner === p1) ? p2 : p1;
       if(target && target.state !== 'ko'){
-        if(Math.abs(p.x - target.x) < 42 + p.r && Math.abs(p.y - (target.y - 95)) < 88){
+        if(Math.abs(p.x - target.x) < 48 + p.r && Math.abs(p.y - (target.y - 125)) < 115){
           applyHit(p.owner, target, p.dmg, 185, { stun:0.38, showPoem:true, isSpecial:true, moveObj:p.moveObj });
           if(p.slow){ target.buffSpeed = 0.62; target.buffTime = Math.max(target.buffTime, 2.2); target.buffColor = '#9fd8ff'; }
           spawnParticles(p.x, p.y, 18, p.color, 290, 0.5, p.glyph || '✦');
@@ -1164,6 +1186,10 @@
       const pp = popups[i];
       pp.life -= dt; pp.y += pp.vy*dt; pp.vy *= 0.92;
       if(pp.life <= 0) popups.splice(i, 1);
+    }
+    for(let i=hitSparks.length-1; i>=0; i--){
+      hitSparks[i].t += dt;
+      if(hitSparks[i].t >= hitSparks[i].dur) hitSparks.splice(i, 1);
     }
     if(superFX){ superFX.t += dt; if(superFX.t >= superFX.dur) superFX = null; }
   }
@@ -1442,11 +1468,12 @@
     const demo = { char: feat, x: 965, y: FLOOR, facing: -1, state:'idle', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:true };
     SPRITES.drawFighter(ctx, demo, time, FLOOR);
 
-    // Cinematic dark vignette over left side
+    // Cinematic dark vignette over left side only so right stage & fighter shine vividly
     const vg = ctx.createLinearGradient(0, 0, W, 0);
-    vg.addColorStop(0, 'rgba(6, 9, 22, 0.92)');
-    vg.addColorStop(0.62, 'rgba(6, 9, 22, 0.72)');
-    vg.addColorStop(1, 'rgba(6, 9, 22, 0.25)');
+    vg.addColorStop(0, 'rgba(6, 9, 22, 0.90)');
+    vg.addColorStop(0.55, 'rgba(6, 9, 22, 0.62)');
+    vg.addColorStop(0.76, 'rgba(6, 9, 22, 0)');
+    vg.addColorStop(1, 'rgba(6, 9, 22, 0)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 
     // Title Logo
@@ -1704,22 +1731,34 @@
       });
     }
 
-    // Draw Hazards
+    // Draw Hazards (Richly detailed carved steles, energy pillars, and glowing bogs)
     for(const h of hazards){
       if(h.type === 'pillar'){
         const rise = Math.min(1, Math.max(0, h.t / 0.16));
-        const hh = 290 * rise;
+        const hh = 310 * rise;
         if(hh > 0){
-          ctx.fillStyle = '#3d3528'; ctx.fillRect(h.x - 44, FLOOR - hh, 88, hh);
-          ctx.fillStyle = h.color; ctx.fillRect(h.x - 34, FLOOR - hh + 6, 68, hh - 6);
+          const pg = ctx.createLinearGradient(h.x - 48, 0, h.x + 48, 0);
+          pg.addColorStop(0, 'rgba(0,0,0,0)'); pg.addColorStop(0.25, h.color); pg.addColorStop(0.5, '#ffffff'); pg.addColorStop(0.75, h.color); pg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = pg; ctx.fillRect(h.x - 48, FLOOR - hh, 96, hh);
+          ctx.fillStyle = 'rgba(255,255,255,0.65)';
+          ctx.beginPath(); ctx.ellipse(h.x, FLOOR + 2, 58*rise, 12, 0, 0, Math.PI*2); ctx.fill();
         }
       } else if(h.type === 'wall'){
-        ctx.fillStyle = '#4a3520'; ctx.fillRect(h.x - 14, FLOOR - 155, 28, 155);
-        ctx.fillStyle = '#52b788'; ctx.beginPath(); ctx.arc(h.x, FLOOR - 165, 52, 0, Math.PI*2); ctx.fill();
-        ctx.fillStyle = h.color; ctx.font = 'bold 20px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('詩牆', h.x, FLOOR - 80);
+        // Carved Glowing Calligraphy Stele + Floating Olive Aura
+        ctx.save();
+        const sg = ctx.createLinearGradient(h.x - 24, FLOOR - 180, h.x + 24, FLOOR);
+        sg.addColorStop(0, '#d9ccb8'); sg.addColorStop(1, '#7a6b58');
+        ctx.fillStyle = sg; ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(h.x - 22, FLOOR - 175, 44, 175, [22, 22, 2, 2]); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = h.color; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(h.x, FLOOR - 90, 42, 78, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = '#382a1e'; ctx.font = 'bold 20px "Noto Sans TC", serif'; ctx.textAlign = 'center';
+        ctx.fillText('碑', h.x, FLOOR - 110); ctx.fillText('詩', h.x, FLOOR - 75);
+        ctx.restore();
       } else if(h.type === 'bog'){
-        ctx.fillStyle = h.color; ctx.beginPath(); ctx.ellipse(h.x, FLOOR+4, 96, 15, 0, 0, Math.PI*2); ctx.fill();
+        const bg = ctx.createRadialGradient(h.x, FLOOR+4, 10, h.x, FLOOR+4, 96);
+        bg.addColorStop(0, h.color); bg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = bg; ctx.beginPath(); ctx.ellipse(h.x, FLOOR+4, 96, 16, 0, 0, Math.PI*2); ctx.fill();
       }
     }
 
@@ -1744,38 +1783,106 @@
       SPRITES.drawFighter(ctx, { char: striker.char, x: striker.x, y: striker.y, facing: striker.facing, state:'jump', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:false }, time, FLOOR);
     }
 
-    // Projectiles
+    // Illustrated 2000s Projectiles
     for(const p of projectiles){
       ctx.save(); ctx.translate(p.x, p.y); if(p.spin) ctx.rotate(p.rot || 0);
       if(p.shape === 'textwave'){
-        drawPanel(-p.r*1.8, -22, p.r*3.6, 44, '#120a24', p.color);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 19px "Impact", "Noto Sans TC", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        // Jagged manga shockwave shout bubble
+        ctx.fillStyle = '#120a24'; ctx.strokeStyle = p.color; ctx.lineWidth = 4;
+        ctx.beginPath();
+        const rw = p.r*1.9, rh = 28;
+        ctx.moveTo(-rw, 0); ctx.lineTo(-rw*0.8, -rh); ctx.lineTo(-rw*0.3, -rh*0.65); ctx.lineTo(0, -rh*1.2);
+        ctx.lineTo(rw*0.35, -rh*0.65); ctx.lineTo(rw*0.85, -rh); ctx.lineTo(rw, 0);
+        ctx.lineTo(rw*0.85, rh); ctx.lineTo(rw*0.35, rh*0.65); ctx.lineTo(0, rh*1.2);
+        ctx.lineTo(-rw*0.3, rh*0.65); ctx.lineTo(-rw*0.8, rh); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.font = 'italic 900 18px "Impact", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(p.text || 'HOWL!', 0, 0);
       } else if(p.shape === 'table'){
-        ctx.fillStyle = '#8c5828'; ctx.fillRect(-32, -20, 64, 12); ctx.fillRect(-24, -8, 8, 26); ctx.fillRect(16, -8, 8, 26);
-        ctx.fillStyle = '#70d6ff'; ctx.fillRect(-8, -32, 16, 12);
-      } else {
-        ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI*2); ctx.fill();
-        ctx.strokeStyle = '#09070f'; ctx.lineWidth = 3; ctx.stroke();
-        if(p.glyph){
-          ctx.fillStyle = '#09070f'; ctx.font = `bold ${Math.max(14, Math.floor(p.r*1.1))}px "Noto Sans TC", sans-serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.glyph, 0, 1);
+        // Mahogany writing desk with glowing inkwell
+        ctx.fillStyle = '#7c4820'; ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2.5;
+        ctx.fillRect(-36, -22, 72, 13); ctx.strokeRect(-36, -22, 72, 13);
+        ctx.fillRect(-28, -9, 9, 28); ctx.fillRect(19, -9, 9, 28);
+        ctx.fillStyle = '#70d6ff'; ctx.fillRect(-9, -35, 18, 13); ctx.strokeRect(-9, -35, 18, 13);
+      } else if(p.shape === 'swarm'){
+        // Flapping Monarch Butterfly / Midnight Raven / Bee
+        const dir = Math.sign(p.vx) || 1;
+        ctx.scale(dir, 1);
+        const flap = Math.sin(time*26 + p.x*0.05) * 0.65;
+        ctx.fillStyle = p.color; ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(-4, -5, p.r*0.9, p.r*0.45, -0.5 + flap, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(4, 3, p.r*0.75, p.r*0.4, 0.4 - flap, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#14101c'; ctx.beginPath(); ctx.ellipse(0, 0, p.r*0.5, 4, 0, 0, Math.PI*2); ctx.fill();
+      } else if(p.shape === 'prism'){
+        // Carved spinning Sunstone / Mirror Crystal / Paper Crane
+        ctx.fillStyle = p.color; ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for(let k=0; k<8; k++){
+          const ang = (k/8)*Math.PI*2;
+          const rad = k%2===0 ? p.r : p.r*0.58;
+          if(k===0) ctx.moveTo(Math.cos(ang)*rad, Math.sin(ang)*rad);
+          else ctx.lineTo(Math.cos(ang)*rad, Math.sin(ang)*rad);
         }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, p.r*0.28, 0, Math.PI*2); ctx.fill();
+      } else if(p.glyph === '蔥'){
+        // Luminous layered Crystal Onion!
+        const og = ctx.createRadialGradient(0, 0, 3, 0, 0, p.r*1.25);
+        og.addColorStop(0, '#ffffff'); og.addColorStop(0.5, '#f3c65f'); og.addColorStop(1, 'rgba(46,196,182,0)');
+        ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, p.r*1.25, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2.4;
+        ctx.fillStyle = 'rgba(243, 198, 95, 0.85)';
+        ctx.beginPath(); ctx.moveTo(0, -p.r*1.15); ctx.quadraticCurveTo(p.r*1.1, 0, 0, p.r); ctx.quadraticCurveTo(-p.r*1.1, 0, 0, -p.r*1.15); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#2ec4b6'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r*0.45, p.r*0.82, 0, 0, Math.PI*2); ctx.stroke();
+      } else {
+        // Luminous energy wave / orb with glowing core & trailing rings
+        const og = ctx.createRadialGradient(0, 0, 2, 0, 0, p.r*1.4);
+        og.addColorStop(0, '#ffffff'); og.addColorStop(0.45, p.color); og.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, p.r*1.4, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(0, 0, p.r*0.5, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = p.color; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, p.r*0.85, 0, Math.PI*2); ctx.stroke();
       }
       ctx.restore();
     }
 
-    // Particles & Popups
+    // Particles, 2000s Capcom Hit Sparks & Clean Popups
     for(const p of particles){
       ctx.save(); ctx.globalAlpha = clamp(p.life/p.max, 0, 1);
       if(p.glyph){ ctx.fillStyle = p.color; ctx.font = 'bold 20px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(p.glyph, p.x, p.y); }
       else { ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.sz, p.sz); }
       ctx.restore();
     }
+
+    for(const sp of hitSparks){
+      const prog = sp.t / sp.dur;
+      const alpha = Math.max(0, 1 - prog);
+      const rad = (sp.big ? 92 : 58) * (0.35 + prog*0.85);
+      ctx.save();
+      ctx.translate(sp.x, sp.y);
+      ctx.globalAlpha = alpha;
+      // Expanding Shockwave Ring
+      ctx.strokeStyle = sp.color; ctx.lineWidth = sp.big ? 6*(1-prog) : 4*(1-prog);
+      ctx.beginPath(); ctx.arc(0, 0, rad*0.85, 0, Math.PI*2); ctx.stroke();
+      // 10-point Capcom Radial Starburst
+      ctx.rotate(sp.rot);
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = sp.color; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for(let k=0; k<20; k++){
+        const ang = (k/20)*Math.PI*2;
+        const r = k%2===0 ? rad : rad*0.22;
+        if(k===0) ctx.moveTo(Math.cos(ang)*r, Math.sin(ang)*r);
+        else ctx.lineTo(Math.cos(ang)*r, Math.sin(ang)*r);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
     for(const pp of popups){
       ctx.save(); ctx.globalAlpha = clamp(pp.life/pp.max, 0, 1);
-      const lbl = pp.textZh ? `${pp.textEn} · ${pp.textZh}` : pp.textEn;
-      const fontStr = (pp.big ? 'italic bold 19px ' : 'bold 14px ') + '"Segoe UI", "Noto Sans TC", sans-serif';
+      const lbl = pp.textZh ? `${pp.textEn} ${pp.textZh}` : pp.textEn;
+      const fontStr = (pp.big ? 'italic 900 22px ' : 'bold 15px ') + '"Impact", "Segoe UI", "Noto Sans TC", sans-serif';
       ctx.font = fontStr;
       const tw = ctx.measureText(lbl).width;
       const px = clamp(pp.x, 18 + tw/2, W - 18 - tw/2);
@@ -1826,9 +1933,23 @@
     ctx.textAlign = 'center'; ctx.fillStyle = currentStage.accent; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
     ctx.fillText('STAGE GIMMICK: ' + currentStage.gimmick.split('(')[0], W/2, 92);
 
-    // Names & Team/Round Pips
-    drawOutlinedText(`${p1.char.name} · ${p1.char.nameZh} [${p1.char.country}]`, 126, 82, 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif', '#e0ecff', '#000', 'left');
-    drawOutlinedText(`[${p2.char.country}] ${p2.char.nameZh} · ${p2.char.name}`, W - 126, 82, 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif', '#ffe0dc', '#000', 'right');
+    // Names & Clean 3v3 Team Status Pips
+    drawOutlinedText(`${p1.char.name} · ${p1.char.nameZh}`, 126, 82, 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif', '#e0ecff', '#000', 'left');
+    drawOutlinedText(`${p2.char.nameZh} · ${p2.char.name}`, W - 126, 82, 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif', '#ffe0dc', '#000', 'right');
+    if(gameMode === 'team3v3'){
+      p1Team.forEach((id, i)=>{
+        const tc = D.charById(id);
+        const shortZh = tc.nameZh.split('·').pop();
+        const col = i < p1Idx ? '#6c757d' : (i === p1Idx ? '#80ed99' : '#d9e2ec');
+        drawOutlinedText((i < p1Idx ? '✕ ' : (i === p1Idx ? '▶ ' : '• ')) + shortZh, 126 + i*108, 105, 'bold 12px "Noto Sans TC", sans-serif', col, '#000', 'left');
+      });
+      p2Team.forEach((id, i)=>{
+        const tc = D.charById(id);
+        const shortZh = tc.nameZh.split('·').pop();
+        const col = i < p2Idx ? '#6c757d' : (i === p2Idx ? '#ff8fa3' : '#d9e2ec');
+        drawOutlinedText((i < p2Idx ? '✕ ' : (i === p2Idx ? '◀ ' : '• ')) + shortZh, W - 126 - i*108, 105, 'bold 12px "Noto Sans TC", sans-serif', col, '#000', 'right');
+      });
+    }
 
     // Bottom Muse Meter Gauges
     const gy = H - 44;
@@ -1849,11 +1970,11 @@
     // Stanza Combo Counters
     if(p1.combo >= 2){
       const st = [...D.STANZA_FORMS].reverse().find(s=>p1.combo>=s.min);
-      drawOutlinedText(`${p1.combo} HITS · ${st ? st.en : ''}`, 36, 175, 'italic bold 32px "Impact", sans-serif', st ? st.col : '#ffd166', '#2b0000', 'left');
+      drawOutlinedText(`${p1.combo} HITS! ${st ? st.en + ' ' + st.zh : ''}`, 36, 178, 'italic 900 32px "Impact", "Noto Sans TC", sans-serif', st ? st.col : '#ffd166', '#2b0000', 'left');
     }
     if(p2.combo >= 2){
       const st = [...D.STANZA_FORMS].reverse().find(s=>p2.combo>=s.min);
-      drawOutlinedText(`${p2.combo} HITS · ${st ? st.en : ''}`, W-36, 175, 'italic bold 32px "Impact", sans-serif', st ? st.col : '#ffd166', '#2b0000', 'right');
+      drawOutlinedText(`${p2.combo} HITS! ${st ? st.en + ' ' + st.zh : ''}`, W-36, 178, 'italic 900 32px "Impact", "Noto Sans TC", sans-serif', st ? st.col : '#ffd166', '#2b0000', 'right');
     }
 
     // Non-intrusive Live Verse Toast
@@ -1874,20 +1995,43 @@
       if(announce.sub) drawOutlinedText(announce.sub, W/2, 326, 'bold 24px "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
     }
 
-    // Super Move Cut-In
+    // Super Move Cut-In (2000s Street Fighter Alpha 3 / SF3 Speedline Super Flash!)
     if(cine){
-      ctx.fillStyle = 'rgba(4, 8, 20, 0.84)'; ctx.fillRect(0, 0, W, H);
-      drawPanel(140, 170, W - 280, 270, '#0a1228', cine.f.char.accentCol);
-      SPRITES.drawPortrait(ctx, cine.f.char, 170, 195, 180, 220, false, 'super');
+      ctx.fillStyle = 'rgba(4, 8, 24, 0.88)'; ctx.fillRect(0, 0, W, H);
+      // Radiating Speedlines centered on Fighter!
+      ctx.save();
+      ctx.translate(cine.f.x, cine.f.y - 135);
+      for(let s=0; s<36; s++){
+        const ang = (s/36)*Math.PI*2 + time*4;
+        ctx.strokeStyle = s%2===0 ? '#ffffff' : cine.f.char.accentCol;
+        ctx.lineWidth = s%3===0 ? 4 : 2;
+        ctx.globalAlpha = 0.65;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang)*80, Math.sin(ang)*80);
+        ctx.lineTo(Math.cos(ang)*1400, Math.sin(ang)*1400);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Slanted dramatic Capcom Cut-In Band
+      ctx.save();
+      ctx.fillStyle = 'rgba(8, 12, 28, 0.94)';
+      ctx.strokeStyle = cine.f.char.accentCol; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(0, 175); ctx.lineTo(W, 135); ctx.lineTo(W, 430); ctx.lineTo(0, 470); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      drawPanel(110, 185, 200, 240, '#0a1228', cine.f.char.accentCol);
+      SPRITES.drawPortrait(ctx, cine.f.char, 118, 193, 184, 224, false, 'super');
       ctx.textAlign = 'left';
-      ctx.fillStyle = cine.f.char.accentCol; ctx.font = 'italic bold 20px "Impact", sans-serif';
-      ctx.fillText('MAX DESPERATION SUPER · 超必殺詩篇', 380, 218);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px "Noto Sans TC", sans-serif';
-      ctx.fillText(`${cine.name} · ${cine.nameZh}`, 380, 258);
-      ctx.fillStyle = '#ffd166'; ctx.font = 'italic 19px Georgia, serif';
-      const ny = wrapText(cine.line, 380, 298, 720, 24);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
-      wrapText(cine.lineZh, 380, ny + 6, 720, 26);
+      ctx.fillStyle = cine.f.char.accentCol; ctx.font = 'italic 900 22px "Impact", sans-serif';
+      ctx.fillText('MAX DESPERATION SUPER · 超必殺詩篇', 340, 218);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 32px "Noto Sans TC", sans-serif';
+      ctx.fillText(`${cine.name} · ${cine.nameZh}`, 340, 260);
+      ctx.fillStyle = '#ffd166'; ctx.font = 'italic 20px Georgia, serif';
+      const ny = wrapText(cine.line, 340, 302, 810, 25);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 21px "Noto Sans TC", sans-serif';
+      wrapText(cine.lineZh, 340, ny + 6, 810, 27);
     }
 
     // Victory Screen
