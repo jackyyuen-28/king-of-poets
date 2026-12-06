@@ -26,6 +26,7 @@
   });
 
   function pickProjectileVfx(p){
+    if(p.vfxKey) return p.vfxKey;
     const id = p.owner && p.owner.char ? p.owner.char.id : '';
     const gl = p.glyph || '';
     if(gl === '蔥') return 'onion';
@@ -378,22 +379,57 @@
   function displayTitle(c){
     return c.fullName.includes(c.nameZh) ? c.fullName : `${c.fullName} · ${c.nameZh}`;
   }
-  function wrapText(text, x, y, maxW, lh){
-    if(!text) return y;
-    const isZh = text.indexOf(' ') < 0;
-    const tokens = isZh ? text.split('') : text.split(' ');
-    const sep = isZh ? '' : ' ';
-    let line = '', yy = y;
-    for(let i=0; i<tokens.length; i++){
-      const test = line + tokens[i] + sep;
-      if(ctx.measureText(test).width > maxW && line !== ''){
-        ctx.fillText(line.trim(), x, yy);
-        line = tokens[i] + sep;
-        yy += lh;
-      } else line = test;
+  function fitText(text, maxW){
+    if(!text) return '';
+    if(ctx.measureText(text).width <= maxW) return text;
+    let out = text;
+    while(out.length > 1 && ctx.measureText(out + '…').width > maxW){
+      out = out.slice(0, -1);
     }
-    if(line.trim()) ctx.fillText(line.trim(), x, yy);
-    return yy + lh;
+    return out.trimEnd() + '…';
+  }
+  function wrapText(text, x, y, maxW, lh, maxLines){
+    if(!text) return y;
+    const chunks = [];
+    let buf = '';
+    for(let i = 0; i < text.length; i++){
+      const ch = text[i];
+      if(ch === ' ' || ch === '\t'){
+        if(buf){ chunks.push(buf + ' '); buf = ''; }
+      } else if(ch.charCodeAt(0) > 0x2E7F){
+        if(buf){ chunks.push(buf); buf = ''; }
+        chunks.push(ch);
+      } else {
+        buf += ch;
+      }
+    }
+    if(buf) chunks.push(buf);
+
+    const lines = [];
+    let line = '';
+    for(let i = 0; i < chunks.length; i++){
+      const tok = chunks[i];
+      const test = line + tok;
+      if(ctx.measureText(test.trimEnd()).width > maxW && line !== ''){
+        lines.push(line.trimEnd());
+        line = tok;
+      } else {
+        line = test;
+      }
+    }
+    if(line.trim()) lines.push(line.trimEnd());
+
+    const limit = maxLines && lines.length > maxLines ? maxLines : lines.length;
+    let yy = y;
+    for(let i = 0; i < limit; i++){
+      let out = lines[i];
+      if(maxLines && i === limit - 1 && lines.length > maxLines){
+        out = fitText(out, maxW - 10);
+      }
+      ctx.fillText(out, x, yy);
+      yy += lh;
+    }
+    return yy;
   }
 
   function filteredChars(){
@@ -430,34 +466,35 @@
       <div class="guide-grid">
         <div class="guide-box">
           <h3>CONTROLS · 街機操作指南</h3>
-          <div class="move-row"><span class="move-key">A / D · W · S</span><span>Move, Jump, Crouch/Block (or hold Back)</span></div>
-          <div class="move-row"><span class="move-key">J · K · S+K</span><span>Light · Heavy · Low Sweep Launcher</span></div>
-          <div class="move-row"><span class="move-key">L · ; (or S+L)</span><span>Signature Special 1 &amp; Special 2</span></div>
-          <div class="move-row"><span class="move-key">U · I</span><span>Guard-Break Throw · Invincible Roll</span></div>
-          <div class="move-row"><span class="move-key">O</span><span>3v3 Striker Assist / 1v1 EX Burst (33% Meter)</span></div>
-          <div class="move-row"><span class="move-key">SPACE</span><span>MAX Desperation Poetry Super (100% Meter)</span></div>
+          <div class="move-row"><span class="move-key">A / D · W · S</span><span>Move, Jump, Block (按住後方向或S防禦 / 2P方向鍵)</span></div>
+          <div class="move-row"><span class="move-key">J · K · S+K</span><span>Light · Heavy · Low Sweep Launcher (輕攻擊 / 重擊 / 下段掃腿)</span></div>
+          <div class="move-row"><span class="move-key">L · ; (or S+L)</span><span>Signature Special 1 &amp; Special 2 (兩大代表詩作必殺技)</span></div>
+          <div class="move-row"><span class="move-key">U · I</span><span>Guard-Break Throw · Phantom Step (破防詩摔 / 無敵幻影步閃避)</span></div>
+          <div class="move-row"><span class="move-key">O</span><span>3v3 Striker Assist / 1v1 EX Burst (隊友援護或爆氣強化，消耗33%氣)</span></div>
+          <div class="move-row"><span class="move-key">SPACE</span><span>Unique MAX Desperation Super (每位詩人專屬大絕招，100%氣)</span></div>
         </div>
         <div class="guide-box">
           <h3>POETIC COMBAT GIMMICKS · 詩意戰鬥機制</h3>
-          <div class="move-row"><span class="move-key">Chain Cancel</span><span>Link <b>J → K → L/; → SPACE</b> seamlessly!</span></div>
-          <div class="move-row"><span class="move-key">Enjambment (I)</span><span>Press <b>I</b> mid-combo (25% Meter) to dash-cancel recovery!</span></div>
-          <div class="move-row"><span class="move-key">Verse Clash</span><span>Colliding projectiles/attacks clash for +15% POW &amp; spawn Orbs!</span></div>
-          <div class="move-row"><span class="move-key">Guard Crush</span><span>Heavy blocks drain Guard bar; 0 Guard stuns defender wide open!</span></div>
-          <div class="move-row"><span class="move-key">School Passive</span><span>Each movement (Laureate/Beat/East Asia/Mythic) has a unique passive!</span></div>
-          <div class="move-row"><span class="move-key">Epiphany &amp; Climax</span><span>3 Muse Orbs = Epiphany; &le;35s triggers Final Stanza Overdrive!</span></div>
-          <div class="move-row"><span class="move-key">Stage Gimmick</span><span>Every one of the 12 stages has an active environmental mechanic!</span></div>
+          <div class="move-row"><span class="move-key">Chain Cancel · 連段取消</span><span>Link <b>J → K → L/; → SPACE</b> seamlessly (輕重招式接必殺大絕)!</span></div>
+          <div class="move-row"><span class="move-key">Stanza Builder · 戰場寫詩</span><span>Landed hits assemble a 4-line Quatrain Stanza for <b>+12% POW</b> &amp; Finale Poem!</span></div>
+          <div class="move-row"><span class="move-key">Couplet Link · 雙技聯韻</span><span>Chain Special 1 &rarr; Special 2 within 3s for <b>+5 Bonus DMG</b>!</span></div>
+          <div class="move-row"><span class="move-key">Enjambment · 跨行閃避</span><span>Press <b>I</b> mid-attack (25% Meter) to dash-cancel recovery (跨行取消)!</span></div>
+          <div class="move-row"><span class="move-key">Verse Clash · 詩行交鋒</span><span>Colliding shots clash for +15% POW &amp; spawn Muse Orbs (飛彈相抵爆靈感球)!</span></div>
+          <div class="move-row"><span class="move-key">School Passive · 流派被動</span><span>Each movement grants a passive aura (桂冠回血 / 狂飆加速 / 行氣彈反 / 減耗)!</span></div>
+          <div class="move-row"><span class="move-key">12 Active Arenas · 主題戰場</span><span>Every stage has real physics/portals/wind/petals/tides/pillars (12座互動關卡)!</span></div>
         </div>
       </div>`;
 
     [c1, c2].filter(Boolean).forEach((c, idx)=>{
+      const supFx = c.moves.super.effectDescZh ? `<div style="color:#5ce1e6;font-size:11.5px;margin-top:3px;">★ 大絕效果 Effect: ${c.moves.super.effectDesc} · ${c.moves.super.effectDescZh}</div>` : '';
       html += `
         <div class="guide-box" style="margin-bottom:10px; border-color:${c.accentCol}">
-          <h3 style="color:${c.accentCol}">${idx===0?'1P':'2P'} MOVESET: ${displayTitle(c)} (${c.style})</h3>
-          <div class="move-row"><span class="move-key">[J] Light</span><span><b>${c.moves.light.nameZh}</b> (${c.moves.light.name}) — ${c.moves.light.poemZh}</span></div>
-          <div class="move-row"><span class="move-key">[K] Heavy</span><span><b>${c.moves.heavy.nameZh}</b> (${c.moves.heavy.name}) — ${c.moves.heavy.poemZh}</span></div>
-          <div class="move-row"><span class="move-key">[L] Special 1</span><span><b>${c.moves.special.nameZh}</b> (${c.moves.special.name}) — ${c.moves.special.poemZh}</span></div>
-          <div class="move-row"><span class="move-key">[;] / S+L Sp 2</span><span><b>${c.moves.special2.nameZh}</b> (${c.moves.special2.name}) — ${c.moves.special2.poemZh}</span></div>
-          <div class="move-row"><span class="move-key">[SPACE] Super</span><span><b>${c.moves.super.nameZh}</b> (${c.moves.super.name}) — ${c.moves.super.poemZh}</span></div>
+          <h3 style="color:${c.accentCol}">${idx===0?'1P':'2P'} MOVESET · 招式詩集: ${displayTitle(c)} (${c.style})</h3>
+          <div class="move-row"><span class="move-key">[J] Light</span><span><b>${c.moves.light.nameZh}</b> (${c.moves.light.name}) — ${c.moves.light.poem} / ${c.moves.light.poemZh}</span></div>
+          <div class="move-row"><span class="move-key">[K] Heavy</span><span><b>${c.moves.heavy.nameZh}</b> (${c.moves.heavy.name}) — ${c.moves.heavy.poem} / ${c.moves.heavy.poemZh}</span></div>
+          <div class="move-row"><span class="move-key">[L] Special 1</span><span><b>${c.moves.special.nameZh}</b> (${c.moves.special.name}) — ${c.moves.special.poem} / ${c.moves.special.poemZh}</span></div>
+          <div class="move-row"><span class="move-key">[;] / S+L Sp 2</span><span><b>${c.moves.special2.nameZh}</b> (${c.moves.special2.name}) — ${c.moves.special2.poem} / ${c.moves.special2.poemZh}</span></div>
+          <div class="move-row"><span class="move-key">[SPACE] Super</span><span><b>${c.moves.super.nameZh}</b> (${c.moves.super.name}) — ${c.moves.super.poem} / ${c.moves.super.poemZh}${supFx}</span></div>
         </div>`;
     });
 
@@ -623,6 +660,7 @@
       char: c, x, y: FLOOR, vx: 0, vy: 0, facing,
       hp: 100, maxHp: 100, displayHp: 100, meter: 40,
       combo: 0, comboTimer: 0, wordIdx: 0,
+      verseLog: [], lastSpecTime: -9, lastSpecId: '', portalCd: 0, rootBlocks: 0,
       onGround: true, crouching: false, blocking: false, blockStartT: -9, wasBlocking: false,
       guardHp: 100, burnT: 0, burnAcc: 0, specCharge: 0, museCount: 0, laureateReady: false,
       hitstun: 0, invuln: 0, freeze: 0, counter: 0, rollT: 0, dashT: 0, dashDir: 1,
@@ -637,12 +675,16 @@
 
   function initStageGimmick(){
     gState = {
-      tideTimer: 8.5, tideActive: false, tideX: -120, tideDir: 1, tideHitP1: false, tideHitP2: false,
+      tideTimer: 8.0, tideActive: false, tideX: -120, tideDir: 1, tideHitP1: false, tideHitP2: false, tideWarned: false,
       jazzTimer: 0, jazzPulse: false,
       spotX: W/2, spotDir: 1,
-      clockTimer: 10,
-      solarTimer: 0, solarPhase: false,
-      orbTimer: 7.5,
+      clockTimer: 9.5, zeroG: 0,
+      bogTimer: 7.5,
+      solarTimer: 0, solarPhase: false, solarRayCd: 1.4,
+      windTimer: 7.0, windDir: 1,
+      petalTimer: 3.5, petals: [],
+      runeTimer: 4.5, runes: [],
+      orbTimer: 7.0,
       echoZones: [],
       climaxTriggered: false,
       suddenDeath: false
@@ -727,6 +769,19 @@
     return true;
   }
 
+  function recordVerse(f, mv){
+    if(!f || !mv || !mv.poem) return;
+    if(!f.verseLog) f.verseLog = [];
+    if(!f.verseLog.some(v => v.poem === mv.poem)){
+      f.verseLog.push({ poem: mv.poem, poemZh: mv.poemZh || '', nameZh: mv.nameZh || mv.name || '', src: mv.src || '' });
+      if(f.verseLog.length === 4){
+        f.meter = clamp((f.meter || 0) + 12, 0, 100);
+        spawnPopup(f.x, f.y - 220, 'QUATRAIN STANZA COMPLETE! +12% POW', '四行絕句成章！戰詩增氣', '#ffd166', true);
+      }
+      if(f.verseLog.length > 5) f.verseLog.shift();
+    }
+  }
+
   function applyHit(atk, def, dmg, kb, opts){
     opts = opts || {};
     if(!def || def.state === 'ko') return false;
@@ -738,6 +793,7 @@
       spawnPopup(def.x, def.y - 175, 'PARRY COUNTER!', '詩意當身反擊！', '#ffd166', true);
       hitStop = 0.16; shake(18, 0.4); sfx.heavy(); say('Still I rise!');
       const m = def.char.moves.special;
+      recordVerse(def, m);
       poemCard = { title: m.name.toUpperCase(), titleZh: m.nameZh, line: m.poem, lineZh: m.poemZh, src: m.src, t: 3.4, color: '#ffd166' };
       atk.hp -= 18; atk.hitstun = 0.55; atk.vx = (atk.x > def.x ? 1 : -1)*360; atk.vy = -290; atk.onGround = false; atk.attack = null;
       def.meter = Math.min(100, def.meter + 32);
@@ -752,7 +808,7 @@
 
     // Stage multipliers
     let stageMult = 1;
-    if(currentStage.gimmickId === 'fever4am' && atk.hp <= 40) stageMult = 1.25;
+    if(currentStage.gimmickId === 'fever4am' && atk.hp <= 45) stageMult = 1.25;
     if(currentStage.gimmickId === 'sunstone' && gState.solarPhase && (opts.isSpecial || opts.isSuper)) stageMult = 1.25;
     if(currentStage.gimmickId === 'jazzbeat' && gState.jazzPulse) stageMult = 1.20;
 
@@ -783,8 +839,18 @@
         sfx.block();
         spawnSpark(def.x + def.facing*34, def.y - 135, '#5ce1e6', false, true);
         spawnParticles(def.x + def.facing*30, def.y - 135, 10, '#5ce1e6', 220, 0.35);
-        spawnPopup(def.x, def.y - 245, currentStage.gimmickId === 'roots' ? 'ROOTS GUARD!' : 'GUARD', '', '#5ce1e6', false);
+        spawnPopup(def.x, def.y - 245, currentStage.gimmickId === 'roots' ? 'ROOTS GUARD! 根系守護' : 'GUARD · 防禦', '', '#5ce1e6', false);
         shake(3, 0.08);
+        if(currentStage.gimmickId === 'roots'){
+          def.rootBlocks = (def.rootBlocks || 0) + 1;
+          if(def.rootBlocks >= 2){
+            def.rootBlocks = 0;
+            def.hp = Math.min(def.maxHp, def.hp + 3);
+            atk.vx = Math.sign(atk.x - def.x) * 320;
+            spawnParticles(def.x, def.y - 110, 18, '#80ed99', 260, 0.45, '根');
+            spawnPopup(def.x, def.y - 205, 'OLIVE SANCTUARY! +3 HP', '橄欖根系反震補血！', '#80ed99', true);
+          }
+        }
       }
     } else {
       const atkCombo = Number.isFinite(atk.combo) ? atk.combo : 0;
@@ -793,6 +859,17 @@
       if(laureateMult > 1) atk.laureateReady = false;
       actual = (Number(dmg) || 0) * (atk.buffDmg || 1) * stageMult * comboScale * laureateMult;
       if(!Number.isFinite(actual)) actual = 0;
+
+      // Couplet Link: Alternating Special 1 -> Special 2 within 3.0s grants +5 Bonus DMG!
+      if(opts.isSpecial && opts.moveObj && !opts.isSuper){
+        if(time - (atk.lastSpecTime || -9) <= 3.0 && atk.lastSpecId && atk.lastSpecId !== opts.moveObj.name){
+          actual += 5;
+          spawnPopup(def.x, def.y - 275, 'COUPLET LINK! +5 DMG', '雙技聯韻連攜！', '#9bf6ff', true);
+        }
+        atk.lastSpecTime = time;
+        atk.lastSpecId = opts.moveObj.name;
+      }
+
       const snowStunMod = currentStage.gimmickId === 'whitesnow' ? 0.88 : 1;
       def.hitstun = Math.max(def.hitstun, (opts.stun || 0.34) * snowStunMod);
       def.vx = Math.sign(def.x - atk.x) * (kb || 140);
@@ -816,6 +893,10 @@
           atk.laureateReady = true;
           spawnPopup(atk.x, atk.y - 230, 'LAUREATE CROWN! +4 HP', '桂冠護佑 · 詩勢增強', '#ffd166', true);
         }
+      }
+
+      if(currentStage.gimmickId === 'jazzbeat' && gState.jazzPulse && atk.combo === 1){
+        spawnPopup(atk.x, atk.y - 210, 'ON BEAT! 踩點合韻 +20%', '', '#ffd166', false);
       }
 
       // Movement & Elemental Special Gimmicks
@@ -864,7 +945,10 @@
 
     if(!blocked && (opts.showPoem || dmg >= 12)){
       const m = opts.moveObj || (atk.attack ? atk.attack.m : atk.char.moves.heavy);
-      if(m) poemCard = { title: m.name.toUpperCase(), titleZh: m.nameZh, line: m.poem, lineZh: m.poemZh, src: m.src, t: 3.4, color: atk.char.accentCol };
+      if(m){
+        recordVerse(atk, m);
+        poemCard = { title: m.name.toUpperCase(), titleZh: m.nameZh, line: m.poem, lineZh: m.poemZh, src: m.src, t: 3.4, color: atk.char.accentCol };
+      }
     }
 
     checkKO(def, atk);
@@ -1089,6 +1173,185 @@
     }});
   }
 
+  function fireUniqueSuper(f, o, sm){
+    const st = sm.superType || 'onion_tsunami';
+    const col = sm.color || f.char.accentCol;
+    const dir = (o && o.x < f.x) ? -1 : 1;
+    f.facing = dir;
+    recordVerse(f, sm);
+
+    // Core signature impact scaled carefully per super archetype
+    const closeHit = (d, launch, stun) => {
+      if(o && Math.abs(o.x - f.x) < 340){
+        applyHit(f, o, d, 320, { unblockable:true, stun:stun||0.75, launch:launch||-380, showPoem:true, isSuper:true, moveObj:sm });
+      }
+    };
+
+    if(st === 'onion_tsunami'){
+      closeHit(14, -410);
+      projectiles.push({ vfxKey:'ice', shape:'wave', x:f.x+dir*40, y:FLOOR-28, vx:640*dir, vy:0, dmg:9, r:28, color:'#2ec4b6', owner:f, life:1.8, moveObj:sm });
+      for(let k=0; k<5; k++){
+        projectiles.push({ vfxKey:'onion', shape:'orb', x:clamp(o.x + (k-2)*90, 140, W-140), y:70+k*25, vx:140*dir*(k%2?1:-1), vy:120, g:620, bounce:true, dmg:6, r:24, color:col, owner:f, life:2.8, spin:9, moveObj:sm });
+      }
+    } else if(st === 'golden_shockwave'){
+      f.hp = Math.min(f.maxHp, f.hp + 12);
+      f.buffDmg = Math.max(f.buffDmg, 1.28); f.buffTime = Math.max(f.buffTime, 6.0); f.buffColor = col;
+      spawnPopup(f.x, f.y - 210, '+12 HP PHENOMENAL DAWN!', '不屈金光回復＋傷害強化', '#ffd166', true);
+      if(o && Math.abs(o.x - f.x) < 420) applyHit(f, o, 18, 380, { unblockable:true, stun:0.85, launch:-410, showPoem:true, isSuper:true, moveObj:sm });
+      [-1, 1].forEach(d => projectiles.push({ vfxKey:'sunstone', shape:'orb', x:f.x+d*40, y:f.y-115, vx:660*d, vy:0, dmg:10, r:28, color:col, owner:f, life:1.8, spin:12, moveObj:sm }));
+    } else if(st === 'stele_fortress'){
+      [-180, -85, 85, 180].forEach(dx => hazards.push({ type:'wall', x:clamp(o.x+dx, LEFT_WALL+40, RIGHT_WALL-40), y:FLOOR, t:0, life:4.6, owner:f, dmg:5, color:col, cd:0, moveObj:sm }));
+      for(let k=0; k<4; k++){
+        projectiles.push({ vfxKey:'crane', shape:'orb', x:f.x+dir*45, y:f.y-85-k*28, vx:(640+k*70)*dir, vy:0, dmg:6, r:17, color:'#80ed99', owner:f, life:1.9, moveObj:sm });
+      }
+      closeHit(12, -320);
+    } else if(st === 'chronos_freeze'){
+      if(o){
+        applyHit(f, o, 15, 120, { unblockable:true, stun:1.35, launch:-180, showPoem:true, isSuper:true, moveObj:sm });
+        o.buffSpeed = 0.45; o.buffTime = 5.0; o.buffColor = '#9bf6ff';
+        spawnPopup(o.x, o.y - 220, 'TIME FROZEN! 時空凍結', '', '#9bf6ff', true);
+        [-1, 1].forEach(dx => [-1, 1].forEach(dy => {
+          projectiles.push({ vfxKey:'ice', shape:'prism', x:clamp(o.x+dx*190, 90, W-90), y:clamp(FLOOR-160+dy*80, 90, FLOOR-35), vx:-dx*260, vy:-dy*110, dmg:5, r:20, grow:true, color:col, owner:f, life:1.7, spin:10, moveObj:sm });
+        }));
+      }
+    } else if(st === 'bog_eruption'){
+      for(let k=-2; k<=3; k++){
+        hazards.push({ type:'pillar', x:clamp(f.x + dir*(85 + k*125), LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:-Math.abs(k)*0.08, life:1.6, owner:f, dmg:6, color:'#e0b370', hit:false, fromStage:true, moveObj:sm });
+      }
+      hazards.push({ type:'bog', x:clamp(o.x, LEFT_WALL+60, RIGHT_WALL-60), y:FLOOR, t:0, life:5.5, owner:f, dmg:5, color:'#8a663d', cd:0, moveObj:sm });
+      closeHit(13, -440);
+    } else if(st === 'venus_laser'){
+      projectiles.push({ vfxKey:'sunstone', shape:'prism', x:f.x+dir*50, y:f.y-120, vx:520*dir, vy:0, dmg:13, r:34, color:col, owner:f, life:2.1, spin:14, moveObj:sm });
+      for(let k=0; k<4; k++){
+        const sx = k < 2 ? 120 : W-120;
+        const aimVx = (o.x - sx) * 1.4, aimVy = (FLOOR - 110 - (110 + (k%2)*140)) * 1.4;
+        projectiles.push({ vfxKey:'sunstone', shape:'orb', x:sx, y:110+(k%2)*140, vx:aimVx, vy:aimVy, dmg:6, r:20, color:'#ffd166', owner:f, life:1.6, spin:16, moveObj:sm });
+      }
+    } else if(st === 'phoenix_dive'){
+      f.vx = dir * 960; f.invuln = 0.75; f.buffDmg = Math.max(f.buffDmg, 1.3); f.buffTime = 5.0; f.buffColor = col;
+      if(o) o.burnT = 4.5;
+      closeHit(17, -420);
+      for(let k=0; k<5; k++){
+        projectiles.push({ vfxKey:'phoenix', shape:'swarm', x:f.x+dir*40, y:f.y-80-k*28, vx:(540+k*65)*dir, vy:(k-2)*45, dmg:5, r:18, color:col, owner:f, life:1.8, moveObj:sm });
+      }
+    } else if(st === 'sonic_howl'){
+      const stolen = o ? Math.min(o.meter || 0, 25) : 0;
+      if(o) o.meter = Math.max(0, o.meter - stolen);
+      f.meter = Math.min(100, f.meter + stolen);
+      spawnPopup(f.x, f.y - 210, `STOLE +${Math.round(stolen)}% POW!`, '音波汲取敵方氣條！', '#d5b8ff', true);
+      ['MOLOCH!', 'HOLY!', 'HOWL!'].forEach((txt, k)=>{
+        projectiles.push({ vfxKey:'saxwave', shape:'textwave', text:txt, x:f.x+dir*(45+k*35), y:f.y-115, vx:(520+k*110)*dir, vy:0, dmg:8, r:32, grow:true, color:col, owner:f, life:2.1, moveObj:sm });
+      });
+    } else if(st === 'twin_suns'){
+      f.buffDmg = Math.max(f.buffDmg, 1.45); f.buffTime = 7.0; f.buffColor = '#f5c256';
+      spawnPopup(f.x, f.y - 210, '+45% RAGE OVERDRIVE!', '良夜雙日狂暴覺醒！', '#f5c256', true);
+      [140, W - 140].forEach((sx, idx)=>{
+        const tx = idx===0 ? 480 : -480;
+        projectiles.push({ vfxKey:'sunstone', shape:'orb', x:sx, y:75, vx:tx, vy:180, g:560, bounce:true, dmg:13, r:30, color:'#f5c256', owner:f, life:2.6, spin:12, moveObj:sm });
+      });
+      closeHit(12, -380);
+    } else if(st === 'ash_blades'){
+      if(o){
+        f.x = clamp(o.x - o.facing * 105, LEFT_WALL+40, RIGHT_WALL-40);
+        f.facing = o.x > f.x ? 1 : -1;
+        closeHit(12, -310);
+        for(let k=-3; k<=3; k++){
+          const side = k < 0 ? 1 : -1;
+          projectiles.push({ vfxKey:'ice', shape:'prism', x:clamp(o.x - side*240, 80, W-80), y:FLOOR-140+Math.abs(k)*18, vx:side*560, vy:(k%2)*45, dmg:5, r:16, color:col, owner:f, life:1.7, spin:14, moveObj:sm });
+        }
+      }
+    } else if(st === 'iris_bloom'){
+      f.hp = Math.min(f.maxHp, f.hp + 16);
+      spawnPopup(f.x, f.y - 210, '+16 HP IRIS SANCTUARY!', '鳶尾聖域回復 16 HP', '#b8b8ff', true);
+      [W*0.26, W*0.5, W*0.74].forEach(bx => hazards.push({ type:'bog', x:bx, y:FLOOR, t:0, life:5.5, owner:f, dmg:6, color:'#b8b8ff', cd:0, moveObj:sm }));
+      closeHit(14, -360);
+    } else if(st === 'gamma_beam'){
+      for(let k=0; k<3; k++){
+        projectiles.push({ vfxKey:'ice', shape:'orb', x:f.x+dir*(45+k*55), y:f.y-120, vx:860*dir, vy:0, dmg:8, r:24, color:'#48cae4', owner:f, life:1.6, spin:18, moveObj:sm });
+      }
+      for(let k=0; k<4; k++){
+        projectiles.push({ vfxKey:'ice', shape:'prism', x:f.x+dir*45, y:f.y-115, vx:(420+k*80)*dir, vy:-320+k*65, g:620, bounce:true, dmg:6, r:17, color:'#90e0ef', owner:f, life:2.4, spin:14, moveObj:sm });
+      }
+    } else if(st === 'telekinesis_tables'){
+      [110, 110, W-110, W-110].forEach((sx, k)=>{
+        const td = sx < W/2 ? 1 : -1;
+        projectiles.push({ vfxKey:'desk', shape:'table', x:sx, y:FLOOR - 95 - (k%2)*90, vx:td*(560+(k%2)*140), vy:0, dmg:8, r:26, color:col, owner:f, life:2.0, moveObj:sm });
+      });
+      if(o) hazards.push({ type:'wall', x:clamp(o.x, LEFT_WALL+50, RIGHT_WALL-50), y:FLOOR, t:0, life:3.5, owner:f, dmg:8, color:col, cd:0, moveObj:sm });
+      closeHit(12, -350);
+    } else if(st === 'worldtree_snow'){
+      f.hp = Math.min(f.maxHp, f.hp + 14); f.burnT = 0;
+      spawnPopup(f.x, f.y - 210, '+14 HP WHITE SNOW!', '世界樹白雪淨化療癒 14 HP', '#e6ffe9', true);
+      for(let k=0; k<6; k++){
+        projectiles.push({ vfxKey:'iris', shape:'orb', x:190+k*180, y:60+(k%2)*35, vx:(k%2?90:-90), vy:220, slow:true, dmg:6, r:22, color:'#e6ffe9', owner:f, life:2.6, spin:5, moveObj:sm });
+      }
+      closeHit(12, -340);
+    } else if(st === 'crow_eclipse'){
+      for(let k=0; k<7; k++){
+        projectiles.push({ vfxKey:'raven', shape:'swarm', x:f.x+dir*(25+k*20), y:FLOOR-65-(k%4)*60, vx:(440+k*48)*dir, vy:0, waveMove:true, dmg:5, r:17, color:col, owner:f, life:2.3, moveObj:sm });
+      }
+      closeHit(11, -330);
+    } else if(st === 'cosmic_orbit'){
+      for(let k=0; k<5; k++){
+        projectiles.push({ vfxKey:'aleph', shape:'prism', x:f.x+dir*45, y:FLOOR-60-k*48, vx:(740+k*35)*dir, vy:0, boomerang:true, accel:-880*dir, dmg:7, r:22, color:col, owner:f, life:2.5, spin:14, moveObj:sm });
+      }
+    } else if(st === 'crane_origami'){
+      f.vy = -510; f.onGround = false; f.vx = -dir*140;
+      for(let k=-2; k<=3; k++){
+        projectiles.push({ vfxKey:'crane', shape:'swarm', x:f.x+dir*40, y:f.y-120, vx:600*dir, vy:k*75, dmg:6, r:19, color:col, owner:f, life:2.0, moveObj:sm });
+      }
+      closeHit(11, -350);
+    } else if(st === 'caribbean_maelstrom'){
+      projectiles.push({ vfxKey:'ice', shape:'wave', x:105, y:FLOOR-55, vx:620, vy:0, dmg:13, r:32, color:'#5ce1e6', owner:f, life:2.1, moveObj:sm });
+      projectiles.push({ vfxKey:'ice', shape:'wave', x:W-105, y:FLOOR-55, vx:-620, vy:0, dmg:13, r:32, color:'#f4d35e', owner:f, life:2.1, moveObj:sm });
+      closeHit(12, -390);
+    } else if(st === 'volcano_brackets'){
+      f.vy = -480; f.vx = dir * 480; f.onGround = false;
+      closeHit(13, -410);
+      [-150, -55, 55, 150].forEach((dx, k)=>{
+        projectiles.push({ vfxKey:'phoenix', shape:'orb', x:clamp(o.x+dx, 90, W-90), y:65+k*15, vx:0, vy:310, g:420, dmg:7, r:21, color:'#ff595e', owner:f, life:1.8, spin:10, moveObj:sm });
+      });
+    } else if(st === 'monarch_homing'){
+      for(let k=0; k<6; k++){
+        projectiles.push({ vfxKey:'butterflies', shape:'swarm', homing:true, x:f.x+dir*35, y:f.y-90-k*28, vx:280*dir, vy:-260+k*30, dmg:5, r:18, color:'#ff9f1c', owner:f, life:2.7, spin:6, moveObj:sm });
+      }
+      closeHit(11, -320);
+    } else if(st === 'hawk_brass'){
+      const stolen = o ? Math.min(o.meter || 0, 15) : 0;
+      if(o) o.meter = Math.max(0, o.meter - stolen);
+      f.meter = Math.min(100, f.meter + stolen);
+      for(let k=0; k<3; k++){
+        projectiles.push({ vfxKey:'saxwave', shape:'textwave', text:'SING!', x:f.x+dir*(45+k*45), y:FLOOR-110-(k%2)*45, vx:(580+k*95)*dir, vy:0, dmg:9, r:30, grow:true, color:col, owner:f, life:2.0, moveObj:sm });
+      }
+    } else if(st === 'europa_meteor'){
+      for(let k=0; k<6; k++){
+        projectiles.push({ vfxKey:'aleph', shape:'orb', x:clamp(f.x - dir*220 + k*160*dir, 100, W-100), y:45+k*18, vx:340*dir, vy:380, dmg:6, r:21, color:col, owner:f, life:2.0, spin:14, moveObj:sm });
+      }
+      closeHit(11, -370);
+    } else if(st === 'dawn_beacon'){
+      f.buffSpeed = Math.max(f.buffSpeed, 1.32); f.buffTime = 5.5; f.invuln = 0.65; f.buffColor = col;
+      for(let k=0; k<4; k++){
+        hazards.push({ type:'pillar', x:clamp(f.x + dir*(95 + k*145), LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:-k*0.14, life:1.5, owner:f, dmg:8, color:col, hit:false, fromStage:true, moveObj:sm });
+      }
+      closeHit(13, -410);
+    } else {
+      // aleph_singularity (Borges Final Boss) + fallback
+      const cx = (f.x + (o ? o.x : W/2)) / 2;
+      if(superFX){ superFX.pullCenter = cx; }
+      for(let a=0; a<8; a++){
+        const ang = (a/8) * Math.PI * 2;
+        projectiles.push({ vfxKey:'aleph', shape:'prism', x:cx, y:FLOOR-145, vx:Math.cos(ang)*520, vy:Math.sin(ang)*420, dmg:6, r:20, color:col, owner:f, life:1.9, spin:14, moveObj:sm });
+      }
+      closeHit(16, -430);
+    }
+
+    if(currentStage.gimmickId === 'echo' && o){
+      gState.echoZones.push({ x: o.x, color: col, life: 12 });
+    }
+    spawnParticles(o ? o.x : W/2, FLOOR-120, 48, col, 480, 1.1, sm.glyph || '極');
+    shake(24, 0.7);
+  }
+
   function doAttack(f, o, kind){
     if(!f || !o || f.state === 'ko' || f.hitstun > 0 || f.rollT > 0 || fightPhase !== 'fight') return;
 
@@ -1126,21 +1389,11 @@
       f.meter = 0;
       const sm = f.char.moves.super;
       f.attack = {
-        kind:'super', t:0, startup:0.26, active:0.12, recovery:0.50, fired:false, hit:false, m: sm,
-        onFire(f, o){
-          applyHit(f, o, sm.dmg, 360, { unblockable:true, stun:0.9, launch:-430, showPoem:true, isSuper:true, moveObj:sm });
-          for(let i=-2; i<=2; i++){
-            hazards.push({ type:'pillar', x: clamp(o.x + i*105, LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:0, life:1.7, owner:f, dmg: i===0 ? 6 : 3, color: sm.color || f.char.accentCol, hit:false, moveObj:sm });
-          }
-          if(currentStage.gimmickId === 'echo'){
-            gState.echoZones.push({ x: o.x, color: sm.color || f.char.accentCol, life: 12 });
-          }
-          spawnParticles(o.x, o.y-120, 60, sm.color || f.char.accentCol, 500, 1.2, '極');
-          shake(26, 0.8);
-        }
+        kind:'super', t:0, startup:0.24, active:0.14, recovery:0.46, fired:false, hit:false, m: sm,
+        onFire(f, o){ fireUniqueSuper(f, o, sm); }
       };
-      cine = { t:1.2, max:1.2, f, line:sm.poem, lineZh:sm.poemZh, name:sm.name, nameZh:sm.nameZh };
-      superFX = { id:f.char.id, f, o, t:0, dur:2.3, color: sm.color || f.char.accentCol };
+      cine = { t:1.25, max:1.25, f, line:sm.poem, lineZh:sm.poemZh, name:sm.name, nameZh:sm.nameZh, effect:sm.effectDesc||'', effectZh:sm.effectDescZh||'' };
+      superFX = { id:f.char.id, superType:sm.superType||'onion_tsunami', f, o, t:0, dur:2.3, color: sm.color || f.char.accentCol };
       sfx.super(); shake(16, 0.7); say(sm.poem.replace(/"/g,''));
       poemCard = { title:sm.name.toUpperCase(), titleZh:sm.nameZh, line:sm.poem, lineZh:sm.poemZh, src:sm.src, t:4.4, color: sm.color || f.char.accentCol };
     }
@@ -1150,74 +1403,152 @@
   function updateStageGimmick(dt){
     if(fightPhase !== 'fight') return;
 
-    // 1. Isla Negra Pacific Tide
+    // 1. Isla Negra Pacific Tide (with 1.5s tidal warning)
     if(currentStage.gimmickId === 'tide'){
       if(!gState.tideActive){
         gState.tideTimer -= dt;
+        if(gState.tideTimer <= 1.5 && !gState.tideWarned){
+          gState.tideWarned = true;
+          spawnPopup(W/2, 230, 'WAVE INCOMING · JUMP!', '太平洋海浪將至，跳躍閃避！', '#5ce1e6', true);
+        }
         if(gState.tideTimer <= 0){
-          gState.tideActive = true;
+          gState.tideActive = true; gState.tideWarned = false;
           gState.tideDir = Math.random() < 0.5 ? 1 : -1;
           gState.tideX = gState.tideDir > 0 ? -90 : W + 90;
           gState.tideHitP1 = gState.tideHitP2 = false;
-          ann('PACIFIC TIDE! · 太平洋浪湧', 1.1, 'JUMP OVER THE WAVE!');
+          ann('PACIFIC TIDE! · 太平洋浪湧', 1.0, 'JUMP OVER THE WAVE!');
         }
       } else {
-        gState.tideX += gState.tideDir * 580 * dt;
+        gState.tideX += gState.tideDir * 590 * dt;
         [[p1,'tideHitP1'],[p2,'tideHitP2']].forEach(([f, flag])=>{
           if(f && !gState[flag] && f.onGround && Math.abs(f.x - gState.tideX) < 68){
             gState[flag] = true;
-            f.vx = gState.tideDir * 480; f.vy = -210; f.onGround = false;
-            spawnPopup(f.x, f.y - 150, 'TIDE PUSH!', '海浪衝擊', '#5ce1e6', false);
+            f.vx = gState.tideDir * 480; f.vy = -240; f.onGround = false;
+            spawnPopup(f.x, f.y - 150, 'TIDE PUSH! 海浪擊飛', '', '#5ce1e6', false);
           }
         });
         if(gState.tideX < -130 || gState.tideX > W + 130){
-          gState.tideActive = false; gState.tideTimer = 11.5;
+          gState.tideActive = false; gState.tideTimer = 9.5;
         }
       }
     }
 
-    // 2. Six Gallery Jazz Beat Pulse
+    // 2. Six Gallery Jazz Beat Pulse (5s loop, 1.8s hot beat window)
     if(currentStage.gimmickId === 'jazzbeat'){
-      gState.jazzTimer = (gState.jazzTimer + dt) % 6.0;
-      gState.jazzPulse = gState.jazzTimer > 4.2;
+      gState.jazzTimer = (gState.jazzTimer + dt) % 5.0;
+      gState.jazzPulse = gState.jazzTimer > 3.2;
     }
 
-    // 3. Harlem Apollo Spotlight
+    // 3. Harlem Apollo Spotlight (+8 POW/s & +1.8 HP/s heal inside beam!)
     if(currentStage.gimmickId === 'spotlight'){
-      gState.spotX += gState.spotDir * 145 * dt;
+      gState.spotX += gState.spotDir * 155 * dt;
       if(gState.spotX > W - 180){ gState.spotX = W - 180; gState.spotDir = -1; }
       if(gState.spotX < 180){ gState.spotX = 180; gState.spotDir = 1; }
       [p1, p2].forEach(f=>{
-        if(f && f.state !== 'ko' && Math.abs(f.x - gState.spotX) < 115){
-          f.meter = Math.min(100, f.meter + 6.5 * dt);
+        if(f && f.state !== 'ko' && Math.abs(f.x - gState.spotX) < 120){
+          f.meter = Math.min(100, f.meter + 8.0 * dt);
+          f.hp = Math.min(f.maxHp, f.hp + 1.8 * dt);
         }
       });
     }
 
-    // 4. Kraków Clockwork Orb Surge (Double Orbs!)
+    // 4. Kraków Clockwork Orb Surge + 3.5s Surreal Zero-G Float!
     if(currentStage.gimmickId === 'clockwork'){
+      if(gState.zeroG > 0) gState.zeroG -= dt;
       gState.clockTimer -= dt;
       if(gState.clockTimer <= 0){
-        gState.clockTimer = 14;
+        gState.clockTimer = 11.5;
+        gState.zeroG = 3.5;
         spawnMuseOrb(); spawnMuseOrb();
-        spawnPopup(W/2, 220, 'NOTHING TWICE CHIME! ×2', '時鐘雙鳴 · 雙倍靈感降臨', '#9bf6ff', true);
+        spawnPopup(W/2, 220, 'ZERO-G CHIME! ×2 ORBS', '時鐘雙鳴 · 超現實低重力＋雙倍靈感！', '#9bf6ff', true);
       }
     }
 
-    // 5. Coyoacán Sunstone Gold Phase
+    // 5. Mossbawn Periodic Peat Earth Geyser
+    if(currentStage.gimmickId === 'bogtremor'){
+      gState.bogTimer -= dt;
+      if(gState.bogTimer <= 0){
+        gState.bogTimer = 8.5;
+        const bx = clamp(240 + Math.random()*(W - 480), LEFT_WALL+60, RIGHT_WALL-60);
+        hazards.push({ type:'pillar', x:bx, y:FLOOR, t:-0.35, life:1.1, owner:null, dmg:6, color:'#e0b370', hit:false, fromStage:true });
+        spawnPopup(bx, FLOOR - 170, 'PEAT ERUPTION!', '泥炭地脈噴發！', '#e0b370', false);
+      }
+    }
+
+    // 6. Coyoacán Sunstone Venus Gold Phase (+25% Specials + periodic Solar Ray drop!)
     if(currentStage.gimmickId === 'sunstone'){
-      gState.solarTimer = (gState.solarTimer + dt) % 10.0;
-      gState.solarPhase = gState.solarTimer > 6.2;
+      gState.solarTimer = (gState.solarTimer + dt) % 9.5;
+      gState.solarPhase = gState.solarTimer > 5.5;
+      if(gState.solarPhase){
+        gState.solarRayCd -= dt;
+        if(gState.solarRayCd <= 0){
+          gState.solarRayCd = 1.6;
+          const sx = 240 + Math.random()*(W - 480);
+          projectiles.push({ vfxKey:'sunstone', shape:'orb', x:sx, y:70, vx:0, vy:440, dmg:5, r:19, color:'#ff9f43', owner:null, life:1.5, spin:14 });
+        }
+      }
     }
 
-    // 6. Seoul Snow Healing
+    // 7. Victoria Harbour Alternating Typhoon Wind
+    if(currentStage.gimmickId === 'typhoon'){
+      gState.windTimer -= dt;
+      if(gState.windTimer <= 0){
+        gState.windTimer = 7.5;
+        gState.windDir = -(gState.windDir || 1);
+        spawnPopup(W/2, 220, gState.windDir > 0 ? 'TYPHOON WIND EAST ▶' : '◀ TYPHOON WIND WEST', '維港風向轉換！', '#70d6ff', true);
+      }
+    }
+
+    // 8. Seoul Snow Catchable Crimson Camellia Petals (+8 HP heal + clean burn)
     if(currentStage.gimmickId === 'whitesnow'){
-      [p1, p2].forEach(f=>{
-        if(f && f.state !== 'ko' && f.hp < 45) f.hp = Math.min(f.maxHp, f.hp + 1.2*dt);
-      });
+      gState.petalTimer -= dt;
+      if(gState.petalTimer <= 0 && gState.petals.length < 2){
+        gState.petalTimer = 4.2;
+        gState.petals.push({ x: 180 + Math.random()*(W - 360), y: 120, vy: 65, life: 10 });
+      }
+      for(let i = gState.petals.length - 1; i >= 0; i--){
+        const pt = gState.petals[i];
+        pt.life -= dt;
+        pt.y = Math.min(FLOOR - 42, pt.y + pt.vy * dt);
+        pt.x += Math.sin(time * 2.5 + i) * 28 * dt;
+        for(const f of [p1, p2]){
+          if(f && f.state !== 'ko' && Math.abs(f.x - pt.x) < 48 && Math.abs((f.y - 75) - pt.y) < 68){
+            f.hp = Math.min(f.maxHp, f.hp + 8); f.burnT = 0; f.invuln = Math.max(f.invuln, 0.55);
+            sfx.orb();
+            spawnParticles(pt.x, pt.y, 16, '#ff4d6d', 220, 0.45, '花');
+            spawnPopup(f.x, f.y - 175, '+8 HP CAMELLIA! 山茶治癒', '', '#ff8fa3', true);
+            gState.petals.splice(i, 1);
+            break;
+          }
+        }
+        if(gState.petals[i] && pt.life <= 0) gState.petals.splice(i, 1);
+      }
     }
 
-    // 7. Wasteland Echo Zones
+    // 9. Wasteland Echo Runes & Super Halos
+    if(currentStage.gimmickId === 'echo'){
+      gState.runeTimer -= dt;
+      if(gState.runeTimer <= 0 && gState.runes.length < 2){
+        gState.runeTimer = 5.5;
+        gState.runes.push({ x: 220 + Math.random()*(W - 440), life: 9 });
+      }
+      for(let i = gState.runes.length - 1; i >= 0; i--){
+        const rn = gState.runes[i];
+        rn.life -= dt;
+        for(const f of [p1, p2]){
+          if(f && f.state !== 'ko' && Math.abs(f.x - rn.x) < 52 && f.onGround){
+            f.meter = Math.min(100, f.meter + 12);
+            f.buffSpeed = Math.max(f.buffSpeed, 1.26); f.buffTime = Math.max(f.buffTime, 4.0); f.buffColor = '#ffd166';
+            sfx.orb();
+            spawnParticles(rn.x, FLOOR - 25, 16, '#ffd166', 240, 0.45, '韻');
+            spawnPopup(f.x, f.y - 175, 'VERSE RUNE! +12% POW & SPD', '觸發暮光詩韻符陣！', '#ffd166', true);
+            gState.runes.splice(i, 1);
+            break;
+          }
+        }
+        if(gState.runes[i] && rn.life <= 0) gState.runes.splice(i, 1);
+      }
+    }
     if(gState.echoZones && gState.echoZones.length){
       for(let i=gState.echoZones.length-1; i>=0; i--){
         const z = gState.echoZones[i];
@@ -1402,7 +1733,16 @@
 
     f.act.light = f.act.heavy = f.act.special = f.act.special2 = f.act.super = f.act.jump = f.act.throw = f.act.roll = f.act.striker = false;
 
-    const grav = currentStage.gimmickId === 'typhoon' ? 1680 : 2020;
+    // Gravitational Aleph pull during Borges Super + Victoria wind breeze + Zero-G clockwork!
+    if(superFX && superFX.pullCenter !== undefined && f === superFX.o && superFX.t < 1.1){
+      f.x += Math.sign(superFX.pullCenter - f.x) * 260 * dt;
+    }
+    if(currentStage.gimmickId === 'typhoon' && f.hitstun <= 0 && f.rollT <= 0){
+      f.x += (gState.windDir || 1) * 52 * dt;
+    }
+    if(f.portalCd > 0) f.portalCd -= dt;
+
+    const grav = (gState.zeroG > 0) ? 1050 : (currentStage.gimmickId === 'typhoon' ? 1660 : 2020);
     f.vy += grav * dt;
     f.y  += f.vy * dt;
     f.x  += f.vx * dt;
@@ -1414,6 +1754,19 @@
     } else {
       f.onGround = false;
       if(f.state === 'idle' || f.state === 'walk') f.state = 'jump';
+    }
+
+    // Babel Stage Walkable Edge Mirror Portals!
+    if(currentStage.gimmickId === 'mirrors' && f.portalCd <= 0 && !f.attack){
+      if(f.x <= LEFT_WALL + 8 && f.in.left){
+        f.x = RIGHT_WALL - 24; f.portalCd = 2.0; sfx.roll();
+        spawnParticles(f.x, f.y - 100, 18, '#9bf6ff', 240, 0.45, '鏡');
+        spawnPopup(f.x, f.y - 175, 'MIRROR WARP! 鏡門瞬移', '', '#9bf6ff', true);
+      } else if(f.x >= RIGHT_WALL - 8 && f.in.right){
+        f.x = LEFT_WALL + 24; f.portalCd = 2.0; sfx.roll();
+        spawnParticles(f.x, f.y - 100, 18, '#9bf6ff', 240, 0.45, '鏡');
+        spawnPopup(f.x, f.y - 175, 'MIRROR WARP! 鏡門瞬移', '', '#9bf6ff', true);
+      }
     }
 
     f.x = clamp(f.x, LEFT_WALL, RIGHT_WALL);
@@ -1489,31 +1842,52 @@
       p.life -= dt;
       if(p.boomerang) p.vx += p.accel*dt;
       if(p.waveMove) p.vy = Math.sin(time*18 + i)*150;
+      const target = (p.owner === p1) ? p2 : ((p.owner === p2) ? p1 : null);
+      if(p.homing && target && target.state !== 'ko'){
+        const dx = target.x - p.x, dy = (target.y - 115) - p.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        p.vx += (dx / dist) * 1150 * dt;
+        p.vy += (dy / dist) * 1150 * dt;
+        const spd = Math.hypot(p.vx, p.vy);
+        if(spd > 620){ p.vx *= 620/spd; p.vy *= 620/spd; }
+      }
+      if(currentStage.gimmickId === 'typhoon'){
+        p.vx += (gState.windDir || 1) * 180 * dt;
+      }
       p.vy += (p.g || 0)*dt;
       p.x += p.vx*dt; p.y += p.vy*dt;
       if(p.bounce && p.y >= FLOOR - p.r){ p.y = FLOOR - p.r; p.vy = -Math.abs(p.vy)*0.78; sfx.land(); }
       if(p.spin) p.rot = (p.rot || 0) + p.spin*dt;
       if(p.grow) p.r += 16*dt;
 
-      // Babel Stage Mirror Portals! Reflect projectiles!
-      if(currentStage.gimmickId === 'mirrors' && !p.reflected){
+      // Babel Stage Mirror Portals! Reflect & accelerate projectiles!
+      if(currentStage.gimmickId === 'mirrors' && !p.reflected && p.owner){
         if(p.x < 110 || p.x > W - 110){
-          p.vx = -p.vx; p.reflected = true; p.owner = (p.owner === p1) ? p2 : p1;
+          p.vx = -p.vx * 1.22; p.reflected = true; p.owner = (p.owner === p1) ? p2 : p1;
           spawnParticles(p.x, p.y, 12, '#9bf6ff', 220, 0.4, '鏡');
           sfx.block();
         }
       }
 
-      const target = (p.owner === p1) ? p2 : p1;
-      if(target && target.state !== 'ko'){
-        if(Math.abs(p.x - target.x) < 48 + p.r && Math.abs(p.y - (target.y - 125)) < 115){
-          applyHit(p.owner, target, p.dmg, 185, { stun:0.38, showPoem:true, isSpecial:true, moveObj:p.moveObj });
-          if(p.slow){ target.buffSpeed = 0.62; target.buffTime = Math.max(target.buffTime, 2.2); target.buffColor = '#9fd8ff'; }
+      const targets = target ? [target] : [p1, p2].filter(Boolean);
+      let consumed = false;
+      for(const tg of targets){
+        if(tg && tg.state !== 'ko' && Math.abs(p.x - tg.x) < 48 + p.r && Math.abs(p.y - (tg.y - 125)) < 115){
+          if(p.owner){
+            applyHit(p.owner, tg, p.dmg, 185, { stun:0.38, showPoem:true, isSpecial:true, moveObj:p.moveObj });
+          } else {
+            tg.hp = clamp(tg.hp - p.dmg, 1, tg.maxHp);
+            spawnSpark(tg.x, tg.y - 120, '#ff9f43', false, false);
+            spawnPopup(tg.x, tg.y - 210, 'SOLAR BEAM -' + p.dmg, '太陽石射線！', '#ff9f43', false);
+          }
+          if(p.slow){ tg.buffSpeed = 0.62; tg.buffTime = Math.max(tg.buffTime, 2.2); tg.buffColor = '#9fd8ff'; }
           spawnParticles(p.x, p.y, 18, p.color, 290, 0.5, p.glyph || '✦');
           projectiles.splice(i, 1);
-          continue;
+          consumed = true;
+          break;
         }
       }
+      if(consumed) continue;
       if(p.life <= 0 || p.x < -80 || p.x > W + 80 || p.y > FLOOR + 55) projectiles.splice(i, 1);
     }
 
@@ -1521,7 +1895,7 @@
     for(let i = projectiles.length - 1; i >= 0; i--){
       const a = projectiles[i]; if(!a) continue;
       for(let j = i - 1; j >= 0; j--){
-        const b = projectiles[j]; if(!b || a.owner === b.owner) continue;
+        const b = projectiles[j]; if(!b || !a.owner || !b.owner || a.owner === b.owner) continue;
         if(Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r + 22){
           const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
           spawnSpark(cx, cy, '#ffd166', true, true);
@@ -1545,14 +1919,26 @@
       const h = hazards[i];
       h.t += dt; h.life -= dt;
       if(h.cd > 0) h.cd -= dt;
-      const target = (h.owner === p1) ? p2 : p1;
+      const target = h.owner ? ((h.owner === p1) ? p2 : p1) : null;
 
       if(h.type === 'pillar'){
-        if(h.t > 0.14 && !h.hit && target && Math.abs(target.x - h.x) < 88){
-          h.hit = true;
-          applyHit(h.owner, target, h.dmg, 280, { unblockable:true, stun:0.75, launch:-450, showPoem:true, isSpecial:true, fromStage:h.fromStage, moveObj:h.moveObj });
-          spawnParticles(h.x, FLOOR, 30, h.color, 380, 0.9, '巔');
-          shake(16, 0.4);
+        if(h.t > 0.14 && !h.hit){
+          const checkList = target ? [target] : [p1, p2].filter(Boolean);
+          for(const tg of checkList){
+            if(tg.state !== 'ko' && Math.abs(tg.x - h.x) < 88){
+              h.hit = true;
+              if(h.owner){
+                applyHit(h.owner, tg, h.dmg, 280, { unblockable:true, stun:0.75, launch:-450, showPoem:true, isSpecial:true, fromStage:h.fromStage, moveObj:h.moveObj });
+              } else {
+                tg.hp = clamp(tg.hp - h.dmg, 1, tg.maxHp);
+                tg.vy = -440; tg.onGround = false; tg.hitstun = Math.max(tg.hitstun, 0.45);
+                spawnPopup(tg.x, tg.y - 210, 'PEAT ERUPTION! -' + h.dmg, '泥炭地脈爆擊！', '#e0b370', false);
+              }
+              spawnParticles(h.x, FLOOR, 30, h.color, 380, 0.9, '巔');
+              shake(16, 0.4);
+              break;
+            }
+          }
         }
       } else if(h.type === 'wall'){
         if(target && Math.abs(target.x - h.x) < 58 && h.cd <= 0 && target.state !== 'ko'){
@@ -1944,31 +2330,31 @@
     });
 
     // Featured Contemporary Poet Card
-    drawPanel(56, 320, 660, 345, 'rgba(8, 13, 28, 0.9)', feat.accentCol);
-    SPRITES.drawPortrait(ctx, feat, 76, 340, 148, 178, false, 'idle');
+    drawPanel(56, 320, 660, 348, 'rgba(8, 13, 28, 0.90)', feat.accentCol);
+    SPRITES.drawPortrait(ctx, feat, 76, 336, 148, 178, false, 'idle');
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = feat.accentCol; ctx.font = 'bold 13px monospace';
-    ctx.fillText(`${feat.country} · ${feat.years} · ${feat.archetype}`, 242, 360);
-    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText(displayTitle(feat), 242, 392);
+    ctx.fillStyle = feat.accentCol; ctx.font = 'bold 12px monospace';
+    ctx.fillText(fitText(`${feat.country} · ${feat.years} · ${feat.archetype}`, 455), 240, 354);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 24px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(displayTitle(feat), 455), 240, 384);
 
-    ctx.fillStyle = '#d9e4f5'; ctx.font = '14px Georgia, serif';
-    let ny = wrapText(feat.bio, 242, 420, 455, 20);
-    ctx.fillStyle = '#ffe8a3'; ctx.font = '14px "Segoe UI", "Noto Sans TC", sans-serif';
-    ny = wrapText(feat.bioZh, 242, ny + 4, 455, 21);
+    ctx.fillStyle = '#d9e4f5'; ctx.font = '13px Georgia, serif';
+    let ny = wrapText(feat.bio, 240, 408, 455, 18, 3);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Segoe UI", "Noto Sans TC", sans-serif';
+    ny = wrapText(feat.bioZh, 240, ny + 2, 455, 18, 3);
 
-    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px "Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText('✦ 詩學知識: ' + feat.knowledgeZh, 76, 548);
-    ctx.fillStyle = '#ff8fa3';
-    ctx.fillText(`★ 專屬特技: ${feat.moves.special.nameZh} & ${feat.moves.special2.nameZh}`, 76, 578);
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
+    let ky = wrapText(`✦ ${feat.knowledge} · ${feat.knowledgeZh}`, 76, Math.max(534, ny + 4), 620, 16, 2);
+    ctx.fillStyle = '#ff8fa3'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(`★ Specials 特技: ${feat.moves.special.name} (${feat.moves.special.nameZh}) & ${feat.moves.special2.name} (${feat.moves.special2.nameZh})`, 620), 76, ky + 6);
     ctx.fillStyle = '#ffd166';
-    ctx.fillText(`★ 超必殺詩篇: ${feat.moves.super.nameZh} — ${feat.moves.super.poemZh}`, 76, 606);
+    ctx.fillText(fitText(`★ MAX Super 大絕: ${feat.moves.super.name} (${feat.moves.super.nameZh}) — ${feat.moves.super.effectDescZh || feat.moves.super.poemZh}`, 620), 76, ky + 25);
 
-    addBtn(76, 624, 150, 30, '◀ PREV POET', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+D.CHARS.length-1)%D.CHARS.length; coverTimer=0; sfx.move(); });
-    addBtn(238, 624, 150, 30, 'NEXT POET ▶', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+1)%D.CHARS.length; coverTimer=0; sfx.move(); });
+    addBtn(76, 628, 150, 30, '◀ PREV POET 上位', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+D.CHARS.length-1)%D.CHARS.length; coverTimer=0; sfx.move(); });
+    addBtn(238, 628, 150, 30, 'NEXT POET 下位 ▶', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+1)%D.CHARS.length; coverTimer=0; sfx.move(); });
     ctx.fillStyle = '#9aa8c4'; ctx.font = '12px monospace'; ctx.textAlign = 'right';
-    ctx.fillText(`FEATURED ${coverIdx+1} / ${D.CHARS.length}`, 696, 644);
+    ctx.fillText(`FEATURED ${coverIdx+1} / ${D.CHARS.length}`, 696, 648);
   }
 
   function renderSelect(){
@@ -2027,16 +2413,16 @@
       }
     }
     ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
-    ctx.fillText(`[L] ${sel.moves.special.nameZh}  ·  [;] ${sel.moves.special2.nameZh}`, 36, 650);
+    ctx.fillText(fitText(`[L] ${sel.moves.special.name} (${sel.moves.special.nameZh}) · [;] ${sel.moves.special2.nameZh}`, 328), 36, 650);
     ctx.fillStyle = '#ffd166';
-    ctx.fillText(`[SPACE] ${sel.moves.super.nameZh}`, 36, 670);
+    ctx.fillText(fitText(`[SPACE] ${sel.moves.super.name} (${sel.moves.super.nameZh})`, 328), 36, 670);
 
     // RIGHT HUGE KOF XIII 2P / RIVAL PORTRAIT
     const rightC = (p1Team.length > 0 && gameMode !== 'team3v3') ? p2Preview : D.charById(D.CHARS[(cursor+1)%D.CHARS.length].id);
     drawPanel(W - 364, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', '#5ce1e6');
     SPRITES.drawPortrait(ctx, rightC, W - 358, 78, 316, 384, true, 'idle');
     drawPanel(W - 364, 474, 328, 44, '#081428', '#ffffff');
-    drawOutlinedText(displayTitle(rightC), W - 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+    drawOutlinedText(fitText(displayTitle(rightC), 308), W - 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
 
     // 2P / CPU 3-Slot Team Boxes (Bottom Right)
     for(let s=0; s<3; s++){
@@ -2044,13 +2430,13 @@
       drawPanel(sx, sy, 102, 104, '#09182e', s < slotCount ? '#00b4d8' : '#24293d');
       drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#5ce1e6' : '#3a425c', '#000', 'center');
     }
-    ctx.textAlign = 'right'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
-    ctx.fillText(D.getSynergy(p1Team).name, W - 36, 650);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(D.getSynergy(p1Team).name, 328), W - 36, 650);
     const pas = MOV_PASSIVES[sel.movement];
     ctx.fillStyle = '#5ce1e6';
-    ctx.fillText(pas ? `${pas.name}` : sel.archetype, W - 36, 670);
+    ctx.fillText(fitText(pas ? `${pas.name}` : sel.archetype, 328), W - 36, 670);
     ctx.fillStyle = '#ffe8a3'; ctx.font = '11px "Noto Sans TC", sans-serif';
-    ctx.fillText(`♫ ${BGM_THEMES[themeForChar(sel.id)].label}`, W - 36, 688);
+    ctx.fillText(fitText(`♫ ${BGM_THEMES[themeForChar(sel.id)].label}`, 328), W - 36, 688);
 
     // CENTRAL COMPACT KOF XIII ICON GRID (6x4 = 24 Poets)
     const cols = 6, cw = 76, ch = 76, gap = 8;
@@ -2091,23 +2477,32 @@
     });
 
     // Movement Filters + Confirm Button under Central Grid
-    const shortLabels = ['全部24位', '世界桂冠', '垮掉自白', '東亞當代', '廿一世紀'];
+    const shortLabels = ['ALL 全部', 'LAUREATE 桂冠', 'BEAT 自白', 'E.ASIA 東亞', '21ST 新銳'];
     D.MOVEMENTS.forEach((mv, idx)=>{
-      const bw = 96, bx = gx + idx*100, by = 432;
-      addBtn(bx, by, bw, 32, shortLabels[idx] || mv.labelZh.slice(0, 4), '', mv.color, ()=>{
-        filterMov = mv.id; cursor = 0; sfx.move();
-      }, filterMov === mv.id);
+      const bw = 96, bx = gx + idx*100, by = 430;
+      const lbl = shortLabels[idx] || mv.labelZh.slice(0, 4);
+      const hovered = mouseX >= bx && mouseX <= bx + bw && mouseY >= by && mouseY <= by + 30;
+      hitBoxes.push({ x:bx, y:by, w:bw, h:30, onClick:()=>{ filterMov = mv.id; cursor = 0; sfx.move(); } });
+      ctx.save();
+      ctx.fillStyle = filterMov === mv.id ? 'rgba(255,190,60,0.25)' : (hovered ? 'rgba(255,255,255,0.14)' : 'rgba(11,17,36,0.88)');
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, 30, 6); ctx.fill();
+      ctx.strokeStyle = hovered || filterMov === mv.id ? '#ffd166' : mv.color; ctx.lineWidth = 2; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.fillStyle = filterMov === mv.id ? '#ffd166' : '#fff'; ctx.font = 'bold 10.5px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText(lbl, bx + bw/2, by + 19);
+      ctx.restore();
     });
 
-    addBtn(gx + 60, 480, gridW - 120, 48, `SELECT ${sel.nameZh} [ENTER]`,
-      gameMode === 'team3v3' ? `Select ${3 - p1Team.length} more poet(s)` : 'Proceed to Stage Select',
+    addBtn(gx + 40, 470, gridW - 80, 46, fitText(`SELECT ${sel.name} · ${sel.nameZh} [ENTER]`, gridW - 96),
+      gameMode === 'team3v3' ? `還需挑選 Select ${3 - p1Team.length} more poet(s)` : '前往選擇舞台 Stage Select',
       '#ffd166', ()=>pickPoetFromSelect(sel), true);
 
-    drawPanel(gx, 540, gridW, 130, 'rgba(6, 12, 32, 0.88)', 'rgba(92,225,230,0.45)');
-    ctx.textAlign = 'left'; ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
-    wrapText(sel.bioZh, gx + 16, 566, gridW - 32, 19);
-    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
-    wrapText('✦ ' + sel.knowledgeZh, gx + 16, 618, gridW - 32, 18);
+    drawPanel(gx, 522, gridW, 174, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
+    ctx.textAlign = 'left'; ctx.fillStyle = '#d9e4f5'; ctx.font = '11.5px Georgia, serif';
+    let sy = wrapText(sel.bio, gx + 14, 542, gridW - 28, 15, 2);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '11.5px "Noto Sans TC", sans-serif';
+    sy = wrapText(sel.bioZh, gx + 14, sy + 2, gridW - 28, 16, 2);
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
+    wrapText(`✦ ${sel.knowledge} · ${sel.knowledgeZh}`, gx + 14, sy + 3, gridW - 28, 15.5, 3);
   }
 
   function renderStageSelect(){
@@ -2118,16 +2513,16 @@
     addBtn(24, 16, 110, 40, '◀ BACK', '', '#ff6b6b', ()=>{ scene='select'; p1Team.pop(); sfx.select(); });
     drawOutlinedText('STAGE SELECT · 選擇詩歌歷史戰場與場地機關', W/2, 46, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
 
-    drawPanel(24, 72, W-48, 152, 'rgba(10, 15, 32, 0.92)', stg.accent);
+    drawPanel(24, 72, W-48, 156, 'rgba(10, 15, 32, 0.92)', stg.accent);
     ctx.textAlign = 'left';
-    ctx.fillStyle = stg.accent; ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
-    ctx.fillText(`${stageCursor+1}. ${stg.name}  ·  ${stg.nameZh}`, 46, 108);
-    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
-    ctx.fillText(`代表詩人: ${stg.poet}   |   舞台機關: ${stg.gimmick}`, 46, 136);
-    ctx.fillStyle = '#d9e4f5'; ctx.font = '14px Georgia, serif';
-    wrapText(stg.lore, 46, 164, 1180, 20);
-    ctx.fillStyle = '#ffe8a3'; ctx.font = '14.5px "Noto Sans TC", sans-serif';
-    wrapText(stg.loreZh, 46, 194, 1180, 20);
+    ctx.fillStyle = stg.accent; ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(`${stageCursor+1}. ${stg.name}  ·  ${stg.nameZh}`, 1184), 46, 102);
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(`Poets 代表詩人: ${stg.poet}   |   Gimmick 舞台機關: ${stg.gimmick}`, 1184), 46, 128);
+    ctx.fillStyle = '#d9e4f5'; ctx.font = '13.5px Georgia, serif';
+    const ly = wrapText(stg.lore, 46, 154, 1184, 18, 2);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+    wrapText(stg.loreZh, 46, ly + 2, 1184, 18, 2);
 
     const cols = 4, gx = 24, gy = 240, cw = 302, ch = 128, gap = 8;
     D.STAGES.forEach((s, i)=>{
@@ -2140,14 +2535,14 @@
 
       drawPanel(x, y, cw, ch, act ? '#243563' : 'rgba(10, 16, 36, 0.90)', act ? '#ffd166' : 'rgba(255,255,255,0.18)');
       ctx.textAlign = 'left';
-      ctx.fillStyle = act ? '#ffd166' : '#ffffff'; ctx.font = 'bold 15px "Noto Sans TC", sans-serif';
-      ctx.fillText(`${i+1}. ${s.nameZh}`, x+14, y+30);
-      ctx.fillStyle = s.accent; ctx.font = 'bold 11.5px monospace';
-      ctx.fillText(s.name, x+14, y+52);
-      ctx.fillStyle = '#a8b8d0'; ctx.font = '12px "Noto Sans TC", sans-serif';
-      ctx.fillText(s.poet, x+14, y+76);
-      ctx.fillStyle = '#80ed99'; ctx.font = '11.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(s.gimmick.split('(')[0], x+14, y+102);
+      ctx.fillStyle = act ? '#ffd166' : '#ffffff'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(`${i+1}. ${s.nameZh}`, cw - 28), x+14, y+26);
+      ctx.fillStyle = s.accent; ctx.font = 'bold 11px monospace';
+      ctx.fillText(fitText(s.name, cw - 28), x+14, y+46);
+      ctx.fillStyle = '#a8b8d0'; ctx.font = '11.5px "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(s.poet, cw - 28), x+14, y+68);
+      ctx.fillStyle = '#80ed99'; ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+      wrapText(s.gimmick.split('(')[0], x+14, y+90, cw - 28, 15, 2);
     });
 
     addBtn(W/2 - 200, 654, 400, 48, 'FIGHT ON THIS STAGE · 開戰 [ENTER]', '', '#ffd166', ()=>{
@@ -2160,47 +2555,67 @@
     STAGES_API.drawStage(ctx, D.STAGES[c.homeStage || 0], time, gState);
     ctx.fillStyle = 'rgba(6, 9, 20, 0.86)'; ctx.fillRect(0, 0, W, H);
 
-    addBtn(24, 16, 120, 40, '◀ TITLE', '', '#ff6b6b', ()=>{ scene='title'; sfx.select(); });
+    addBtn(24, 16, 120, 40, '◀ TITLE 返回', '', '#ff6b6b', ()=>{ scene='title'; sfx.select(); });
     drawOutlinedText(`CONTEMPORARY POETRY CODEX · 當代世界詩人圖鑑 (${codexIdx+1}/${D.CHARS.length})`, W/2, 46, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
 
-    addBtn(24, 68, 140, 36, '◀ PREV POET', '', c.accentCol, ()=>{ codexIdx=(codexIdx+D.CHARS.length-1)%D.CHARS.length; sfx.move(); });
-    addBtn(W-164, 68, 140, 36, 'NEXT POET ▶', '', c.accentCol, ()=>{ codexIdx=(codexIdx+1)%D.CHARS.length; sfx.move(); });
+    addBtn(24, 68, 160, 36, '◀ PREV POET 上一位', '', c.accentCol, ()=>{ codexIdx=(codexIdx+D.CHARS.length-1)%D.CHARS.length; sfx.move(); });
+    addBtn(W-184, 68, 160, 36, 'NEXT POET 下一位 ▶', '', c.accentCol, ()=>{ codexIdx=(codexIdx+1)%D.CHARS.length; sfx.move(); });
 
-    drawPanel(24, 116, W-48, 570, 'rgba(10, 16, 36, 0.94)', c.accentCol);
-    SPRITES.drawPortrait(ctx, c, 48, 140, 220, 265, false, 'idle');
+    drawPanel(24, 116, W-48, 574, 'rgba(10, 16, 36, 0.94)', c.accentCol);
+    SPRITES.drawPortrait(ctx, c, 48, 138, 220, 265, false, 'idle');
 
     // Also render standing HD sprite on bottom-left of card
     const demo = { char: c, x: 158, y: 650, facing: 1, state:'idle', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:true };
     SPRITES.drawFighter(ctx, demo, time, 650);
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = c.accentCol; ctx.font = 'bold 30px "Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText(displayTitle(c), 300, 162);
-    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 15px monospace';
-    ctx.fillText(`${c.country} (${c.years}) · ${c.archetype} · ${c.style}`, 300, 190);
+    ctx.fillStyle = c.accentCol; ctx.font = 'bold 28px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(displayTitle(c), 926), 296, 152);
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13.5px monospace';
+    ctx.fillText(fitText(`${c.country} (${c.years}) · ${c.archetype} · ${c.style}`, 926), 296, 176);
 
-    ctx.fillStyle = '#ffffff'; ctx.font = '15px Georgia, serif';
-    let cy = wrapText(c.bio, 300, 224, 920, 22);
-    ctx.fillStyle = '#ffe8a3'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
-    cy = wrapText(c.bioZh, 300, cy + 4, 920, 23);
+    ctx.fillStyle = '#ffffff'; ctx.font = '13.5px Georgia, serif';
+    let cy = wrapText(c.bio, 296, 202, 926, 18, 3);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+    cy = wrapText(c.bioZh, 296, cy + 3, 926, 19, 3);
 
-    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
-    cy = wrapText('✦ LITERARY TRIVIA: ' + c.knowledge + ' / ' + c.knowledgeZh, 300, cy + 12, 920, 21);
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
+    cy = wrapText(`✦ LITERARY TRIVIA · 詩學檔案: ${c.knowledge}  /  ${c.knowledgeZh}`, 296, cy + 6, 926, 18, 3);
 
-    const mList = [
-      ['[J] Light', c.moves.light],
-      ['[K] Heavy', c.moves.heavy],
-      ['[L] Special 1', c.moves.special],
-      ['[;] Special 2', c.moves.special2],
-      ['[SPACE] MAX Super', c.moves.super]
+    // Divider before Moveset cards
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(296, cy + 4); ctx.lineTo(1222, cy + 4); ctx.stroke();
+
+    const mGrid = [
+      ['[J] Light 輕擊', c.moves.light],
+      ['[K] Heavy 重擊', c.moves.heavy],
+      ['[L] Special 1 特技一', c.moves.special],
+      ['[;] Special 2 特技二', c.moves.special2]
     ];
-    let my = cy + 18;
-    mList.forEach(([tag, mv], idx)=>{
-      ctx.fillStyle = idx >= 2 ? '#ffd166' : c.accentCol;
-      ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(`${tag}: ${mv.nameZh} (${mv.name}) — ${mv.poem}  ${mv.poemZh}`, 300, my);
-      my += 26;
+    const gridStartY = cy + 20;
+    const colW = 454, rowH = 74;
+    mGrid.forEach(([tag, mv], idx)=>{
+      const mx = 296 + (idx % 2) * (colW + 18);
+      const my = gridStartY + Math.floor(idx / 2) * rowH;
+      drawPanel(mx, my - 14, colW, rowH - 8, 'rgba(255,255,255,0.04)', idx >= 2 ? 'rgba(255,209,102,0.45)' : 'rgba(255,255,255,0.16)');
+      ctx.fillStyle = idx >= 2 ? '#ffd166' : c.accentCol; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(`${tag}: ${mv.name} · ${mv.nameZh}`, colW - 18), mx + 10, my + 2);
+      ctx.fillStyle = '#d9e4f5'; ctx.font = 'italic 11px Georgia, serif';
+      const pEnd = wrapText(mv.poem, mx + 10, my + 18, colW - 20, 14, 2);
+      ctx.fillStyle = '#ffe8a3'; ctx.font = '11.5px "Noto Sans TC", sans-serif';
+      wrapText(mv.poemZh, mx + 10, pEnd, colW - 20, 15, 1);
     });
+
+    // Dedicated full-width MAX SUPER banner inside Codex card
+    const sm = c.moves.super;
+    const supY = Math.min(580, gridStartY + rowH * 2 - 4);
+    drawPanel(296, supY, 926, 680 - supY, 'rgba(255, 209, 102, 0.09)', '#ffd166');
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 13.5px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(`[SPACE] MAX DESPERATION SUPER · 超必殺: ${sm.name} · ${sm.nameZh}`, 904), 310, supY + 22);
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(`★ EFFECT 招式效果: ${sm.effectDesc || ''}  ·  ${sm.effectDescZh || ''}`, 904), 310, supY + 42);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'italic 12px Georgia, serif';
+    wrapText(`${sm.poem}  ${sm.poemZh}  (${sm.src})`, 310, supY + 62, 904, 16, 2);
   }
 
   function renderFight(){
@@ -2220,8 +2635,16 @@
     // Draw Hazards (Illustrated VFX sprites: lightning pillars, calligraphy steles, peat eruptions, wild iris)
     for(const h of hazards){
       if(h.type === 'pillar'){
+        if(h.t <= 0){
+          ctx.save();
+          ctx.strokeStyle = h.color || '#ffd166'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.ellipse(h.x, FLOOR, 54, 14, 0, 0, Math.PI*2); ctx.stroke();
+          ctx.restore();
+          continue;
+        }
         const rise = Math.min(1, Math.max(0, h.t / 0.16));
-        const im = VFX_IMGS.pillar;
+        const oid = h.owner && h.owner.char ? h.owner.char.id : '';
+        const im = (currentStage.gimmickId === 'bogtremor' || oid === 'heaney') ? VFX_IMGS.bogpillar : VFX_IMGS.pillar;
         if(im && im.complete && im.naturalWidth > 0 && rise > 0){
           ctx.save();
           ctx.globalAlpha = Math.min(1, h.life * 1.4);
@@ -2342,24 +2765,48 @@
       ctx.restore();
     }
 
-    // Illustrated MAX Super Spectacle
+    // Illustrated MAX Super Spectacle (Distinct choreography per Super Type!)
     if(superFX){
       const p = 1 - (superFX.t / superFX.dur);
+      const st = superFX.superType || 'onion_tsunami';
       const ox = superFX.o ? superFX.o.x : W/2;
+      const fxPos = superFX.f ? superFX.f.x : W/2;
       const sKey = pickSuperVfx(superFX.id);
       const sIm = VFX_IMGS[sKey];
       const pIm = VFX_IMGS.pillar;
       ctx.save();
+      if(st === 'crow_eclipse' || st === 'aleph_singularity' || st === 'chronos_freeze'){
+        ctx.fillStyle = st === 'chronos_freeze' ? `rgba(120, 220, 255, ${0.22 * p})` : `rgba(8, 4, 24, ${0.46 * p})`;
+        ctx.fillRect(0, 0, W, FLOOR);
+      }
       ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = clamp(p * 0.9, 0, 0.9);
-      if(pIm && pIm.complete && pIm.naturalWidth > 0){
-        ctx.drawImage(pIm, ox - 140, 0, 280, FLOOR);
+      if(st === 'golden_shockwave' || st === 'hawk_brass' || st === 'sonic_howl'){
+        const rad = 120 + superFX.t * 420;
+        ctx.strokeStyle = superFX.color; ctx.lineWidth = 8 * p;
+        ctx.beginPath(); ctx.arc(fxPos, FLOOR - 135, rad, 0, Math.PI*2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(fxPos, FLOOR - 135, rad * 0.65, 0, Math.PI*2); ctx.stroke();
+      } else if(st === 'bog_eruption' || st === 'dawn_beacon' || st === 'stele_fortress'){
+        if(pIm && pIm.complete && pIm.naturalWidth > 0){
+          [-160, 0, 160].forEach(dx => ctx.drawImage(pIm, clamp(ox+dx, 100, W-100)-95, 0, 190, FLOOR));
+        }
+      } else if(st === 'iris_bloom' || st === 'worldtree_snow'){
+        ctx.fillStyle = st === 'worldtree_snow' ? `rgba(230, 255, 233, ${0.22*p})` : `rgba(184, 184, 255, ${0.24*p})`;
+        ctx.fillRect(0, 0, W, FLOOR);
+      } else if(pIm && pIm.complete && pIm.naturalWidth > 0){
+        ctx.drawImage(pIm, ox - 130, 0, 260, FLOOR);
       }
+
       if(sIm && sIm.complete && sIm.naturalWidth > 0){
-        const scale = 290 + (superFX.t * 45);
+        const cx = (st === 'aleph_singularity' || st === 'golden_shockwave') ? (superFX.pullCenter || fxPos) : ox;
+        const scale = 250 + (superFX.t * 55);
         ctx.globalCompositeOperation = 'source-over';
         ctx.globalAlpha = clamp(p * 1.15, 0, 1);
-        ctx.drawImage(sIm, ox - scale*0.5, FLOOR - 180 - scale*0.5, scale, scale);
+        ctx.save();
+        ctx.translate(cx, FLOOR - 185);
+        if(st === 'venus_laser' || st === 'cosmic_orbit' || st === 'aleph_singularity') ctx.rotate(superFX.t * 3.5);
+        ctx.drawImage(sIm, -scale*0.5, -scale*0.5, scale, scale);
+        ctx.restore();
       }
       ctx.restore();
     }
@@ -2434,6 +2881,11 @@
       ctx.fillStyle = gp < 0.3 ? '#ff4d6d' : '#5ce1e6';
       ctx.fillRect(isLeft ? gx : gx + 92*(1-gp), 88, 92*gp, 6);
       ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1; ctx.strokeRect(gx, 88, 92, 6);
+      const vLen = (f.verseLog && f.verseLog.length) || 0;
+      ctx.fillStyle = vLen >= 4 ? '#ffd166' : '#80ed99';
+      ctx.font = 'bold 11px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.textAlign = isLeft ? 'left' : 'right';
+      ctx.fillText(`✎ 詩行 STANZA: ${Math.min(4, vLen)}/4`, isLeft ? gx : gx + 92, 110);
     });
 
     // Bottom Classic POW / MUSE Gauges
@@ -2467,16 +2919,16 @@
       drawOutlinedText(`${p2.combo} HITS! ${st ? st.en + ' ' + st.zh : ''}`, W-36, 178, 'italic 900 32px "Impact", "Noto Sans TC", sans-serif', st ? st.col : '#ffd166', '#2b0000', 'right');
     }
 
-    // Non-intrusive Live Verse Toast
+    // Non-intrusive Live Verse Toast (Centered neatly between left & right POW meters!)
     if(poemCard && !cine){
-      drawPanel(W/2 - 330, H - 96, 660, 74, 'rgba(8, 12, 26, 0.90)', poemCard.color || '#ffae00');
+      drawPanel(W/2 - 282, H - 98, 564, 80, 'rgba(8, 12, 26, 0.92)', poemCard.color || '#ffae00');
       ctx.textAlign = 'left';
-      ctx.fillStyle = poemCard.color || '#ffd166'; ctx.font = 'bold 12px monospace';
-      ctx.fillText(`VERSE · ${poemCard.title} (${poemCard.titleZh}) — ${poemCard.src}`, W/2 - 314, H - 74);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'italic 13.5px Georgia, serif';
-      ctx.fillText(poemCard.line, W/2 - 314, H - 53);
-      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
-      ctx.fillText(poemCard.lineZh, W/2 - 314, H - 32);
+      ctx.fillStyle = poemCard.color || '#ffd166'; ctx.font = 'bold 11.5px monospace';
+      ctx.fillText(fitText(`VERSE · ${poemCard.title} (${poemCard.titleZh}) — ${poemCard.src}`, 536), W/2 - 268, H - 77);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'italic 12.5px Georgia, serif';
+      ctx.fillText(fitText(poemCard.line, 536), W/2 - 268, H - 56);
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(poemCard.lineZh, 536), W/2 - 268, H - 35);
     }
 
     // Center Round / KO Announce
@@ -2514,35 +2966,66 @@
       drawPanel(110, 185, 200, 240, '#0a1228', cine.f.char.accentCol);
       SPRITES.drawPortrait(ctx, cine.f.char, 118, 193, 184, 224, false, 'super');
       ctx.textAlign = 'left';
-      ctx.fillStyle = cine.f.char.accentCol; ctx.font = 'italic 900 22px "Impact", sans-serif';
-      ctx.fillText('MAX DESPERATION SUPER · 超必殺詩篇', 340, 218);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 32px "Noto Sans TC", sans-serif';
-      ctx.fillText(`${cine.name} · ${cine.nameZh}`, 340, 260);
-      ctx.fillStyle = '#ffd166'; ctx.font = 'italic 20px Georgia, serif';
-      const ny = wrapText(cine.line, 340, 302, 810, 25);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 21px "Noto Sans TC", sans-serif';
-      wrapText(cine.lineZh, 340, ny + 6, 810, 27);
+      ctx.fillStyle = cine.f.char.accentCol; ctx.font = 'italic 900 20px "Impact", sans-serif';
+      ctx.fillText('MAX DESPERATION SUPER · 超必殺詩篇', 340, 212);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(`${cine.name} · ${cine.nameZh}`, 820), 340, 248);
+      if(cine.effectZh){
+        ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14px "Segoe UI", "Noto Sans TC", sans-serif';
+        ctx.fillText(fitText(`★ ${cine.effect} · ${cine.effectZh}`, 820), 340, 274);
+      }
+      ctx.fillStyle = '#ffd166'; ctx.font = 'italic 18px Georgia, serif';
+      const ny = wrapText(cine.line, 340, 308, 820, 23, 2);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 19px "Noto Sans TC", sans-serif';
+      wrapText(cine.lineZh, 340, ny + 4, 820, 24, 2);
     }
 
-    // Victory Screen
+    // Victory Screen with Battle-Composed Bilingual Poem Anthology!
     if(fightPhase === 'over' && matchWinner){
-      ctx.fillStyle = 'rgba(5, 8, 18, 0.85)'; ctx.fillRect(0, 0, W, H);
-      drawPanel(160, 100, W - 320, 500, '#0e162e', '#ffd166');
-      SPRITES.drawPortrait(ctx, matchWinner.char, W/2 - 80, 125, 160, 185, false, 'idle');
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffd166'; ctx.font = 'italic bold 42px "Impact", "Noto Sans TC", sans-serif';
-      ctx.fillText(matchWinner === p1 ? '1P VICTORY! · 詩壇桂冠誕生' : 'OPPONENT VICTORY! · 對手勝出', W/2, 355);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'italic 18px Georgia, serif';
-      ctx.fillText(matchWinner.char.moves.super.poem, W/2, 398);
-      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
-      ctx.fillText(matchWinner.char.moves.super.poemZh, W/2, 432);
-      ctx.fillStyle = '#5ce1e6'; ctx.font = '14px monospace';
-      ctx.fillText(`SCORE: ${p1Score}  ·  — ${displayTitle(matchWinner.char)}`, W/2, 468);
+      ctx.fillStyle = 'rgba(5, 8, 18, 0.88)'; ctx.fillRect(0, 0, W, H);
+      drawPanel(120, 56, W - 240, 610, '#0e162e', '#ffd166');
+      SPRITES.drawPortrait(ctx, matchWinner.char, 154, 82, 165, 195, false, 'idle');
 
-      addBtn(W/2 - 230, 505, 210, 54, 'REMATCH · 再戰', '', '#80ed99', ()=>{
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffd166'; ctx.font = 'italic bold 36px "Impact", "Noto Sans TC", sans-serif';
+      ctx.fillText(matchWinner === p1 ? '1P VICTORY! · 詩壇桂冠誕生' : 'OPPONENT VICTORY! · 對手勝出', 344, 124);
+      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 15px monospace';
+      ctx.fillText(`WINNER: ${displayTitle(matchWinner.char)}  ·  SCORE: ${p1Score}`, 344, 154);
+
+      ctx.fillStyle = '#ffffff'; ctx.font = 'italic 15px Georgia, serif';
+      const vy1 = wrapText(matchWinner.char.moves.super.poem, 344, 188, 770, 21, 2);
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 16px "Noto Sans TC", sans-serif';
+      wrapText(matchWinner.char.moves.super.poemZh, 344, vy1 + 2, 770, 22, 2);
+
+      // Composed Battle Stanza Box
+      drawPanel(154, 294, W - 308, 286, 'rgba(255,255,255,0.04)', 'rgba(92,225,230,0.45)');
+      ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 14px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText('✎ COMPOSED BATTLE POEM · 本場實戰即興組詩 (Generated from Landed Moves)', 176, 322);
+
+      const vLines = (matchWinner.verseLog && matchWinner.verseLog.length > 0)
+        ? matchWinner.verseLog.slice(-4)
+        : [
+            { nameZh: matchWinner.char.moves.heavy.nameZh, poem: matchWinner.char.moves.heavy.poem, poemZh: matchWinner.char.moves.heavy.poemZh },
+            { nameZh: matchWinner.char.moves.special.nameZh, poem: matchWinner.char.moves.special.poem, poemZh: matchWinner.char.moves.special.poemZh },
+            { nameZh: matchWinner.char.moves.super.nameZh, poem: matchWinner.char.moves.super.poem, poemZh: matchWinner.char.moves.super.poemZh }
+          ];
+      let ly = 352;
+      vLines.forEach((vl, idx)=>{
+        const tagTxt = `Line ${idx+1} [${vl.nameZh}]:`;
+        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
+        ctx.fillText(tagTxt, 176, ly);
+        const tagW = ctx.measureText(tagTxt).width;
+        ctx.fillStyle = '#d9e4f5'; ctx.font = 'italic 12.5px Georgia, serif';
+        ctx.fillText(fitText(vl.poem, 916 - tagW), 176 + tagW + 10, ly);
+        ctx.fillStyle = '#ffe8a3'; ctx.font = '12.5px "Noto Sans TC", sans-serif';
+        ctx.fillText(fitText(vl.poemZh, 920), 192, ly + 19);
+        ly += 48;
+      });
+
+      addBtn(W/2 - 230, 594, 210, 52, 'REMATCH · 再戰 [ENTER]', '', '#80ed99', ()=>{
         sfx.select(); startMatch(p1Team, p2Team, stageCursor, gameMode);
       });
-      addBtn(W/2 + 20, 505, 210, 54, 'MAIN TITLE · 主選單', '', '#ffd166', ()=>{
+      addBtn(W/2 + 20, 594, 210, 52, 'MAIN TITLE · 主選單', '', '#ffd166', ()=>{
         sfx.select(); scene = 'title';
       }, true);
     }

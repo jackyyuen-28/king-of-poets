@@ -202,8 +202,9 @@ canvas#game {
 
 .move-row {
   display: flex;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 14px;
   padding: 6px 0;
   border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
 }
@@ -211,7 +212,8 @@ canvas#game {
 .move-key {
   color: #ffd166;
   font-weight: 800;
-  min-width: 110px;
+  min-width: 138px;
+  flex-shrink: 0;
 }
 
 /* On-screen Touch / Mouse Pad */

@@ -632,7 +632,7 @@ window.POET_SPRITES = (function(){
       } else if(f.hitstun > 0) frameIdx = rs.map.hit;
       else if(f.blocking) frameIdx = rs.map.block;
 
-      // Afterimage trails for dashes/EX
+      // Afterimage trails for dashes/EX/evade
       for(const tr of f.trail){
         ctx.save();
         ctx.globalAlpha = tr.t * 1.4;
@@ -641,17 +641,32 @@ window.POET_SPRITES = (function(){
         ctx.drawImage(rs.img, frameIdx*rs.cellW, 0, rs.cellW, rs.cellH, -155, -295, 310, 310);
         ctx.restore();
       }
+      if(f.rollT > 0){
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for(let g=1; g<=2; g++){
+          ctx.globalAlpha = 0.30 / g;
+          ctx.save();
+          ctx.translate(x - Math.sign(f.vx || f.facing) * g * 26, y - 4 * g);
+          ctx.scale(f.facing, 1);
+          ctx.rotate(0.14);
+          ctx.drawImage(rs.img, frameIdx*rs.cellW, 0, rs.cellW, rs.cellH, -162, -304, 324, 324);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
 
       ctx.save();
       ctx.translate(x, y);
       if(f.state === 'ko'){ ctx.rotate(f.facing * -1.45); ctx.translate(-35, -38); }
-      else if(f.rollT > 0){ ctx.translate(0, -105); ctx.rotate(f.facing * (0.30 - f.rollT) * 20); ctx.translate(0, 105); }
+      else if(f.rollT > 0){ ctx.rotate(f.facing * 0.16); ctx.globalAlpha = 0.68; }
       else if(f.hitstun > 0){ ctx.rotate(f.facing * -0.14); }
       ctx.scale(f.facing, 1);
 
       // Subtle breathing / walk bob / crouch squash so even 4-pose sheet animates vibrantly
       let sx = 1, sy = 1, bobY = 0;
-      if(f.crouching || f.blocking){ sy = 0.80; sx = 1.08; }
+      if(f.rollT > 0){ sx = 1.12; sy = 0.90; bobY = -8; }
+      else if(f.crouching || f.blocking){ sy = 0.80; sx = 1.08; }
       else if(f.state === 'walk'){ bobY = -Math.abs(Math.sin(f.anim*13))*10; sx = 1 + Math.sin(f.anim*13)*0.03; }
       else if(!f.attack && f.state === 'idle'){ sy = 1 + Math.sin(f.anim*5.5)*0.025; }
       if(f.dashT > 0){ ctx.rotate(0.24); }

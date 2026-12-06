@@ -63,12 +63,14 @@ window.POET_STAGES = (function(){
       const pulse = gState && gState.jazzPulse;
       if(pulse){
         ctx.save();
-        ctx.fillStyle = 'rgba(255, 190, 75, 0.14)';
+        ctx.fillStyle = 'rgba(255, 190, 75, 0.16)';
         ctx.fillRect(0, 0, W, FLOOR);
+        ctx.strokeStyle = 'rgba(255, 209, 102, 0.85)'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(0, FLOOR + 2); ctx.lineTo(W, FLOOR + 2); ctx.stroke();
         ctx.restore();
       }
       // Floating dusty jazz light motes
-      ctx.fillStyle = pulse ? 'rgba(255, 225, 130, 0.7)' : 'rgba(255, 180, 90, 0.35)';
+      ctx.fillStyle = pulse ? 'rgba(255, 225, 130, 0.78)' : 'rgba(255, 180, 90, 0.35)';
       for(let i=0; i<18; i++){
         const mx = (i*83 + Math.sin(time*1.3+i)*30) % W;
         const my = 120 + ((i*59 + time*18) % 420);
@@ -121,14 +123,20 @@ window.POET_STAGES = (function(){
       ctx.restore();
     },
 
-    krakow(ctx, time){
-      // Soft sparkling surrealist dust
+    krakow(ctx, time, gState){
+      // Soft sparkling surrealist dust + Zero-G astral rings when clockwork chimes
       ctx.save();
-      ctx.fillStyle = 'rgba(155, 246, 255, 0.45)';
+      if(gState && gState.zeroG > 0){
+        ctx.fillStyle = 'rgba(155, 246, 255, 0.10)';
+        ctx.fillRect(0, 0, W, FLOOR);
+        ctx.strokeStyle = 'rgba(155, 246, 255, 0.45)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(W/2, 260, 140 + Math.sin(time*6)*14, 0, Math.PI*2); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(155, 246, 255, 0.55)';
       for(let i=0; i<16; i++){
         const sx = (i*97 + Math.sin(time + i)*35) % W;
         const sy = 90 + ((i*73 + time*16) % 420);
-        ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(sx, sy, 2.4, 0, Math.PI*2); ctx.fill();
       }
       ctx.restore();
     },
@@ -163,50 +171,70 @@ window.POET_STAGES = (function(){
       }
     },
 
-    seoul(ctx, time){
-      // Falling snowflakes & crimson camellia petals
+    seoul(ctx, time, gState){
+      // Falling snowflakes & crimson camellia petals + catchable healing petals
       for(let i=0; i<42; i++){
         const sx = (i*73 + time*26 + Math.sin(time + i)*18) % W;
         const sy = (i*53 + time*52) % FLOOR;
         ctx.fillStyle = i%6===0 ? 'rgba(255, 77, 109, 0.85)' : 'rgba(255, 255, 255, 0.78)';
         ctx.beginPath(); ctx.arc(sx, sy, i%6===0 ? 4 : 2.3, 0, Math.PI*2); ctx.fill();
       }
+      if(gState && gState.petals){
+        gState.petals.forEach(pt=>{
+          ctx.save(); ctx.translate(pt.x, pt.y); ctx.rotate(time*2.2);
+          ctx.fillStyle = '#ff4d6d'; ctx.beginPath(); ctx.ellipse(0, 0, 14, 8, 0, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.restore();
+        });
+      }
     },
 
     babel(ctx, time){
-      // Shimmering portal ripples on left/right mirror portals
+      // Shimmering interactive teleport/reflect mirror portals on left/right
       [96, W - 96].forEach(mx=>{
         ctx.save();
-        ctx.strokeStyle = `rgba(155, 246, 255, ${0.4 + 0.3*Math.sin(time*5)})`;
+        ctx.fillStyle = `rgba(155, 246, 255, ${0.12 + 0.08*Math.sin(time*5)})`;
+        ctx.beginPath(); ctx.ellipse(mx, FLOOR - 150, 40, 132, 0, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = `rgba(255, 209, 102, ${0.5 + 0.35*Math.sin(time*5)})`;
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.ellipse(mx, FLOOR - 150, 42 + Math.sin(time*4)*6, 132, 0, 0, Math.PI*2);
+        ctx.ellipse(mx, FLOOR - 150, 42 + Math.sin(time*4)*5, 132, 0, 0, Math.PI*2);
         ctx.stroke();
         ctx.restore();
       });
     },
 
-    victoria(ctx, time){
-      // Harbour Typhoon swift diagonal wind streaks
+    victoria(ctx, time, gState){
+      // Harbour Typhoon directional wind streaks
+      const wd = (gState && gState.windDir) || 1;
       ctx.save();
-      ctx.strokeStyle = 'rgba(112, 214, 255, 0.28)';
-      ctx.lineWidth = 2;
-      for(let i=0; i<10; i++){
-        const wx = ((i*155 + time*340) % (W + 180)) - 90;
+      ctx.strokeStyle = 'rgba(112, 214, 255, 0.36)';
+      ctx.lineWidth = 2.4;
+      for(let i=0; i<12; i++){
+        const rawX = (i*145 + time*380*wd) % (W + 180);
+        const wx = rawX < -90 ? rawX + W + 180 : rawX - 90;
         const wy = 110 + (i*53) % 420;
-        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 65, wy + 18); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 68*wd, wy + 10); ctx.stroke();
       }
       ctx.restore();
     },
 
-    wasteland(ctx, time){
-      // Starlight twilight stardust motes
+    wasteland(ctx, time, gState){
+      // Starlight twilight stardust motes & interactive Echo Runes
       ctx.save();
       for(let i=0; i<22; i++){
         const sx = (i*83 + Math.sin(time*1.4 + i)*28) % W;
         const sy = 100 + ((i*67 + time*22) % 450);
         ctx.fillStyle = i%2===0 ? 'rgba(255, 195, 110, 0.55)' : 'rgba(200, 214, 240, 0.55)';
         ctx.beginPath(); ctx.arc(sx, sy, 2.5, 0, Math.PI*2); ctx.fill();
+      }
+      if(gState && gState.runes){
+        gState.runes.forEach(rn=>{
+          ctx.fillStyle = 'rgba(200, 214, 240, 0.25)';
+          ctx.beginPath(); ctx.ellipse(rn.x, FLOOR - 2, 48, 12, 0, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(rn.x, FLOOR - 34 + Math.sin(time*4)*6, 18, 0, Math.PI*2); ctx.stroke();
+        });
       }
       ctx.restore();
     }

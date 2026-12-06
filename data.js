@@ -20,108 +20,108 @@ window.POET_DATA = (function(){
       poet: 'Pablo Neruda · Derek Walcott',
       sky: ['#163b6e', '#5693c4', '#f2c17d'], accent: '#f3c65f', floorCol: '#9b866d',
       gimmickId: 'tide',
-      gimmick: 'PACIFIC TIDE · 太平洋湧浪 (每12秒巨浪橫掃地面推開站立者，可跳躍閃避)',
-      lore: 'Neruda’s driftwood house perched above crashing Chilean breakers, lighthouse beams, and figurehead statues.',
-      loreZh: '聶魯達面向太平洋的智利黑島故居：木造船首像陽台、燈塔光束、與不斷拍岸的巨型海浪。'
+      gimmick: 'PACIFIC TIDE · 太平洋湧浪 (Periodic breaker wave sweeps & launches grounded fighters — jump to evade! 每10秒巨浪橫掃地面擊飛站立者)',
+      lore: 'Neruda’s driftwood house perched above crashing Chilean breakers, lighthouse beams, and prow figureheads.',
+      loreZh: '聶魯達面向太平洋的智利黑島故居：木造船首像陽台、燈塔光束，與不斷拍岸的巨型海浪交織海洋史詩。'
     },
     {
       id: 'sixgallery', name: 'SIX GALLERY JAZZ LOFT 1955', nameZh: '舊金山六畫廊 · 1955爵士夜',
       poet: 'Allen Ginsberg · Joy Harjo',
       sky: ['#1a0e29', '#4a1d3d', '#8c3b4a'], accent: '#ff9f1c', floorCol: '#594136',
       gimmickId: 'jazzbeat',
-      gimmick: 'JAZZ BEAT PULSE · 爵士節拍共振 (節拍燈閃爍時命中雙倍集氣與傷害加成)',
-      lore: 'The crowded San Francisco auto-shop gallery where Ginsberg premiered "Howl" amid saxophones and wine.',
-      loreZh: '1955年10月金斯堡首次朗誦《嚎叫》的舊金山磚牆車庫畫廊，薩克斯風、爵士鼓點與熱血觀眾共振。'
+      gimmick: 'JAZZ BEAT PULSE · 爵士節拍共振 (Strikes on the golden Beat Pulse gain +20% DMG & +50% POW 閃燈節拍內命中增傷與雙倍集氣)',
+      lore: 'The crowded San Francisco auto-shop gallery where Ginsberg premiered "Howl" amid saxophones and beatnik cheers.',
+      loreZh: '1955年10月金斯堡首次公開朗誦《嚎叫》的舊金山磚牆畫廊，薩克斯風即興爵士與全場觀眾掌聲共振。'
     },
     {
       id: 'londonflat', name: '4 A.M. PRIMROSE STREET', nameZh: '倫敦凌晨四點 · 鐘罩書房街',
-      poet: 'Sylvia Plath · T.S. Eliot',
+      poet: 'Sylvia Plath · Anne Carson',
       sky: ['#091326', '#1b3052', '#3c5678'], accent: '#ff5d73', floorCol: '#4b4e5e',
       gimmickId: 'fever4am',
-      gimmick: '4 A.M. FEVER · 凌晨四點狂熱 (血量低於40%時觸發火鳳凰餘燼，攻速與威力+25%)',
-      lore: 'Frosty London gaslamps and glowing 4 a.m. typewriter windows where Plath wrote her fiercest Ariel verses.',
-      loreZh: '寒冬凌晨四點的倫敦煤氣燈街道與暖黃窗燈，普拉斯於破曉前以疾書點燃《愛麗兒》的奇蹟時刻。'
+      gimmick: '4 A.M. FEVER · 凌晨四點狂熱 (Below 45 HP awakens crimson Ariel Ember Aura: +25% DMG, +18% SPD & burn! 殘血觸發熾紅餘燼)',
+      lore: 'Frosty London gaslamps and glowing 4 a.m. typewriter windows where Plath forged her incandescent Ariel verse.',
+      loreZh: '寒冬凌晨四點的倫敦煤氣燈街道與暖黃窗燈，普拉斯於破曉前以疾書點燃《愛麗兒》的熾烈詩魂。'
     },
     {
       id: 'apollo', name: 'HARLEM APOLLO PROMENADE', nameZh: '紐約哈林 · 阿波羅霓虹大道',
       poet: 'Maya Angelou · Amanda Gorman',
       sky: ['#260d24', '#631d3d', '#b84b4b'], accent: '#ffd166', floorCol: '#574852',
       gimmickId: 'spotlight',
-      gimmick: 'SOUL SPOTLIGHT · 靈魂聚光燈 (舞台聚光燈左右巡迴，站在光柱內持續回復氣條)',
-      lore: 'Art-deco theater marquee pulsing with chasing bulbs along Harlem’s historic cultural avenue.',
-      loreZh: '閃爍著復古霓虹燈牌的紐約哈林區阿波羅劇院大街，安傑洛與新生代桂冠詩人在此發聲。'
+      gimmick: 'SOUL SPOTLIGHT · 靈魂聚光燈 (Roaming stage spotlight restores POW +8/s & gently heals standing poets 站在巡迴光柱內持續回氣補血)',
+      lore: 'Art-deco theater marquee pulsing with golden bulbs along Harlem’s historic avenue of jazz and spoken-word fire.',
+      loreZh: '閃爍著復古霓虹燈牌的紐約哈林區阿波羅劇院大街，安傑洛與新生代桂冠詩人在此發聲震撼世界。'
     },
     {
       id: 'galilee', name: 'GALILEE OLIVE TERRACE', nameZh: '加利利山丘 · 千年橄欖石階',
-      poet: 'Mahmoud Darwish · Anne Carson',
+      poet: 'Mahmoud Darwish · Paul Celan',
       sky: ['#274640', '#6d8c6e', '#e6c88a'], accent: '#ede4cc', floorCol: '#b39c7d',
       gimmickId: 'roots',
-      gimmick: 'OLIVE ROOTS · 大地根系 (防禦完全免疫削血傷害，並強化反擊窗口)',
-      lore: 'Sunlit limestone arches, gnarled olive trees, and calligraphy carried across Mediterranean hills.',
-      loreZh: '地中海金色陽光下的石灰岩古拱門、蒼勁橄欖樹與隨風飄揚的手寫詩行，銘刻故土記憶。'
+      gimmick: 'OLIVE ROOTS · 大地根系庇佑 (Zero block chip DMG + every 2nd guard unleashes a counter-root shockwave 防禦零削血並反震)',
+      lore: 'Sunlit limestone arches, gnarled olive groves, and fluttering parchment calligraphy across Mediterranean hills.',
+      loreZh: '地中海金色陽光下的石灰岩古拱門、蒼勁橄欖樹與隨風飄揚的手寫詩行，銘刻故土記憶與不屈。'
     },
     {
       id: 'krakow', name: 'KRAKÓW CLOCKWORK SALON', nameZh: '克拉科夫 · 超現實拼貼時鐘廣場',
       poet: 'Wisława Szymborska · Miroslav Holub',
       sky: ['#1d354d', '#4c7380', '#b5c9b6'], accent: '#9bf6ff', floorCol: '#7f787d',
       gimmickId: 'clockwork',
-      gimmick: 'NOTHING TWICE · 時空拼貼 (每14秒背景巨鐘敲響，場上生成雙倍靈感詩眼球)',
-      lore: 'European cobblestone plaza beneath surrealist paper-collage skies, brass gears, and roaming black cats.',
-      loreZh: '辛波絲卡鍾愛的超現實拼貼天空、巨大黃銅時鐘齒輪、哥德尖塔與屋頂漫步的黑貓。'
+      gimmick: 'NOTHING TWICE · 時空齒輪失重 (Every 11s the Clock chimes: spawns 2× Orbs + 3.5s Low-Gravity surreal float 每11秒雙倍靈感兼低重力)',
+      lore: 'European cobblestone plaza beneath surrealist paper-collage skies, brass clockwork gears, and roaming black cats.',
+      loreZh: '辛波絲卡鍾愛的超現實拼貼天空、巨大黃銅時鐘齒輪、哥德尖塔與屋頂漫步的黑貓共構時間謎題。'
     },
     {
       id: 'mossbawn', name: 'MOSSBAWN PEAT & STONES', nameZh: '愛爾蘭莫斯邦 · 泥炭古石陣',
       poet: 'Seamus Heaney · Dylan Thomas',
       sky: ['#162925', '#345443', '#8ca87d'], accent: '#e0b370', floorCol: '#5c4b3b',
       gimmickId: 'bogtremor',
-      gimmick: 'BOG TREMORS · 地脈泥炭噴發 (重擊與摔技會引發局部地脈噴湧，擊飛近距離對手)',
-      lore: 'Emerald Irish mist, megalithic standing stones, peat stacks, and glowing ancestral embers.',
-      loreZh: '愛爾蘭翠綠霧靄中的遠古巨石陣與泥炭地脈，希尼以如槍之筆挖掘歷史與大地的記憶。'
+      gimmick: 'BOG TREMORS · 地脈泥炭噴發 (Heavy blows & periodic earth surges erupt molten peat pillars across ground 重擊與地脈定期引爆土柱)',
+      lore: 'Emerald Irish mist, megalithic standing stones, turf stacks, and glowing ancestral embers deep beneath the bog.',
+      loreZh: '愛爾蘭翠綠霧靄中的遠古巨石陣與泥炭地脈，希尼以如槍之筆挖掘歷史層理與熾熱地底記憶。'
     },
     {
       id: 'coyoacan', name: 'COYOACÁN SUNSTONE TEMPLE', nameZh: '墨西哥太陽石 · 金星曆法神殿',
       poet: 'Octavio Paz · Ada Limón',
       sky: ['#4a150b', '#9e3819', '#f29f3d'], accent: '#ff9f43', floorCol: '#a67b5b',
       gimmickId: 'sunstone',
-      gimmick: 'VENUS CYCLE 584 · 金星曆法輪轉 (太陽石旋轉至黃金相位時，所有必殺與超必殺+25%威力)',
-      lore: 'Terracotta steps beneath the colossal rotating Piedra del Sol and golden marigold petals.',
-      loreZh: '赭紅陶瓦階梯與懸浮天際的阿茲特克太陽曆石，每當金星相位對齊即綻放灼熱詩光。'
+      gimmick: 'VENUS CYCLE 584 · 金星曆法太陽射線 (Solar Phase buffs Specials +25% & drops tracking sunbeams on foe 黃金相位強化必殺兼降太陽射線)',
+      lore: 'Terracotta steps beneath the colossal rotating Piedra del Sol and swirling golden marigold petals.',
+      loreZh: '赭紅陶瓦階梯與懸浮天際的阿茲特克太陽曆石，每當金星相位對齊即綻放灼熱詩光審判對手。'
     },
     {
       id: 'victoria', name: 'VICTORIA HARBOUR HKIPN', nameZh: '香港維多利亞港 · 國際詩歌之夜',
       poet: 'Bei Dao 北島 · Xi Xi 西西',
       sky: ['#091c3a', '#1b4978', '#5282ad'], accent: '#70d6ff', floorCol: '#697282',
       gimmickId: 'typhoon',
-      gimmick: 'HARBOUR WIND · 維港詩風 (空中跳躍滯空更遠、紙鶴與飛行道具速度提升)',
-      lore: 'Neon Hong Kong waterfront, red-sail junk boat, mist-wrapped Lion Rock, and glowing poetic banners.',
-      loreZh: '璀璨維港霓虹夜景、張保仔紅帆船與獅子山薄霧，「香港國際詩歌之夜」的傳奇水岸擂台。'
+      gimmick: 'HARBOUR WIND · 維港詩風氣流 (Alternating East/West harbour gales push fighters, boost jumps & speed shots 陣風助推浮空與加速飛行道具)',
+      lore: 'Neon Hong Kong waterfront, red-sail junk boat, mist-wrapped Lion Rock, and International Poetry Nights banners.',
+      loreZh: '璀璨維港霓虹夜景、張保仔紅帆船與獅子山薄霧，「香港國際詩歌之夜」的傳奇水岸詩壇擂台。'
     },
     {
       id: 'seoul', name: 'SEOUL GLASS DRAWER SNOW', nameZh: '首爾韓屋雪庭 · 玻璃抽屜',
       poet: 'Han Kang 韓江 · Kim Hyesoon 金惠順',
       sky: ['#1c2738', '#4b5f7a', '#b8c8d8'], accent: '#e6ffe9', floorCol: '#8a8e99',
       gimmickId: 'whitesnow',
-      gimmick: 'WHITE SNOW BLOOM · 白雪綻放 (殘血階段飄落白山茶花瓣，緩慢回復體力與緩解僵直)',
-      lore: 'Quiet Korean hanok eaves under drifting white snow, luminous glass drawers, and crimson camellias.',
-      loreZh: '靜謐飄雪的傳統韓屋飛簷與發光玻璃抽屜，寒冬之中白山茶與生命植物悄然破雪而出。'
+      gimmick: 'CAMELLIA SNOW · 山茶雪瓣治癒 (Catch falling crimson Camellia petals for +8 HP heal & hitstun relief 接住飄落山茶花瓣回血緩傷)',
+      lore: 'Quiet Korean hanok eaves under drifting white snow, luminous glass drawers, and crimson camellia blossoms.',
+      loreZh: '靜謐飄雪的傳統韓屋飛簷與發光玻璃抽屜，寒冬之中白山茶花瓣破雪飄落撫慰傷痛。'
     },
     {
       id: 'babel', name: 'THE LIBRARY OF BABEL', nameZh: '波赫士 · 巴別無限圖書館',
       poet: 'Jorge Luis Borges · Paul Celan',
       sky: ['#161021', '#2c1e3d', '#543b66'], accent: '#ffd166', floorCol: '#473a35',
       gimmickId: 'mirrors',
-      gimmick: 'HEX MIRROR PORTALS · 六角鏡像門 (場邊鏡門可將飛來的飛行道具折射反彈！)',
-      lore: 'Infinite hexagonal bookshelves receding into eternity, floating brass astrolabes, and golden mirrors.',
-      loreZh: '無限延伸的六角形書架迴廊、懸浮黃銅星盤與映照宇宙奇點「阿萊夫」的神秘雙鏡。'
+      gimmick: 'HEX MIRROR PORTALS · 六角鏡像瞬移門 (Edge mirrors reflect shots & warp touching fighters across the arena! 場邊雙鏡反彈飛彈兼空間瞬移)',
+      lore: 'Infinite hexagonal bookshelves receding into eternity, floating brass astrolabes, and Aleph edge mirrors.',
+      loreZh: '無限延伸的六角形書架迴廊、懸浮黃銅星盤與映照宇宙奇點「阿萊夫」的神秘空間傳送雙鏡。'
     },
     {
       id: 'wasteland', name: 'TWILIGHT BRIDGE & STARLIGHT', nameZh: '暮光詩橋 · 廿一世紀星河總決賽',
       poet: 'Ocean Vuong · Louise Glück · Tanikawa',
       sky: ['#0c0d24', '#2b1d47', '#73446e'], accent: '#c8d6f0', floorCol: '#59556e',
       gimmickId: 'echo',
-      gimmick: 'VERSE ECHO · 詩韻迴響 (每次發動超必殺技後，地面將留下發光詩陣持續加乘速度)',
+      gimmick: 'VERSE ECHO RUNES · 星辰詩韻符陣 (Touch glowing bridge runes for +12% POW & speed burst; Supers leave power halos! 觸碰詩陣集氣加速)',
       lore: 'A luminous twilight bridge across glassy water where butterflies, iris petals, and starlight converge.',
-      loreZh: '橫跨鏡面長河的暮光橋樑，帝王蝶、鳶尾花瓣與兩億光年的星塵於當代詩歌終極戰場交會。'
+      loreZh: '橫跨鏡面長河的暮光橋樑，帝王蝶、鳶尾花瓣與兩億光年的星塵在當代詩歌終極戰場交會。'
     }
   ];
 
@@ -136,10 +136,10 @@ window.POET_DATA = (function(){
       outfit:'longcoat', hairStyle:'beret', glasses:false, facial:'stache', prop:'pen', companion:'shell',
       homeStage:0, pitch:0.75, stats:[4,3,4,4],
       words:['GREEN INK! 綠墨','OCEAN! 滄海','ONION! 水晶','ANDES! 安第斯'],
-      bio:'1971 Nobel Laureate. Transformed everyday objects—onions, socks, salt—and the vast Pacific into revolutionary cosmic verse.',
-      bioZh:'1971年諾貝爾文學獎得主。擅長將洋蔥、鹽、船隻與太平洋巨浪化為充滿感官張力的元素詩篇。',
-      knowledge:'Wrote exclusively in green ink (the color of hope) and filled his Isla Negra home with ship figureheads.',
-      knowledgeZh:'終生偏愛以象徵希望的綠墨水寫作，並在智利黑島故居收藏滿屋巨大航海船首像。',
+      bio:'1971 Nobel Laureate from Chile. Moved seamlessly from sensual early love poems ("Twenty Love Poems") to elemental odes celebrating onions, salt, wood, and the monumental "Canto General" of Latin America.',
+      bioZh:'1971年諾貝爾文學獎得主，智利人民詩人。詩風橫跨早期《二十首情詩》的熾熱浪漫、元素頌對日常萬物的深情，以及壯闊如史詩的《漫歌》與《黑島札記》。',
+      knowledge:'Wrote his manuscripts exclusively in bright green ink—his personal symbol of hope—and turned his Isla Negra cliff house into a museum of ship prows and seashells.',
+      knowledgeZh:'終生只用象徵希望的「綠墨水」手寫詩稿，並將智利黑島故居建造成船艙模樣，滿室收藏船首女神像與奇異海貝。',
       moves:{
         light:{name:'Green Ink Slash', nameZh:'綠墨疾劃', dmg:6, range:104, startup:0.06, active:0.09, recovery:0.12, kb:80,
           poem:'"Tonight I can write the saddest lines."', poemZh:'「今夜我可以寫出最悲傷的詩句。」', src:'Twenty Love Poems (1924)'},
@@ -149,8 +149,9 @@ window.POET_DATA = (function(){
           poem:'"Onion, luminous flask, petal by petal your crystal was formed."', poemZh:'「洋蔥啊，發光的燒瓶，你的水晶由花瓣層層凝結。」', src:'Elemental Odes (1954)'},
         special2:{name:'Pacific Geyser', nameZh:'太平洋怒潮昇龍', spType:'antiair_pillar', dmg:13, color:'#2ec4b6', glyph:'浪',
           poem:'"I need the sea because it teaches me."', poemZh:'「我需要大海，因為它教導我一切。」', src:'The Sea (1964)'},
-        super:{name:'Macchu Picchu Storm', nameZh:'馬丘比丘天雷史詩', dmg:28, color:'#f3c65f',
-          poem:'"Rise up to be born with me, my brother!"', poemZh:'「與我一同崛起誕生吧，我的兄弟！」', src:'Canto General (1950)'}
+        super:{name:'Macchu Picchu Tidal Storm', nameZh:'馬丘比丘天潮洋蔥雨', superType:'onion_tsunami', dmg:22, color:'#f3c65f',
+          effectDesc:'Surging Pacific wave + 5 bouncing Crystal Onions juggle enemies', effectDescZh:'太平洋湧浪擊飛＋五連水晶洋蔥彈跳追擊',
+          poem:'"Rise up to be born with me, my brother! Give me silence, water, hope."', poemZh:'「與我一同崛起誕生吧，我的兄弟！賜給我沉默、潮水與希望。」', src:'Canto General (1950)'}
       }
     },
     {
@@ -161,10 +162,10 @@ window.POET_DATA = (function(){
       outfit:'shawl', hairStyle:'turban', glasses:false, facial:'none', prop:'mic', companion:'bird',
       homeStage:3, pitch:1.08, stats:[4,3,3,5],
       words:['DIGNITY! 尊嚴','RHYTHM! 韻律','UNBOWED! 不屈','I RISE! 奮起'],
-      bio:'Poet, dancer, and civil rights icon whose rhythmic cadence turned historical pain into unstoppable golden resilience.',
-      bioZh:'美國詩人、舞者與民權運動領袖，以如鼓點般雄渾的節奏將歷史傷痛淬鍊為不屈的金色力量。',
-      knowledge:'After five years of childhood muteness, she regained her voice by memorizing and reciting world poetry aloud.',
-      knowledgeZh:'童年曾失語五年，透過反覆背誦與朗讀世界經典詩作重新尋回聲音，最終震撼總統就職典禮。',
+      bio:'American poet, memoirist, and civil rights champion. Her blues-infused stanzas ("Still I Rise", "Caged Bird") radiate rhythmic defiance, warmth, and ancestral resilience.',
+      bioZh:'美國民權時代靈魂歌者與文學巨匠。曾任馬丁·路德·金恩夥伴，以融合藍調韻律與福音詩歌爆發力的〈我仍將奮起〉鼓舞全球無數世代。',
+      knowledge:'Mute for five years after childhood trauma, she reclaimed her thunderous voice by memorizing Shakespeare, Dunbar, and world verse.',
+      knowledgeZh:'童年遭遇創傷曾失語長達五年，憑藉大量背誦莎士比亞與黑人文學古典詩歌重拾語言力量，並登上克林頓總統就職大典朗誦史詩。',
       moves:{
         light:{name:'Calypso Whip', nameZh:'卡利普索旋擊', dmg:6, range:100, startup:0.06, active:0.09, recovery:0.12, kb:70,
           poem:'"A free bird leaps on the back of the wind."', poemZh:'「自由的鳥兒躍上風的脊背。」', src:'Caged Bird (1983)'},
@@ -174,7 +175,8 @@ window.POET_DATA = (function(){
           poem:'"You may trod me in the very dirt / But still, like dust, I’ll rise."', poemZh:'「你或許將我踐踏於泥土深處／但如塵土般，我仍將奮起。」', src:'Still I Rise (1978)'},
         special2:{name:'Golden Wing Upper', nameZh:'金翼昇空破', spType:'dash_upper', dmg:13, color:'#ffb703', glyph:'翼',
           poem:'"The caged bird sings with a fearful trill of things unknown."', poemZh:'「籠中鳥以顫抖的歌喉歌唱未知的自由。」', src:'Caged Bird (1983)'},
-        super:{name:'Phenomenal Dawn', nameZh:'非凡女性破籠聖光', dmg:27, color:'#ffd166',
+        super:{name:'Phenomenal Dawn Aura', nameZh:'非凡女性破籠雙向金光', superType:'golden_shockwave', dmg:24, color:'#ffd166',
+          effectDesc:'Twin golden shockwaves + restores 12 HP & boosts attack aura', effectDescZh:'雙向金色震撼波＋回復12HP並強化攻擊氣場',
           poem:'"I’m a woman / Phenomenally. / Phenomenal woman, that’s me."', poemZh:'「我是個女人／非凡絕倫。／非凡的女性，那就是我。」', src:'Phenomenal Woman (1978)'}
       }
     },
@@ -186,10 +188,10 @@ window.POET_DATA = (function(){
       outfit:'longcoat', hairStyle:'keffiyeh', glasses:false, facial:'stache', prop:'olive', companion:'none',
       homeStage:4, pitch:0.78, stats:[3,3,5,5],
       words:['OLIVE! 橄欖','DAWN! 黎明','MURAL! 壁畫','MEMORY! 銘記'],
-      bio:'Palestinian laureate whose lyrical precision turned exile, coffee at dawn, and olive trees into monumental architecture.',
-      bioZh:'阿拉伯當代最偉大的抒情詩人之一，以黎明麵包香、咖啡與橄欖樹構築跨越流離的精神家園。',
-      knowledge:'His public poetry readings packed soccer stadiums with tens of thousands of cheering listeners.',
-      knowledgeZh:'他的公開詩歌朗誦會經常座無虛席，數萬聽眾湧入體育館齊聲合唱其詩句。',
+      bio:'Palestine’s preeminent national poet whose translucent metaphors—dawn coffee, mothers’ bread, ancient olive trees, and murals—built an indestructible homeland of words.',
+      bioZh:'阿拉伯當代最受景仰的桂冠詩人。將流離歲月中的母親麵包、晨間咖啡、古老橄欖林與壁畫雕琢為跨越國界的抒情聖殿，〈壁畫〉堪稱世紀長詩。',
+      knowledge:'Sold over a million volumes in Arabic and filled vast football stadiums where audiences recited his stanzas by heart in unison.',
+      knowledgeZh:'阿拉伯世界詩集銷量逾百萬冊，公開朗誦會能擠滿整座大型體育館，數萬聽眾高舉燈火齊聲背誦他的詩行。',
       moves:{
         light:{name:'Olive Rapier', nameZh:'橄欖枝快劍', dmg:6, range:105, startup:0.07, active:0.08, recovery:0.12, kb:70,
           poem:'"On this earth what makes life worth living: the aroma of bread at dawn."', poemZh:'「這片大地上值得活下去的事物：黎明時分麵包的香氣。」', src:'On This Earth (1985)'},
@@ -199,7 +201,8 @@ window.POET_DATA = (function(){
           poem:'"We have on this earth what makes life worth living."', poemZh:'「我們在這片大地上擁有讓生命值得活下去的一切。」', src:'On This Earth (1985)'},
         special2:{name:'Paper Swallow Dart', nameZh:'紙燕書法穿刺', spType:'fast_proj', dmg:11, color:'#80ed99', glyph:'燕',
           poem:'"We travel like other people, but we return to nowhere."', poemZh:'「我們如他人般遠行，卻無處可歸。」', src:'We Travel Like Other People'},
-        super:{name:'50,000 Identity Cards', nameZh:'五萬張身分證星雨', dmg:27, color:'#ede4cc',
+        super:{name:'50,000 Identity Cards', nameZh:'五萬張書法碑陣囚籠', superType:'stele_fortress', dmg:21, color:'#ede4cc',
+          effectDesc:'Traps enemy inside 4 Calligraphy Steles + 4 piercing darts', effectDescZh:'四座書法石碑前後夾擊封鎖＋四連紙燕貫穿',
           poem:'"Write down! I am an Arab / And my card number is fifty thousand."', poemZh:'「記下來！我是阿拉伯人／我的證件號碼是五萬號。」', src:'Identity Card (1964)'}
       }
     },
@@ -211,10 +214,10 @@ window.POET_DATA = (function(){
       outfit:'academic', hairStyle:'bob', glasses:true, facial:'none', prop:'scissors', companion:'cat',
       homeStage:5, pitch:1.30, stats:[3,4,4,5],
       words:['IRONY! 反諷','COLLAGE! 拼貼','SAND! 沙粒','ONCE! 僅此一次'],
-      bio:'1996 Nobel Laureate ("Mozart of Poetry"). Dissects cosmic absurdity using black cats, onions, grains of sand, and paper collages.',
-      bioZh:'1996年諾貝爾文學獎得主，被譽為「詩界莫札特」。以幽默反諷、空屋黑貓與拼貼卡片解構宇宙奧秘。',
-      knowledge:'Loved crafting witty surrealist postcard collages (wyklejanki) and praised the phrase "I don’t know."',
-      knowledgeZh:'生前極愛親手剪貼超現實主義拼貼明信片贈友，並認為「我不知道」是詩人最誠實的宣言。',
+      bio:'1996 Nobel Laureate celebrated as the "Mozart of Poetry." Uses crystal irony, everyday miracles, onions, black cats, and historical skeptics to question human certainty.',
+      bioZh:'1996年諾貝爾文學獎得主，被譽為「詩壇莫札特」。善用舉重若輕的幽默與冷靜奇詭的視角，透過空屋黑貓、一粒沙與減法反諷揭示宇宙深沉奧秘。',
+      knowledge:'Cut newspapers into surrealist paper collages ("wyklejanki") to send to close friends, and opened her Nobel lecture praising "I don’t know."',
+      knowledgeZh:'私下熱愛以報刊圖片剪貼幽默荒誕的「拼貼卡片」（wyklejanki），諾貝爾得獎演說更以讚頌〈我不知道〉為傲。',
       moves:{
         light:{name:'Collage Snip', nameZh:'拼貼銀剪連擊', dmg:5, range:100, startup:0.05, active:0.08, recovery:0.11, kb:60,
           poem:'"I prefer the absurdity of writing poems to the absurdity of not writing poems."', poemZh:'「我偏愛寫詩的荒謬，勝過不寫詩的荒謬。」', src:'Possibilities (1993)'},
@@ -224,7 +227,8 @@ window.POET_DATA = (function(){
           poem:'"We call it a grain of sand, but it calls itself neither grain nor sand."', poemZh:'「我們稱它為一粒沙，但它既不自稱粒，也不自稱沙。」', src:'View with a Grain of Sand'},
         special2:{name:'Collage Teleport', nameZh:'剪紙空間換位', spType:'teleport_strike', dmg:11, color:'#ffd166', glyph:'剪',
           poem:'"Nothing twice, nothing quite so."', poemZh:'「沒有什麼事會發生兩次，沒有什麼完全相同。」', src:'Nothing Twice (1957)'},
-        super:{name:'Nothing Twice Chronos', nameZh:'絕對時空凍結大審判', dmg:26, color:'#9bf6ff',
+        super:{name:'Nothing Twice Chronos', nameZh:'絕對時空凍結大審判', superType:'chronos_freeze', dmg:21, color:'#9bf6ff',
+          effectDesc:'Slow-freezes enemy movement + 4 expanding collage prisms', effectDescZh:'凍結對手時間流速＋四枚膨脹拼貼稜鏡封殺',
           poem:'"Nothing can ever happen twice. We arrive improvised and depart without practice."', poemZh:'「沒有什麼事會發生兩次。我們即興降生，未經排練便離去。」', src:'Nothing Twice (1957)'}
       }
     },
@@ -236,10 +240,10 @@ window.POET_DATA = (function(){
       outfit:'brawler', hairStyle:'flatcap', glasses:false, facial:'none', prop:'spade', companion:'none',
       homeStage:6, pitch:0.78, stats:[5,2,5,3],
       words:['SPADE! 鐵鍬','PEAT! 泥炭','DIG! 挖掘','BOG KING! 古王'],
-      bio:'1995 Nobel Laureate. Excavated rural Irish farmyards, peat bogs, and Iron Age history with a pen held "snug as a gun."',
-      bioZh:'1995年諾貝爾文學獎得主。以「安臥如槍」的鋼筆如父親鐵鍬般挖掘愛爾蘭泥炭沼澤與歷史深層記憶。',
-      knowledge:'His final text message to his wife before passing read in Latin: "Noli timere" (Do not be afraid).',
-      knowledgeZh:'離世前傳給妻子的最後簡訊以拉丁文寫下：「Noli timere」（不要害怕），成為當代文學動人傳奇。',
+      bio:'1995 Nobel Laureate from Northern Ireland. Transformed childhood farm labor, Iron Age peat bogs, and Anglo-Irish history into tactile acoustic music.',
+      bioZh:'1995年諾貝爾文學獎得主，愛爾蘭當代詩壇巨柱。從童年農莊泥炭沼澤與北愛爾蘭歷史出發，將家族掘土勞動轉化為如槍般沉穩的詩學力量。',
+      knowledge:'His final message to his wife Marie before dying simply read in Latin: "Noli timere"—"Do not be afraid."',
+      knowledgeZh:'生前傳給妻子最後一封簡訊僅以拉丁文寫下：「Noli timere」（不要害怕），其詩作與〈掘〉長年入選世界經典教材。',
       moves:{
         light:{name:'Pen Bayonet', nameZh:'短筆如槍突刺', dmg:6, range:102, startup:0.07, active:0.08, recovery:0.13, kb:70,
           poem:'"Between my finger and my thumb / The squat pen rests; snug as a gun."', poemZh:'「在我的食指與拇指之間／短粗的鋼筆安臥；貼合如槍。」', src:'Digging (1966)'},
@@ -249,7 +253,8 @@ window.POET_DATA = (function(){
           poem:'"Between my finger and my thumb the squat pen rests. I’ll dig with it."', poemZh:'「短粗的鋼筆安臥指間。我將用這支筆挖掘。」', src:'Digging (1966)'},
         special2:{name:'Bog Boulder Lob', nameZh:'巨岩拋射重擊', spType:'boulder_arc', dmg:13, color:'#e0b370', glyph:'石',
           poem:'"We have no prairies to slice a big sun at evening—everywhere the eye concedes to encroaching horizon."', poemZh:'「我們沒有大草原可切落夕陽——地平線在泥沼盡頭逼近。」', src:'Bogland (1969)'},
-        super:{name:'Tollund Bog King', nameZh:'圖倫泥沼古王巨掌', dmg:29, color:'#e0b370',
+        super:{name:'Tollund Bog Eruption', nameZh:'圖倫泥沼全地脈大噴發', superType:'bog_eruption', dmg:23, color:'#e0b370',
+          effectDesc:'6 erupting peat geysers + leaves 2 lingering bog traps', effectDescZh:'六道連環地脈泥炭噴發＋兩處滯留沼澤陷阱',
           poem:'"Out there in Jutland, in the old man-killing parishes, I will feel lost, unhappy and at home."', poemZh:'「在日德蘭古老的獻祭之地，我感到迷失、悲傷，卻如歸故里。」', src:'The Tollund Man (1972)'}
       }
     },
@@ -261,10 +266,10 @@ window.POET_DATA = (function(){
       outfit:'academic', hairStyle:'parted', glasses:false, facial:'none', prop:'sunstone', companion:'none',
       homeStage:7, pitch:0.84, stats:[4,3,5,4],
       words:['WILLOW! 垂柳','SOLITUDE! 孤獨','VENUS! 金星','SUNSTONE! 太陽石'],
-      bio:'1990 Nobel Laureate. Wove Aztec circular cosmology, surrealism, and Eastern mysticism into dazzling solar geometry.',
-      bioZh:'1990年諾貝爾文學獎得主。融合阿茲特克循環宇宙觀與現代主義，寫出首尾相連的《太陽石》。',
-      knowledge:'His masterpiece "Piedra de Sol" contains exactly 584 lines—matching the 584-day synodic cycle of Venus.',
-      knowledgeZh:'長詩《太陽石》全篇精確共584行，對應阿茲特克曆法中金星會合週期的584天，末行接回首行無限循環。',
+      bio:'1990 Nobel Laureate from Mexico. Bridged Aztec solar myth, European surrealism, Japanese haiku, and luminous meditation on time in "Piedra de Sol."',
+      bioZh:'1990年諾貝爾文學獎得主，墨西哥文化靈魂人物。融合阿茲特克神話、超現實主義與東方禪意，在〈太陽石〉與〈孤獨的迷宮〉中重建循環時間宇宙觀。',
+      knowledge:'Constructed his masterwork "Piedra de Sol" with 584 hendecasyllabic lines matching Venus’s 584-day cycle—its ending loops seamlessly into line 1.',
+      knowledgeZh:'不朽長詩《太陽石》精確設定為584行，呼應金星584日曆法週期，全詩最後兩行與開頭兩行完全相同，如日輪無限循環。',
       moves:{
         light:{name:'Crystal Willow Whip', nameZh:'水晶垂柳鞭擊', dmg:6, range:106, startup:0.06, active:0.08, recovery:0.12, kb:70,
           poem:'"A willow of crystal, a poplar of water."', poemZh:'「一株水晶的垂柳，一棵水做的白楊。」', src:'Piedra de Sol (1957)'},
@@ -274,7 +279,8 @@ window.POET_DATA = (function(){
           poem:'"I go among galleries of sound, I flow among resonant presences."', poemZh:'「我穿行於聲音的長廊，流動於共鳴的存在之間。」', src:'Sunstone (1957)'},
         special2:{name:'Obsidian Reflector', nameZh:'黑曜石光環昇龍', spType:'antiair_pillar', dmg:12, color:'#ffd166', glyph:'耀',
           poem:'"To see the world as a poem, and the poem as a world."', poemZh:'「將世界視作一首詩，將詩歌視作整個世界。」', src:'The Bow and the Lyre'},
-        super:{name:'584 Venus Corona', nameZh:'金星584日天頂日冕砲', dmg:28, color:'#ff9f43',
+        super:{name:'584 Venus Solar Corona', nameZh:'金星584日天頂光束網', superType:'venus_laser', dmg:24, color:'#ff9f43',
+          effectDesc:'Colossal spinning Sunstone + 4 crisscrossing solar beams', effectDescZh:'太陽曆石軌道巨輪＋四道斜向金星雷射交錯轟炸',
           poem:'"A tall fountain of wind that the wind arches, a tree that dances well-rooted."', poemZh:'「一柱被風彎曲的高聳水泉，一棵深扎根系而起舞的樹。」', src:'Sunstone (1957)'}
       }
     },
@@ -288,10 +294,10 @@ window.POET_DATA = (function(){
       outfit:'trench', hairStyle:'flowing', glasses:false, facial:'none', prop:'typewriter', companion:'bees',
       homeStage:2, pitch:1.30, stats:[4,5,3,4],
       words:['4 A.M.! 破曉','ARIEL! 愛麗兒','STING! 蜂刺','PHOENIX! 浴火'],
-      bio:'Confessional trailblazer. Wrote with incandescent speed before dawn, turning personal rage and myth into razor-sharp music.',
-      bioZh:'自白派詩歌先鋒。於倫敦凌晨四點的寒霧中疾書，將私人痛楚、蜂群意象與神話鍛造為熾熱如劍的詩律。',
-      knowledge:'Drafted nearly all of "Ariel" at 4 a.m. in the icy weeks before dawn, fueled by black coffee and fierce discipline.',
-      knowledgeZh:'《愛麗兒》中的絕大多數傑作皆誕生於凌晨四至六點的極速手寫稿，節奏如奔馬馳騁。',
+      bio:'Leading voice of Confessional Poetry alongside Robert Lowell and Anne Sexton. Forged mythic archetypes—Lady Lazarus, Ariel, and the Bee Poems—out of razor-sharp sonic fury.',
+      bioZh:'自白派詩歌最具震撼力的傳奇女詩人。以破曉疾馳的馬背韻律、養蜂人神話與〈拉撒路夫人〉的不死鳥烈焰，徹底重塑二十世紀英語抒情詩。',
+      knowledge:'Penned most of "Ariel" between 4 and 6 a.m. in a freezing London flat once inhabited by W.B. Yeats, writing in sweeping, breathless handwriting.',
+      knowledgeZh:'詩集《愛麗兒》絕大部分傑作誕生於寒冬倫敦凌晨四至六點的極速手稿，該屋舍亦曾是愛爾蘭詩人葉慈故居。',
       moves:{
         light:{name:'Typewriter Jab', nameZh:'打字機連打刺', dmg:5, range:96, startup:0.04, active:0.07, recovery:0.09, kb:55,
           poem:'"I am, I am, I am."', poemZh:'「我存在，我存在，我存在。」', src:'The Bell Jar (1963)'},
@@ -301,7 +307,8 @@ window.POET_DATA = (function(){
           poem:'"And I / Am the arrow, / The dew that flies, suicidal, at one with the drive."', poemZh:'「而我／就是那支箭，／飛濺的朝露，與衝動合而為一。」', src:'Ariel (1962)'},
         special2:{name:'Bell Jar Shatter', nameZh:'鐘罩碎裂昇空', spType:'antiair_pillar', dmg:12, color:'#ff4d6d', glyph:'碎',
           poem:'"To the person in the bell jar, blank and stopped as a dead baby, the world itself is the bad dream."', poemZh:'「對困在玻璃鐘罩裡的人而言，世界本身就是一場惡夢。」', src:'The Bell Jar (1963)'},
-        super:{name:'Lady Lazarus Phoenix', nameZh:'拉撒路紅髮不死鳥', dmg:28, color:'#ff4d6d',
+        super:{name:'Lady Lazarus Phoenix', nameZh:'拉撒路紅髮不死鳥突襲', superType:'phoenix_dive', dmg:22, color:'#ff4d6d',
+          effectDesc:'Full-screen crimson Phoenix dash + burns foe & fires 5 bees', effectDescZh:'全屏紅髮不死鳥俯衝＋持續灼燒與五連蜂刺',
           poem:'"Out of the ash I rise with my red hair / And I eat men like air."', poemZh:'「我披著紅髮自灰燼中升起／我吞噬男人如呼吸空氣。」', src:'Lady Lazarus (1962)'}
       }
     },
@@ -313,10 +320,10 @@ window.POET_DATA = (function(){
       outfit:'academic', hairStyle:'wildcurl', glasses:true, facial:'beard', prop:'harmonium', companion:'none',
       homeStage:1, pitch:0.65, stats:[4,3,5,4],
       words:['BREATH! 呼吸','JAZZ! 爵士','MOLOCH! 摩洛','HOLY! 神聖'],
-      bio:'Prophet of the Beat Generation. Measured lines by physical breath and electrified postwar poetry with visionary jazz-cadence.',
-      bioZh:'「垮掉的一代」靈魂導師。以肺活量長呼吸為詩行尺度，憑《嚎叫》引爆戰後全球詩歌與反文化革命。',
-      knowledge:'Chanted mantras on an Indian pump harmonium and finger cymbals during stadium readings alongside rock legends.',
-      knowledgeZh:'公開朗誦時常親手彈奏印度手風琴與指鈸，甚至與龐克搖滾樂團同台吟唱。',
+      bio:'Co-founder of the Beat Generation and visionary of "Howl" & "Kaddish." Replaced academic metrics with Hebraic-Whitmanesque long breath lines synchronized with bebop horn cadences.',
+      bioZh:'「垮掉的一代」靈魂導師與反文化先驅。突破學院格律束縛，結合惠特曼式長句與爵士樂手換氣節奏，以《嚎叫》引爆戰後全球詩歌現場朗誦浪潮。',
+      knowledge:'Accompanied readings on an Indian harmonium and finger cymbals; his 1957 obscenity trial victory reshaped American First Amendment literary law.',
+      knowledgeZh:'朗誦常伴以印度小風琴與指鈸，1957年《嚎叫》猥褻案勝訴裁決更成為捍衛美國出版自由與文學前衛權的重要里程碑。',
       moves:{
         light:{name:'Cymbal Mantra Palm', nameZh:'指鈸真言掌', dmg:6, range:98, startup:0.06, active:0.08, recovery:0.11, kb:65,
           poem:'"I’m with you in Rockland where you must feel very strange."', poemZh:'「我在洛克蘭與你同在，你在那裡一定感到無比陌生。」', src:'Howl (1956)'},
@@ -326,7 +333,8 @@ window.POET_DATA = (function(){
           poem:'"I saw the best minds of my generation destroyed by madness..."', poemZh:'「我看見我這一代最傑出的心靈毀於瘋狂……」', src:'Howl (1956)'},
         special2:{name:'Sunflower Sutra Burst', nameZh:'向日葵經螺旋衝擊', spType:'dash_upper', dmg:13, color:'#ffd166', glyph:'葵',
           poem:'"We’re not our skin of grime, we’re not our dread bleak dusty imageless locomotive!"', poemZh:'「我們不是滿身煤灰的外殼，我們內在閃耀著黃金向日葵！」', src:'Sunflower Sutra (1955)'},
-        super:{name:'Moloch Iron Awakening', nameZh:'摩洛神鋼鐵大覺醒', dmg:27, color:'#d5b8ff',
+        super:{name:'Moloch Iron Sonic Wave', nameZh:'摩洛神三連音波吸氣浪', superType:'sonic_howl', dmg:21, color:'#d5b8ff',
+          effectDesc:'3 expanding sonic verse walls that siphon 25% enemy POW', effectDescZh:'三連擴散文字音波巨牆＋直接奪取對手25%氣條',
           poem:'"Moloch whose mind is pure machinery! Holy! Holy! Holy!"', poemZh:'「摩洛！其心智是純粹的機器！神聖！神聖！神聖！」', src:'Howl & Footnote (1956)'}
       }
     },
@@ -338,10 +346,10 @@ window.POET_DATA = (function(){
       outfit:'brawler', hairStyle:'wildcurl', glasses:false, facial:'none', prop:'lantern', companion:'none',
       homeStage:6, pitch:0.68, stats:[5,3,3,3],
       words:['GREEN FUSE! 引信','BURN! 燃燒','RAGE! 怒吼','SUNLIGHT! 雙日'],
-      bio:'Thundering Welsh bard whose villanelles hammer against darkness like twin beating hearts and blazing lanterns.',
-      bioZh:'威爾斯抒情詩巨擘，將嚴格十九行維拉內拉格律化作對抗黑夜與死亡的鐵拳轟鳴。',
-      knowledge:'His "Do not go gentle into that good night" alternates two hammering refrains that refuse silence.',
-      knowledgeZh:'名篇〈不要溫順地走入那良夜〉以兩句反覆疊句交錯推進，如心跳抗拒熄滅的光明。',
+      bio:'Celebrated Welsh bard and radio dramatist ("Under Milk Wood"). Turned strict nineteen-line villanelles and Welsh hymns into booming symphonies of life against death.',
+      bioZh:'威爾斯傳奇詩人與廣播劇大師（《牛奶樹下》）。將嚴謹的十九行維拉內拉體與狂放神話意象熔為一爐，其宏亮嗓音震動英美兩大洲詩壇。',
+      knowledge:'Competed in fierce drinking-and-versifying marathons across Greenwich Village and famously inspired Bob Dylan’s stage surname.',
+      knowledgeZh:'〈不要溫順地走入那良夜〉寫予臨終失明的父親；美國搖滾諾貝爾詩人巴布·狄倫（Bob Dylan）亦因仰慕他而改姓「狄倫」。',
       moves:{
         light:{name:'Green Fuse Hook', nameZh:'綠色引信左鉤拳', dmg:7, range:96, startup:0.07, active:0.09, recovery:0.12, kb:75,
           poem:'"The force that through the green fuse drives the flower drives my green age."', poemZh:'「穿過綠色引信催開鮮花的力量，也驅動我青翠的年華。」', src:'18 Poems (1934)'},
@@ -351,7 +359,8 @@ window.POET_DATA = (function(){
           poem:'"Old age should burn and rave at close of day."', poemZh:'「暮年應在日落時分燃燒咆哮。」', src:'Do Not Go Gentle (1951)'},
         special2:{name:'Fern Hill Uppercut', nameZh:'蕨山昇龍破曉拳', spType:'dash_upper', dmg:14, color:'#80ed99', glyph:'昇',
           poem:'"Time held me green and dying / Though I sang in my chains like the sea."', poemZh:'「時間將我留於青翠與凋零之間／我仍如大海在鎖鏈中歌唱。」', src:'Fern Hill (1945)'},
-        super:{name:'Twin Sun Supernova', nameZh:'雙日超新星大轟炸', dmg:29, color:'#f5c256',
+        super:{name:'Twin Sun Supernova', nameZh:'雙日超新星狂暴隕擊', superType:'twin_suns', dmg:23, color:'#f5c256',
+          effectDesc:'Twin crossing meteor sun-bombs + +45% Rage DMG buff (7s)', effectDescZh:'雙日太陽石交叉隕擊＋持續7秒+45%狂暴增傷',
           poem:'"Wild men who caught and sang the sun in flight!"', poemZh:'「狂人曾捕捉並歌唱飛馳的太陽！」', src:'Do Not Go Gentle (1951)'}
       }
     },
@@ -363,10 +372,10 @@ window.POET_DATA = (function(){
       outfit:'longcoat', hairStyle:'parted', glasses:false, facial:'none', prop:'crystal', companion:'none',
       homeStage:10, pitch:0.72, stats:[3,4,4,5],
       words:['BREATHTURN! 轉折','POPPY! 罌粟','CRYSTAL! 結晶','ASH! 灰燼'],
-      bio:'Master of postwar European hermetic poetry. Forged fractured silences, memory, and crystalline syntax into haunting music.',
-      bioZh:'戰後歐陸密語詩巔峰大師。將歷史灰燼、留白與「呼吸轉折」（Atemwende）凝結為寒冽銳利的水晶句法。',
-      knowledge:'Called a poem a "Flaschenpost" (message in a bottle) tossed into the sea toward an unknown human heart.',
-      knowledgeZh:'稱詩歌為投向時間大海的「瓶中信」（Flaschenpost），等待遙遠彼岸的心靈拾起。',
+      bio:'German-language Holocaust survivor from Czernowitz who shattered complacency after WWII with crystalline syntax, compounds, and "Atemwende" (breathturn pauses).',
+      bioZh:'戰後最重要的歐陸德語大詩人，大屠殺倖存者。透過凝練如水晶的語詞裂縫與「呼吸轉折」（Atemwende），寫出《死亡賦格》回應歷史最深創傷。',
+      knowledge:'Described every poem as a "Flaschenpost" (message in a bottle) tossed into ocean currents toward an unknown "You"—never despairing of encounter.',
+      knowledgeZh:'提出著名的詩學比喻：詩歌如同投向時間大海的「瓶中信」（Flaschenpost），永遠朝向某個未知的「你」（Du）漂流對話。',
       moves:{
         light:{name:'Breathturn Edge', nameZh:'呼吸轉折晶刃', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
           poem:'"Breathturn—who knows whose crystal we dress?"', poemZh:'「呼吸轉折——誰知我們正為誰的水晶披衣？」', src:'Atemwende (1967)'},
@@ -376,7 +385,8 @@ window.POET_DATA = (function(){
           poem:'"In the rivers north of the future / I cast out the net."', poemZh:'「在未來以北的河流裡／我撒下網。」', src:'Breathturn (1967)'},
         special2:{name:'Meridian Blink', nameZh:'子午線幻影突襲', spType:'teleport_strike', dmg:12, color:'#9fd8ff', glyph:'默',
           poem:'"A poem tends toward silence, yet calls out."', poemZh:'「詩傾向於沉默，卻依然在邊緣呼喚。」', src:'The Meridian (1960)'},
-        super:{name:'Todesfuge Eclipse', nameZh:'死亡賦格日蝕終章', dmg:27, color:'#c8d6f0',
+        super:{name:'Todesfuge Crystal Volley', nameZh:'死亡賦格七連冰晶夾擊', superType:'ash_blades', dmg:21, color:'#c8d6f0',
+          effectDesc:'Shadow-blinks behind foe + 7 converging crystal shards', effectDescZh:'瞬移至身後＋兩側七連冰晶十字夾擊封鎖',
           poem:'"Black milk of daybreak we drink it at sundown / we shovel a grave in the air."', poemZh:'「破曉的黑牛奶我們在黃昏暢飲／我們在空中掘一座墳墓。」', src:'Todesfuge (1948)'}
       }
     },
@@ -388,10 +398,10 @@ window.POET_DATA = (function(){
       outfit:'shawl', hairStyle:'bun', glasses:false, facial:'none', prop:'iris', companion:'none',
       homeStage:11, pitch:1.18, stats:[3,3,5,5],
       words:['IRIS! 鳶尾','WINTER! 寒冬','AVERNO! 冥湖','BLOOM! 甦醒'],
-      bio:'2020 Nobel Laureate. Gave austere, piercing voice to wildflowers, Persephone, and winter orchards with mythic clarity.',
-      bioZh:'2020年諾貝爾文學獎得主。賦予野鳶尾花、泊瑟芬神話與冬日果園冷峻而透明的哲學聲音。',
-      knowledge:'Her Pulitzer-winning "The Wild Iris" is structured like a dialogue between garden flowers, a gardener, and a silent god.',
-      knowledgeZh:'普立茲獎詩集《野鳶尾》以花園植物、園丁與沉默神祇的三重對話結構聞名當代詩壇。',
+      bio:'2020 Nobel Laureate ("for her unmistakable poetic voice that with austere beauty makes individual existence universal"). Merged Persephone myth with starkly intimate domestic gardens.',
+      bioZh:'2020年諾貝爾文學獎得主，以冷冽而純淨的節制美學著稱。借泊瑟芬神話、阿維爾諾冥湖與庭院花卉對話，探索喪失、季節輪迴與自我重生。',
+      knowledge:'Composed her Pulitzer-winning collection "The Wild Iris" in just ten summer weeks as an antiphonal choir of morning prayers and evening answers.',
+      knowledgeZh:'普立茲獎經典《野鳶尾》僅於一個夏天的十週內一氣呵成，讓花草的「晨禱」、園丁獨白與造物主的「暮答」交織唱和。',
       moves:{
         light:{name:'Frost Petal Flick', nameZh:'霜瓣冷刺', dmg:5, range:104, startup:0.06, active:0.08, recovery:0.11, kb:65,
           poem:'"At the end of my suffering there was a door."', poemZh:'「在我苦難的盡頭，曾有一扇門。」', src:'The Wild Iris (1992)'},
@@ -401,7 +411,8 @@ window.POET_DATA = (function(){
           poem:'"Whatever returns from oblivion returns to find a voice."', poemZh:'「凡自遺忘中歸來者，必將尋回自己的聲音。」', src:'The Wild Iris (1992)'},
         special2:{name:'Winter Orchard Spear', nameZh:'寒冬果園冰矛', spType:'fast_proj', dmg:11, color:'#e0fbfc', glyph:'冬',
           poem:'"We look at the world once, in childhood. The rest is memory."', poemZh:'「我們只在童年看過世界一次。其餘皆是記憶。」', src:'Nostos (1996)'},
-        super:{name:'Averno Blossom Storm', nameZh:'阿維爾諾百花破土', dmg:27, color:'#b8b8ff',
+        super:{name:'Averno Iris Sanctuary', nameZh:'阿維爾諾三株鳶尾療癒陣', superType:'iris_bloom', dmg:21, color:'#b8b8ff',
+          effectDesc:'Spawns 3 rooting Wild Iris traps + restores 16 HP', effectDescZh:'全場綻放三株定身野鳶尾花陣＋自體回復16HP',
           poem:'"From the center of my life came a great fountain, deep blue shadows on azure seawater."', poemZh:'「從我生命的中心湧出一道巨大泉水，蔚藍海面上投下深藍陰影。」', src:'The Wild Iris (1992)'}
       }
     },
@@ -413,10 +424,10 @@ window.POET_DATA = (function(){
       outfit:'academic', hairStyle:'parted', glasses:true, facial:'none', prop:'microscope', companion:'none',
       homeStage:5, pitch:0.86, stats:[3,4,5,5],
       words:['DOOR! 開門','CELL! 細胞','FLY! 蒼蠅','DISCOVERY! 發現'],
-      bio:'Czech immunologist and poet. Merged laboratory precision, dark Central European wit, and wonder into crystal-clear parables.',
-      bioZh:'捷克免疫學家與當代詩人。將顯微鏡下的科學實證與中歐黑色幽默結合，寫出〈門〉與〈蒼蠅〉等名篇。',
-      knowledge:'Wrote "The Door" as an invitation to step outside habit—even if only fog, ticking, or a miracle waits beyond.',
-      knowledgeZh:'代表作〈門〉告訴人們：「去開那扇門，哪怕門外只有霧、滴答聲，或是一顆星。」',
+      bio:'Czech poet and clinical immunologist who refused separation between microscope and metaphor, turning flies at Crécy and the Czech Velvet threshold into spare dry parables.',
+      bioZh:'捷克重要當代詩人與免疫學博士。主張詩歌應如實驗室手術刀般精準冷靜，以黑色幽默與動物寓言書寫歷史荒誕，深受希尼與布羅茨基推崇。',
+      knowledge:'Published over 140 immunology papers while his poem "The Door" became an anthem of curiosity—inspiring readers across continents to step out of routine.',
+      knowledgeZh:'一生發表逾百篇醫學免疫論文，詩作〈門〉更成為無數教科書鼓勵年輕世代勇於打開心靈之門、擁抱未知的名篇。',
       moves:{
         light:{name:'Scalpel Beam', nameZh:'解剖雷射快刺', dmg:5, range:102, startup:0.06, active:0.08, recovery:0.11, kb:60,
           poem:'"Go and open the door. Maybe outside there’s a tree, or a wood, a garden..."', poemZh:'「去開那扇門吧。也許門外有棵樹、一座森林或花園……」', src:'The Door (1962)'},
@@ -426,7 +437,8 @@ window.POET_DATA = (function(){
           poem:'"If only there’s a fog, go and open the door. At least there’ll be a draught."', poemZh:'「哪怕外面只有濃霧，去開門吧。至少會有陣微風。」', src:'The Door (1962)'},
         special2:{name:'History Fly Swarm', nameZh:'歷史蒼蠅彈幕', spType:'dash_bees', dmg:11, color:'#90e0ef', glyph:'蠅',
           poem:'"She rubbed her legs together as she sat on a disembowelled horse."', poemZh:'「她在戰場的灰燼中搓著腳，見證帝國的興衰。」', src:'The Fly (1967)'},
-        super:{name:'Microscope Gamma Ray', nameZh:'細胞宇宙伽馬光束', dmg:27, color:'#48cae4',
+        super:{name:'Microscope Gamma Ray', nameZh:'顯微宇宙伽馬雷射彈陣', superType:'gamma_beam', dmg:22, color:'#48cae4',
+          effectDesc:'Piercing Gamma Ray + 4 ricocheting cellular ice atoms', effectDescZh:'高能伽馬穿透雷射＋四顆彈跳細胞粒子彈幕',
           poem:'"A poem is a black hole of the mind where gravity turns darkness into light."', poemZh:'「詩是心靈的黑洞，在重力之中將黑暗逆轉為光芒。」', src:'Intensive Care (1996)'}
       }
     },
@@ -440,10 +452,10 @@ window.POET_DATA = (function(){
       outfit:'longcoat', hairStyle:'parted', glasses:true, facial:'none', prop:'ironrose', companion:'none',
       homeStage:8, pitch:0.78, stats:[4,4,4,4],
       words:['ICE AGE! 冰川','IRON ROSE! 鐵玫瑰','ANSWER! 回答','AWAKE! 喚醒'],
-      bio:'Pioneer of Misty Poetry and founder of Hong Kong International Poetry Nights. Defied dogma with stark, unforgettable imagery.',
-      bioZh:'朦朧詩代表詩人、「香港國際詩歌之夜」創辦人。以「我不相信」與「鐵色玫瑰」喚醒一代人的獨立意識。',
-      knowledge:'Co-founded the underground literary journal "Today" (今天) in 1978 and mentored generations of world poets in HK.',
-      knowledgeZh:'1978年創辦文學雜誌《今天》，並於香港發起雙年一次的「香港國際詩歌之夜」，連結全球當代詩壇。',
+      bio:'Pioneer of Chinese Misty Poetry and co-founder of Hong Kong International Poetry Nights. Defied hollow slogans with razor-edged parables like "The Answer" and "Declaration."',
+      bioZh:'華語現代派朦朧詩開山巨擘、「香港國際詩歌之夜」創辦人。以〈回答〉「我不相信」與〈宣告〉打破虛妄教條，影響無數世代讀者。',
+      knowledge:'Co-founded the landmark literary journal "Today" (今天) in 1978, twice winning the PEN/Barbara Goldsmith Freedom to Write Award and lecturing across continents.',
+      knowledgeZh:'1978年與芒克創辦傳奇文學刊物《今天》，定居香港中文大學後創立「香港國際詩歌之夜」，連結全球頂尖詩人來港對談朗誦。',
       moves:{
         light:{name:'Glacier Fang', nameZh:'冰川紀冰凌刺', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
           poem:'"Is the Ice Age over now? Why is there ice everywhere?"', poemZh:'「冰川紀過去了，為什麼到處都是冰凌？」', src:'回答 The Answer (1976)'},
@@ -453,7 +465,8 @@ window.POET_DATA = (function(){
           poem:'"That is the dream of a cup / moving the table."', poemZh:'「那是杯子的夢想／推動桌子。」', src:'Midnight’s Gate (2005)'},
         special2:{name:'Bell-Time Pillar', nameZh:'敲鐘破曉昇龍柱', spType:'antiair_pillar', dmg:13, color:'#ffd166', glyph:'鐘',
           poem:'"The scoundrel’s epitaph is his passport; the noble’s nobility is his epitaph."', poemZh:'「卑鄙是卑鄙者的通行證，高尚是高尚者的墓誌銘。」', src:'回答 The Answer (1976)'},
-        super:{name:'5,000 Hieroglyphs', nameZh:'五千年象形文字天印', dmg:28, color:'#70d6ff',
+        super:{name:'5,000 Hieroglyphs', nameZh:'五千年象形文字飛桌天印', superType:'telekinesis_tables', dmg:22, color:'#70d6ff',
+          effectDesc:'Launches 4 telekinetic desks from both flanks + stele burst', effectDescZh:'左右四張念力木桌齊射夾擊＋墓誌銘石碑爆發',
           poem:'"I do not believe the sky is blue; five thousand years of hieroglyphs stare out!"', poemZh:'「我不相信天是藍的；五千年的象形文字正凝視著未來人的眼睛！」', src:'回答 The Answer (1976)'}
       }
     },
@@ -465,10 +478,10 @@ window.POET_DATA = (function(){
       outfit:'hanbok', hairStyle:'flowing', glasses:false, facial:'none', prop:'snowbranch', companion:'none',
       homeStage:9, pitch:1.24, stats:[3,4,4,5],
       words:['EVENING! 傍晚','WHITE SNOW! 白雪','ROOTS! 根系','BLOOM! 綻放'],
-      bio:'2024 Nobel Laureate. Debuted as a poet before weaving fragile white snow, botanical metamorphosis, and moral witness into luminous prose-poetry.',
-      bioZh:'2024年諾貝爾文學獎得主。1993年以詩人身分出道，將白雪、玻璃抽屜與植物的光合蛻變融入詩意敘事。',
-      knowledge:'Won the 2024 Nobel Prize "for her intense poetic prose that confronts historical traumas and exposes the fragility of human life."',
-      knowledgeZh:'以詩集《把傍晚放進抽屜裡》傳世，並成為首位獲得諾貝爾文學獎的亞洲女性作家。',
+      bio:'2024 Nobel Laureate. Debuted as a poet in 1993 ("Winter in Seoul") before weaving fragile white snow, botanical metamorphosis, and historical witness into "The White Book" & poetry.',
+      bioZh:'2024年諾貝爾文學獎得主，首位榮膺諾貝爾文學獎的亞洲女性作家。1993年以詩人出道，在《把傍晚放進抽屜裡》與《白》中以白雪與植物意象直面生命創傷。',
+      knowledge:'Winner of both the Man Booker International Prize ("The Vegetarian") and the 2024 Nobel Prize for poetic prose confronting historical fragility.',
+      knowledgeZh:'繼詩集《把傍晚放進抽屜裡》與小說《素食者》後於2024年摘下諾貝爾桂冠，擅長以冷冽詩意凝視暴力與溫柔共生的人性。',
       moves:{
         light:{name:'Drawer Frost Slash', nameZh:'傍晚抽屜霜刃', dmg:5, range:100, startup:0.06, active:0.08, recovery:0.11, kb:60,
           poem:'"I took the evening and put it in the drawer."', poemZh:'「我把傍晚取下，放進了抽屜裡。」', src:'Evening in the Drawer (2013)'},
@@ -478,7 +491,8 @@ window.POET_DATA = (function(){
           poem:'"All the trees of the world are like brothers and sisters."', poemZh:'「世上所有的樹木，都像是兄弟姊妹。」', src:'The Vegetarian / Poems'},
         special2:{name:'White Camellia Rise', nameZh:'白山茶破雪昇華', spType:'antiair_pillar', dmg:12, color:'#e6ffe9', glyph:'雪',
           poem:'"Do not die. Please do not die."', poemZh:'「請不要死。在所有白雪尚未融化之前。」', src:'The White Book (2016)'},
-        super:{name:'World-Tree Blizzard', nameZh:'世界樹白花暴風雪', dmg:27, color:'#e6ffe9',
+        super:{name:'World-Tree Snowfall', nameZh:'世界樹白花暴雪療癒', superType:'worldtree_snow', dmg:21, color:'#e6ffe9',
+          effectDesc:'6 falling snow crystals slow foe + restores 14 HP', effectDescZh:'六道降雪霜瓣減速對手＋回復14HP與淨化灼傷',
           poem:'"Why is the world so violent and yet so overwhelmingly beautiful?"', poemZh:'「為何這個世界如此殘酷暴力，卻又美得令人屏息？」', src:'Human Acts / Poems'}
       }
     },
@@ -490,10 +504,10 @@ window.POET_DATA = (function(){
       outfit:'shawl', hairStyle:'bun', glasses:false, facial:'none', prop:'crow', companion:'crow',
       homeStage:9, pitch:1.15, stats:[4,5,4,5],
       words:['CROW! 渡鴉','RIBS! 肋骨','WINGS! 鳥翼','MIRROR! 羽鏡'],
-      bio:'Griffin Poetry Prize & NBCC winner. Turns surreal corporeal imagery, shamanic birds, and grief into ferocious linguistic flight.',
-      bioZh:'韓國當代最重要的女性先鋒詩人，曾獲格里芬詩歌獎。以薩滿神靈、群鳥翅膀與身體變形書寫極具爆發力的超現實詩篇。',
-      knowledge:'Her "Autobiography of Death" comprises 49 poems corresponding to the 49 days a soul wanders after death.',
-      knowledgeZh:'代表作《死之自傳》共49首詩，對應傳統文化中靈魂在死後漂泊蛻變的49天。',
+      bio:'Griffin Poetry Prize & NBCC winner. Turns surreal corporeal metamorphosis, Korean shamanic ritual, and flocks of crows inside ribs into ferocious visionary flight.',
+      bioZh:'韓國當代最重要的女性先鋒詩人，首位榮獲加拿大格里芬國際詩歌獎與美國書評人獎的韓國詩人。以薩滿降靈、黑鴉群飛與身體蛻變寫出震懾世人的暗黑美學。',
+      knowledge:'Her haunting "Autobiography of Death" spans 49 lyric sequences—matching the 49 days a departed soul wanders before rebirth.',
+      knowledgeZh:'代表作《死之自傳》精確由49首詩組成，呼應東亞民間文化中靈魂離體漂泊蛻變的四十九天儀軌。',
       moves:{
         light:{name:'Feather Scythe', nameZh:'鴉羽鐮刀連劃', dmg:6, range:102, startup:0.05, active:0.08, recovery:0.10, kb:65,
           poem:'"You are not inside your body; your body is inside a bird."', poemZh:'「你不在你的身體裡；你的身體在一隻鳥的體內。」', src:'Autobiography of Death'},
@@ -503,7 +517,8 @@ window.POET_DATA = (function(){
           poem:'"Death’s forty-nine days are forty-nine feathers falling upward."', poemZh:'「死亡的四十九日，是四十九片逆風飛升的羽毛。」', src:'Autobiography of Death'},
         special2:{name:'Shamanic Crow Dive', nameZh:'神靈黑鴉空襲', spType:'dash_upper', dmg:13, color:'#c77dff', glyph:'翔',
           poem:'"I become a bird and I don’t even know which sky I’m flying in."', poemZh:'「我化身為鳥，甚至不知自己正飛越哪一片蒼穹。」', src:'All the Garbage of the World'},
-        super:{name:'Wing-Mirror Dimension', nameZh:'羽鏡異次元百鳥審判', dmg:28, color:'#ff5d8f',
+        super:{name:'Wing-Mirror Crow Eclipse', nameZh:'羽鏡異次元七鴉狂飛', superType:'crow_eclipse', dmg:21, color:'#ff5d8f',
+          effectDesc:'Darkens horizon + unleashes 7 swooping wave-pattern crows', effectDescZh:'薩滿暗幕降臨＋七隻波浪軌跡黑鴉交叉飛襲',
           poem:'"Open the ribcage window—ten thousand birds erupt into dawn!"', poemZh:'「推開肋骨之窗——萬千羽翼迎向黎明迸發！」', src:'Phantom Pain Wings (2023)'}
       }
     },
@@ -515,10 +530,10 @@ window.POET_DATA = (function(){
       outfit:'academic', hairStyle:'silver', glasses:false, facial:'stache', prop:'planet', companion:'none',
       homeStage:11, pitch:0.86, stats:[3,4,4,5],
       words:['STARLIGHT! 星光','SOLITUDE! 孤獨','SNEEZE! 噴嚏','ORBIT! 軌道'],
-      bio:'Beloved Japanese contemporary master who spoke directly to cosmos and childhood alike—from 2 billion light-years away to a sudden sneeze.',
-      bioZh:'日本國民級當代詩人，《二十億光年的孤獨》作者。以清澈透明的語言連接宇宙星塵、擬聲詞與日常奇蹟。',
-      knowledge:'Debuted at age 21 with "Two Billion Light-Years of Solitude" and wrote lyrics for Astro Boy and Howl’s Moving Castle.',
-      knowledgeZh:'21歲處女作即震驚日本詩壇，亦曾為《原子小金剛》主題曲與宮崎駿《霍爾的移動城堡》填詞。',
+      bio:'Beloved Japanese master of contemporary verse who united deep-space wonder ("Two Billion Light-Years of Solitude"), playful onomatopoeia, and crystal humanist clarity.',
+      bioZh:'日本戰後最具代表性的國民級現代詩人，作品被廣泛編入教科書。從〈二十億光年的孤獨〉的宇宙凝望到擬聲詞童詩與和平反戰書寫，風格清澈深邃。',
+      knowledge:'Debuted at just 21 in 1952 and penned iconic lyrics for Osamu Tezuka’s "Astro Boy" and Hayao Miyazaki’s "Howl’s Moving Castle."',
+      knowledgeZh:'21歲處女作即震驚日本文壇，亦曾為手塚治蟲《原子小金剛》主題曲及宮崎駿《霍爾的移動城堡》主題曲〈世界的約定〉作詞。',
       moves:{
         light:{name:'Onomatopoeia Pop', nameZh:'擬聲詞彈跳快擊', dmg:5, range:96, startup:0.05, active:0.08, recovery:0.10, kb:60,
           poem:'"A little river laughs—koro koro—into the morning light."', poemZh:'「小河在晨光裡喀啦喀啦地笑著流過。」', src:'River (1952)'},
@@ -528,7 +543,8 @@ window.POET_DATA = (function(){
           poem:'"Universal gravitation is the pull of loneliness toward one another."', poemZh:'「萬有引力，就是孤獨與孤獨彼此牽引的力量。」', src:'2 Billion Light-Years of Solitude'},
         special2:{name:'Paper Rocket Vault', nameZh:'紙火箭星際跳躍', spType:'dash_upper', dmg:12, color:'#ffd166', glyph:'宙',
           poem:'"Today I am living on the Earth—a tiny miracle in the dark."', poemZh:'「今天我活在地球上——漆黑宇宙中的微小奇蹟。」', src:'Minimal Poems'},
-        super:{name:'2 Billion Light-Years', nameZh:'二十億光年的孤獨星爆', dmg:27, color:'#a8dadc',
+        super:{name:'2 Billion Light-Years', nameZh:'二十億光年雙向星辰迴旋', superType:'cosmic_orbit', dmg:21, color:'#a8dadc',
+          effectDesc:'5 orbiting cosmic boomerangs slice through foe twice', effectDescZh:'五顆迴旋星辰去返雙重貫穿打擊全場',
           poem:'"So two billion light-years of solitude makes me sneeze all of a sudden."', poemZh:'「於是在兩億、二十億光年的孤獨之中，我突然打了個噴嚏。」', src:'2 Billion Light-Years of Solitude (1952)'}
       }
     },
@@ -540,10 +556,10 @@ window.POET_DATA = (function(){
       outfit:'shawl', hairStyle:'bob', glasses:true, facial:'none', prop:'origami', companion:'crane',
       homeStage:8, pitch:1.22, stats:[3,5,4,5],
       words:['MY CITY! 我城','FLOATING! 浮城','CRANE! 紙鶴','TEDDY! 縫熊'],
-      bio:'Iconic Hong Kong poet and novelist who invented "Floating City" magic realism—turning urban wonder, teddy bears, and origami into timeless art.',
-      bioZh:'香港文壇傳奇作家與詩人。以童心、手工縫製布偶與「浮城」魔幻寫實，為香港寫下無數溫柔而堅韌的詩行。',
-      knowledge:'Taught herself to sew miniature bears and architectural miniatures with her left hand after illness.',
-      knowledgeZh:'病後以左手學習縫製手工毛熊與建築模型，並以《浮城誌異》《我城》享譽華語與世界文壇。',
+      bio:'Iconic Hong Kong poet, essayist, and novelist ("My City", "Marvels of a Floating City") who built fantastical paper worlds out of urban tenderness and joyful imagination.',
+      bioZh:'香港文壇永恆的「說故事人」與重要詩人，榮獲紐曼華語文學獎與香港藝術發展獎終身成就獎。以《我城》《浮城誌異》開創香港都市魔幻寫實與極簡詩學。',
+      knowledge:'After right-hand nerve damage following breast cancer treatment, she taught herself to write and craft handmade teddy bears with her left hand.',
+      knowledgeZh:'抗癌後遺症令右手受損，仍堅毅學會以左手書寫百萬字佳作，並親手縫製數十隻古典布熊與《縫熊志》，見證香港人的溫柔韌性。',
       moves:{
         light:{name:'Paper Crane Flick', nameZh:'紙鶴旋翼輕擊', dmg:5, range:100, startup:0.05, active:0.08, recovery:0.10, kb:60,
           poem:'"This is our city, hovering gently between cloud and harbour."', poemZh:'「這就是我們的城，輕輕懸浮於雲與海港之間。」', src:'我城 My City (1975)'},
@@ -553,7 +569,8 @@ window.POET_DATA = (function(){
           poem:'"Every balcony is an airport for paper airplanes."', poemZh:'「每一個陽台，都是紙飛機起飛的機場。」', src:'浮城誌異 Marvels of a Floating City'},
         special2:{name:'Floating City Hover', nameZh:'浮城升空反重力突襲', spType:'teleport_strike', dmg:12, color:'#ff8fa3', glyph:'浮',
           poem:'"Only the floating city remains anchored in the heart."', poemZh:'「唯有這座浮城，永遠錨定在我們心上。」', src:'浮城誌異'},
-        super:{name:'Marvels of Floating City', nameZh:'浮城誌異奇蹟天降', dmg:27, color:'#ffe066',
+        super:{name:'Marvels of Floating City', nameZh:'浮城誌異千鶴騰空陣', superType:'crane_origami', dmg:21, color:'#ffe066',
+          effectDesc:'Anti-gravity leap + 6 spread Origami Cranes sweep arena', effectDescZh:'浮城滯空升華＋六隻千紙鶴扇形覆蓋空地',
           poem:'"Open the sky-window: the whole floating city shines like a lantern!"', poemZh:'「推開天窗：整座浮城如巨型燈籠在雲端閃耀！」', src:'我城 / 浮城誌異'}
       }
     },
@@ -565,10 +582,10 @@ window.POET_DATA = (function(){
       outfit:'longcoat', hairStyle:'silver', glasses:false, facial:'beard', prop:'oar', companion:'none',
       homeStage:0, pitch:0.74, stats:[4,3,5,3],
       words:['OMEROS! 奧梅羅斯','SEA GRAPES! 海葡萄','SALT! 鹽風','ISLANDS! 群島'],
-      bio:'1992 Nobel Laureate from Saint Lucia. Reimagined Homer’s Odyssey in the Caribbean Sea with painting-like color and thunderous meter.',
-      bioZh:'加勒比海聖露西亞諾貝爾文學獎得主。在史詩《奧梅羅斯》中將荷馬史詩移至加勒比碧海與漁村，筆觸如油畫般瑰麗。',
-      knowledge:'Also an accomplished watercolor painter who believed "every island is a brush dipped in sunlight."',
-      knowledgeZh:'同時是一位傑出的水彩畫家，認為「每一座島嶼都是蘸滿陽光的畫筆」。',
+      bio:'1992 Nobel Laureate from Saint Lucia. Reimagined Homer’s "Odyssey" among Caribbean fishermen in hexameter epic "Omeros", fusing Creole rhythm with Renaissance oil-paint clarity.',
+      bioZh:'聖露西亞1992年諾貝爾文學獎得主，加勒比海詩壇巨擘。在長篇史詩《奧梅羅斯》中將荷馬史詩移至加勒比漁村碧海，展現殖民歷史、大海與自我和解的深邃力量。',
+      knowledge:'Simultaneously a painter in watercolor and oil; his verse plays founded the Trinidad Theatre Workshop and championed Caribbean dialect.',
+      knowledgeZh:'同時是造詣深厚的水彩畫家與劇作家，名詩〈愛過之後再愛〉更提醒世人：「你終將欣喜地迎接自己歸來」。',
       moves:{
         light:{name:'Fisherman Oar Sweep', nameZh:'漁夫木槳橫掃', dmg:6, range:110, startup:0.07, active:0.09, recovery:0.13, kb:75,
           poem:'"The sea is history."', poemZh:'「大海即是歷史。」', src:'The Sea Is History (1979)'},
@@ -578,7 +595,8 @@ window.POET_DATA = (function(){
           poem:'"Love after love—sit. Feast on your life."', poemZh:'「愛過之後再愛——坐下。享受你生命的盛宴。」', src:'Love After Love (1976)'},
         special2:{name:'Sea-Swift Rising', nameZh:'海燕破浪昇龍擊', spType:'antiair_pillar', dmg:13, color:'#f4d35e', glyph:'鷗',
           poem:'"Give back your heart to itself, to the stranger who has loved you."', poemZh:'「把你的心歸還給你自己，歸還給一直愛著你的陌生人。」', src:'Love After Love (1976)'},
-        super:{name:'Omeros Odyssey Tempest', nameZh:'群島史詩海風暴', dmg:28, color:'#f4d35e',
+        super:{name:'Omeros Maelstrom Pincer', nameZh:'奧梅羅斯左右夾擊海嘯', superType:'caribbean_maelstrom', dmg:22, color:'#f4d35e',
+          effectDesc:'Dual surging ocean walls crush inward from left & right', effectDescZh:'左右雙向加勒比海巨浪合圍夾擊海嘯',
           poem:'"The time will come when, with elation, you will greet yourself arriving at your own door!"', poemZh:'「那時刻終將到來，你將欣喜地迎接自己抵達自己的門前！」', src:'Love After Love (1976)'}
       }
     },
@@ -592,10 +610,10 @@ window.POET_DATA = (function(){
       outfit:'academic', hairStyle:'short', glasses:true, facial:'none', prop:'volcano_wing', companion:'none',
       homeStage:4, pitch:1.10, stats:[4,4,4,5],
       words:['RED! 熾紅','BRACKET! [括號]','GERYON! 格里昂','VOLCANO! 火山'],
-      bio:'Classicist and MacArthur Genius who fused Sapphic fragments, square-bracketed gaps, and a winged red monster named Geryon.',
-      bioZh:'當代最具創見的加拿大詩人與古典學家。以《紅的自傳》創造長著紅翅膀的少年攝影師格里昂，並以「[括號]留白」重塑殘篇美學。',
-      knowledge:'In "If Not, Winter," Carson translates Sappho keeping literal square brackets `[ ]` where papyrus tore away.',
-      knowledgeZh:'在翻譯莎孚殘篇《若非冬天》時，她刻意保留莎草紙破損處的空白方括號 [ ]，讓缺席本身發出聲音。',
+      bio:'MacArthur Genius & T.S. Eliot Prize-winning Canadian classicist who transformed ancient Greek fragments, Sapphic brackets, and myth into a winged red monster named Geryon.',
+      bioZh:'麥克阿瑟天才獎與艾略特詩歌獎得主、加拿大傳奇古典學者與當代詩人。代表作《紅的自傳》重寫希臘神話中長著紅翅膀的怪物格里昂，將古典殘篇化為先鋒實驗詩篇。',
+      knowledge:'In translating Sappho’s ancient papyri ("If Not, Winter"), she preserved empty square brackets [ ] wherever fragments had vanished—turning silence into music.',
+      knowledgeZh:'翻譯古希臘女詩人莎孚殘篇《若非冬天》時，她刻意在紙莎草破損處保留空白方括號 [ ]，讓「遺失與沉默本身」成為節奏呼吸。',
       moves:{
         light:{name:'Papyrus Bracket Jab', nameZh:'莎草[括號]快刺', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
           poem:'"[ ] of Sappho—where the paper tore, the silence breathes."', poemZh:'「莎孚的 [ ] ——在紙頁撕裂之處，沉默開始呼吸。」', src:'If Not, Winter (2002)'},
@@ -605,7 +623,8 @@ window.POET_DATA = (function(){
           poem:'"Geryon was a monster everything about him was red."', poemZh:'「格里昂是個怪物，關於他的一切都是紅色的。」', src:'Autobiography of Red (1998)'},
         special2:{name:'Volcano Wing Dive', nameZh:'火山紅翼飛翔突擊', spType:'dash_upper', dmg:13, color:'#ff4d4d', glyph:'翼',
           poem:'"He stood on the lip of the volcano and opened his wings."', poemZh:'「他站在火山口邊緣，展開雙翼。」', src:'Autobiography of Red (1998)'},
-        super:{name:'Eruption of Red', nameZh:'紅的自傳火山大爆發', dmg:28, color:'#ff595e',
+        super:{name:'Volcanic Red Brackets', nameZh:'紅的自傳天降火山括號陣', superType:'volcano_brackets', dmg:22, color:'#ff595e',
+          effectDesc:'Aerial Wing Dive + 4 falling volcanic meteor brackets [ ]', effectDescZh:'格里昂紅翼空襲＋四枚天降火山炙彈包夾[ ]',
           poem:'"We are amazing beings—we see the volcano and still step toward the light!"', poemZh:'「我們是不可思議的存在——凝視火山依然向光而行！」', src:'Autobiography of Red (1998)'}
       }
     },
@@ -617,10 +636,10 @@ window.POET_DATA = (function(){
       outfit:'trench', hairStyle:'slick', glasses:false, facial:'none', prop:'butterfly', companion:'butterfly',
       homeStage:11, pitch:0.95, stats:[3,5,4,5],
       words:['MONARCH! 帝王蝶','NIGHT SKY! 夜空','FIRE ESCAPE! 逃生梯','WOUND! 蛻變'],
-      bio:'T.S. Eliot Prize-winning poet whose tender, electrifying verse turns migration, monarch butterflies, and survival into luminous prayer.',
-      bioZh:'艾略特詩歌獎得主、當代最具影響力的亞裔詩人。以帝王蝶遷徙、夜空與出口傷口書寫跨越戰爭與親情的輝煌詩篇。',
-      knowledge:'"Night Sky with Exit Wounds" compares a life’s scars to constellations shining through the dark sky.',
-      knowledgeZh:'成名詩集《夜空與出口傷口》將生命創傷比擬為黑夜穹蒼中透出星光的彈孔。',
+      bio:'T.S. Eliot Prize & MacArthur Fellow whose incandescent imagery of monarch butterfly migration, family war memory, and survival remade 21st-century queer American poetics.',
+      bioZh:'越裔美籍當代詩壇新星、艾略特詩歌獎與麥克阿瑟天才獎得主。以帝王蝶遷徙、戰爭記憶與《夜空與出口傷口》寫出如星光般穿透苦難的廿一世紀情書。',
+      knowledge:'First in his family to learn to read; transformed his grandmother’s oral folklore and Vietnam diaspora memories into luminous contemporary stanzas.',
+      knowledgeZh:'家族第一位識字讀書的成員，自幼聆聽祖母口述越南民間故事長大，並將創傷比作夜空中透出光亮的星群。',
       moves:{
         light:{name:'Ink Brush Flick', nameZh:'墨筆輕揮', dmg:5, range:100, startup:0.05, active:0.08, recovery:0.10, kb:60,
           poem:'"Look how the light changes everything it touches."', poemZh:'「你看光芒如何改變了它所觸碰的一切。」', src:'Time Is a Mother (2022)'},
@@ -630,7 +649,8 @@ window.POET_DATA = (function(){
           poem:'"Monarchs are only here for a blink—yet they cross an entire continent."', poemZh:'「帝王蝶只停留一瞬——卻能飛越整座大陸。」', src:'On Earth We’re Briefly Gorgeous'},
         special2:{name:'Exit Wound Counter', nameZh:'夜空星光當身反擊', spType:'counter', dmg:16, color:'#70d6ff', glyph:'星',
           poem:'"To stay alive is to keep turning wounds into windows."', poemZh:'「活下去，就是不斷將傷口化為透光的窗。」', src:'Night Sky with Exit Wounds'},
-        super:{name:'Night Sky Constellations', nameZh:'夜空彈孔星海大爆發', dmg:27, color:'#ff9f1c',
+        super:{name:'Homing Monarch Constellation', nameZh:'夜空追蹤帝王蝶星陣', superType:'monarch_homing', dmg:20, color:'#ff9f1c',
+          effectDesc:'Unleashes 6 homing Monarch Butterflies that pursue enemy', effectDescZh:'放出六隻自動追蹤黃金帝王蝶繞場鎖定對手',
           poem:'"Someday I’ll love Ocean Vuong—the sky opens wide with golden monarch wings!"', poemZh:'「總有一天我會愛上王鷗行——金黃蝶翼劃破整片夜空！」', src:'Someday I’ll Love Ocean Vuong'}
       }
     },
@@ -642,10 +662,10 @@ window.POET_DATA = (function(){
       outfit:'shawl', hairStyle:'flowing', glasses:false, facial:'none', prop:'sax', companion:'none',
       homeStage:1, pitch:1.05, stats:[4,4,4,4],
       words:['SAX! 薩克斯','HAWK! 紅尾鷹','PRAISE! 讚美','TABLE! 餐桌'],
-      bio:'First Native American U.S. Poet Laureate (Mvskoke Nation). Fuses saxophone jazz, indigenous memory, and red-tailed hawks into song.',
-      bioZh:'首位美國原住民桂冠詩人（馬斯科吉族）。將薩克斯風爵士樂、紅尾鷹靈性與原住民族歷史記憶譜寫成生命之歌。',
-      knowledge:'Performed her poetry nationwide while playing alto saxophone with her band, calling the instrument "a voice that breathes."',
-      knowledgeZh:'巡迴演出時總親手吹奏中音薩克斯風伴奏，將〈或許世界終結於此〉寫在廚房餐桌旁的日常儀式裡。',
+      bio:'Three-term U.S. Poet Laureate and member of the Muscogee (Creek) Nation. Blends oral prophecy, red-tailed hawk cosmology, and smoky alto saxophone lines into living song.',
+      bioZh:'史上首位美洲原住民美國桂冠詩人（馬斯科吉族，連任三屆）。將原住民族宇宙觀、紅尾鷹靈性與薩克斯風爵士即興融為一體，銘刻大地與歷史記憶。',
+      knowledge:'Launched the Library of Congress signature project "Living Nations, Living Words" mapping contemporary Native poets across North America.',
+      knowledgeZh:'任美國桂冠詩人期間發起「活著的國度，活著的文字」地圖計畫，將美洲原住民族當代詩歌的聲音與音樂傳遍世界。',
       moves:{
         light:{name:'Sax Riff Jab', nameZh:'薩克斯音符刺擊', dmg:6, range:100, startup:0.06, active:0.08, recovery:0.11, kb:65,
           poem:'"The world begins at a kitchen table. No matter what, we must eat to live."', poemZh:'「世界始於一張廚房餐桌。無論如何，我們都得活下去。」', src:'Perhaps the World Ends Here'},
@@ -655,7 +675,8 @@ window.POET_DATA = (function(){
           poem:'"I am singing you now, into the morning."', poemZh:'「我此刻正為你歌唱，迎接嶄新的晨曦。」', src:'She Had Some Horses'},
         special2:{name:'Sun-Hawk Ascension', nameZh:'太陽鷹衝天昇龍', spType:'dash_upper', dmg:13, color:'#f77f00', glyph:'鷹',
           poem:'"We are all connected to the earth and sky."', poemZh:'「我們與大地和蒼穹萬物相連。」', src:'Conflict Resolution for Holy Beings'},
-        super:{name:'Kitchen Table Ceremony', nameZh:'餐桌萬物和解聖光', dmg:27, color:'#fcbf49',
+        super:{name:'Kitchen Table Brass Storm', nameZh:'薩克斯三連共振奪氣波', superType:'hawk_brass', dmg:21, color:'#fcbf49',
+          effectDesc:'3 brass Saxophone shock-waves steal +15% enemy POW', effectDescZh:'三連薩克斯爵士震撼波推進牆角＋奪取15%氣條',
           poem:'"At this table we sing with joy, with sorrow. We pray of suffering and remorse."', poemZh:'「在這張餐桌旁，我們帶著歡欣與悲傷歌唱，為生命祈禱。」', src:'Perhaps the World Ends Here (1994)'}
       }
     },
@@ -667,10 +688,10 @@ window.POET_DATA = (function(){
       outfit:'blazer', hairStyle:'flowing', glasses:false, facial:'none', prop:'lasso', companion:'none',
       homeStage:7, pitch:1.12, stats:[3,5,4,4],
       words:['DEAD STARS! 死星','CARRYING! 承載','HORSES! 奔馬','WONDER! 驚奇'],
-      bio:'24th U.S. Poet Laureate. Her poem "In Praise of Mystery" was engraved on NASA’s Europa Clipper spacecraft bound for Jupiter’s moon.',
-      bioZh:'第24任美國桂冠詩人。其〈讚美奧秘〉更被美國太空總署 NASA 刻上前往木衛二的「歐羅巴快船」探測器送入深空！',
-      knowledge:'Invited by NASA to write an original poem dedicated to Europa—connecting earthbound wildness with interstellar space.',
-      knowledgeZh:'NASA 特別邀請她為木星衛星木衛二寫詩，成為當代詩歌飛越太陽系星際空間的里程碑。',
+      bio:'24th U.S. Poet Laureate & National Book Critics Circle winner. Connects Kentucky horse farms, wild blossoms, grief, and NASA’s deep-space Europa Clipper mission.',
+      bioZh:'第24任美國桂冠詩人、首位連任兩屆的拉丁裔美國桂冠詩人。以奔馬原野與星塵為題，擅長在脆弱感傷中開掘對世界恆久驚奇與深情。',
+      knowledge:'Engraved her original poem "In Praise of Mystery" onto a tantalum plate aboard NASA’s Europa Clipper—now voyaging toward Jupiter’s icy moon.',
+      knowledgeZh:'受美國太空總署 NASA 委託創作〈讚美奧秘〉，詩句全文已刻於鉭金屬板之上，隨「歐羅巴快船」探測器飛往木星衛星木衛二。',
       moves:{
         light:{name:'Wildflower Whip', nameZh:'野花套索輕擊', dmg:6, range:102, startup:0.05, active:0.08, recovery:0.10, kb:65,
           poem:'"We are not made of light alone, we are made of dust and bone."', poemZh:'「我們不僅由光構成，也由星塵與骨骼鍛造。」', src:'The Carrying (2018)'},
@@ -680,7 +701,8 @@ window.POET_DATA = (function(){
           poem:'"Look up, we are all made of dead stars!"', poemZh:'「抬頭仰望吧，我們全由逝去星辰的餘燼所造！」', src:'Dead Stars (2018)'},
         special2:{name:'Europa Clipper Surge', nameZh:'歐羅巴快船星際衝刺', spType:'rage_dash', dmg:13, color:'#70d6ff', glyph:'宇',
           poem:'"O second moon, we too are made of water, of vast and beckoning seas."', poemZh:'「啊第二輪明月，我們同樣由水與遼闊呼喚的大海構成。」', src:'In Praise of Mystery (NASA 2024)'},
-        super:{name:'In Praise of Mystery', nameZh:'木衛二星際詩篇超新星', dmg:27, color:'#f4a261',
+        super:{name:'Europa Clipper Meteor Shower', nameZh:'歐羅巴快船六連星際流星雨', superType:'europa_meteor', dmg:21, color:'#f4a261',
+          effectDesc:'6 diagonal Dead-Star meteors sweep from orbit across arena', effectDescZh:'歐羅巴快船六連斜向星際流星雨掃蕩全場',
           poem:'"We are creatures of constant awe, curious at beauty, at leaf and blossom, at grief and pleasure."', poemZh:'「我們是充滿恆久敬畏的生靈，好奇於美、花葉、悲傷與歡愉。」', src:'In Praise of Mystery (2024)'}
       }
     },
@@ -692,10 +714,10 @@ window.POET_DATA = (function(){
       outfit:'blazer', hairStyle:'headband', glasses:false, facial:'none', prop:'laurel', companion:'none',
       homeStage:3, pitch:1.20, stats:[4,5,3,4],
       words:['BEACON! 燈塔','CLIMB! 攀登','BRAVE! 無畏','DAWN! 晨曦'],
-      bio:'Youngest inaugural poet in U.S. history. Turned spoken-word rhythm and urgent civic hope into a global broadcast anthem.',
-      bioZh:'史上最年輕美國總統就職典禮詩人。以充滿節奏感與修辭張力的現場朗誦〈我們攀登的山丘〉激勵全球青年。',
-      knowledge:'Wrote "The Hill We Climb" at age 22, overcoming a childhood speech impediment through rhythm and musicality.',
-      knowledgeZh:'22歲即登台朗誦《我們攀登的山丘》，自幼克服語言障礙，將音樂節拍轉化為極具感染力的舞台詩藝。',
+      bio:'First Youth Poet Laureate of the United States and youngest inaugural poet in U.S. history, fusing spoken-word alliteration, civic urgency, and choral hope.',
+      bioZh:'美國首位全國青年桂冠詩人與史上最年輕的總統就職典禮詩人。善用雙聲頭韻、舞台手勢律動與歷史反思，在〈我們攀登的山丘〉綻放青年曙光。',
+      knowledge:'Shared Joe Biden’s childhood speech impediment struggle; practiced articulating "r" sounds with spoken-word rhymes until commanding global stages.',
+      knowledgeZh:'曾同樣克服兒時語言障礙，藉由大聲反覆朗誦音樂劇與押韻詩鍛鍊口腔共鳴，22歲站在國會山莊以詩聲驚艷全世界。',
       moves:{
         light:{name:'Spoken-Word Snap', nameZh:'節拍手勢快打', dmg:6, range:98, startup:0.05, active:0.07, recovery:0.10, kb:60,
           poem:'"When day comes we ask ourselves, where can we find light in this never-ending shade?"', poemZh:'「當白晝來臨我們自問：在這無盡陰影中何處能尋得光明？」', src:'The Hill We Climb (2021)'},
@@ -705,7 +727,8 @@ window.POET_DATA = (function(){
           poem:'"There is always light, if only we’re brave enough to see it."', poemZh:'「光明永遠存在，只要我們足夠勇敢去看見它。」', src:'The Hill We Climb (2021)'},
         special2:{name:'Hill Climb Ascension', nameZh:'山丘攀登昇龍破', spType:'dash_upper', dmg:13, color:'#ff4d6d', glyph:'登',
           poem:'"We will not march back to what was, but move to what shall be."', poemZh:'「我們絕不退回往昔，而要邁向未來。」', src:'The Hill We Climb (2021)'},
-        super:{name:'Brave Enough To Be It', nameZh:'無畏晨曦普照天下', dmg:28, color:'#ffd166',
+        super:{name:'Dawn Cascading Beacons', nameZh:'無畏晨曦四連光柱進擊', superType:'dawn_beacon', dmg:22, color:'#ffd166',
+          effectDesc:'4 advancing Dawn Pillars sweep forward + grants Speed buff', effectDescZh:'四道連鎖推進晨曦聖光柱＋賦予自身加速祝福',
           poem:'"For there is always light, if only we’re brave enough to be it!"', poemZh:'「因為光明永遠存在，只要我們足夠勇敢地成為那道光！」', src:'The Hill We Climb (2021)'}
       }
     },
@@ -717,10 +740,10 @@ window.POET_DATA = (function(){
       outfit:'longcoat', hairStyle:'silver', glasses:false, facial:'none', prop:'aleph', companion:'tiger',
       homeStage:10, pitch:0.72, stats:[5,4,5,5],
       words:['MIRROR! 鏡像','TIGER! 猛虎','LABYRINTH! 迷宮','ALEPH! 阿萊夫'],
-      bio:'Architect of infinite libraries, forking paths, golden tigers, and the Aleph—a single point containing the entire cosmos simultaneously.',
-      bioZh:'阿根廷當代文學巨擘與圖書館長。以無限迷宮、夢中黃金猛虎、時間分岔與包含全宇宙的奇點「阿萊夫」統御形上詩壇。',
-      knowledge:'Declared: "I have always imagined that Paradise will be a kind of library"—even after losing his physical sight.',
-      knowledgeZh:'即便晚年雙目失明仍口述創作不輟，曾留下傳世名言：「我一直想像天堂是一座圖書館。」',
+      bio:'Argentine visionary of infinite libraries, forking time labyrinths, golden tigers, and "The Aleph"—a single shimmering point containing every point in the cosmos simultaneously.',
+      bioZh:'阿根廷當代文學與形上詩神殿級巨匠。編織無窮六角形《巴別圖書館》、時間分岔花園、夢中黃金猛虎與蘊藏宇宙一切方位的神秘奇點「阿萊夫」。',
+      knowledge:'Appointed Director of Argentina’s National Library the very same year blindness overtook him—remarking wryly on "God’s magnificent irony: books and the night."',
+      knowledgeZh:'雙目失明那年恰好獲任阿根廷國家圖書館館長，寫下〈關於天賜的詩〉讚歎上帝同時賜予他「書籍與黑夜」的壯麗反諷。',
       moves:{
         light:{name:'Forking Cane Thrust', nameZh:'小徑分岔手杖刺', dmg:6, range:108, startup:0.06, active:0.08, recovery:0.12, kb:70,
           poem:'"Time is the substance I am made of. Time is a river, and I am the river."', poemZh:'「時間是構成我的物質。時間是奔流的河，但我就是那條河。」', src:'A New Refutation of Time'},
@@ -730,7 +753,8 @@ window.POET_DATA = (function(){
           poem:'"The universe (which others call the Library) is composed of hexagonal galleries."', poemZh:'「宇宙（他人稱之為圖書館）由無數六角形迴廊所組成。」', src:'The Library of Babel'},
         special2:{name:'Labyrinth Blink', nameZh:'無限迷宮空間瞬移', spType:'teleport_strike', dmg:13, color:'#d5b8ff', glyph:'迷',
           poem:'"A labyrinth of symbols, an invisible labyrinth of time."', poemZh:'「一座符號的迷宮，一座看不見的時間迷宮。」', src:'The Garden of Forking Paths'},
-        super:{name:'THE ALEPH SINGULARITY', nameZh:'阿萊夫宇宙奇點引爆', dmg:30, color:'#ffd166',
+        super:{name:'THE ALEPH SINGULARITY', nameZh:'阿萊夫重力奇點八向齊爆', superType:'aleph_singularity', dmg:24, color:'#ffd166',
+          effectDesc:'Gravitational Aleph vortex pulls foe + 8-way radial prism burst', effectDescZh:'中心阿萊夫重力黑洞吸扯對手＋八向宇宙稜鏡爆發',
           poem:'"I saw the Aleph from every point and angle, and in the Aleph I saw the earth and all the cosmos!"', poemZh:'「我從每一個角度凝視阿萊夫，在阿萊夫之中我看見了大地與無窮宇宙！」', src:'The Aleph (1949)'}
       }
     }
