@@ -35,4 +35,8 @@ A Street Fighter & King of Fighters-inspired 2D arcade fighting game celebrating
 - **Signature Special 1 & Special 2:** `L` · `;` (or `S + L`)
 - **Throw / Roll & Enjambment Cancel / Striker or EX Burst:** `U` · `I` · `O`
 - **MAX Desperation Poetry Super:** `SPACE`
-- **Command List / Pause / Audio:** `H` · `ESC` · `B` (BGM) · `M` (Mute)
+- **Command List / Pause / Audio:** `H` · `ESC` · `B` (BGM) · `M` (Mute) · `♫ Jukebox`
+
+## Music & Sound Credits
+- **Cultural BGM Soundtrack (CC-BY 4.0):** *8bit Dungeon Boss*, *No Frills Salsa*, *Hot Swing*, *Shenyang*, *Celtic Impulse*, *Ibn Al-Noor*, *Sinfonia Number 5*, and *Volatile Reaction* by Kevin MacLeod ([incompetech.com](https://incompetech.com)) — Licensed under [Creative Commons: By Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Combat SFX & Arcade Voiceovers (CC0 Public Domain):** Punch & impact samples (Independent.nu), Swishes Sound Pack (artisticdude), and Fighter Voiceover Announcer Pack (Kenney) via [OpenGameArt.org](https://opengameart.org).

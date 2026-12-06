@@ -72,49 +72,57 @@
 
   const BGM_THEMES = {
     arcade: {
-      label: 'ARCADE KOF MAIN · 詩皇爭霸主旋律', bpm: 138,
+      label: 'ARCADE KOF MAIN · 8-BIT BOSS (街機爭霸主旋律)', bpm: 138,
+      poets: 'Main Menu & Member Select · Kevin MacLeod (CC-BY 4.0)',
       bass: [110,0,110,220, 130.8,0,146.8,164.8, 110,0,196,110, 146.8,164.8,196,164.8],
       lead: [440,523.2,659.2,0, 587.3,523.2,493.9,523.2, 440,0,392,440, 523.2,659.2,784,659.2],
       pad:  [220,261.6,329.6], bassWave:'sawtooth', leadWave:'square', leadCut:2200
     },
     latin: {
-      label: 'ANDES & SUNSTONE · 拉美高原銅管韻律', bpm: 132,
+      label: 'ANDES & SUNSTONE · NO FRILLS SALSA (拉美高原銅管)', bpm: 132,
+      poets: 'Pablo Neruda (Chile) · Octavio Paz (Mexico)',
       bass: [130.8,130.8,196,146.8, 164.8,0,196,130.8, 174.6,174.6,220,196, 146.8,196,246.9,196],
       lead: [523.2,659.2,784,0, 659.2,587.3,523.2,440, 587.3,698.5,880,784, 659.2,587.3,523.2,0],
       pad:  [261.6,329.6,392], bassWave:'triangle', leadWave:'sawtooth', leadCut:1900
     },
     jazzbeat: {
-      label: 'SIX GALLERY BEBOP · 1955薩克斯爵士夜', bpm: 144,
+      label: 'SIX GALLERY BEBOP · HOT SWING (1955爵士搖擺)', bpm: 144,
+      poets: 'Allen Ginsberg · Joy Harjo · Maya Angelou · Amanda Gorman',
       bass: [174.6,220,261.6,293.7, 233.1,293.7,349.2,261.6, 261.6,311.1,349.2,392, 349.2,293.7,261.6,220],
       lead: [523.2,622.3,698.5,739.9, 784,0,698.5,622.3, 523.2,466.2,523.2,0, 784,739.9,698.5,587.3],
       pad:  [261.6,311.1,392,466.2], bassWave:'triangle', leadWave:'sawtooth', leadCut:1450
     },
     eastasia: {
-      label: 'PENTATONIC VANGUARD · 東亞五聲電子', bpm: 136,
+      label: 'PENTATONIC VANGUARD · SHENYANG (絲竹二胡琵琶)', bpm: 136,
+      poets: 'Bei Dao 北島 · Han Kang 韓江 · Kim Hyesoon 金惠順 · Xi Xi 西西 · Tanikawa',
       bass: [146.8,0,146.8,220, 164.8,0,196,220, 146.8,146.8,246.9,220, 196,164.8,146.8,110],
       lead: [587.3,659.2,784,880, 987.8,880,784,659.2, 587.3,0,440,587.3, 659.2,784,880,1174.7],
       pad:  [293.7,392,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2600
     },
     celtic: {
-      label: 'MOSSBAWN DORIAN REEL · 愛爾蘭凱爾特戰曲', bpm: 148,
+      label: 'MOSSBAWN DORIAN REEL · CELTIC IMPULSE (愛爾蘭凱爾特)', bpm: 148,
+      poets: 'Seamus Heaney (Ireland) · Dylan Thomas (Wales) · Derek Walcott',
       bass: [146.8,146.8,220,146.8, 130.8,130.8,196,130.8, 146.8,146.8,220,261.6, 196,174.6,164.8,146.8],
       lead: [587.3,659.2,698.5,784, 880,784,698.5,659.2, 587.3,523.2,587.3,698.5, 784,659.2,587.3,440],
       pad:  [293.7,349.2,440], bassWave:'triangle', leadWave:'square', leadCut:1800
     },
     levant: {
-      label: 'MAQAM HIJAZ · 地中海希賈茲烏德琴', bpm: 134,
+      label: 'GALILEE MAQAM HIJAZ · IBN AL-NOOR (地中海烏德琴)', bpm: 134,
+      poets: 'Mahmoud Darwish (Palestine) · Anne Carson',
       bass: [146.8,0,220,146.8, 155.6,0,220,146.8, 146.8,220,233.1,220, 155.6,146.8,130.8,146.8],
       lead: [587.3,622.3,739.9,784, 880,784,739.9,622.3, 587.3,739.9,880,932.3, 880,784,739.9,587.3],
       pad:  [293.7,370,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2100
     },
     babel: {
-      label: 'BABEL ALEPH FUGUE · 巴別圖書館大鍵琴', bpm: 142,
+      label: 'BABEL ALEPH FUGUE · SINFONIA NO.5 (巴別圖書館賦格)', bpm: 142,
+      poets: '★ Jorge Luis Borges · Paul Celan · Wisława Szymborska · M. Holub',
       bass: [130.8,261.6,196,261.6, 138.6,261.6,207.7,261.6, 116.5,233.1,174.6,233.1, 123.5,246.9,196,146.8],
       lead: [523.2,622.3,784,622.3, 554.4,698.5,830.6,698.5, 466.2,587.3,698.5,587.3, 493.9,587.3,784,987.8],
       pad:  [261.6,311.1,392], bassWave:'square', leadWave:'sawtooth', leadCut:2500
     },
     nocturne: {
-      label: '4 A.M. ARIEL CONCERTO · 凌晨四點狂飆鋼琴', bpm: 150,
+      label: '4 A.M. ARIEL CONCERTO · VOLATILE REACTION (破曉狂飆)', bpm: 150,
+      poets: 'Sylvia Plath · Louise Glück · Ocean Vuong · Ada Limón',
       bass: [164.8,164.8,329.6,164.8, 146.8,146.8,293.7,146.8, 130.8,130.8,261.6,130.8, 123.5,146.8,164.8,246.9],
       lead: [659.2,784,987.8,784, 587.3,739.9,880,739.9, 523.2,659.2,784,659.2, 493.9,622.3,739.9,987.8],
       pad:  [329.6,392,493.9], bassWave:'sawtooth', leadWave:'triangle', leadCut:2400
@@ -131,13 +139,42 @@
     return 'nocturne';
   }
 
-  // Optional external AI music files (dropped in assets/bgm/<theme>.mp3 or .wav)
-  const EXTERNAL_BGM_FILES = {};
+  // Real CC-BY 4.0 Cultural Poet MP3 Tracks (Kevin MacLeod, incompetech.com)
+  const EXTERNAL_BGM_FILES = {
+    arcade:   'assets/bgm/arcade.mp3',
+    latin:    'assets/bgm/latin.mp3',
+    jazzbeat: 'assets/bgm/jazzbeat.mp3',
+    eastasia: 'assets/bgm/eastasia.mp3',
+    celtic:   'assets/bgm/celtic.mp3',
+    levant:   'assets/bgm/levant.mp3',
+    babel:    'assets/bgm/babel.mp3',
+    nocturne: 'assets/bgm/nocturne.mp3'
+  };
+
+  // Preload CC0 Sound Effects & Arcade Announcer Clips (OpenGameArt / Kenney CC0)
+  const SFX_SAMPLES = {};
+  [
+    'hit1.flac','hit2.flac','hit3.flac','hit4.flac',
+    'whiff1.wav','whiff2.wav','whiff3.wav',
+    'choose_your_character.ogg','round_1.ogg','round_2.ogg','round_3.ogg','final_round.ogg',
+    'fight.ogg','ready.ogg','combo.ogg','sudden_death.ogg','time.ogg',
+    'flawless_victory.ogg','you_win.ogg','you_lose.ogg'
+  ].forEach(fn => { SFX_SAMPLES[fn] = 'assets/sfx/' + fn; });
+
+  function playSample(fn, vol){
+    if(SND.muted || !SFX_SAMPLES[fn]) return;
+    try{
+      const a = new Audio(SFX_SAMPLES[fn]);
+      a.volume = Math.min(1, vol || 0.72);
+      a.play().catch(()=>{});
+    }catch(e){}
+  }
 
   const SND = {
     ac: null, master: null, muted: false, bgmOn: true, bgmTimer: 0, step: 0, buf: null,
-    curTheme: 'arcade', audioEl: null,
+    curTheme: '', jukeboxTheme: null, audioEl: null, audioReady: false, unlocked: false,
     init(){
+      this.unlocked = true;
       if(this.ac) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if(!AC) return;
@@ -150,7 +187,13 @@
       const ch = this.buf.getChannelData(0);
       for(let i=0; i<len; i++) ch[i] = Math.random()*2 - 1;
     },
-    resume(){ if(this.ac && this.ac.state === 'suspended') this.ac.resume(); },
+    resume(){
+      this.unlocked = true;
+      if(this.ac && this.ac.state === 'suspended') this.ac.resume();
+      if(this.audioEl && this.audioEl.paused && this.bgmOn && !this.muted){
+        this.audioEl.play().catch(()=>{});
+      }
+    },
     voice(freq, dur, type, vol, cutoff){
       if(!this.ac || this.muted || !freq) return;
       const t0 = this.ac.currentTime;
@@ -182,24 +225,33 @@
       s.start(t0); s.stop(t0 + dur + 0.02);
     },
     setTheme(key){
-      if(!BGM_THEMES[key] || this.curTheme === key) return;
-      this.curTheme = key;
+      const target = this.jukeboxTheme || key;
+      if(!BGM_THEMES[target] || this.curTheme === target) return;
+      this.curTheme = target;
       this.step = 0;
+      this.audioReady = false;
       if(this.audioEl){ try{ this.audioEl.pause(); }catch(e){} this.audioEl = null; }
-      if(EXTERNAL_BGM_FILES[key] && this.bgmOn && !this.muted){
+      if(EXTERNAL_BGM_FILES[target]){
         try{
-          const a = new Audio(EXTERNAL_BGM_FILES[key]);
-          a.loop = true; a.volume = 0.42; a.play().catch(()=>{});
+          const a = new Audio(EXTERNAL_BGM_FILES[target]);
+          a.loop = true; a.volume = 0.34;
+          a.addEventListener('playing', ()=>{ this.audioReady = true; });
+          a.addEventListener('error', ()=>{ this.audioReady = false; this.audioEl = null; });
+          if(this.bgmOn && !this.muted && this.unlocked) a.play().catch(()=>{});
           this.audioEl = a;
         }catch(e){}
       }
     },
     updateBGM(dt, fast, themeKey){
-      if(themeKey) this.setTheme(themeKey);
+      if(themeKey || !this.curTheme) this.setTheme(themeKey || 'arcade');
       if(this.audioEl){
-        if(!this.bgmOn || this.muted){ this.audioEl.pause(); return; }
-        if(this.audioEl.paused) this.audioEl.play().catch(()=>{});
-        return;
+        if(!this.bgmOn || this.muted){
+          if(!this.audioEl.paused) this.audioEl.pause();
+          return;
+        }
+        try{ this.audioEl.playbackRate = fast ? 1.10 : 1.0; }catch(e){}
+        if(this.audioEl.paused && this.unlocked) this.audioEl.play().catch(()=>{});
+        if(this.audioReady) return;
       }
       if(!this.ac || this.muted || !this.bgmOn) return;
       const th = BGM_THEMES[this.curTheme] || BGM_THEMES.arcade;
@@ -209,16 +261,15 @@
       if(this.bgmTimer <= 0){
         this.bgmTimer = stepDur;
         const s = this.step % 16;
-        const bar = Math.floor(this.step / 16) % 2;
         const bassF = th.bass[s];
         const leadF = th.lead[s];
-        if(bassF > 0) this.voice(bassF, stepDur * 0.9, th.bassWave, 0.052, 900);
-        if(leadF > 0) this.voice(leadF * (bar === 1 && s % 4 === 0 ? 1.0 : 1.0), stepDur * 0.92, th.leadWave, 0.030, th.leadCut);
+        if(bassF > 0) this.voice(bassF, stepDur * 0.9, th.bassWave, 0.048, 900);
+        if(leadF > 0) this.voice(leadF, stepDur * 0.92, th.leadWave, 0.028, th.leadCut);
         if(s % 8 === 0 && th.pad){
-          th.pad.forEach(pf => this.voice(pf, stepDur * 3.8, 'sine', 0.016, 1200));
+          th.pad.forEach(pf => this.voice(pf, stepDur * 3.8, 'sine', 0.015, 1200));
         }
-        if(s % 4 === 0) this.voice(76, 0.065, 'sine', 0.085);
-        if(s % 8 === 4) this.noise(0.055, 0.052, 1900, 480);
+        if(s % 4 === 0) this.voice(76, 0.065, 'sine', 0.08);
+        if(s % 8 === 4) this.noise(0.055, 0.05, 1900, 480);
         else if(this.curTheme === 'jazzbeat' && s % 2 === 1) this.noise(0.03, 0.025, 5800, 5200);
         this.step++;
       }
@@ -226,23 +277,33 @@
   };
 
   const sfx = {
-    hit(){ SND.noise(0.11, 0.35, 1100, 320); SND.tone(190, 0.09, 'square', 0.2); },
-    heavy(){ SND.noise(0.24, 0.45, 520, 120); SND.tone(95, 0.24, 'sawtooth', 0.28); },
-    throw(){ SND.noise(0.26, 0.5, 380, 90); SND.tone(135, 0.28, 'sawtooth', 0.3); },
-    block(){ SND.tone(1420, 0.07, 'square', 0.16); SND.noise(0.06, 0.14, 3000, 2800); },
-    whiff(){ SND.noise(0.08, 0.1, 2200, 800); },
+    hit(){
+      playSample(Math.random()<0.5 ? 'hit1.flac' : 'hit2.flac', 0.55);
+      SND.noise(0.09, 0.25, 1100, 320); SND.tone(190, 0.08, 'square', 0.14);
+    },
+    heavy(){
+      playSample(Math.random()<0.5 ? 'hit3.flac' : 'hit4.flac', 0.75);
+      SND.noise(0.22, 0.35, 520, 120); SND.tone(95, 0.22, 'sawtooth', 0.2);
+    },
+    throw(){ playSample('hit4.flac', 0.72); SND.noise(0.24, 0.4, 380, 90); SND.tone(135, 0.26, 'sawtooth', 0.24); },
+    block(){ SND.tone(1420, 0.07, 'square', 0.18); SND.noise(0.06, 0.14, 3000, 2800); },
+    whiff(){
+      const w = ['whiff1.wav','whiff2.wav','whiff3.wav'][Math.floor(Math.random()*3)];
+      playSample(w, 0.38);
+    },
     jump(){ SND.tone(290, 0.1, 'sine', 0.13); },
-    roll(){ SND.noise(0.12, 0.14, 900, 320); },
+    roll(){ playSample('whiff2.wav', 0.32); SND.noise(0.11, 0.12, 900, 320); },
     land(){ SND.noise(0.07, 0.12, 360, 200); },
-    shoot(){ SND.tone(720, 0.15, 'sawtooth', 0.16); SND.noise(0.12, 0.12, 1800, 520); },
+    shoot(){ playSample('whiff3.wav', 0.42); SND.tone(720, 0.15, 'sawtooth', 0.15); },
     striker(){ SND.tone(587, 0.09, 'square', 0.2); SND.tone(880, 0.15, 'square', 0.2); },
     orb(){ SND.tone(660, 0.09, 'triangle', 0.2); SND.tone(990, 0.16, 'triangle', 0.22); },
     super(){ SND.tone(523, 0.14, 'square', 0.28); SND.tone(110, 0.75, 'sawtooth', 0.28); SND.noise(0.7, 0.32, 900, 150); },
-    ko(){ SND.tone(420, 0.85, 'sawtooth', 0.35); SND.noise(0.9, 0.35, 650, 80); },
+    ko(){ playSample('hit4.flac', 0.8); SND.tone(420, 0.85, 'sawtooth', 0.35); SND.noise(0.9, 0.35, 650, 80); },
     select(){ SND.tone(860, 0.07, 'square', 0.16); },
     move(){ SND.tone(540, 0.04, 'square', 0.11); },
     deny(){ SND.tone(160, 0.13, 'square', 0.16); },
-    round(){ SND.tone(330, 0.15, 'square', 0.18); SND.tone(440, 0.22, 'square', 0.18); }
+    round(){ SND.tone(330, 0.15, 'square', 0.18); SND.tone(440, 0.22, 'square', 0.18); },
+    annVoice(clip){ playSample(clip + '.ogg', 0.85); }
   };
 
   function say(text){
@@ -348,6 +409,7 @@
   const btnBgm  = document.getElementById('btn-bgm');
   const btnSfx  = document.getElementById('btn-sfx');
   const btnMoves = document.getElementById('btn-moves');
+  const btnJukebox = document.getElementById('btn-jukebox');
   const btnTouch = document.getElementById('btn-touch');
   const touchPad = document.getElementById('touch-pad');
   const modalOverlay = document.getElementById('modal-overlay');
@@ -409,6 +471,62 @@
     if(scene === 'fight') paused = false;
   }
 
+  function openJukeboxModal(){
+    const keys = Object.keys(BGM_THEMES);
+    let html = `
+      <div class="guide-box" style="margin-bottom:12px;">
+        <h3>♫ POET CULTURAL SOUNDTRACK JUKEBOX · 世界詩人主題音樂盒</h3>
+        <div class="move-row"><span class="move-key">Mode</span>
+          <span>
+            <button id="jb-auto" class="ui-btn accent">AUTO (Follow Fighter 依出戰詩人自動切換)</button>
+            <button id="jb-fight" class="ui-btn" style="margin-left:6px;">Voice: FIGHT!</button>
+            <button id="jb-combo" class="ui-btn" style="margin-left:4px;">Voice: COMBO!</button>
+            <button id="jb-hit" class="ui-btn" style="margin-left:4px;">SFX: Heavy Hit</button>
+          </span>
+        </div>
+      </div>
+      <div class="guide-grid">`;
+    keys.forEach(k => {
+      const th = BGM_THEMES[k];
+      const active = SND.curTheme === k;
+      html += `
+        <div class="guide-box" style="${active ? 'border-color:#ffd166;' : ''}">
+          <h3 style="font-size:13px;">${th.label}</h3>
+          <div style="font-size:11.5px; color:#c8d6f0; margin-bottom:8px;">${th.poets}</div>
+          <button class="ui-btn ${active ? 'accent' : ''} jb-play" data-theme="${k}">${active ? '▶ PLAYING NOW' : '▶ PLAY THEME'}</button>
+        </div>`;
+    });
+    html += `</div>
+      <div style="margin-top:12px; font-size:11px; color:#8ea0bf;">
+        BGM Credits: Kevin MacLeod (incompetech.com) Licensed under CC-BY 4.0 · SFX &amp; Voiceovers: Independent.nu, artisticdude, &amp; Kenney (OpenGameArt.org, CC0 Public Domain).
+      </div>`;
+
+    modalBody.innerHTML = html;
+    modalOverlay.classList.remove('hidden');
+    if(scene === 'fight') paused = true;
+
+    const autoBtn = document.getElementById('jb-auto');
+    if(autoBtn) autoBtn.onclick = ()=>{ SND.jukeboxTheme = null; SND.setTheme(activeThemeForScene()); sfx.select(); openJukeboxModal(); };
+    const fBtn = document.getElementById('jb-fight');
+    if(fBtn) fBtn.onclick = ()=>sfx.annVoice('fight');
+    const cBtn = document.getElementById('jb-combo');
+    if(cBtn) cBtn.onclick = ()=>sfx.annVoice('combo');
+    const hBtn = document.getElementById('jb-hit');
+    if(hBtn) hBtn.onclick = ()=>sfx.heavy();
+    modalBody.querySelectorAll('.jb-play').forEach(btn=>{
+      btn.onclick = ()=>{
+        const tk = btn.getAttribute('data-theme');
+        SND.jukeboxTheme = tk;
+        SND.bgmOn = true;
+        SND.curTheme = '';
+        SND.setTheme(tk);
+        sfx.select();
+        syncTopBar();
+        openJukeboxModal();
+      };
+    });
+  }
+
   btnMode.addEventListener('click', ()=>{ SND.init(); SND.resume(); vsHuman = !vsHuman; sfx.select(); syncTopBar(); });
   btnDiff.addEventListener('click', ()=>{
     SND.init(); SND.resume();
@@ -422,6 +540,7 @@
     syncTopBar();
   });
   btnMoves.addEventListener('click', ()=>{ SND.init(); SND.resume(); openMoveModal(); });
+  if(btnJukebox) btnJukebox.addEventListener('click', ()=>{ SND.init(); SND.resume(); openJukeboxModal(); });
   btnCloseModal.addEventListener('click', closeMoveModal);
   btnTouch.addEventListener('click', ()=>{
     const isHidden = touchPad.classList.toggle('hidden');
@@ -546,13 +665,38 @@
       if(syn1.bonus.includes('Vitality')){ p1.maxHp = 112; p1.hp = 112; p1.displayHp = 112; }
     }
 
+    const RIVALRY_QUOTES = {
+      'neruda|paz':      ['「我寫萬物的鹽與波浪！」 vs 「我以584日金星太陽石照耀迷宮！」', 'Pacific Odes Clash with Solar Geometry'],
+      'neruda|walcott':  ['「大海是我終生的老師。」 vs 「大海即是加勒比海的歷史！」', 'Oceanic Laureates Face Off'],
+      'plath|gluck':     ['「凌晨四點我的詩句如火奔馳！」 vs 「連遺忘中歸來者也終將發聲。」', 'Ariel Fire vs Wild Iris'],
+      'ginsberg|harjo':  ['「我聽見一代人的爵士嚎叫！」 vs 「讓薩克斯風與紅尾鷹共鳴天地！」', 'Six Gallery Jazz Ceremony'],
+      'beidao|xixi':     ['「我不相信既定的宿命！」 vs 「唯有這座浮城永遠懸浮心上。」', 'Two Pioneers of Hong Kong Letters'],
+      'hankang|kimhyesoon': ['「白雪將不朽的生命映照在眼前。」 vs 「萬千渡鴉穿過肋骨之鏡展翅！」', 'Seoul Vanguard Literary Clash'],
+      'darwish|celan':   ['「這片大地上仍有黎明麵包與橄欖！」 vs 「在呼吸轉折之後，詩依然向彼岸呼喚。」', 'Exile Memory Meets Hermetic Crystal'],
+      'angelou|gorman':  ['「如塵土與星辰，我仍將奮起！」 vs 「光明永遠存在，只要我們敢於成為它！」', 'Generations of Presidential Poets Unite'],
+      'szymborska|holub':['「沒什麼事會發生兩次。」 vs 「去開那扇門吧，外頭也許有奇蹟！」', 'Central European Wit & Microscope'],
+      'heaney|thomas':   ['「安臥如槍的筆，準備深掘泥炭！」 vs 「怒吼，抗拒那將盡的夜色吧！」', 'Celtic Giants Collide'],
+      'carson|vuong':    ['「[括號]之中沉默開始呼吸。」 vs 「你看帝王蝶與星光如何照亮夜空。」', '21st-Century Formal Inventors']
+    };
+    function findRivalry(a, b){
+      return RIVALRY_QUOTES[`${a}|${b}`] || RIVALRY_QUOTES[`${b}|${a}`] ||
+        (a === 'borges' || b === 'borges' ? ['「我從阿萊夫之中凝視無限宇宙與巴別圖書館！」', 'Final Archon: Jorge Luis Borges'] : null);
+    }
+
     projectiles = []; particles = []; hazards = []; popups = []; museOrbs = []; hitSparks = [];
     striker = null; superFX = null; cine = null; poemCard = null;
     roundTimer = 99;
     fightPhase = 'intro'; phaseTimer = 1.9;
     initStageGimmick();
+    const rv = findRivalry(id1, id2);
     ann('ROUND ' + round, 1.0, p1.char.name + '  VS  ' + p2.char.name);
-    say('Round ' + round);
+    if(rv){
+      poemCard = { title:'POETIC RIVALRY · 詩壇交鋒', titleZh:rv[1], line:rv[0], lineZh:currentStage.gimmick, src:currentStage.name, t:3.0, color:'#ffd166' };
+    }
+    if(round === 1) sfx.annVoice('round_1');
+    else if(round === 2) sfx.annVoice('round_2');
+    else if(round >= 3) sfx.annVoice('final_round');
+    else say('Round ' + round);
     sfx.round();
   }
 
@@ -666,6 +810,7 @@
       const stanza = [...D.STANZA_FORMS].reverse().find(s => atk.combo >= s.min);
       if(stanza && atk.combo === stanza.min){
         atk.meter = clamp((atk.meter || 0) + 8, 0, 100);
+        if(atk.combo === 4) sfx.annVoice('combo');
         if(atk.char.movement === 'giants' && atk.combo === 4){
           atk.hp = Math.min(atk.maxHp, atk.hp + 4);
           atk.laureateReady = true;
@@ -736,7 +881,8 @@
       koWinner = (def === p1) ? p2 : p1;
       fightPhase = 'ko'; phaseTimer = 2.3;
       ann('K.O. · 詩意決殺', 2.2, koWinner.char.fullName + '  ' + koWinner.char.nameZh);
-      say('K. O.');
+      if(koWinner.hp >= koWinner.maxHp * 0.99) sfx.annVoice('flawless_victory');
+      else say('K. O.');
     }
   }
 
@@ -1554,7 +1700,7 @@
         if(phaseTimer <= 0.85 && !p1.introDone){
           p1.introDone = p2.introDone = true;
           ann('POETIC DUEL · BEGIN!', 0.85, currentStage.gimmick.split('(')[0]);
-          say('Fight!'); sfx.select();
+          sfx.annVoice('fight'); sfx.select();
         }
         if(phaseTimer <= 0) fightPhase = 'fight';
       } else if(fightPhase === 'fight'){
@@ -1571,12 +1717,14 @@
             roundTimer = 12;
             p1.meter = 100; p2.meter = 100;
             ann('SUDDEN DEATH VERSE! +12s', 1.5, '平局延長戰 · 雙方 MAX 氣滿！');
+            sfx.annVoice('sudden_death');
             sfx.super();
           } else {
             roundTimer = 0;
             koWinner = (p1.hp >= p2.hp) ? p1 : p2;
             fightPhase = 'ko'; phaseTimer = 1.8;
             ann('TIME OVER · 詩鐘已盡', 1.6);
+            sfx.annVoice('time');
           }
         }
       } else if(fightPhase === 'ko'){
@@ -1587,7 +1735,7 @@
             if(p1Idx >= p1Team.length || p2Idx >= p2Team.length){
               matchWinner = (p2Idx >= p2Team.length) ? p1 : p2;
               fightPhase = 'over';
-              say(matchWinner === p1 ? 'Player One Team Wins!' : 'Opposing Team Claims Victory!');
+              sfx.annVoice(matchWinner === p1 ? 'you_win' : 'you_lose');
             } else { round++; spawnActiveFighters(); }
           } else {
             if(koWinner === p1) p1Wins++; else p2Wins++;
@@ -1599,7 +1747,7 @@
               } else {
                 matchWinner = (p1Wins >= 2) ? p1 : p2;
                 fightPhase = 'over';
-                say(matchWinner === p1 ? 'Victory!' : 'Defeat!');
+                sfx.annVoice(matchWinner === p1 ? 'you_win' : 'you_lose');
               }
             } else { round++; spawnActiveFighters(); }
           }
