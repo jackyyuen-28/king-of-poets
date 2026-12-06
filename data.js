@@ -1,16 +1,19 @@
 /* ============================================================================
-   THE KING OF POETS — DATA ARCHIVE (24 CONTEMPORARY POETS & 12 STAGES)
+   THE KING OF POETS — DATA ARCHIVE (48 POETS & 24 STAGES EXPANSION EDITION)
    ============================================================================ */
 'use strict';
 
 window.POET_DATA = (function(){
 
   const MOVEMENTS = [
-    { id: 'all',      label: 'ALL 24 POETS',         labelZh: '全部 24 位詩人', color: '#ffd166' },
-    { id: 'giants',   label: 'MODERN LAUREATES',     labelZh: '世界桂冠巨匠',   color: '#5ce1e6' },
-    { id: 'beat',     label: 'BEAT & CONFESSIONAL',  labelZh: '垮掉與自白派',   color: '#ff6b6b' },
-    { id: 'eastasia', label: 'EAST ASIAN VANGUARD',  labelZh: '東亞當代先鋒',   color: '#80ed99' },
-    { id: 'vanguard', label: '21ST C. & MYTHIC',     labelZh: '廿一世紀新銳',   color: '#d5b8ff' }
+    { id: 'all',       label: 'ALL 48 POETS',         labelZh: '全部 48 位詩人', color: '#ffd166' },
+    { id: 'giants',    label: 'MODERN LAUREATES',     labelZh: '世界桂冠巨匠',   color: '#5ce1e6' },
+    { id: 'beat',      label: 'BEAT & CONFESSIONAL',  labelZh: '垮掉與自白派',   color: '#ff6b6b' },
+    { id: 'eastasia',  label: 'EAST ASIAN VANGUARD',  labelZh: '東亞當代先鋒',   color: '#80ed99' },
+    { id: 'vanguard',  label: '21ST C. & MYTHIC',     labelZh: '廿一世紀新銳',   color: '#d5b8ff' },
+    { id: 'sinophone', label: 'SINOPHONE MODERNISTS', labelZh: '華語現代群星',   color: '#ff9f43' },
+    { id: 'european',  label: 'EURO-NORDIC & LATIN',  labelZh: '歐陸北歐拉美',   color: '#9bf6ff' },
+    { id: 'timeless',  label: 'CLASSICS & ARCHONS',   labelZh: '經典與隱藏詩神', color: '#f72585' }
   ];
 
   // 12 Unique Stages with real, visible interactive battlefield gimmicks
@@ -122,6 +125,114 @@ window.POET_DATA = (function(){
       gimmick: 'VERSE ECHO RUNES · 星辰詩韻符陣 (Touch glowing bridge runes for +12% POW & speed burst; Supers leave power halos! 觸碰詩陣集氣加速)',
       lore: 'A luminous twilight bridge across glassy water where butterflies, iris petals, and starlight converge.',
       loreZh: '橫跨鏡面長河的暮光橋樑，帝王蝶、鳶尾花瓣與兩億光年的星塵在當代詩歌終極戰場交會。'
+    },
+    {
+      id: 'yatou', name: 'YAU MA TEI NIGHT TEAHOUSE', nameZh: '香港油麻地 · 庶民茶室與夜市',
+      poet: '也斯 Yesi · 廖偉棠 Liao Weitang',
+      sky: ['#0f1829', '#23304f', '#594238'], accent: '#ff9f43', floorCol: '#594c42',
+      gimmickId: 'teasteam',
+      gimmick: 'DIM SUM STEAM & TEA HEAL · 蒸籠茶霧治癒 (Rising dim sum steam boosts air jumps & heals +4 HP periodically 蒸籠熱氣定期回復4HP並助跳)',
+      lore: 'Clattering Hong Kong dai pai dong stalls, neon calligraphy signage, and jasmine tea steam beside antique bookshops.',
+      loreZh: '閃爍漢字霓虹燈牌的油麻地街巷：大牌檔沸騰竹製點心蒸籠與老派茶樓雅座交織香港日常美學。'
+    },
+    {
+      id: 'qinghai', name: 'DELINGHA WHEAT & OCEAN DAWN', nameZh: '青海德令哈 · 麥田與滄海日出',
+      poet: '海子 Haizi · 鄭愁予 Zheng Chouyu',
+      sky: ['#472814', '#b8681f', '#ffd166'], accent: '#ffd166', floorCol: '#8a6d46',
+      gimmickId: 'wheatdawn',
+      gimmick: 'GOLDEN WHEAT BLOOM · 春暖花開靈風 (Sunlight motes heal fighters below 40 HP & recharge +5% POW every 8s 春暖光風撫慰殘血兼回氣)',
+      lore: 'Endless golden Highland wheat rippling right up to sunlit Pacific breakers and a lone timber house facing dawn.',
+      loreZh: '無邊金色麥浪緊鄰湛藍大海與朝陽木屋：海子「面朝大海，春暖花開」的純淨黎明之地。'
+    },
+    {
+      id: 'stockholm', name: 'STOCKHOLM BALTIC ICE PIANO', nameZh: '斯德哥爾摩 · 波羅的海冰原鋼琴',
+      poet: 'Tomas Tranströmer 特朗斯特羅默',
+      sky: ['#061324', '#103554', '#387791'], accent: '#9bf6ff', floorCol: '#698194',
+      gimmickId: 'pianostill',
+      gimmick: 'BLACK POSTCARD STASIS · 黑明信片琴韻瞬止 (Piano chords pause projectiles & double parry clarity every 10s 每10秒琴聲凝結飛彈)',
+      lore: 'A frost-encrusted concert grand piano gleaming beneath green Nordic auroras and wooden Baltic archipelago piers.',
+      loreZh: '極光輝映下的斯德哥爾摩冰封海域，木橋與結霜三角鋼琴共鳴北歐靜謐深沉的瞬間。'
+    },
+    {
+      id: 'petersburg', name: 'ST. PETERSBURG NEVA CATHEDRAL', nameZh: '聖彼得堡 · 涅瓦河白銀大教堂',
+      poet: 'Osip Mandelstam · Anna Akhmatova',
+      sky: ['#0d182b', '#223654', '#587294'], accent: '#c8d6f0', floorCol: '#596170',
+      gimmickId: 'nevabells',
+      gimmick: 'ACMEIST CATHEDRAL BELLS · 聖詠鐘聲共振 (Resonant bells burst radial shockwaves freeing trapped fighters & +8% POW 鐘鳴爆出共鳴氣流)',
+      lore: 'Imperial bronze domes above drifting Neva snowflakes where Russia’s Acmeist architects sculpted stone into sound.',
+      loreZh: '大雪紛飛的涅瓦河花崗岩長堤與金頂聖堂，白銀時代詩人以建築大理石般的詞句對抗嚴寒。'
+    },
+    {
+      id: 'lvov', name: 'LVOV SUNLIT SWIFT PLAZA', nameZh: '利沃夫 · 陽光雨燕廣場咖啡館',
+      poet: 'Adam Zagajewski · R.M. Rilke',
+      sky: ['#2e241b', '#755336', '#d49a56'], accent: '#f4d35e', floorCol: '#856e59',
+      gimmickId: 'mutilatedsun',
+      gimmick: 'PRAISE SUNLIGHT · 殘缺世界撫慰陽光 (Standing near center amber sunbeams restores Guard & +2 HP/s standing neutral 站在陽光柱中快速修復防禦條)',
+      lore: 'Warm sandstone Habsburg arcades, glowing espresso windows, and wheeling evening swifts in Zagajewski’s childhood city.',
+      loreZh: '奧匈帝國暖黃砂岩拱廊與暮色歸巢的雨燕群，映照〈嘗試讚美這殘缺的世界〉的溫厚微光。'
+    },
+    {
+      id: 'taipei_deathroom', name: 'STONE CHAMBER & DRIFTWOOD HALL', nameZh: '台北超現實 · 死亡石室與漂木閣',
+      poet: '洛夫 Lo Fu · 余光中 Yu Kwang-chung',
+      sky: ['#0c0b14', '#231f33', '#493c5c'], accent: '#d5b8ff', floorCol: '#453e4f',
+      gimmickId: 'driftwood',
+      gimmick: 'SURREAL DRIFTWOOD RUNES · 漂木書法亂流 (Flying ink runes reverse knockback pressure or summon bursting black-ink orbs 飛舞墨符召喚爆裂水墨球)',
+      lore: 'Cracked basalt stone archways, twisted driftwood totems, and floating obsidian mirrors suspended in nocturnal mist.',
+      loreZh: '裂石拱門、千年枯木圖騰與懸浮墨鏡構築的東方超現實密室，迴盪著〈石室之死亡〉的低語。'
+    },
+    {
+      id: 'lima_rain', name: 'LIMA & PARIS THURSDAY RAIN', nameZh: '巴黎與利馬 · 星期四黑石雨街',
+      poet: 'César Vallejo 巴略霍 · Baudelaire',
+      sky: ['#10141c', '#2b3342', '#525f73'], accent: '#70d6ff', floorCol: '#3f4754',
+      gimmickId: 'thursdayrain',
+      gimmick: 'THURSDAY STORM · 星期四雷雨洗禮 (Driving rain washes out fire burns & triggers lightning strikes every 11s 暴雨熄滅灼燒並定期落下黑石閃電)',
+      lore: 'Rain-slick Parisian cobblestones and Peruvian Andean mist beneath somber storm clouds and black iron lamps.',
+      loreZh: '大雨滂沱的巴黎石板街角與秘魯高地雲層，映證巴略霍預言「我將死在巴黎有雨的星期四」。'
+    },
+    {
+      id: 'damascus', name: 'DAMASCUS MIHYAR COURTYARD', nameZh: '大馬士革 · 米赫亞爾煉金拱庭',
+      poet: 'Adonis 阿多尼斯 · Mahmoud Darwish',
+      sky: ['#33140b', '#7a3114', '#d97828'], accent: '#ffb703', floorCol: '#99744d',
+      gimmickId: 'mihyarfire',
+      gimmick: 'PHOENIX BRAZIERS · 煉金火盆增傷 (Passing through flaming desert braziers coats weapons in Phoenix Burn flame 穿過火盆為下一次重擊附加灼燒)',
+      lore: 'Carved limestone muqarnas arches, flickering brass braziers, and desert phoenix embers beneath golden twilight.',
+      loreZh: '金紅暮色下的古老阿拉伯雕花石拱與燃燒銅火盆，米赫亞爾在此以火焰重鑄語言的黎明。'
+    },
+    {
+      id: 'lisbon', name: 'LISBON RUA DOS DOURADORES TRAM', nameZh: '里斯本 · 惶然錄黃電車海岸',
+      poet: 'Fernando Pessoa 佩索亞 · Neruda',
+      sky: ['#18293d', '#3e5e7d', '#e8a864'], accent: '#ffd166', floorCol: '#736c66',
+      gimmickId: 'heteronym',
+      gimmick: 'HETERONYM TRAM SHIFT · 異名電車換陣 (Yellow Tram chime shifts fighter stance bonus every 9s: Power/Speed/Meter 每9秒隨機輪換三位異名加成)',
+      lore: 'Clanging vintage yellow No.28 trams climbing Atlantic cobblestones past Rua dos Douradores counting-house windows.',
+      loreZh: '叮噹駛過大西洋岸斜坡的經典黃色電車與鍍金匠街書寫窗燈，佩索亞在此化身為數十個異名詩魂。'
+    },
+    {
+      id: 'granada', name: 'GRANADA ALHAMBRA GREEN MOON', nameZh: '格拉納達 · 綠色月亮與杜恩德夜庭',
+      poet: 'F. García Lorca · Emily Dickinson',
+      sky: ['#051f18', '#0e4736', '#2a7d5c'], accent: '#80ed99', floorCol: '#3c544b',
+      gimmickId: 'duendemoon',
+      gimmick: 'GREEN WIND DUENDE · 綠風杜恩德月光 (Emerald Moon phases launch foes higher on aerial hits & +15% Special dmg 綠月升起延長浮空連段)',
+      lore: 'Cypress silhouettes and Moorish fountains drenched in haunting "verde que te quiero verde" emerald moonlight.',
+      loreZh: '絲柏樹影、吉他琴弦與摩爾噴泉籠罩在羅爾卡名句「綠啊，我多愛這片綠」的魔幻月光裡。'
+    },
+    {
+      id: 'shantiniketan', name: 'SHANTINIKETAN BANYAN MONSOON', nameZh: '印度聖地尼克坦 · 榕樹蓮池聖境',
+      poet: 'Rabindranath Tagore · Walt Whitman',
+      sky: ['#2b1e08', '#785616', '#d6a338'], accent: '#fcbf49', floorCol: '#7d6647',
+      gimmickId: 'lotusmonsoon',
+      gimmick: 'GITANJALI LOTUS BLOOM · 蓮池誦歌祝福 (Golden lotus blossoms drift across stage restoring +12% Guard & +10% POW 蓮花祝福回復防禦並充能)',
+      lore: 'Sun-dappled ancient banyan roots, serene lotus ponds, and saffron silk banners of Tagore’s open-air poetry university.',
+      loreZh: '古老菩提榕樹垂根、金色蓮池與泰戈爾森林學院，吟誦著跨越萬物的〈吉檀迦利〉奉獻之歌。'
+    },
+    {
+      id: 'changan', name: '★ CHANG’AN MILKY WAY PAVILION', nameZh: '盛唐長安 · 黃鶴銀河劍舞樓',
+      poet: '★ 李白 Li Bai · 蘇軾 Su Shi',
+      sky: ['#040717', '#101d42', '#2b4d82'], accent: '#70d6ff', floorCol: '#445169',
+      gimmickId: 'celestialwine',
+      gimmick: 'MILKY WAY WINE & SWORD · 九天酒劍仙氣 (Falling celestial gourds & sword-qi grant instant +25% POW & brief Super Armor 仙酒劍氣急遽回氣護體)',
+      lore: 'Carved vermilion eaves floating above the cascade of the Milky Way and moonlit Yangtze clouds—apex arena of Classical Archons.',
+      loreZh: '朱紅飛簷矗立於銀漢瀑布與長江明月之間，專為詩仙李白與東坡居士打造的東方浪漫巔峰殿堂。'
     }
   ];
 
@@ -757,18 +868,674 @@ window.POET_DATA = (function(){
           effectDesc:'Gravitational Aleph vortex pulls foe + 8-way radial prism burst', effectDescZh:'中心阿萊夫重力黑洞吸扯對手＋八向宇宙稜鏡爆發',
           poem:'"I saw the Aleph from every point and angle, and in the Aleph I saw the earth and all the cosmos!"', poemZh:'「我從每一個角度凝視阿萊夫，在阿萊夫之中我看見了大地與無窮宇宙！」', src:'The Aleph (1949)'}
       }
+    },
+
+    // === MOVEMENT 5: SINOPHONE MODERNISTS (6) ===
+    {
+      id:'yeshi', name:'YESI', fullName:'LEUNG PING-KWAN 也斯', nameZh:'也斯',
+      country:'HONG KONG', flag:'🇭🇰', years:'1949–2013', movement:'sinophone',
+      archetype:'TEA & POSTCARD · 食詩茶道', style:'HONG KONG EVERYDAY',
+      topCol:'#6b4423', accentCol:'#f4d35e', pantsCol:'#3a322c', skin:'#dec09c', hair:'#1f1c1a', eyeCol:'#1e1815',
+      outfit:'academic', hairStyle:'parted', glasses:true, facial:'none', prop:'teacup', companion:'none',
+      homeStage:12, pitch:0.90, stats:[3,4,4,5],
+      words:['JASMINE! 茉莉','DIM SUM! 點心','POSTCARD! 明信片','BITTERMELON! 苦瓜'],
+      bio:'Pioneer of Hong Kong urban modernism whose food poems, Prague postcards, and quiet compassion turned roast goose, vegetables, and teahouses into world literature.',
+      bioZh:'香港現代詩與都市文化巨匠（梁秉鈞）。擅長以叉燒飯、茄子、普洱茶與布拉格明信片書寫香港人的日常溫情與歷史流變。',
+      knowledge:'Edited "Thumbtack" and co-directed Hong Kong literature studies—celebrating how ordinary dim sum tables encode cross-cultural memory.',
+      knowledgeZh:'長期於香港浸大及嶺南大學執教並創作《雷聲與蟬鳴》《游詩》《蔬菜的政治》，讓庶民飲食躍升為精緻現代詩典範。',
+      moves:{
+        light:{name:'Chopstick Flick', nameZh:'茶樓竹箸點擊', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"Between steam baskets and morning news, poetry waits quietly beside the teapot."', poemZh:'「在騰起的蒸籠白霧與晨報之間，詩歌安靜地守候在茶壺旁。」', src:'飲食詩 Food Poems'},
+        heavy:{name:'Porcelain Lid Bash', nameZh:'青花蓋碗震擊', dmg:15, range:120, startup:0.15, active:0.11, recovery:0.23, kb:215,
+          poem:'"Every bitterness carries a cool aftertaste if steeped with patience."', poemZh:'「苦瓜與清茶皆然，只要耐心浸泡，總會回甘。」', src:'也斯看物詩'},
+        special:{name:'Oolong Steam Cure', nameZh:'香茗霧氣療癒昇', spType:'tea_steam_heal', dmg:10, color:'#80ed99', glyph:'茶',
+          poem:'"Drink tea as the city changes outside the window."', poemZh:'「窗外城市千變萬化，我們仍可斟一盞清茶對談。」', src:'半途'},
+        special2:{name:'Prague Postcard Flurry', nameZh:'布拉格明信片投射', spType:'boomerang', dmg:11, color:'#f4d35e', glyph:'卡',
+          poem:'"Postcards are paper birds carrying cities across borders."', poemZh:'「明信片是載著遠方城市飛越國境的紙鳥。」', src:'Postcards of Prague (2000)'},
+        super:{name:'Hong Kong Culinary Feast', nameZh:'浮城茶室全席百味大陣', superType:'tea_dimsum_feast', dmg:20, color:'#f4d35e',
+          effectDesc:'Twin rising tea steam pillars + heals 14 HP & showers postcards', effectDescZh:'雙道茶樓熱霧柱擊飛＋回復14HP與散落明信片彈幕',
+          poem:'"No longer the same harbour, yet the tea stays warm in our palms!"', poemZh:'「維港雖幾經變遷，掌心中的這杯熱茶卻始終溫存！」', src:'也斯全集'}
+      }
+    },
+    {
+      id:'haizi', name:'HAIZI', fullName:'HAIZI 海子', nameZh:'海子',
+      country:'CHINA', flag:'🇨🇳', years:'1964–1989', movement:'sinophone',
+      archetype:'WHEAT & SUNFIRE · 麥田烈日', style:'OCEAN & BRONZE SPRING',
+      topCol:'#556b2f', accentCol:'#ffd166', pantsCol:'#3b3222', skin:'#dfc19c', hair:'#18161a', eyeCol:'#18161a',
+      outfit:'trench', hairStyle:'wildcurl', glasses:false, facial:'none', prop:'wheat', companion:'none',
+      homeStage:13, pitch:0.95, stats:[4,4,4,4],
+      words:['WHEAT! 麥地','SPRING! 春暖','OCEAN! 大海','DELINGHA! 德令哈'],
+      bio:'Visionary Chinese lyricist of golden wheatfields, Delingha desert rain, and the famous vow "To face the sea with spring blossoms blooming."',
+      bioZh:'1980年代中國詩壇傳奇抒情天才。以「面朝大海，春暖花開」〈亞洲銅〉〈日記〉書寫大地麥收與純粹到近乎燃燒的精神理想。',
+      knowledge:'Wrote nearly 2 million characters of lyrical epics and short verses before age 25, turning Qilian Mountain stops into modern myth.',
+      knowledgeZh:'廿五歲前創作近兩百萬字壯麗長詩與潔淨短章，〈姐姐，今夜我在德令哈〉更令青海古城成為世界詩迷朝聖之地。',
+      moves:{
+        light:{name:'Golden Wheat Slash', nameZh:'麥穗金芒斜劈', dmg:6, range:104, startup:0.06, active:0.08, recovery:0.11, kb:70,
+          poem:'"From tomorrow on, be a happy person—grooming horses, chopping wood, traveling the world."', poemZh:'「從明天起，做一個幸福的人／餵馬，劈柴，周遊世界。」', src:'面朝大海，春暖花開 (1989)'},
+        heavy:{name:'Asian Bronze Smash', nameZh:'亞洲銅鐘震地擊', dmg:15, range:124, startup:0.16, active:0.11, recovery:0.24, kb:230,
+          poem:'"Asia Bronze! Asia Bronze! Where our grandfathers buried their voices."', poemZh:'「亞洲銅，亞洲銅！祖父死在這裡，父親死在這裡。」', src:'亞洲銅 (1984)'},
+        special:{name:'Spring Blossom Wave', nameZh:'春暖花開金潮波', spType:'bounce_wave', dmg:11, color:'#ffd166', glyph:'麥',
+          poem:'"I have a house facing the sea, with spring blossoms blooming."', poemZh:'「我有一所房子，面朝大海，春暖花開。」', src:'面朝大海，春暖花開'},
+        special2:{name:'Delingha Night Rain', nameZh:'德令哈沙漠星夜昇', spType:'dash_upper', dmg:13, color:'#ff9f43', glyph:'海',
+          poem:'"Sister, tonight in Delingha, the night breeze blows across rain."', poemZh:'「姐姐，今夜我在德令哈，夜色籠罩。」', src:'日記 (1988)'},
+        super:{name:'Facing The Sea Sunrise', nameZh:'面朝大海春暖花開耀世', superType:'facing_sea_bloom', dmg:22, color:'#ffd166',
+          effectDesc:'Dual golden sunrise waves + restores 10 HP radiant bloom', effectDescZh:'雙向麥田日出浪潮夾擊＋回復10HP春暖花開庇佑',
+          poem:'"Strangers, I bless you too—may you have a brilliant future and bloom toward the sea!"', poemZh:'「陌生人，我也為你祝福——願你面朝大海，春暖花開！」', src:'面朝大海，春暖花開 (1989)'}
+      }
+    },
+    {
+      id:'liaowei', name:'LIAO WEITANG', fullName:'LIAO WEITANG 廖偉棠', nameZh:'廖偉棠',
+      country:'HONG KONG / TAIWAN', flag:'🇭🇰', years:'1975–', movement:'sinophone',
+      archetype:'NOCTURNAL CAMERA · 暗房詩影', style:'SPRING BOWL & LEICA',
+      topCol:'#1d1e2c', accentCol:'#ff4d8d', pantsCol:'#14151f', skin:'#e0c1a0', hair:'#18181f', eyeCol:'#18181f',
+      outfit:'trench', hairStyle:'slick', glasses:false, facial:'none', prop:'camera', companion:'none',
+      homeStage:12, pitch:0.92, stats:[4,5,3,4],
+      words:['SHUTTER! 快門','SPRING CUP! 春盞','GHOST! 鬼語','REBEL! 少年游'],
+      bio:'Renowned Hong Kong-Taiwan poet, essayist, and street photographer whose electric stanzas capture neon rain, wanderers, and nocturnal resistance.',
+      bioZh:'當代最具代表性的跨港台詩人、攝影師與評論家（著有《春盞》《櫻桃與金剛》《半簿鬼語》），兼具浪漫幽微與街頭抗爭氣魄。',
+      knowledge:'Winner of multiple Hong Kong Arts Development Awards and China Times Literary Awards; shoots black-and-white film alongside verse.',
+      knowledgeZh:'屢獲時報文學獎、聯合報文學獎及香港中文文學雙年獎，以攝影底片的明暗光影呼應當代都市漂泊詩篇。',
+      moves:{
+        light:{name:'Film Frame Cut', nameZh:'黑白底片快剪', dmg:6, range:102, startup:0.05, active:0.08, recovery:0.10, kb:65,
+          poem:'"With eyes of darkness I seek the silver spark inside the rain."', poemZh:'「我用黑夜的眼睛尋找雨夜中的銀色微光。」', src:'八尺雪意'},
+        heavy:{name:'Golden Vajra Fist', nameZh:'櫻桃與金剛破陣拳', dmg:15, range:120, startup:0.15, active:0.11, recovery:0.23, kb:225,
+          poem:'"Between fragile cherry blossom and unyielding vajra lightning."', poemZh:'「在脆弱的櫻桃與不摧的金剛閃電之間起舞。」', src:'櫻桃與金剛 (2017)'},
+        special:{name:'Leica Shutter Flash', nameZh:'萊卡夜間閃光定影', spType:'camera_flash', dmg:11, color:'#ff4d8d', glyph:'影',
+          poem:'"One click traps the fleeting neon ghost inside silver halide."', poemZh:'「一記快門將奔逃的霓虹幽靈定格於銀鹽顯影。」', src:'春盞'},
+        special2:{name:'Darkroom Ink Teleport', nameZh:'暗房顯影空間折躍', spType:'ink_rain_slash', dmg:13, color:'#70d6ff', glyph:'光',
+          poem:'"Half a notebook of ghost-whispers glowing until morning."', poemZh:'「半簿鬼語點亮整夜，直到拂曉潮聲醒來。」', src:'半簿鬼語'},
+        super:{name:'Nocturnal Aperture Matrix', nameZh:'暗房萬花快門連斬', superType:'leica_night_shutter', dmg:23, color:'#ff4d8d',
+          effectDesc:'Strobe flashes freeze + 5 crisscrossing neon exposure beams', effectDescZh:'霓虹閃光定身＋五道縱橫銀鹽曝光光束連切',
+          poem:'"Hold up the spring lantern-cup—let every shutter flash rewrite midnight!"', poemZh:'「舉起春盞之燈——讓每一次快門重寫午夜的輪廓！」', src:'春盞 / 少年游'}
+      }
+    },
+    {
+      id:'lofu', name:'LO FU', fullName:'LO FU 洛夫', nameZh:'洛夫',
+      country:'TAIWAN / CANADA', flag:'🇹🇼', years:'1928–2018', movement:'sinophone',
+      archetype:'POETRY DEVIL · 超現實詩魔', style:'DEATH OF A STONE CELL',
+      topCol:'#14141c', accentCol:'#b8b8ff', pantsCol:'#1a1a24', skin:'#e0c4a8', hair:'#ececf2', eyeCol:'#242038',
+      outfit:'longcoat', hairStyle:'silver', glasses:false, facial:'beard', prop:'stele', companion:'none',
+      homeStage:17, pitch:0.70, stats:[5,3,5,4],
+      words:['STONE CELL! 石室','DRIFTWOOD! 漂木','SURREAL! 詩魔','INK VOID! 墨獄'],
+      bio:'Revered in Taiwan and world Sinophone letters as the "Poetry Devil" (詩魔) for the explosive surrealist compression of "Death of a Stone Cell" & "Driftwood."',
+      bioZh:'台灣現代派詩壇一代巨擘，人稱「詩魔」（與「詩聖」余光中並稱）。戰地砲火掩體寫成的《石室之死亡》與晚年三千行長詩《漂木》震撼華語世界。',
+      knowledge:'Composed "Death of a Stone Cell" under 1958 Kinmen artillery bombardment, later translating and authoring the 3,000-line "Driftwood."',
+      knowledgeZh:'1958年八二三砲戰期間駐守金門坑道完成奇書《石室之死亡》，晚年移居溫哥華寫出三千行史詩級長詩《漂木》。',
+      moves:{
+        light:{name:'Calligraphy Claw', nameZh:'狂草書法碎爪', dmg:6, range:106, startup:0.06, active:0.08, recovery:0.12, kb:70,
+          poem:'"Just by chance, I turned my head and met silence sharpened like ink."', poemZh:'「只因偶然回首，無盡沉鬱在眼前化作鋒利墨痕。」', src:'石室之死亡 (1965)'},
+        heavy:{name:'Driftwood Pillar Slam', nameZh:'三千行漂木重鎚', dmg:16, range:130, startup:0.17, active:0.12, recovery:0.26, kb:245,
+          poem:'"A piece of driftwood refuses the shore and carries the whole ocean inside its grain."', poemZh:'「一段漂木拒絕上岸，將整座大海收藏在木紋深處。」', src:'漂木 (2001)'},
+        special:{name:'Stone Cell Monolith', nameZh:'石室墨碑鎮壓陣', spType:'wall_trap', dmg:10, color:'#b8b8ff', glyph:'碑',
+          poem:'"A door swings open inside bone—lightning writes across black marble."', poemZh:'「一扇門在骨骼深處推開——閃電書寫於黑石之上。」', src:'石室之死亡'},
+        special2:{name:'Surreal Ink Descent', nameZh:'詩魔狂墨九天降', spType:'ink_rain_slash', dmg:14, color:'#d5b8ff', glyph:'魔',
+          poem:'"Because stone cannot speak, poetry erupts from its fractures."', poemZh:'「正因為石頭沉默不語，詩從所有裂縫中轟然爆發！」', src:'洛夫詩選'},
+        super:{name:'Fivefold Stone Cell Abyss', nameZh:'石室之死亡五雷墨獄', superType:'death_stone_void', dmg:23, color:'#b8b8ff',
+          effectDesc:'5 cascading ink-lightning steles erupt ground corner-to-corner', effectDescZh:'五道黑墨天雷石碑從地底連鎖爆破震撼全場',
+          poem:'"Lightless inside the stone chamber, only thunderous ink illuminates all shadows!"', poemZh:'「石室無光，唯有一筆驚雷狂墨照破萬重幽冥！」', src:'石室之死亡'}
+      }
+    },
+    {
+      id:'yugwongchung', name:'YU KWANG-CHUNG', fullName:'YU KWANG-CHUNG 余光中', nameZh:'余光中',
+      country:'TAIWAN / HONG KONG', flag:'🇹🇼', years:'1928–2017', movement:'sinophone',
+      archetype:'NOSTALGIA BARD · 白玉苦瓜', style:'NOSTALGIA & TOLO HARBOUR',
+      topCol:'#243b61', accentCol:'#80ed99', pantsCol:'#dce3eb', skin:'#dfc3a5', hair:'#d9d9d9', eyeCol:'#1e2430',
+      outfit:'academic', hairStyle:'silver', glasses:true, facial:'none', prop:'pen', companion:'none',
+      homeStage:17, pitch:0.78, stats:[4,3,4,5],
+      words:['NOSTALGIA! 鄉愁','BITTERMELON! 苦瓜','SHATIN! 沙田','BLUE STAR! 藍星'],
+      bio:'Classical-modern master nicknamed "Sage of Poetry" across Taiwan & Hong Kong—uniting Tang-Song music, "Nostalgia," and "White Jade Bittermelon."',
+      bioZh:'華語文壇享譽盛名的「詩聖」兼散文大家（藍星詩社領袖）。《白玉苦瓜》《聽聽那冷雨》《鄉愁》與吐露港沙田山居詩篇傳誦華人世界半世紀。',
+      knowledge:'Taught eleven luminous years at CUHK’s Sha Tin hillside—describing Tolo Harbour mist, railway whistles, and white-jade museums.',
+      knowledgeZh:'曾任教香港中文大學十一年並寫下名散文〈沙田山居〉，詩集《白玉苦瓜》更在台北故宮博物院實物前頓悟時間永恆之美。',
+      moves:{
+        light:{name:'Blue Star Quill Thrust', nameZh:'藍星筆鋒快點', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"Listen to that cold rain—dripping through memory and porcelain rooftops."', poemZh:'「聽聽那冷雨——敲打記憶與古老琉璃瓦的回聲。」', src:'聽聽那冷雨'},
+        heavy:{name:'Jade Bittermelon Strike', nameZh:'白玉苦瓜重震', dmg:15, range:124, startup:0.16, active:0.11, recovery:0.24, kb:225,
+          poem:'"Pale as a song never aged, chilled by centuries of museum glass."', poemZh:'「似醒似睡，緩緩的柔光裡，一隻白玉刻成清涼的時間。」', src:'白玉苦瓜 (1974)'},
+        special:{name:'Postage Stamp Boomerang', nameZh:'鄉愁郵票迴旋射', spType:'boomerang', dmg:11, color:'#80ed99', glyph:'愁',
+          poem:'"When I was small, nostalgia was a tiny postage stamp—me here, mother there."', poemZh:'「小時候，鄉愁是一枚小小的郵票／我在這頭，母親在那頭。」', src:'鄉愁 (1972)'},
+        special2:{name:'Tolo Mist Pillar', nameZh:'吐露港冷雨昇龍', spType:'antiair_pillar', dmg:13, color:'#70d6ff', glyph:'雨',
+          poem:'"Look down from Shatin mountain ridge toward the ferry lights of Tolo Harbour."', poemZh:'「從沙田山居俯瞰吐露港夜色，萬頃波濤皆成詩韻。」', src:'沙田山居'},
+        super:{name:'White Jade Moonlight Surge', nameZh:'白玉苦瓜冷雨萬象潮', superType:'jade_gourd_nostalgia', dmg:22, color:'#80ed99',
+          effectDesc:'Huge bouncing Jade Bittermelon orb + twin nostalgia cold waves', effectDescZh:'巨型白玉苦瓜稜鏡彈跳撞擊＋雙向冷雨海峽潮汐',
+          poem:'"Across a shallow strait, countless white waves turn bitterness into luminous jade!"', poemZh:'「一灣淺淺的海峽之上，萬頃冷雨將歲月苦澀淬鍊為溫潤白玉！」', src:'白玉苦瓜 / 鄉愁'}
+      }
+    },
+    {
+      id:'zhengchouyu', name:'ZHENG CHOUYU', fullName:'ZHENG CHOUYU 鄭愁予', nameZh:'鄭愁予',
+      country:'TAIWAN', flag:'🇹🇼', years:'1933–', movement:'sinophone',
+      archetype:'ERRANT RIDER · 浪子馬蹄', style:'BEAUTIFUL MISTAKE',
+      topCol:'#7a5a3a', accentCol:'#ff8fa3', pantsCol:'#262322', skin:'#dfc3a5', hair:'#24201f', eyeCol:'#1e1815',
+      outfit:'trench', hairStyle:'parted', glasses:false, facial:'none', prop:'pen', companion:'none',
+      homeStage:13, pitch:0.86, stats:[4,5,3,4],
+      words:['MISTAKE! 錯誤','HOOVES! 馬蹄','PASSERBY! 過客','LOTUS! 蓮花'],
+      bio:'"Poet of the wandering traveler" whose classic "Mistake" ("My clattering hooves are a beautiful mistake") echoes Classical Song ci inside modern free verse.',
+      bioZh:'當代華語最負盛名的「浪子詩人」。一首〈錯誤〉「我達達的馬蹄是美麗的錯誤／我不是歸人，是個過客……」融古典婉約詞境於現代散文句法，傳唱半個世紀。',
+      knowledge:'Combined wartime childhood crossings of China with Yale literary craft—writing poems carried in sailors’ pockets and textbooks.',
+      knowledgeZh:'早年服務基隆港務局看遍商船汽笛，〈錯誤〉〈夢土上〉〈情婦〉等作以清亮音樂性深植跨世代讀者心田。',
+      moves:{
+        light:{name:'Scarf Whip Snap', nameZh:'旅人長巾拂袖擊', dmg:6, range:102, startup:0.05, active:0.08, recovery:0.10, kb:65,
+          poem:'"I passed through Jiangnan waiting for lotus faces to bloom."', poemZh:'「我打江南走過／那等在季節裡的容顏如蓮花的開落。」', src:'錯誤 (1954)'},
+        heavy:{name:'Da-Da Hoof Charge', nameZh:'達達馬蹄飛踢', dmg:15, range:120, startup:0.14, active:0.11, recovery:0.22, kb:225,
+          poem:'"East wind fails to arrive, March willow catkins do not fly."', poemZh:'「東風不來，三月的柳絮不飛。」', src:'錯誤 (1954)'},
+        special:{name:'Lotus Season Trap', nameZh:'三月柳絮蓮影陣', spType:'bog_trap', dmg:9, color:'#ff8fa3', glyph:'蓮',
+          poem:'"Your heart is like a tiny lonely city waiting toward dusk."', poemZh:'「你的心如小小的寂寞的城／恰若青石的街道向晚。」', src:'錯誤'},
+        special2:{name:'Passerby Gallop', nameZh:'過客千里疾馳斬', spType:'rage_dash', dmg:13, color:'#ffd166', glyph:'蹄',
+          poem:'"I am no returning traveler—I am only a passerby!"', poemZh:'「我不是歸人，是個過客……」', src:'錯誤 (1954)'},
+        super:{name:'Beautiful Mistake Gallop', nameZh:'美麗的錯誤千里馬蹄踏', superType:'mistake_hooves_gallop', dmg:22, color:'#ff8fa3',
+          effectDesc:'Cross-screen charging rush + drops blooming Lotus dusk traps', effectDescZh:'橫貫全場浪子疾馳連踢＋落地生出三月蓮花陷阱',
+          poem:'"My da-da hooves are a beautiful mistake—blooming in mist across March!"', poemZh:'「我達達的馬蹄是美麗的錯誤——在三月的青石長街燦然綻放！」', src:'錯誤'}
+      }
+    },
+
+    // === MOVEMENT 6: EURO-NORDIC, RUSSIAN & LATIN MODERNISTS (11) ===
+    {
+      id:'transtromer', name:'TRANSTRÖMER', fullName:'TOMAS TRANSTRÖMER', nameZh:'托馬斯·特朗斯特羅默',
+      country:'SWEDEN', flag:'🇸🇪', years:'1931–2015', movement:'european',
+      archetype:'NORDIC STASIS · 極光琴韻', style:'BALTIC & BLACK POSTCARDS',
+      topCol:'#24303d', accentCol:'#9bf6ff', pantsCol:'#161e26', skin:'#ebd0b8', hair:'#dedede', eyeCol:'#334b63',
+      outfit:'academic', hairStyle:'silver', glasses:false, facial:'none', prop:'ice', companion:'none',
+      homeStage:14, pitch:0.78, stats:[3,3,5,5],
+      words:['BALTICS! 波羅的海','PIANO! 鋼琴','POSTCARD! 明信片','SILENCE! 靜默'],
+      bio:'2011 Nobel Laureate from Sweden ("condensed, translucent images give us fresh access to reality"). Psychologist & left-handed pianist bridging sleep, pine forests, and Baltic ice.',
+      bioZh:'2011年諾貝爾文學獎得主，瑞典國寶級當代大詩人。身兼心理學家與鋼琴家，以如X光透視現實的超現實凝鍊意象書寫波羅的海松林、深眠與音樂。',
+      knowledge:'After a 1990 stroke paralyzed his right side, he kept writing luminous haiku and performing piano works composed specially for the left hand.',
+      knowledgeZh:'1990年中風失去右半身行動與語言能力後，仍每日以左手彈奏左手鋼琴專曲並發表精緻的北歐俳句體代表作《悲傷貢多拉》。',
+      moves:{
+        light:{name:'Left-Hand Arpeggio', nameZh:'左手鋼琴琶音刺', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"Music is a glass house standing on a slope where the stones fly and roll."', poemZh:'「音樂是一座矗立在斜坡上的玻璃屋，石塊向它滾來卻穿牆而過。」', src:'Schubertiana'},
+        heavy:{name:'Baltic Glacier Slam', nameZh:'波羅的海碎冰重壓', dmg:15, range:120, startup:0.16, active:0.11, recovery:0.24, kb:220,
+          poem:'"Wake up! It is dark inside the body where the blood sails without compass."', poemZh:'「醒來吧！人體之內是漆黑大海，血液不帶羅盤地航行。」', src:'Baltics (1974)'},
+        special:{name:'Half-Finished Heaven', nameZh:'未完成的天堂藍閃', spType:'grow_arc', dmg:11, color:'#9bf6ff', glyph:'鋼',
+          poem:'"Despondency breaks off its course. Anguish breaks off its course."', poemZh:'「絕望中斷了航程，焦慮中斷了進程——人類在未完成的天堂前駐足。」', src:'The Half-Finished Heaven'},
+        special2:{name:'Romanesque Arch Blink', nameZh:'羅馬拱門空間瞬間', spType:'teleport_strike', dmg:12, color:'#70d6ff', glyph:'拱',
+          poem:'"Inside the huge Romanesque church tourists jostled in the half darkness."', poemZh:'「在幽暗的巨大羅馬教堂拱頂下，光芒從石縫無聲喚醒我們。」', src:'Romanesque Arches'},
+        super:{name:'Baltic Black Postcards', nameZh:'黑明信片波羅的海冰奏曲', superType:'baltic_piano_stasis', dmg:21, color:'#9bf6ff',
+          effectDesc:'Freezes enemy speed (1.5s) + 5 falling Baltic piano frost chords', effectDescZh:'凍結對手時間節奏＋五枚波羅的海極光琴鍵冰墜',
+          poem:'"In the middle of life death comes to take your measurements—the calendar stays blank."', poemZh:'「在生命的中途，幽靈悄然來測量尺寸，隨後世界凝結於透明極光中！」', src:'Black Postcards (1983)'}
+      }
+    },
+    {
+      id:'mandelstam', name:'MANDELSTAM', fullName:'OSIP MANDELSTAM', nameZh:'奧西普·曼德爾施塔姆',
+      country:'RUSSIA', flag:'🇷🇺', years:'1891–1938', movement:'european',
+      archetype:'ACMEIST MARBLE · 石頭詩學', style:'TRISTIA & ARCHITECTURE',
+      topCol:'#2d3448', accentCol:'#e8c87d', pantsCol:'#181b26', skin:'#e8cbb3', hair:'#755c42', eyeCol:'#2b3344',
+      outfit:'longcoat', hairStyle:'parted', glasses:false, facial:'none', prop:'stele', companion:'none',
+      homeStage:15, pitch:0.74, stats:[4,3,5,4],
+      words:['STONE! 石頭','TRISTIA! 哀歌','NEVA! 涅瓦河','VIOLIN! 小提琴'],
+      bio:'Leading architect of Russian Acmeism alongside Anna Akhmatova. Carved Petersburg granite, cathedral domes, Ovidian exile, and defiant courage into classical crystal.',
+      bioZh:'俄羅斯白銀時代阿克梅派靈魂人物（與阿赫瑪托娃並稱雙璧）。《石頭》《憂傷》《沃羅涅日筆記》將語言視為堅實石塊與大教堂穹頂，寧折不彎至死吟詠。',
+      knowledge:'Memorized verses orally with his wife Nadezhda ("Hope") during Stalinist exile—ensuring every poem survived tyranny intact.',
+      knowledgeZh:'流放歲月中所有詩作皆靠妻子娜傑日達（「希望」）逐字背誦記憶才逃過毀滅，造就現代文學史最感人的〈反抗的記憶〉。',
+      moves:{
+        light:{name:'Acmeist Chisel Jab', nameZh:'阿克梅石匠快鑿', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"I have studied the science of parting in the bare-headed laments of night."', poemZh:'「我已在黑夜光禿的嘆息中，學會了告別的科學。」', src:'Tristia (1922)'},
+        heavy:{name:'Notre Dame Arch Slam', nameZh:'哥德飛扶壁重震', dmg:15, range:124, startup:0.16, active:0.11, recovery:0.24, kb:225,
+          poem:'"From the cruel weight someday I too will create beauty."', poemZh:'「有朝一日，我也要從這沉重與冷石之中創造壯麗。」', src:'Notre Dame (1912)'},
+        special:{name:'Petersburg Pillar Trap', nameZh:'聖彼得堡大教堂碑陣', spType:'wall_trap', dmg:10, color:'#e8c87d', glyph:'石',
+          poem:'"In Petersburg we shall meet again, as if we had buried the sun there."', poemZh:'「我們會在彼得堡重逢，彷彿我們把太陽埋葬在那裡。」', src:'In Petersburg We Shall Meet Again'},
+        special2:{name:'Tristia Violin Wave', nameZh:'涅瓦弦音穿透震波', spType:'text_wave', dmg:12, color:'#9bf6ff', glyph:'悲',
+          poem:'"Preserving forever the last speech, I turn stone into ringing music."', poemZh:'「永遠銘記最後的話語，我將頑石鍛打成清脆琴音。」', src:'Voronezh Notebooks'},
+        super:{name:'Cathedral Archway Requiem', nameZh:'聖彼得堡石拱雙提琴交擊', superType:'tristia_violin_arch', dmg:22, color:'#e8c87d',
+          effectDesc:'Encircling granite cathedral walls + crisscrossing violin blades', effectDescZh:'聖堂花崗岩柱陣封鎖退路＋小提琴聲浪十字貫穿',
+          poem:'"Preserve my speech forever for its taste of misfortune and smoke!"', poemZh:'「永遠保存我的話語吧，為了它那苦難、大雪與煙火的餘味！」', src:'Preserve My Speech Forever'}
+      }
+    },
+    {
+      id:'zagajewski', name:'ZAGAJEWSKI', fullName:'ADAM ZAGAJEWSKI', nameZh:'亞當·扎加耶夫斯基',
+      country:'POLAND', flag:'🇵🇱', years:'1945–2021', movement:'european',
+      archetype:'LUMINOUS SWIFT · 雨燕微光', style:'PRAISE MUTILATED WORLD',
+      topCol:'#1f3254', accentCol:'#f4d35e', pantsCol:'#181f2c', skin:'#ebccb0', hair:'#d9d9d9', eyeCol:'#2b384d',
+      outfit:'longcoat', hairStyle:'silver', glasses:false, facial:'none', prop:'crane', companion:'bird',
+      homeStage:16, pitch:0.84, stats:[3,4,4,5],
+      words:['PRAISE! 讚美','LVOV! 利沃夫','SWIFTS! 雨燕','NETTLE! 蕁麻'],
+      bio:'Celebrated Polish poet of exile and radiant epiphany whose elegy "Try to Praise the Mutilated World" swept global consciousness after 9/11.',
+      bioZh:'波蘭當代最具威望的詩人兼散文家（與辛波絲卡同為克拉科夫文化精神象徵）。代表作〈嘗試讚美這殘缺的世界〉溫柔堅定地撫慰了廿一世紀集體創傷。',
+      knowledge:'Uprooted from Lvov as an infant, he rebuilt a luminous Europe of Schubert quintets, wet alder trees, and swifts circling dusk.',
+      knowledgeZh:'襁褓即隨家族被迫離開故鄉利沃夫，一生以舒伯特五重奏、濕潤榿木、與傍晚盤旋雨燕重構心靈原鄉。',
+      moves:{
+        light:{name:'Lvov Sunlight Cut', nameZh:'利沃夫暮光斜刺', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"Think of the long days of June, and wild strawberries, drops of rosé wine."', poemZh:'「想起六月漫長的白晝、野草莓，與琥珀玫瑰酒滴。」', src:'Try to Praise the Mutilated World'},
+        heavy:{name:'Evening Swift Dive', nameZh:'暮空雨燕重掠', dmg:15, range:120, startup:0.15, active:0.11, recovery:0.24, kb:220,
+          poem:'"Remember the moments when you were together in a white room and the curtain fluttered."', poemZh:'「記住你們同在白房間、窗簾輕輕飄動的那一刻。」', src:'Try to Praise the Mutilated World'},
+        special:{name:'Nettle Meadow Balm', nameZh:'蕁麻荒原微光治癒', spType:'tea_steam_heal', dmg:10, color:'#80ed99', glyph:'讚',
+          poem:'"The nettles that methodically overgrow the abandoned homesteads of exiles."', poemZh:'「流亡者荒廢家園上靜靜生長的蕁麻，亦沐浴金色微光。」', src:'Try to Praise the Mutilated World'},
+        special2:{name:'Return to Lvov Dash', nameZh:'重返利沃夫疾風破', spType:'dash_upper', dmg:13, color:'#f4d35e', glyph:'燕',
+          poem:'"There was too much of Lvov, it spilled over the border."', poemZh:'「利沃夫的記憶多得滿溢出來，漫過了所有的國界。」', src:'To Go to Lvov'},
+        super:{name:'Swifts Praise Mutilated World', nameZh:'嘗試讚美殘缺世界雨燕群', superType:'mutilated_world_swifts', dmg:21, color:'#f4d35e',
+          effectDesc:'6 homing Twilight Swifts pursue foe + restores 12 HP hope', effectDescZh:'六隻自動追敵暮光雨燕群翔＋回復12HP微光希望',
+          poem:'"Try to praise the mutilated world—praise it for the blackbirds and light that returns!"', poemZh:'「嘗試讚美這殘缺的世界——讚美歸來的鳥群與永不熄滅的夕光！」', src:'Try to Praise the Mutilated World'}
+      }
+    },
+    {
+      id:'vallejo', name:'VALLEJO', fullName:'CÉSAR VALLEJO', nameZh:'塞薩爾·巴略霍',
+      country:'PERU / FRANCE', flag:'🇵🇪', years:'1892–1938', movement:'european',
+      archetype:'STORM BREAKER · 黑石雨雷', style:'TRILCE & BLACK HERALDS',
+      topCol:'#242936', accentCol:'#70d6ff', pantsCol:'#161820', skin:'#c48e66', hair:'#18161a', eyeCol:'#18161a',
+      outfit:'longcoat', hairStyle:'wildcurl', glasses:false, facial:'none', prop:'ice', companion:'none',
+      homeStage:18, pitch:0.74, stats:[5,3,4,4],
+      words:['TRILCE! 曲爾塞','THURSDAY! 星期四','BLACK STONE! 黑石','RAIN! 暴雨'],
+      bio:'Peruvian avant-garde giant beside Neruda. Invented broken syntax in "Trilce" (1922) and prophesied dying "in Paris, with a rainstorm" in uncanny self-elegy.',
+      bioZh:'秘魯當代拉美詩壇兩大奇峰之一（與聶魯達齊名）。詩集《曲爾塞》比超現實主義更早解構語法，名篇〈黑石上的白石〉流露悲天憫人赤子之心。',
+      knowledge:'Though he predicted dying "on a Thursday," Vallejo actually passed away on Good Friday (April 15, 1938) during torrential Parisian rain.',
+      knowledgeZh:'他寫下著名預言「我將死在巴黎有雨的星期四」，最終於1938年春一場巴黎滂沱大雨的受難週星期五安詳離世。',
+      moves:{
+        light:{name:'Trilce Syntax Break', nameZh:'曲爾塞斷句快拳', dmg:6, range:100, startup:0.06, active:0.08, recovery:0.11, kb:70,
+          poem:'"There are blows in life, so strong... I do not know!"', poemZh:'「生命中有許多打擊，如此沉重……我不知道！」', src:'The Black Heralds (1918)'},
+        heavy:{name:'White Stone Hammer', nameZh:'黑石砸落重擊', dmg:16, range:124, startup:0.17, active:0.12, recovery:0.25, kb:240,
+          poem:'"I will die in Paris with a rainstorm, on a day I already remember."', poemZh:'「我將死在巴黎的大雨中，在一個我早已記得的日子裡。」', src:'Black Stone on a White Stone'},
+        special:{name:'Black Herald Boulder', nameZh:'黑色使者岩石墜落', spType:'boulder_arc', dmg:13, color:'#70d6ff', glyph:'石',
+          poem:'"They are blows like the hatred of God—hard and inescapable."', poemZh:'「那些打擊猶如上帝的雷霆——從黑石之間呼嘯降落。」', src:'The Black Heralds'},
+        special2:{name:'Andean Rain Surge', nameZh:'安第斯風雨逆衝', spType:'dash_upper', dmg:13, color:'#9bf6ff', glyph:'雨',
+          poem:'"César Vallejo is dead; everyone hit him though he did nothing to them."', poemZh:'「巴略霍死了；每個人都打擊他，儘管他什麼也沒做錯。」', src:'Black Stone on a White Stone'},
+        super:{name:'Paris Thursday Stormfall', nameZh:'巴黎有雨星期四黑石雷暴', superType:'thursday_black_rain', dmg:22, color:'#70d6ff',
+          effectDesc:'7 diagonal black stormbolts shower down & slow opponent', effectDescZh:'七道斜向黑石雷雨從天劈落貫穿全場並減速敵人',
+          poem:'"Today Thursday—it is already autumn, and rain hammers down on every lonely stone!"', poemZh:'「今日星期四，秋風驟起，黑雨與雷光正同時傾瀉於每一塊孤石！」', src:'Black Stone on a White Stone'}
+      }
+    },
+    {
+      id:'adonis', name:'ADONIS', fullName:'ADONIS (ALI AHMAD SAID)', nameZh:'阿多尼斯',
+      country:'SYRIA / LEBANON', flag:'🇱🇧', years:'1930–', movement:'european',
+      archetype:'PHOENIX MIRAGE · 煉金鳳凰', style:'MIHYAR & MIRRORS',
+      topCol:'#3a2216', accentCol:'#ffb703', pantsCol:'#1e1510', skin:'#c98e5c', hair:'#d9d9d9', eyeCol:'#241a12',
+      outfit:'longcoat', hairStyle:'silver', glasses:false, facial:'beard', prop:'sunstone', companion:'none',
+      homeStage:19, pitch:0.75, stats:[4,4,5,4],
+      words:['MIHYAR! 米赫亞爾','MIRRORS! 鏡子','PHOENIX! 火鳳','DAMASCUS! 大馬士革'],
+      bio:'Syrian-Lebanese titan of Arab modernism ("Songs of Mihyar the Damascene"). Blended Sufi alchemy, mythological rebirth, and radical poetic renewal.',
+      bioZh:'阿拉伯當代最負盛名的現代派先鋒詩人兼理論家（長年獲諾貝爾文學獎熱門呼聲）。著有《大馬士革的米赫亞爾之歌》《我的孤獨是一座花園》。',
+      knowledge:'Chose his pen name "Adonis" at age 17 after the Phoenician god of seasonal death and fiery resurrection.',
+      knowledgeZh:'17歲即以腓尼基涅槃重生之神「阿多尼斯」為筆名，將阿拉伯古典神秘主義與西方現代派融合為熾烈煉金詩學。',
+      moves:{
+        light:{name:'Alchemy Ember Cut', nameZh:'米赫亞爾熾焰斬', dmg:6, range:104, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"I am the first to see the sun born out of desert ashes."', poemZh:'「我是第一個看見太陽從沙漠灰燼中誕生的行者。」', src:'Songs of Mihyar (1961)'},
+        heavy:{name:'Wind-Scribe Hammer', nameZh:'疾風之書重擊', dmg:15, range:124, startup:0.16, active:0.11, recovery:0.24, kb:225,
+          poem:'"Create your own language or remain forever inside another’s shadow."', poemZh:'「創造屬於你自己的語言，否則永遠棲身於他人的陰影之下。」', src:'Transformations'},
+        special:{name:'Dual Mirror Mirage', nameZh:'阿拉伯鏡城雙向分身射', spType:'heteronym_clone', dmg:11, color:'#ffb703', glyph:'鏡',
+          poem:'"I am Mihyar—a mirror split between sea and desert starlight."', poemZh:'「我是米赫亞爾——懸於大海與沙漠之間的一對燃燒雙鏡。」', src:'Songs of Mihyar'},
+        special2:{name:'Damascus Arch Dive', nameZh:'大馬士革拱門鳳凰升', spType:'antiair_pillar', dmg:13, color:'#ff9f43', glyph:'鳳',
+          poem:'"Wait for me in the phoenix fire that renews every broken dawn."', poemZh:'「在火鳳凰焚毀舊日、重鑄破曉的那一道火光中等我。」', src:'The Book of Mirrors'},
+        super:{name:'Mihyar Phoenix Resurrection', nameZh:'米赫亞爾煉金鳳凰鏡爆', superType:'mihyar_phoenix_mirror', dmg:23, color:'#ffb703',
+          effectDesc:'Igniting Phoenix charge (burn DoT) + 4 mirroring ember blasts', effectDescZh:'鳳凰熾炎突襲附帶灼燒＋四方鏡像爆裂火球包圍',
+          poem:'"Rise from your own mirror in flame—reign over wind, dust, and dawn!"', poemZh:'「從自己的鏡像烈焰中騰空吧——統御沙塵、狂風與新黎明！」', src:'Songs of Mihyar'}
+      }
+    },
+    {
+      id:'pessoa', name:'PESSOA', fullName:'FERNANDO PESSOA', nameZh:'費爾南多·佩索亞',
+      country:'PORTUGAL', flag:'🇵🇹', years:'1888–1935', movement:'european',
+      archetype:'HETERONYM CLONE · 七十二異名', style:'TRUNK OF DISQUIET',
+      topCol:'#1f222e', accentCol:'#ffd166', pantsCol:'#181a22', skin:'#e8c8ae', hair:'#2b221e', eyeCol:'#222',
+      outfit:'blazer', hairStyle:'fedora', glasses:true, facial:'stache', prop:'pen', companion:'none',
+      homeStage:20, pitch:0.80, stats:[4,4,4,5],
+      words:['CAEIRO! 卡埃羅','CAMPOS! 坎波斯','REIS! 雷伊斯','DISQUIET! 惶然'],
+      bio:'Lisbon’s mysterious office clerk who created 72 distinct "heteronyms"—poets with separate biographies, zodiacs, and rival styles—locked in a wooden trunk.',
+      bioZh:'葡萄牙二十世紀最神秘的文學天才。《惶然錄》作者，一生獨創多達72位擁有獨立生平、星座與相反詩風的「異名詩人」（卡埃羅、坎波斯、雷伊斯……）藏於木箱。',
+      knowledge:'Left over 25,000 unpublished pages inside a wooden trunk discovered after his death—saying "I am a whole literature in myself."',
+      knowledgeZh:'生前幾乎未曾出版長篇大作，身後卻在里斯本木箱裡留下一整座世界級圖書館般的兩萬五千頁手稿。',
+      moves:{
+        light:{name:'Fedora Ledger Jab', nameZh:'鍍金匠街帳簿刺擊', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"Literature is the most agreeable way of ignoring life."', poemZh:'「文學，是漠視生命最愉悅的一種方式。」', src:'The Book of Disquiet'},
+        heavy:{name:'Maritime Ode Anchor', nameZh:'海上頌歌船錨重砸', dmg:15, range:124, startup:0.16, active:0.11, recovery:0.24, kb:225,
+          poem:'"Ah, all quays are one eternal stone quay waiting across the Atlantic!"', poemZh:'「啊！所有碼頭都是那座橫跨大西洋的永恆石頭碼頭！」', src:'Maritime Ode (Álvaro de Campos)'},
+        special:{name:'Heteronym Dual Cast', nameZh:'雙重異名分身召喚', spType:'heteronym_clone', dmg:12, color:'#ffd166', glyph:'異',
+          poem:'"Be plural like the universe!"', poemZh:'「要像整個宇宙一樣充滿複數！」', src:'Heteronyms'},
+        special2:{name:'Caeiro Pasture Wind', nameZh:'卡埃羅牧羊微風閃', spType:'teleport_strike', dmg:12, color:'#80ed99', glyph:'真',
+          poem:'"I am a keeper of sheep—I see the world purely without metaphysics."', poemZh:'「我是牧羊人——世界就在眼前，無需多餘的形上思辨。」', src:'The Keeper of Sheep'},
+        super:{name:'Seventy-Two Heteronyms Quartet', nameZh:'七十二異名詩魂四維齊發', superType:'heteronym_quartet', dmg:23, color:'#ffd166',
+          effectDesc:'4 distinct Heteronym clones strike simultaneously from 4 angles', effectDescZh:'四大異名分身從四個維度同時夾擊發射必殺',
+          poem:'"To feel everything in every way—Caeiro, Campos, Reis, Soares, rise together!"', poemZh:'「以每一種方式去感受一切——我即是千萬個同時覺醒的自己！」', src:'The Book of Disquiet'}
+      }
+    },
+    {
+      id:'rilke', name:'R.M. RILKE', fullName:'RAINER MARIA RILKE', nameZh:'里爾克',
+      country:'AUSTRIA / BOHEMIA', flag:'🇦🇹', years:'1875–1926', movement:'european',
+      archetype:'ANGELIC AERIAL · 杜伊諾靈翼', style:'DUINO ELEGIES',
+      topCol:'#4a4f38', accentCol:'#e8e0b5', pantsCol:'#21241c', skin:'#eed2b8', hair:'#5c4230', eyeCol:'#334454',
+      outfit:'longcoat', hairStyle:'parted', glasses:false, facial:'stache', prop:'crane', companion:'none',
+      homeStage:16, pitch:0.86, stats:[3,4,5,5],
+      words:['ANGEL! 天使','DUINO! 杜伊諾','PANTHER! 豹','CHANGE! 改變'],
+      bio:'Greatest German-language lyricist of the early 20th century ("Duino Elegies", "Letters to a Young Poet", "The Panther"), turning solitude into shimmering praise.',
+      bioZh:'奧地利現代抒情詩巔峰大師，《給青年詩人的信》與〈杜伊諾哀歌〉作者。名句「哪個天使能聽見我？每個天使都是可怕的」開創純粹存在詩學。',
+      knowledge:'Was struck by thunderous inspiration for "Duino Elegies" during a storm above Adriatic cliffs, finishing the final cycle years later in 1922.',
+      knowledgeZh:'在亞得里亞海懸崖狂風中靈光乍現開始撰寫《杜伊諾哀歌》，歷經十年沉潛終在1922年二月短短兩週內一氣呵成並同步完成《致奧菲斯的十四行詩》。',
+      moves:{
+        light:{name:'Orpheus Lute Pluck', nameZh:'奧菲斯琴弦輕彈', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"And almost a maid was it who stepped forth from that single happiness of song and lyre."', poemZh:'「自琴聲與歌詠的唯一歡欣之中，萬物肅靜。」', src:'Sonnets to Orpheus'},
+        heavy:{name:'Paris Panther Leap', nameZh:'巴黎植物園黑豹撲擊', dmg:15, range:120, startup:0.15, active:0.11, recovery:0.23, kb:225,
+          poem:'"His gaze has grown so weary from the passing of iron bars that it holds nothing more."', poemZh:'「牠的目光因穿過無數鐵欄而極度疲憊，彷彿只剩下千根柵欄。」', src:'The Panther (1902)'},
+        special:{name:'Apollo Torso Radiance', nameZh:'阿波羅古像閃光彈', spType:'fast_proj', dmg:11, color:'#e8e0b5', glyph:'光',
+          poem:'"For here there is no place that does not see you. You must change your life."', poemZh:'「那兒沒有一處不在凝視著你。你必須改變你的生活。」', src:'Archaic Torso of Apollo'},
+        special2:{name:'Rose Thorn Ascent', nameZh:'墓銘白玫瑰升空翔', spType:'antiair_pillar', dmg:13, color:'#ffd166', glyph:'翅',
+          poem:'"O pure contradiction—rose, whose eyelids are nobody’s sleep."', poemZh:'「玫瑰啊，純粹的矛盾，在那麼多層花瓣下成為無人的沉睡。」', src:'Epitaph'},
+        super:{name:'Terrifying Duino Angel Wings', nameZh:'杜伊諾天使六翼神光羽', superType:'duino_angel_chorus', dmg:22, color:'#e8e0b5',
+          effectDesc:'Launches 6 radiant angel feathers sweeping upper & lower lanes', effectDescZh:'展開杜伊諾天使光翼，上下層六連羽刃貫穿天際',
+          poem:'"Who, if I cried out, would hear me among the angelic orders? Every angel is terrifying!"', poemZh:'「倘若我呼喊，誰會在天使的序列裡聽見我？每一位天使都是令人震懾的！」', src:'Duino Elegies I (1923)'}
+      }
+    },
+    {
+      id:'eliot', name:'T.S. ELIOT', fullName:'T.S. ELIOT', nameZh:'T·S·艾略特',
+      country:'USA / UK', flag:'🇬🇧', years:'1888–1965', movement:'european',
+      archetype:'THUNDER TRIAD · 荒原雷霆', style:'THE WASTE LAND',
+      topCol:'#454852', accentCol:'#f3c65f', pantsCol:'#292c33', skin:'#edd0b8', hair:'#423c38', eyeCol:'#2b3342',
+      outfit:'blazer', hairStyle:'parted', glasses:false, facial:'none', prop:'aleph', companion:'none',
+      homeStage:2, pitch:0.78, stats:[4,3,5,4],
+      words:['APRIL! 四月','SHANTIH! 靜寧','DATTA! 施予','THUNDER! 雷聲'],
+      bio:'1948 Nobel Laureate and master architect of Anglophone modernism ("The Waste Land", "Prufrock", "Four Quartets") who shored polyglot ruins against despair.',
+      bioZh:'1948年諾貝爾文學獎得主，英語現代主義詩壇最高建築師。《荒原》《普魯弗洛克的情歌》《四個四重奏》以典故拼貼與神話結構徹底翻新廿世紀詩藝。',
+      knowledge:'Merged Sanskrit Upanishads ("Datta, Dayadhvam, Damyata, Shantih"), Dante, jazz rhythms, and London clerks in 434 epoch-making lines.',
+      knowledgeZh:'《荒原》僅434行卻匯聚但丁、莎士比亞、爵士歌詞與古印度梵文奧義書雷聲「施予、同情、克制」，成為二十世紀英語文學座標。',
+      moves:{
+        light:{name:'Coffee-Spoon Precision', nameZh:'咖啡匙精準尺刺', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"I have measured out my life with coffee spoons."', poemZh:'「我已經用咖啡匙量盡了我的生命。」', src:'J. Alfred Prufrock (1915)'},
+        heavy:{name:'April Cruel Root', nameZh:'最殘忍的四月破土擊', dmg:15, range:124, startup:0.16, active:0.11, recovery:0.24, kb:225,
+          poem:'"April is the cruellest month, breeding lilacs out of the dead land."', poemZh:'「四月是最殘忍的季節，從死寂的土地裡培育出丁香。」', src:'The Waste Land (1922)'},
+        special:{name:'Unreal City Mirage', nameZh:'虛幻之城雙鏡幻影', spType:'heteronym_clone', dmg:11, color:'#f3c65f', glyph:'城',
+          poem:'"Unreal City, under the brown fog of a winter dawn."', poemZh:'「虛幻的城市，在冬日拂曉的褐色濃霧之下。」', src:'The Waste Land'},
+        special2:{name:'Quartet Still Point', nameZh:'四重奏靜止中心折躍', spType:'teleport_strike', dmg:12, color:'#9bf6ff', glyph:'靜',
+          poem:'"At the still point of the turning world—there the dance is."', poemZh:'「在旋轉世界的靜止中心——唯有那裡才有真正的舞步。」', src:'Burnt Norton'},
+        super:{name:'What The Thunder Said Triad', nameZh:'荒原三重雷霆神諭柱', superType:'thunder_datta_triad', dmg:22, color:'#f3c65f',
+          effectDesc:'3 towering Thunder Pillars (Datta/Dayadhvam/Damyata) + burn', effectDescZh:'天雷三重神諭光柱（施予、同情、克制）連環劈落敵陣',
+          poem:'"DA—Datta, Dayadhvam, Damyata! Shantih shantih shantih!"', poemZh:'「天雷轟鳴——施予、同情、克制！和平跨越所有的理解！」', src:'The Waste Land V'}
+      }
+    },
+    {
+      id:'akhmatova', name:'AKHMATOVA', fullName:'ANNA AKHMATOVA', nameZh:'安娜·阿赫瑪托娃',
+      country:'RUSSIA', flag:'🇷🇺', years:'1889–1966', movement:'european',
+      archetype:'FROST QUEEN · 涅瓦女皇', style:'REQUIEM & SILVER AGE',
+      topCol:'#5e1732', accentCol:'#c8d6f0', pantsCol:'#1b141f', skin:'#f0d4be', hair:'#18161a', eyeCol:'#24202e',
+      outfit:'shawl', hairStyle:'bob', glasses:false, facial:'none', prop:'ice', companion:'none',
+      homeStage:15, pitch:1.06, stats:[4,3,4,5],
+      words:['REQUIEM! 安魂曲','NEVA! 涅瓦','WITNESS! 見證','CRYSTAL! 冰晶'],
+      bio:'Crowned queen of Russia’s Silver Age whose austere early love lyrics deepened into the immortal civic witness of "Requiem," composed standing in prison queues.',
+      bioZh:'俄羅斯白銀時代最重要女詩人，享有「俄羅斯詩歌的月亮」美譽。《安魂曲》寫於史達林大清洗監獄長隊寒冬中，以靜默尊嚴為整代人民作證。',
+      knowledge:'Burned manuscripts in iron pots so secret police couldn’t seize them, entrusting lines to loyal friends who memorized them line by line.',
+      knowledgeZh:'寫出〈安魂曲〉後立即請少數摯友默背並當面將手稿燒成灰燼於煙灰缸中，直至廿餘年後重見天日震撼全世界。',
+      moves:{
+        light:{name:'Crimson Shawl Lash', nameZh:'白銀紅披肩甩擊', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"I taught women how to speak... yet Lord, how can I silence them now?"', poemZh:'「我曾教會女人們如何訴說……如今卻見證長夜的風雪。」', src:'Epigram'},
+        heavy:{name:'Prison Gate Sceptre', nameZh:'列寧格勒冰霜重杖', dmg:15, range:120, startup:0.16, active:0.11, recovery:0.24, kb:225,
+          poem:'"Seventeen months I’ve been screaming, calling you home."', poemZh:'「十七個月來我都在呼喊，呼喚你跨越寒冬歸來。」', src:'Requiem (1935–1961)'},
+        special:{name:'Five-Crystal Frost Fan', nameZh:'五連白銀冰羽刃', spType:'crystal_fan', dmg:5, color:'#c8d6f0', glyph:'雪',
+          poem:'"Can you describe this? And I said: I can."', poemZh:'「妳能把這一切寫下來嗎？那時我回答：我能。」', src:'Requiem Preface'},
+        special2:{name:'Bronze Witness Counter', nameZh:'冰雪尊嚴當身反擊', spType:'counter', dmg:17, color:'#ff8fa3', glyph:'證',
+          poem:'"No, not under foreign skies—I stayed with my people in their misfortune."', poemZh:'「不，不在異國的天空下——我始終站在我的人民與苦難之中。」', src:'Requiem'},
+        super:{name:'Neva Requiem Ice Barrage', nameZh:'涅瓦河安魂曲萬冰封殺', superType:'neva_requiem_ice', dmg:22, color:'#c8d6f0',
+          effectDesc:'Freezes opponent flow (slow 0.5x) + 6 Neva crystal ice spears', effectDescZh:'凍結對手行動流速＋六枚涅瓦寒冰晶矛正面齊射',
+          poem:'"May the snow melt like tears from my unmoving eyelids—witness the dawn!"', poemZh:'「願冬雪化作我不會動搖的眼瞼之淚——為這座城市永遠見證！」', src:'Requiem Epilogue'}
+      }
+    },
+    {
+      id:'lorca', name:'GARCÍA LORCA', fullName:'FEDERICO GARCÍA LORCA', nameZh:'費德里科·加西亞·羅爾卡',
+      country:'SPAIN', flag:'🇪🇸', years:'1898–1936', movement:'european',
+      archetype:'GREEN DUENDE · 綠月吉他', style:'GYPSY BALLADS',
+      topCol:'#19242e', accentCol:'#80ed99', pantsCol:'#12161c', skin:'#e0b892', hair:'#18161a', eyeCol:'#181818',
+      outfit:'blazer', hairStyle:'slick', glasses:false, facial:'none', prop:'sax', companion:'none',
+      homeStage:21, pitch:0.94, stats:[4,5,4,4],
+      words:['VERDE! 綠啊','DUENDE! 杜恩德','GUITAR! 吉他','MOON! 蒼月'],
+      bio:'Radiant Spanish poet-dramatist whose "Gypsy Ballads" and essay on "Duende" captured Andalusian olive moonlight, guitar lament, and surging New York surrealism.',
+      bioZh:'二十世紀西班牙最具魅力的天才詩人與劇作家（達利與布紐爾摯友）。〈夢遊人謠〉「綠啊，我多愛這片綠」與〈杜恩德論〉徹底征服全球現代詩與戲劇壇。',
+      knowledge:'Musician and folklorist as well as poet; defined "duende" as the dark visceral spirit rising from the soles of the feet when art confronts mortality.',
+      knowledgeZh:'生前亦是傑出鋼琴與民歌採集者，他提出的藝術靈魂概念「杜恩德」（Duende）指出偉大藝術來自直面死亡的激越共振。',
+      moves:{
+        light:{name:'Andalusian Chord Snap', nameZh:'格拉納達吉他指彈', dmg:6, range:102, startup:0.05, active:0.08, recovery:0.10, kb:65,
+          poem:'"When the guitar begins to weep, the cups of dawn shatter."', poemZh:'「當吉他開始哭泣，黎明的酒杯隨之碎裂。」', src:'Poem of the Deep Song'},
+        heavy:{name:'Silver Bullfighter Sweep', nameZh:'鬥牛士五點挽歌斬', dmg:15, range:120, startup:0.15, active:0.11, recovery:0.23, kb:225,
+          poem:'"At five in the afternoon! Oh, at five on every clock in Spain."', poemZh:'「在下午五點鐘！在西班牙每一座時鐘指向的下午五點！」', src:'Lament for Ignacio Sánchez Mejías'},
+        special:{name:'Green Wind Crescent', nameZh:'綠風夢遊弦月波', spType:'bounce_wave', dmg:12, color:'#80ed99', glyph:'綠',
+          poem:'"Green, how I want you green. Green wind. Green branches."', poemZh:'「綠啊，我多麼愛這片綠。綠色的風。綠色的樹枝。」', src:'Romance Sonámbulo (1928)'},
+        special2:{name:'Alhambra Duende Surge', nameZh:'阿爾罕布拉杜恩德突襲', spType:'dash_upper', dmg:13, color:'#ffd166', glyph:'弦',
+          poem:'"Only with the dark duende does the verse awaken in blood."', poemZh:'「唯有當黑暗的杜恩德自血脈甦醒，歌聲才真正燃燒！」', src:'Theory of Duende'},
+        super:{name:'Verde Green Moon Resonance', nameZh:'綠色月亮吉他五重狂想', superType:'green_moon_duende', dmg:22, color:'#80ed99',
+          effectDesc:'5 bouncing emerald crescent soundwaves blanket air & floor', effectDescZh:'五道翠綠弦月琴音浪潮交織彈跳震懾天地',
+          poem:'"Green flesh, green hair, with eyes of cold silver—all Granada sings under the emerald moon!"', poemZh:'「綠色的光暈與冷銀雙眸——整座格拉納達在翠綠明月下齊聲高歌！」', src:'Romance Sonámbulo'}
+      }
+    },
+    {
+      id:'baudelaire', name:'BAUDELAIRE', fullName:'CHARLES BAUDELAIRE', nameZh:'夏爾·波德萊爾',
+      country:'FRANCE', flag:'🇫🇷', years:'1821–1867', movement:'european',
+      archetype:'ALBATROSS STORM · 惡之華翼', style:'FLEURS DU MAL',
+      topCol:'#14121d', accentCol:'#c77dff', pantsCol:'#100f18', skin:'#e8cbb5', hair:'#241b1e', eyeCol:'#1e1824',
+      outfit:'longcoat', hairStyle:'parted', glasses:false, facial:'none', prop:'crow', companion:'crow',
+      homeStage:18, pitch:0.75, stats:[4,4,4,4],
+      words:['SPLEEN! 憂鬱','ALBATROSS! 信天翁','ABYSS! 深淵','CORRESPOND! 契合'],
+      bio:'Father of modern European urban poetry ("Les Fleurs du mal"). Extracted dark crystalline beauty out of Paris gaslight crowds, spleen, and towering storm albatrosses.',
+      bioZh:'法國象徵主義與西方現代都市詩鼻祖！《惡之華》從十九世紀巴黎群眾、憂鬱與暴風雨信天翁之中提煉「化腐朽為驚世美學」的近代詩魂。',
+      knowledge:'Translated Edgar Allan Poe into French with obsessive devotion and coined the modern artistic idea of "modernité" (the fleeting beside the eternal).',
+      knowledgeZh:'除創作震驚法國文壇的《惡之華》外，亦首創「現代性」（Modernité）美學理念，成為蘭波、策蘭乃至艾略特共同追隨的現代詩源頭。',
+      moves:{
+        light:{name:'Cravat Shadow Cut', nameZh:'巴黎鴉羽紳士斬', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"Hypocrite reader—my likeness—my brother!"', poemZh:'「偽善的讀者——我的同類——我的兄弟！」', src:'Les Fleurs du mal (1857)'},
+        heavy:{name:'Albatross Giant Wing', nameZh:'暴風信天翁展翼拍', dmg:15, range:126, startup:0.16, active:0.11, recovery:0.24, kb:230,
+          poem:'"The poet is like this prince of the clouds who haunts the tempest."', poemZh:'「詩人正像這雲霄裡的王子，傲然凌駕暴風雨之上。」', src:'The Albatross'},
+        special:{name:'Correspondences Swarm', nameZh:'萬物通感紫花瓣幕', spType:'dash_bees', dmg:11, color:'#c77dff', glyph:'華',
+          poem:'"Perfumes, colors, and sounds answer one to another across forest temples."', poemZh:'「芳香、色彩與聲音在自然神殿中彼此呼應唱和。」', src:'Correspondences'},
+        special2:{name:'Parisian Spleen Teleport', nameZh:'巴黎憂鬱黑雨折躍', spType:'teleport_strike', dmg:12, color:'#ff4d8d', glyph:'淵',
+          poem:'"Always be a poet, even in prose."', poemZh:'「永遠成為一名詩人，哪怕置身塵囂散文之中。」', src:'Paris Spleen'},
+        super:{name:'Flowers of Evil Abyssal Storm', nameZh:'惡之華紫毒花雨毒霧陣', superType:'albatross_abyss', dmg:21, color:'#c77dff',
+          effectDesc:'6 poison violet Fleurs-du-Mal blooms slow & burn opponent', effectDescZh:'六朵惡之華紫焰毒花天降綻放，同時減速並灼燒對手',
+          poem:'"Plunge into the bottom of the Abyss—Heaven or Hell, to find the New!"', poemZh:'「縱身躍入未知深淵之底吧——無論天堂或地獄，只為尋獲嶄新之物！」', src:'Le Voyage'}
+      }
+    },
+
+    // === MOVEMENT 7: CLASSICS & UNLOCKABLE ARCHONS (7) ===
+    {
+      id:'dickinson', name:'DICKINSON', fullName:'EMILY DICKINSON', nameZh:'艾蜜莉·狄金森',
+      country:'USA', flag:'🇺🇸', years:'1830–1886', movement:'timeless',
+      archetype:'SLANT FEATHER · 斜韻白羽', style:'AMHERST LIGHTNING',
+      topCol:'#f0ece6', accentCol:'#70d6ff', pantsCol:'#dfe3e8', skin:'#f2d9c6', hair:'#4d3324', eyeCol:'#2b3847',
+      outfit:'shawl', hairStyle:'bun', glasses:false, facial:'none', prop:'pen', companion:'bird',
+      homeStage:21, pitch:1.25, stats:[3,5,4,5],
+      words:['HOPE! 希望','DASH— 破折號','CIRCUMFERENCE! 圓周','LIGHT! 光束'],
+      bio:'Hermit genius of Amherst who stitched nearly 1,800 radical poems into secret hand-bound fascicles—crackling with dashes—and compressed infinity into tiny jewels.',
+      bioZh:'居住於麻省阿默斯特白屋的現代派先驅女詩人。生前僅極少數作品發表，卻用奇特破折號「—」與跳躍斜韻手縫近一千八百首震古鑠今的宇宙小詩。',
+      knowledge:'Defined poetry physically: "If I feel physically as if the top of my head were taken off, I know that is poetry."',
+      knowledgeZh:'名言「倘若我讀來感覺頭頂彷彿被掀開一般震撼，我就知道那是真正的詩」，〈希望是披著羽毛的東西〉傳唱世界各地。',
+      moves:{
+        light:{name:'En-Dash Spark', nameZh:'破折號—電火花刺', dmg:5, range:100, startup:0.05, active:0.07, recovery:0.10, kb:60,
+          poem:'"I dwell in Possibility—a fairer House than Prose."', poemZh:'「我棲居於可能性之中——比散文更輝煌的殿堂。」', src:'Fascicles'},
+        heavy:{name:'Slant Rhyme Wing', nameZh:'阿默斯特白鳥掠擊', dmg:14, range:118, startup:0.15, active:0.10, recovery:0.22, kb:215,
+          poem:'"Tell all the truth but tell it slant—Success in Circuit lies."', poemZh:'「說出全部真理，但請用斜韻微傾訴說。」', src:'Poem 1129'},
+        special:{name:'Feather Quill Dart', nameZh:'希望之羽疾光翎', spType:'fast_proj', dmg:11, color:'#70d6ff', glyph:'羽',
+          poem:'"Hope is the thing with feathers—that perches in the soul."', poemZh:'「希望是那披著羽毛的生靈——棲息在靈魂枝頭歌唱。」', src:'Poem 254'},
+        special2:{name:'Volcano Chamber Counter', nameZh:'靜室火山當身反擊', spType:'counter', dmg:17, color:'#ffd166', glyph:'靜',
+          poem:'"The Soul selects her own Society—Then—shuts the Door!"', poemZh:'「靈魂親自揀選自己的伴侶——隨後——闔上大門！」', src:'Poem 303'},
+        super:{name:'Circumference Feathered Volley', nameZh:'圓周無限白羽雙向夾擊', superType:'feathered_hope_barrage', dmg:21, color:'#70d6ff',
+          effectDesc:'6 luminous Hope feathers fire simultaneously from left & right edges', effectDescZh:'六支希望光羽從左右兩側極限齊射封鎖全場空間',
+          poem:'"My Business is Circumference—Hope sings on through the wildest storm!"', poemZh:'「我畢生的志業即是宇宙圓周——在最狂暴的風雪裡依然高唱！」', src:'Letters & Poem 254'}
+      }
+    },
+    {
+      id:'whitman', name:'WHITMAN', fullName:'WALT WHITMAN', nameZh:'沃爾特·惠特曼',
+      country:'USA', flag:'🇺🇸', years:'1819–1892', movement:'timeless',
+      archetype:'COSMIC YAWP · 草葉大合唱', style:'LEAVES OF GRASS',
+      topCol:'#e8e0cf', accentCol:'#80ed99', pantsCol:'#423930', skin:'#e8b88e', hair:'#dcdcdc', eyeCol:'#334454',
+      outfit:'brawler', hairStyle:'silver', glasses:false, facial:'beard', prop:'wheat', companion:'none',
+      homeStage:22, pitch:0.66, stats:[5,3,4,4],
+      words:['MULTITUDES! 萬千','YAWP! 吼聲','GRASS! 草葉','COSMOS! 宇宙'],
+      bio:'Revolutionary father of free verse whose sprawling "Leaves of Grass" sang democracy, factories, Civil War hospitals, stars, and every blade of green grass.',
+      bioZh:'美國自由體詩歌開山祖師。耗盡一生持續增訂《草葉集》，以海潮般奔湧無韻的長句歌頌民主精神、星辰萬物與生命包容力：「我包羅萬象！」',
+      knowledge:'Worked as a printer setting the first 1855 edition of "Leaves of Grass" with his own hands, inspiring Neruda, Ginsberg, and Borges.',
+      knowledgeZh:'親手排版印製1855年初版《草葉集》，其自由呼吸長句深刻影響後來聶魯達、金斯堡、波赫士乃至中國五四新詩運動。',
+      moves:{
+        light:{name:'Printer Type Strike', nameZh:'排字工匠直拳', dmg:7, range:102, startup:0.06, active:0.09, recovery:0.12, kb:75,
+          poem:'"I celebrate myself, and sing myself."', poemZh:'「我頌讚我自己，我歌唱我自己。」', src:'Song of Myself (1855)'},
+        heavy:{name:'Barbaric Yawp Roar', nameZh:'野性吶喊震岳拳', dmg:16, range:126, startup:0.17, active:0.12, recovery:0.25, kb:240,
+          poem:'"I sound my barbaric yawp over the roofs of the world!"', poemZh:'「我站在世界的屋脊上發出野性的長嘯！」', src:'Song of Myself'},
+        special:{name:'Multitudes Grass Surge', nameZh:'草葉萬千綠浪波', spType:'text_wave', dmg:12, color:'#80ed99', glyph:'草',
+          poem:'"Do I contradict myself? Very well then I contradict myself, I contain multitudes."', poemZh:'「我自相矛盾嗎？那很好，我遼闊無垠，我包羅萬象。」', src:'Song of Myself'},
+        special2:{name:'Open Road Ascension', nameZh:'大路之歌豪邁昇', spType:'rage_dash', dmg:13, color:'#ffd166', glyph:'路',
+          poem:'"Afoot and light-hearted I take to the open road!"', poemZh:'「輕裝上陣，滿懷歡欣，我踏上遼闊開放的大路！」', src:'Song of the Open Road'},
+        super:{name:'Cosmic Leaves of Grass Chorus', nameZh:'草葉宇宙包羅萬象大合唱', superType:'barbaric_yawp_cosmos', dmg:24, color:'#80ed99',
+          effectDesc:'Colossal expanding cosmic chorus shockwave + +35% Buff', effectDescZh:'全場擴張草葉宇宙聲波巨震＋賦予35%強化氣場',
+          poem:'"Every atom belonging to me as good belongs to you—sing O Cosmos!"', poemZh:'「屬於我的每一個原子，也同樣屬於你——萬物齊聲高歌吧！」', src:'Leaves of Grass'}
+      }
+    },
+    {
+      id:'tagore', name:'TAGORE', fullName:'RABINDRANATH TAGORE', nameZh:'拉賓德拉納特·泰戈爾',
+      country:'INDIA', flag:'🇮🇳', years:'1861–1941', movement:'timeless',
+      archetype:'LOTUS MONSOON · 飛鳥蓮光', style:'GITANJALI & STRAY BIRDS',
+      topCol:'#d9821f', accentCol:'#fcbf49', pantsCol:'#f0ece1', skin:'#b87a4b', hair:'#dcdcdc', eyeCol:'#1e1815',
+      outfit:'longcoat', hairStyle:'silver', glasses:false, facial:'beard', prop:'olive', companion:'bird',
+      homeStage:22, pitch:0.70, stats:[4,3,5,5],
+      words:['GITANJALI! 頌歌','LOTUS! 蓮華','STRAY BIRDS! 飛鳥','FREEDOM! 自由'],
+      bio:'1913 Nobel Laureate—the first non-European to win the Nobel Prize in Literature. Indian polymath poet of "Gitanjali" and "Stray Birds" who bridged East and West.',
+      bioZh:'1913年諾貝爾文學獎得主，史上首位獲此殊榮的亞洲詩人！印度文藝巨人，〈吉檀迦利〉與〈飛鳥集〉「生如夏花之絢爛，死如秋葉之靜美」享譽全球。',
+      knowledge:'Composed both India’s and Bangladesh’s national anthems, founded Santiniketan open-air school, and lectured enthusiastically in 1924 China & Japan.',
+      knowledgeZh:'親自譜寫印度與孟加拉兩國國歌，1924年曾親訪北京上海與胡適、徐志摩、林徽因暢談詩歌，架起東方現代文學橋樑。',
+      moves:{
+        light:{name:'Stray Bird Palm', nameZh:'飛鳥輕羽掌擊', dmg:6, range:104, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'"Stray birds of summer come to my window to sing and fly away."', poemZh:'「夏天的飛鳥飛到我的窗前歌唱，又翩然飛去。」', src:'Stray Birds (1916)'},
+        heavy:{name:'Summer Flower Tempest', nameZh:'夏花絢爛連環掃', dmg:15, range:124, startup:0.16, active:0.11, recovery:0.24, kb:225,
+          poem:'"Let life be beautiful like summer flowers and death like autumn leaves."', poemZh:'「使生如夏花之絢爛，死如秋葉之靜美。」', src:'Stray Birds'},
+        special:{name:'Banyan Lotus Blessing', nameZh:'菩提蓮華淨化療', spType:'tea_steam_heal', dmg:10, color:'#fcbf49', glyph:'蓮',
+          poem:'"Light, my light, the world-filling light, the eye-kissing light!"', poemZh:'「光啊，我的光，充滿天地的光，親吻雙眸的光！」', src:'Gitanjali (1910)'},
+        special2:{name:'Where Mind Is Fearless', nameZh:'無畏天明光輪投', spType:'boomerang', dmg:12, color:'#ffd166', glyph:'明',
+          poem:'"Where the mind is without fear and the head is held high—awake!"', poemZh:'「在心智無所畏懼、頭顱高昂之處——願我的家園覺醒！」', src:'Gitanjali 35'},
+        super:{name:'Gitanjali Golden Lotus Rain', nameZh:'吉檀迦利萬蓮聖雨護體', superType:'gitanjali_lotus_rain', dmg:21, color:'#fcbf49',
+          effectDesc:'6 descending golden Lotus rays + restores +15 HP sanctuary', effectDescZh:'六道金色聖蓮光芒自天而降＋回復15HP神聖庇佑',
+          poem:'"Into that heaven of freedom, my Father, let the whole world awake!"', poemZh:'「願天上自由之光照耀人間，讓整個世界向真理覺醒！」', src:'Gitanjali'}
+      }
+    },
+    {
+      id:'rimbaud', name:'★ RIMBAUD', fullName:'ARTHUR RIMBAUD', nameZh:'亞瑟·蘭波',
+      country:'FRANCE · HIDDEN', flag:'🇫🇷', years:'1854–1891', movement:'timeless',
+      archetype:'SECRET REBEL · 醉舟電光', style:'VOYELLES & DRUNKEN BOAT',
+      topCol:'#183a5a', accentCol:'#5ce1e6', pantsCol:'#121c29', skin:'#edd0b8', hair:'#6e4028', eyeCol:'#224466',
+      outfit:'trench', hairStyle:'wildcurl', glasses:false, facial:'none', prop:'ice', companion:'none',
+      homeStage:18, pitch:1.05, stats:[4,5,5,4],
+      unlockReq:{ type:'verses', target:12, inkCost:250, label:'Collect 12 Verses or 250 Ink · 集滿12句詩或250墨韻解鎖' },
+      words:['DRUNKEN BOAT! 醉舟','VOWELS! 元音','ILLUMINATIONS! 彩畫','SEER! 通靈者'],
+      bio:'Teenage comet who rewrote poetry forever before quitting literature at age 21. "The Drunken Boat," "A Season in Hell," and his "Letter of the Seer" ignited global surrealism.',
+      bioZh:'法國文壇最璀璨狂飆的少年天才（廿一歲前便寫完傳世傑作隨即封筆浪跡天涯）。〈醉舟〉〈地獄一季〉與「通靈者」詩學徹底點燃後世超現實主義之火。',
+      knowledge:'Colored every vowel in his famous sonnet "Voyelles" (A black, E white, I red, U green, O blue) and declared: "I is another" ("Je est un autre").',
+      knowledgeZh:'十七歲即驚艷巴黎詩壇，寫出宣言「我即是他者」（Je est un autre），為象徵主義與現代先鋒詩歌開拓無窮疆域。',
+      moves:{
+        light:{name:'Voyelles Prism Jab', nameZh:'五色元音閃電刺', dmg:6, range:102, startup:0.05, active:0.07, recovery:0.10, kb:65,
+          poem:'"A black, E white, I red, U green, O blue: someday I’ll tell your latent births!"', poemZh:'「A黑，E白，I紅，U綠，O藍——有朝一日我將訴說你們隱秘的誕生！」', src:'Voyelles (1871)'},
+        heavy:{name:'Hell Season Break', nameZh:'地獄一季星辰破踢', dmg:15, range:120, startup:0.14, active:0.11, recovery:0.22, kb:230,
+          poem:'"I is another. The poet makes himself a seer through a long derangement of all senses!"', poemZh:'「我即是他者！詩人透過徹底解放所有感官成為通靈者！」', src:'Letters of the Seer'},
+        special:{name:'Drunken Boat Vortex', nameZh:'醉舟狂瀾連波射', spType:'bounce_wave', dmg:12, color:'#5ce1e6', glyph:'舟',
+          poem:'"As I drifted down impassive Rivers, no longer steered by haulers!"', poemZh:'「當我沿著無動於衷的大河漂流而下，不再受縴夫指引！」', src:'Le Bateau ivre (1871)'},
+        special2:{name:'Illuminations Sky Dive', nameZh:'彩畫集星際突襲', spType:'ink_rain_slash', dmg:13, color:'#80ed99', glyph:'閃',
+          poem:'"I have stretched ropes from steeple to steeple—and I dance!"', poemZh:'「我在鐘樓與鐘樓之間拉起繩索，在星辰花環間起舞！」', src:'Illuminations'},
+        super:{name:'The Drunken Boat Maelstrom', nameZh:'醉舟六重碧海漩渦爆', superType:'drunken_boat_maelstrom', dmg:23, color:'#5ce1e6',
+          effectDesc:'6 arcing bioluminescent sea waves flood across sky & ground', effectDescZh:'六道翡翠磷光醉舟巨浪席捲整片大海與天際',
+          poem:'"Oh, let my keel burst! Oh, let me plunge into the gleaming infinite Sea!"', poemZh:'「啊，讓我的龍骨崩裂吧！讓我躍入那片閃耀無窮的星海！」', src:'Le Bateau ivre'}
+      }
+    },
+    {
+      id:'basho', name:'★ BASHŌ', fullName:'MATSUO BASHŌ 松尾芭蕉', nameZh:'松尾芭蕉',
+      country:'JAPAN · HIDDEN', flag:'🇯🇵', years:'1644–1694', movement:'timeless',
+      archetype:'ZEN HAIKU PARRY · 俳聖靜水', style:'OLD POND & NARROW ROAD',
+      topCol:'#1d3a4f', accentCol:'#80ed99', pantsCol:'#162633', skin:'#edd2b4', hair:'#5c5854', eyeCol:'#1e242b',
+      outfit:'hanbok', hairStyle:'silver', glasses:false, facial:'none', prop:'olive', companion:'none',
+      homeStage:23, pitch:0.80, stats:[4,4,4,5],
+      unlockReq:{ type:'combo', target:5, inkCost:350, label:'Land a 5+ Hit Combo or 350 Ink · 達成5連擊或350墨韻解鎖' },
+      words:['OLD POND! 古池','SPLASH! 水音','NARROW ROAD! 奧之細道','HAIKU! 俳句'],
+      bio:'Japan’s supreme "Haiku Saint" who elevated seventeen-syllable haikai and travel prose ("The Narrow Road to the Deep North") to timeless Zen resonance.',
+      bioZh:'日本江戶時代「俳聖」。〈奧之細道〉與名句「古池や蛙飛びこむ水の音」（古池冷清清，青蛙躍入水幽鳴）將十七音俳諧淬鍊為靜定萬物的東方美學。',
+      knowledge:'Adopted his pen name after a single banana-plant tree (bashō) gifted by a student—whose torn wind-swept leaves symbolized poetic emptiness.',
+      knowledgeZh:'因弟子在其草庵前植下芭蕉樹而取號「芭蕉」。〈夏草や兵どもが夢の跡〉（夏草萋萋，多少戰士豪傑皆成殘夢跡）堪稱千年絕唱。',
+      moves:{
+        light:{name:'Bamboo Staff Tap', nameZh:'細道竹杖點穴', dmg:6, range:108, startup:0.05, active:0.08, recovery:0.10, kb:65,
+          poem:'"Every day is a journey, and the journey itself is home."', poemZh:'「日月百代皆過客，行旅本身即吾家。」', src:'奧之細道 Oku no Hosomichi'},
+        heavy:{name:'Summer Grass Cleave', nameZh:'夏草殘夢一閃斬', dmg:15, range:132, startup:0.15, active:0.11, recovery:0.23, kb:230,
+          poem:'"The summer grasses—all that remains of brave soldiers’ dreams."', poemZh:'「夏草呀，多少兵士們昔日壯志殘夢的遺跡。」', src:'Oku no Hosomichi (1689)'},
+        special:{name:'Old Pond Zen Ripple', nameZh:'古池青蛙水波彈', spType:'tea_steam_heal', dmg:10, color:'#80ed99', glyph:'池',
+          poem:'"An ancient pond! A frog leaps in—the sound of water!"', poemZh:'「古池呀——青蛙躍入——幽靜的水音！」', src:'Old Pond (1686)'},
+        special2:{name:'Seventeen-Syllable Parry', nameZh:'十七音行氣反制', spType:'counter', dmg:18, color:'#a8dadc', glyph:'俳',
+          poem:'"Learn about bamboo from the bamboo, and silence from silence."', poemZh:'「欲知松竹者，向松竹求學；於無聲處聽雷。」', src:'Bashō Sayings'},
+        super:{name:'Five-Seven-Five Ripple Satori', nameZh:'古池澄心漣漪頓悟陣', superType:'haiku_frog_ripple', dmg:22, color:'#80ed99',
+          effectDesc:'4 tranquil Zen wave ripples sweep stage + heals +10 HP calm', effectDescZh:'四重澄明古池漣漪震撼全場＋回復10HP止水禪定',
+          poem:'"Furu ike ya / kawazu tobikomu / mizu no oto—eternal stillness breaks!"', poemZh:'「古池呀／青蛙躍入／水之音——一滴水音震動萬古寂靜！」', src:'Old Pond'}
+      }
+    },
+    {
+      id:'sushi', name:'★ SU SHI', fullName:'SU SHI (SU DONGPO) 蘇軾', nameZh:'蘇軾·東坡',
+      country:'SONG CHINA · HIDDEN', flag:'🇨🇳', years:'1037–1101', movement:'timeless',
+      archetype:'MOONLIGHT & BAMBOO · 豪放東坡', style:'RED CLIFF & SHUIDIAOGETOU',
+      topCol:'#354a66', accentCol:'#ffd166', pantsCol:'#e6dec8', skin:'#e3c19e', hair:'#1c1a1c', eyeCol:'#1e1815',
+      outfit:'longcoat', hairStyle:'beret', glasses:false, facial:'beard', prop:'stele', companion:'none',
+      homeStage:23, pitch:0.74, stats:[5,4,4,5],
+      unlockReq:{ type:'tower', target:3, inkCost:450, label:'Clear Tower Floor 3 or 450 Ink · 通過詩塔第3層或450墨韻解鎖' },
+      words:['RED CLIFF! 赤壁','MOON! 明月','BAMBOO STAFF! 竹杖','CLEAR WIND! 清風'],
+      bio:'Renaissance polymath of Song China—supreme poet, calligrapher, painter, and gastronome whose "Water Melody" and "Red Cliff" turned exile into radiant joy.',
+      bioZh:'北宋文壇全能天才「蘇東坡」。豪放詞宗與詩書畫大家，在黃州赤壁與貶謫風雨中寫下〈念奴嬌·赤壁懷古〉〈定風波〉〈水調歌頭·明月幾時有〉，豁達照耀千年。',
+      knowledge:'Wrote "Whether rain or clear skies, take bamboo staff and straw sandals!" during a sudden downpour on Sand Lake road.',
+      knowledgeZh:'沙湖道中遇雨無傘，同行皆狼狽，東坡獨吟「竹杖芒鞋輕勝馬，誰怕？一簑煙雨任平生」，成為華人面對逆境的最強精神圖騰。',
+      moves:{
+        light:{name:'Bamboo Staff Sweep', nameZh:'芒鞋竹杖快挑', dmg:6, range:108, startup:0.06, active:0.08, recovery:0.11, kb:70,
+          poem:'"One bamboo staff and straw sandals lighter than a steed—who is afraid?"', poemZh:'「竹杖芒鞋輕勝馬，誰怕？一簑煙雨任平生！」', src:'定風波 (1082)'},
+        heavy:{name:'Red Cliff Wave Crash', nameZh:'大江東去驚濤拍', dmg:16, range:130, startup:0.16, active:0.12, recovery:0.25, kb:240,
+          poem:'"The great river surges east, sweeping away the heroes of ten thousand ages!"', poemZh:'「大江東去，浪淘盡，千古風流人物！」', src:'念奴嬌·赤壁懷古'},
+        special:{name:'Mid-Autumn Moon Orb', nameZh:'明月幾時有玉輪波', spType:'boomerang', dmg:12, color:'#ffd166', glyph:'月',
+          poem:'"May all people live long—sharing this clear moonlight across a thousand miles!"', poemZh:'「但願人長久，千里共嬋娟！」', src:'水調歌頭 (1076)'},
+        special2:{name:'Dongpo Ink Rain', nameZh:'一簑煙雨竹墨襲', spType:'ink_rain_slash', dmg:13, color:'#70d6ff', glyph:'雨',
+          poem:'"Turning back toward the storm-swept ridge: neither rain nor shine troubles me."', poemZh:'「回首向來蕭瑟處，歸去，也無風雨也無晴。」', src:'定風波'},
+        super:{name:'Red Cliff Immortal Ink Scroll', nameZh:'赤壁大江東去清風卷', superType:'red_cliff_ink_scroll', dmg:23, color:'#ffd166',
+          effectDesc:'Twin Red Cliff giant calligraphy scroll waves + heals +12 HP', effectDescZh:'赤壁大江書法巨浪連破＋回復12HP「明月清風」祝福',
+          poem:'"Only the clear breeze over the river and bright moon among hills belong eternally to us!"', poemZh:'「惟江上之清風，與山間之明月——大江東去，萬古長流！」', src:'前赤壁賦 / 赤壁懷古'}
+      }
+    },
+    {
+      id:'libai', name:'★ LI BAI', fullName:'LI BAI 李白 · 詩仙', nameZh:'李白·詩仙',
+      country:'TANG CHINA · ARCHON', flag:'🇨🇳', years:'701–762', movement:'timeless',
+      archetype:'SWORD IMMORTAL · 青蓮劍仙', style:'MILKY WAY & WINE GOURD',
+      topCol:'#f5f7fa', accentCol:'#70d6ff', pantsCol:'#1e3254', skin:'#eed2b8', hair:'#181822', eyeCol:'#1e2438',
+      outfit:'longcoat', hairStyle:'flowing', glasses:false, facial:'none', prop:'pen', companion:'crane',
+      homeStage:23, pitch:0.78, stats:[5,5,5,5],
+      unlockReq:{ type:'arcade_or_tower', target:5, inkCost:650, label:'Clear Arcade / Reach Tower 5F or 650 Ink · 通關街機/詩塔5層或650墨韻解鎖' },
+      words:['MILKY WAY! 銀河','DRINK WINE! 將進酒','TEN PACES! 十步殺一人','GREEN LOTUS! 青蓮'],
+      bio:'The "Immortal of Poetry" and master swordsman of Tang China. Unmatched romantic genius of "Bring in the Wine," Yellow River cascades, and moon-chasing rapture.',
+      bioZh:'盛唐浪漫詩歌巔峰「詩仙」太白居士（青蓮劍仙）！集曠世劍術與無雙豪氣於一身，〈將進酒〉〈行路難〉〈夢遊天姥吟留別〉千古絕唱。',
+      knowledge:'Famously boasted "Ten paces, slay one villain; for a thousand miles, leave not a trace" and celebrated heaven-born talent that scatters gold only to return.',
+      knowledgeZh:'〈俠客行〉「十步殺一人，千里不留行」、〈將進酒〉「天生我材必有用，千金散盡還復來」，為華人文化中最具飄逸仙氣之詩神！',
+      moves:{
+        light:{name:'Qinglian Sword Arc', nameZh:'青蓮劍影快斬', dmg:7, range:112, startup:0.05, active:0.08, recovery:0.10, kb:70,
+          poem:'"Ten paces, slay one villain; for a thousand miles, leave not a trace!"', poemZh:'「十步殺一人，千里不留行；事了拂衣去，深藏身與名！」', src:'俠客行'},
+        heavy:{name:'Jade Wine Gourd Breaker', nameZh:'將進酒金樽破岳', dmg:16, range:134, startup:0.15, active:0.11, recovery:0.23, kb:245,
+          poem:'"Heaven has given me talent that must be put to use—scatter gold, it returns!"', poemZh:'「天生我材必有用，千金散盡還復來！」', src:'將進酒'},
+        special:{name:'Three-Shadow Moon Sword', nameZh:'月下獨酌三影劍波', spType:'crystal_fan', dmg:6, color:'#70d6ff', glyph:'劍',
+          poem:'"Raising my cup I invite the bright moon; with my shadow we become three!"', poemZh:'「舉杯邀明月，對影成三人——劍影連環齊發！」', src:'月下獨酌'},
+        special2:{name:'Heavenly Road Cloud Leap', nameZh:'長風破浪直掛雲帆', spType:'ink_rain_slash', dmg:14, color:'#ffd166', glyph:'仙',
+          poem:'"The day will come to ride the long wind, break huge waves, and hoist sails over seas!"', poemZh:'「長風破浪會有時，直掛雲帆濟滄海！」', src:'行路難'},
+        super:{name:'Milky Way Nine-Heaven Cascade', nameZh:'飛流直下三千尺銀河萬劍', superType:'milky_way_sword_immortal', dmg:24, color:'#70d6ff',
+          effectDesc:'9 Milky Way Celestial Swords rain across screen + heals 15 HP', effectDescZh:'九天銀河飛劍斜貫天際降臨＋仙酒回復15HP與霸體強化',
+          poem:'"Wait for the White Cascade plunging three thousand feet—as if the Milky Way fell from Ninth Heaven!"', poemZh:'「飛流直下三千尺，疑是銀河落九天！詩仙劍氣照破盛唐長安！」', src:'望廬山瀑布'}
+      }
     }
   ];
 
   // Team Synergies for 3v3 KOF Mode
   const SYNERGIES = [
-    { ids:['neruda','paz','borges'],      name:'LATIN AMERICAN COSMOS · 拉美魔幻宇宙隊', bonus:'+12% Meter Gain' },
-    { ids:['plath','ginsberg','thomas'],  name:'BEAT & CONFESSIONAL FURY · 垮掉與自白狂飆隊', bonus:'+10% Attack Speed' },
-    { ids:['beidao','hankang','xixi'],    name:'EAST ASIAN VANGUARD · 東亞當代桂冠先鋒隊', bonus:'+12% Special Power' },
-    { ids:['angelou','gorman','harjo'],   name:'DAWN VOICES OF AMERICA · 美國晨曦桂冠之聲', bonus:'+15% Guard & Counter' },
-    { ids:['vuong','carson','limon'],     name:'21ST CENTURY LUMINOUS · 廿一世紀新銳星光隊', bonus:'+10% Air & Combo Boost' },
-    { ids:['darwish','heaney','walcott'], name:'EARTH, SEA & HOMELAND · 大地與海島史詩隊', bonus:'+10% Max Vitality' },
-    { ids:['szymborska','celan','holub'], name:'EUROPEAN IRONY & CRYSTAL · 歐陸反諷與結晶隊', bonus:'+15% Trickery Scaling' }
+    { ids:['neruda','paz','borges'],        name:'LATIN AMERICAN COSMOS · 拉美魔幻宇宙隊', bonus:'+12% Meter Gain' },
+    { ids:['plath','ginsberg','thomas'],    name:'BEAT & CONFESSIONAL FURY · 垮掉與自白狂飆隊', bonus:'+10% Attack Speed' },
+    { ids:['beidao','hankang','xixi'],      name:'EAST ASIAN VANGUARD · 東亞當代桂冠先鋒隊', bonus:'+12% Special Power' },
+    { ids:['angelou','gorman','harjo'],     name:'DAWN VOICES OF AMERICA · 美國晨曦桂冠之聲', bonus:'+15% Guard & Counter' },
+    { ids:['vuong','carson','limon'],       name:'21ST CENTURY LUMINOUS · 廿一世紀新銳星光隊', bonus:'+10% Air & Combo Boost' },
+    { ids:['darwish','heaney','walcott'],   name:'EARTH, SEA & HOMELAND · 大地與海島史詩隊', bonus:'+10% Max Vitality' },
+    { ids:['szymborska','celan','holub'],   name:'EUROPEAN IRONY & CRYSTAL · 歐陸反諷與結晶隊', bonus:'+15% Trickery Scaling' },
+    { ids:['yeshi','xixi','liaowei'],       name:'HONG KONG HARBOUR LETTERS · 香港文學雙城隊', bonus:'+12% Vitality & Meter' },
+    { ids:['lofu','yugwongchung','zhengchouyu'], name:'TAIWAN MODERN MASTERS · 台灣現代詩三傑', bonus:'+14% Special Power' },
+    { ids:['mandelstam','akhmatova','zagajewski'], name:'SLAVIC SILVER AGE · 斯拉夫白銀詩魂隊', bonus:'+15% Guard & Counter' },
+    { ids:['libai','sushi','basho'],        name:'IMMORTAL TANG-SONG-EDO · 東方古典詩神殿堂', bonus:'+15% All Stats & Meter' },
+    { ids:['rimbaud','baudelaire','pessoa'],name:'SYMBOLIST SEERS & HETERONYMS · 象徵與異名奇術隊', bonus:'+15% Speed & Mixup' }
+  ];
+
+  // Poet Mastery Ranks (Poet Upgrades earned via EXP/Ink)
+  const MASTERY_RANKS = [
+    { lv: 1, expNeed: 0,   en: 'Initiate',      zh: '初吟學徒', hpBonus: 0,  dmgMult: 1.00, meterStart: 40 },
+    { lv: 2, expNeed: 80,  en: 'Lyricist',      zh: '雅頌詩客', hpBonus: 6,  dmgMult: 1.05, meterStart: 48 },
+    { lv: 3, expNeed: 200, en: 'Anthologist',   zh: '當代詞宗', hpBonus: 12, dmgMult: 1.10, meterStart: 56 },
+    { lv: 4, expNeed: 380, en: 'Laureate',      zh: '桂冠宗師', hpBonus: 18, dmgMult: 1.15, meterStart: 66 },
+    { lv: 5, expNeed: 600, en: 'Poet Archon',   zh: '無雙詩皇', hpBonus: 26, dmgMult: 1.22, meterStart: 80 }
+  ];
+
+  // Endless Poetry Tower Relics (Pick 1 between Tower floors!)
+  const TOWER_RELICS = [
+    { id:'jade_gourd', name:'Celestial Wine Gourd', nameZh:'太白青蓮酒壺', desc:'Start next floor with +40% POW Meter & +12% Meter Gain', descZh:'下層開戰額外+40%氣條並提升12%集氣速度', col:'#70d6ff' },
+    { id:'green_ink',  name:'Neruda’s Green Ink',   nameZh:'聶魯達綠墨手稿', desc:'+18% Attack Damage for the rest of Tower run',          descZh:'本輪詩塔所有招式傷害永久+18%', col:'#80ed99' },
+    { id:'camellia',   name:'Seoul White Camellia', nameZh:'韓江白山茶花瓣', desc:'Heal +28 HP immediately & +10 Max HP',                 descZh:'立刻回復28HP並永久提高10點血量上限', col:'#ff8fa3' },
+    { id:'duende_string', name:'Granada Duende String', nameZh:'羅爾卡杜恩德琴弦', desc:'+18% Movement Speed & automatic Start Muse Orb', descZh:'提升18%移動速度且每層開場降臨靈感球', col:'#ffd166' }
   ];
 
   // Poetic Form Stanza System (Rewarding combos with literary form names!)
@@ -795,6 +1562,8 @@ window.POET_DATA = (function(){
     SYNERGIES,
     STANZA_FORMS,
     MUSE_ORBS,
+    MASTERY_RANKS,
+    TOWER_RELICS,
     charById: id => CHARS.find(c => c.id === id) || CHARS[0],
     getSynergy: teamIds => {
       for (const s of SYNERGIES) {

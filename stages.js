@@ -7,10 +7,11 @@
 window.POET_STAGES = (function(){
   const W = 1280, H = 720, FLOOR = 636;
 
-  // Preload 12 bespoke hand-painted Capcom/SNK-style stage backgrounds
+  // Preload 15 bespoke hand-painted Capcom/SNK-style stage backgrounds (+ 9 multi-layer painterly stages)
   const PAINTED_IDS = [
     'islanegra', 'sixgallery', 'londonflat', 'apollo', 'galilee',
-    'krakow', 'mossbawn', 'coyoacan', 'victoria', 'seoul', 'babel', 'wasteland'
+    'krakow', 'mossbawn', 'coyoacan', 'victoria', 'seoul', 'babel', 'wasteland',
+    'yatou', 'qinghai', 'stockholm'
   ];
   const stageImages = {};
   PAINTED_IDS.forEach(id => {
@@ -237,6 +238,155 @@ window.POET_STAGES = (function(){
         });
       }
       ctx.restore();
+    },
+
+    yatou(ctx, time, gState){
+      // Dim sum rising bamboo steam wisps & floating jasmine motes
+      ctx.save();
+      for(let i=0; i<10; i++){
+        const sy = FLOOR - 40 - ((time*48 + i*55) % 280);
+        const sx = 220 + Math.sin(time*2 + i)*24 + (i%2)*820;
+        const g = ctx.createRadialGradient(sx, sy, 4, sx, sy, 52);
+        g.addColorStop(0, 'rgba(255, 248, 232, 0.22)');
+        g.addColorStop(1, 'rgba(255, 248, 232, 0)');
+        ctx.fillStyle = g; ctx.fillRect(sx-55, sy-55, 110, 110);
+      }
+      if(gState && gState.steamUp){
+        ctx.strokeStyle = 'rgba(128, 237, 153, 0.6)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(gState.steamX || 640, FLOOR, 75, 16, 0, 0, Math.PI*2); ctx.stroke();
+      }
+      ctx.restore();
+    },
+
+    qinghai(ctx, time){
+      // Drifting golden wheat motes & sunlight rays
+      ctx.save(); ctx.fillStyle = 'rgba(255, 224, 102, 0.65)';
+      for(let i=0; i<20; i++){
+        const wx = (i*83 + time*48) % W;
+        const wy = 240 + ((i*41 + Math.sin(time*2+i)*35) % 360);
+        ctx.beginPath(); ctx.ellipse(wx, wy, 5, 2, time+i, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    },
+
+    stockholm(ctx, time, gState){
+      // Nordic snowfall & Baltic chord pause shimmer
+      ctx.save();
+      if(gState && gState.pianoFreeze > 0){
+        ctx.fillStyle = 'rgba(155, 246, 255, 0.14)'; ctx.fillRect(0, 0, W, FLOOR);
+      }
+      ctx.fillStyle = 'rgba(235, 248, 255, 0.72)';
+      for(let i=0; i<32; i++){
+        ctx.beginPath(); ctx.arc((i*61 + time*22)%W, (i*47 + time*38)%FLOOR, 2.2, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    },
+
+    petersburg(ctx, time, gState){
+      // Heavy Neva snow & resonant cathedral bell ripples
+      ctx.save();
+      ctx.fillStyle = 'rgba(240, 248, 255, 0.78)';
+      for(let i=0; i<38; i++){
+        ctx.beginPath(); ctx.arc((i*53 + Math.sin(time+i)*22)%W, (i*39 + time*58)%FLOOR, 2.4, 0, Math.PI*2); ctx.fill();
+      }
+      if(gState && gState.bellWave > 0){
+        const r = (1 - gState.bellWave) * 580;
+        ctx.strokeStyle = 'rgba(255, 215, 130, 0.55)'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(W/2, 220, r, 0, Math.PI*2); ctx.stroke();
+      }
+      ctx.restore();
+    },
+
+    lvov(ctx, time){
+      // Sweeping golden center sunlight shafts & wheeling swift silhouettes
+      ctx.save();
+      const sg = ctx.createLinearGradient(W/2, 0, W/2, FLOOR);
+      sg.addColorStop(0, 'rgba(255, 220, 130, 0.18)'); sg.addColorStop(1, 'rgba(255, 220, 130, 0)');
+      ctx.fillStyle = sg; ctx.fillRect(W/2 - 140, 0, 280, FLOOR);
+      ctx.fillStyle = '#241c18';
+      for(let s=0; s<6; s++){
+        const sx = (s*220 + time*115) % (W+100) - 50, sy = 120 + Math.sin(time*2.2+s)*45;
+        ctx.beginPath(); ctx.moveTo(sx-12, sy-3); ctx.quadraticCurveTo(sx, sy+4, sx+12, sy-3); ctx.lineTo(sx, sy+2); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    },
+
+    taipei_deathroom(ctx, time){
+      // Floating dark surreal ink wisps & moonlight dust
+      ctx.save();
+      for(let i=0; i<16; i++){
+        const ix = (i*117 + Math.sin(time*1.8+i)*35) % W, iy = 140 + ((i*67 + time*26) % 440);
+        ctx.fillStyle = i%2===0 ? 'rgba(213, 184, 255, 0.45)' : 'rgba(20, 15, 32, 0.72)';
+        ctx.beginPath(); ctx.arc(ix, iy, 3.5, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    },
+
+    lima_rain(ctx, time){
+      // Slanting Parisian Thursday rain streaks across screen!
+      ctx.save(); ctx.strokeStyle = 'rgba(180, 220, 255, 0.34)'; ctx.lineWidth = 1.6;
+      for(let i=0; i<48; i++){
+        const rx = (i*31 + time*180) % W, ry = (i*59 + time*620) % FLOOR;
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 12, ry + 30); ctx.stroke();
+      }
+      ctx.restore();
+    },
+
+    damascus(ctx, time){
+      // Dual flaming desert braziers at x=240 & x=1040 + rising phoenix sparks
+      ctx.save();
+      [240, W - 240].forEach(bx => {
+        ctx.fillStyle = '#4a3525'; ctx.fillRect(bx-18, FLOOR-42, 36, 42);
+        const fg = ctx.createRadialGradient(bx, FLOOR-56, 4, bx, FLOOR-56, 48);
+        fg.addColorStop(0, 'rgba(255, 225, 110, 0.92)'); fg.addColorStop(0.5, 'rgba(255, 95, 30, 0.65)'); fg.addColorStop(1, 'rgba(255, 60, 0, 0)');
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(bx, FLOOR-56 + Math.sin(time*12+bx)*4, 46, 0, Math.PI*2); ctx.fill();
+      });
+      ctx.restore();
+    },
+
+    lisbon(ctx, time, gState){
+      // Lisbon tramway glowing cable spark + Atlantic breeze motes
+      ctx.save();
+      const badge = gState && gState.heteroMode ? gState.heteroMode : 'power';
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.35)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 145); ctx.lineTo(W, 145); ctx.stroke();
+      ctx.fillStyle = badge === 'speed' ? '#80ed99' : '#ffd166';
+      ctx.beginPath(); ctx.arc((time*260)%W, 145, 5, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    },
+
+    granada(ctx, time, gState){
+      // Emerald Alhambra moonbeams + fireflies
+      ctx.save();
+      if(gState && gState.duendeGreen){
+        ctx.fillStyle = 'rgba(80, 237, 153, 0.14)'; ctx.fillRect(0, 0, W, FLOOR);
+      }
+      ctx.fillStyle = '#80ed99';
+      for(let i=0; i<16; i++){
+        ctx.beginPath(); ctx.arc((i*97 + Math.sin(time*1.6+i)*40)%W, 200 + ((i*53 + time*22)%380), 2.5, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    },
+
+    shantiniketan(ctx, time){
+      // Floating golden lotus petals & sunlight sparkles
+      ctx.save(); ctx.fillStyle = '#fcbf49';
+      for(let i=0; i<18; i++){
+        const px = (i*89 + Math.sin(time*1.2+i)*35)%W, py = FLOOR - ((time*28 + i*43)%360);
+        ctx.beginPath(); ctx.ellipse(px, py, 5, 2.5, time+i, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    },
+
+    changan(ctx, time){
+      // Celestial Milky Way sword-starlight cascades
+      ctx.save();
+      ctx.strokeStyle = 'rgba(112, 214, 255, 0.42)'; ctx.lineWidth = 2;
+      for(let i=0; i<14; i++){
+        const sx = (i*107 + time*85)%W, sy = (i*79 + time*260)%FLOOR;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 8, sy + 26); ctx.stroke();
+      }
+      ctx.restore();
     }
   };
 
@@ -375,6 +525,144 @@ window.POET_STAGES = (function(){
       fg.addColorStop(0, '#595370'); fg.addColorStop(1, '#221f2e');
       ctx.fillStyle = fg; ctx.fillRect(0, FLOOR, W, H - FLOOR);
       ctx.fillStyle = '#c8d6f0'; ctx.fillRect(0, FLOOR, W, 3);
+    },
+
+    petersburg(ctx, stg, time){
+      const sky = ctx.createLinearGradient(0, 0, 0, FLOOR);
+      sky.addColorStop(0, '#091426'); sky.addColorStop(0.55, '#1d3252'); sky.addColorStop(1, '#4b6b8f');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, FLOOR);
+      // Gilded Cathedral Domes & Silhouettes
+      ctx.fillStyle = '#142138';
+      ctx.fillRect(460, 260, 360, FLOOR - 260);
+      [510, 640, 770].forEach((dx, idx)=>{
+        const r = idx===1 ? 66 : 42, cy = idx===1 ? 210 : 250;
+        ctx.fillStyle = '#d4a338'; ctx.beginPath(); ctx.arc(dx, cy, r, Math.PI, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#1b2b47'; ctx.fillRect(dx - r*0.7, cy, r*1.4, FLOOR - cy);
+      });
+      // River embankment & warm gaslamps
+      ctx.fillStyle = '#101d30'; ctx.fillRect(0, 480, W, FLOOR - 480);
+      [180, 420, 860, 1100].forEach(lx=>{
+        ctx.fillStyle = '#181a24'; ctx.fillRect(lx-4, 340, 8, FLOOR-340);
+        const lg = ctx.createRadialGradient(lx, 336, 4, lx, 336, 65);
+        lg.addColorStop(0, 'rgba(255,220,140,0.9)'); lg.addColorStop(1, 'rgba(255,220,140,0)');
+        ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lx, 336, 65, 0, Math.PI*2); ctx.fill();
+      });
+      ctx.fillStyle = '#4e596b'; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+      ctx.fillStyle = '#c8d6f0'; ctx.fillRect(0, FLOOR, W, 3);
+    },
+
+    lvov(ctx, stg){
+      const sky = ctx.createLinearGradient(0, 0, 0, FLOOR);
+      sky.addColorStop(0, '#2a1d15'); sky.addColorStop(0.55, '#825736'); sky.addColorStop(1, '#e8ae64');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, FLOOR);
+      // Sandstone Habsburg facades & archway windows
+      [40, 260, 520, 780, 1020].forEach((bx, i)=>{
+        ctx.fillStyle = i%2===0 ? '#3d2a20' : '#4d3527';
+        ctx.fillRect(bx, 185 + (i%3)*25, 210, FLOOR - (185 + (i%3)*25));
+        for(let w=0; w<4; w++){
+          ctx.fillStyle = (i+w)%2===0 ? 'rgba(255,209,102,0.75)' : 'rgba(255,159,67,0.45)';
+          ctx.fillRect(bx + 24 + w*44, 240, 24, 42);
+        }
+      });
+      ctx.fillStyle = '#755f4d'; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+      ctx.fillStyle = '#f4d35e'; ctx.fillRect(0, FLOOR, W, 3);
+    },
+
+    taipei_deathroom(ctx, stg, time){
+      const sky = ctx.createLinearGradient(0, 0, 0, FLOOR);
+      sky.addColorStop(0, '#07060d'); sky.addColorStop(0.6, '#1c182e'); sky.addColorStop(1, '#3c3152');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, FLOOR);
+      // Ancient cracked basalt arches & twisted driftwood silhouettes
+      ctx.fillStyle = '#110f1a';
+      ctx.fillRect(80, 120, 110, FLOOR-120); ctx.fillRect(W-190, 120, 110, FLOOR-120);
+      ctx.beginPath(); ctx.arc(W/2, 240, 175, Math.PI, Math.PI*2); ctx.strokeStyle='#241e33'; ctx.lineWidth=38; ctx.stroke();
+      ctx.strokeStyle = 'rgba(213, 184, 255, 0.45)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(W/2, 240, 95, 130, Math.sin(time*0.8)*0.08, 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = '#2d2838'; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+      ctx.fillStyle = '#b8b8ff'; ctx.fillRect(0, FLOOR, W, 3);
+    },
+
+    lima_rain(ctx, stg){
+      const sky = ctx.createLinearGradient(0, 0, 0, FLOOR);
+      sky.addColorStop(0, '#0b1017'); sky.addColorStop(0.6, '#242c3b'); sky.addColorStop(1, '#4b596e');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, FLOOR);
+      [60, 300, 620, 940].forEach((bx, i)=>{
+        ctx.fillStyle = '#181e29'; ctx.fillRect(bx, 170 + (i%2)*40, 240, FLOOR-170);
+        ctx.fillStyle = 'rgba(112, 214, 255, 0.25)'; ctx.fillRect(bx+35, 250, 32, 55);
+      });
+      ctx.fillStyle = '#2f3745'; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+      ctx.fillStyle = '#70d6ff'; ctx.fillRect(0, FLOOR, W, 3);
+    },
+
+    damascus(ctx, stg){
+      const sky = ctx.createLinearGradient(0, 0, 0, FLOOR);
+      sky.addColorStop(0, '#2b1008'); sky.addColorStop(0.55, '#7a3114'); sky.addColorStop(1, '#f28b30');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, FLOOR);
+      ctx.fillStyle = '#3d1c10';
+      for(let a=0; a<5; a++){
+        const ax = 120 + a*260;
+        ctx.fillRect(ax-24, 220, 48, FLOOR-220);
+        ctx.beginPath(); ctx.arc(ax+106, 220, 106, Math.PI, Math.PI*2); ctx.strokeStyle='#3d1c10'; ctx.lineWidth=32; ctx.stroke();
+      }
+      ctx.fillStyle = '#755336'; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+      ctx.fillStyle = '#ffb703'; ctx.fillRect(0, FLOOR, W, 3);
+    },
+
+    lisbon(ctx, stg, time){
+      const sky = ctx.createLinearGradient(0, 0, 0, FLOOR);
+      sky.addColorStop(0, '#122236'); sky.addColorStop(0.55, '#3b5c7a'); sky.addColorStop(1, '#f2b166');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, FLOOR);
+      // Atlantic backdrop + Parked Vintage Yellow No.28 Tram silhouette!
+      ctx.fillStyle = '#1b3552'; ctx.fillRect(0, 430, W, FLOOR - 430);
+      ctx.fillStyle = '#f2b705'; ctx.beginPath(); ctx.roundRect(470, 360, 340, 195, 16); ctx.fill();
+      ctx.fillStyle = '#182436'; [495, 575, 655, 735].forEach(wx => ctx.fillRect(wx, 388, 56, 68));
+      ctx.fillStyle = '#5c5550'; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+      ctx.fillStyle = '#ffd166'; ctx.fillRect(0, FLOOR, W, 3);
+    },
+
+    granada(ctx, stg, time){
+      const sky = ctx.createLinearGradient(0, 0, 0, FLOOR);
+      sky.addColorStop(0, '#041410'); sky.addColorStop(0.6, '#0d3d2f'); sky.addColorStop(1, '#226b4f');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, FLOOR);
+      // Giant Emerald Granada Moon!
+      const mg = ctx.createRadialGradient(W*0.72, 175, 25, W*0.72, 175, 180);
+      mg.addColorStop(0, 'rgba(180, 255, 210, 0.95)'); mg.addColorStop(1, 'rgba(80, 237, 153, 0)');
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(W*0.72, 175, 180, 0, Math.PI*2); ctx.fill();
+      // Cypress & Alhambra columns
+      ctx.fillStyle = '#09241b';
+      [140, 220, 1060, 1140].forEach(cx => { ctx.beginPath(); ctx.ellipse(cx, 380, 32, 230, 0, 0, Math.PI*2); ctx.fill(); });
+      ctx.fillStyle = '#2d453d'; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+      ctx.fillStyle = '#80ed99'; ctx.fillRect(0, FLOOR, W, 3);
+    },
+
+    shantiniketan(ctx, stg){
+      const sky = ctx.createLinearGradient(0, 0, 0, FLOOR);
+      sky.addColorStop(0, '#2b1907'); sky.addColorStop(0.55, '#8c5f18'); sky.addColorStop(1, '#f4c456');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, FLOOR);
+      // Ancient Banyan canopy & hanging roots
+      ctx.fillStyle = '#26381c';
+      ctx.beginPath(); ctx.ellipse(W/2, 95, 580, 150, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#3d2817';
+      [180, 320, 960, 1100].forEach(rx => ctx.fillRect(rx, 110, 28, FLOOR-110));
+      ctx.fillStyle = '#6e583b'; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+      ctx.fillStyle = '#fcbf49'; ctx.fillRect(0, FLOOR, W, 3);
+    },
+
+    changan(ctx, stg, time){
+      const sky = ctx.createLinearGradient(0, 0, 0, FLOOR);
+      sky.addColorStop(0, '#030614'); sky.addColorStop(0.55, '#0c1c42'); sky.addColorStop(1, '#1d4078');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, FLOOR);
+      // Glowing Milky Way cascade & Tang Pavilion silhouette
+      const mw = ctx.createLinearGradient(W/2 - 120, 0, W/2 + 120, FLOOR);
+      mw.addColorStop(0, 'rgba(112,214,255,0)'); mw.addColorStop(0.5, 'rgba(165,230,255,0.28)'); mw.addColorStop(1, 'rgba(112,214,255,0)');
+      ctx.fillStyle = mw; ctx.fillRect(0, 0, W, FLOOR);
+      ctx.fillStyle = '#fff5d6'; ctx.beginPath(); ctx.arc(W/2, 165, 56, 0, Math.PI*2); ctx.fill();
+      // Carved Vermilion Tang Pavilion eaves
+      ctx.fillStyle = '#691418';
+      ctx.beginPath(); ctx.moveTo(240, 295); ctx.lineTo(1040, 295); ctx.lineTo(940, 225); ctx.lineTo(340, 225); ctx.closePath(); ctx.fill();
+      ctx.fillRect(360, 295, 24, FLOOR-295); ctx.fillRect(896, 295, 24, FLOOR-295);
+      ctx.fillStyle = '#2d394d'; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+      ctx.fillStyle = '#70d6ff'; ctx.fillRect(0, FLOOR, W, 3);
     }
   };
 

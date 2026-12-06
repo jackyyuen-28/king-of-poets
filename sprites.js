@@ -6,12 +6,15 @@
 
 window.POET_SPRITES = (function(){
 
-  // Preload KOF XIII / Capcom-level Raster Portraits (all 24 poets) & Transparent Sprite Sheets
+  // Preload KOF XIII / Capcom-level Raster Portraits (all 48 poets!) & Transparent Sprite Sheets
   const RASTER_PORTRAIT_IDS = [
     'neruda','angelou','darwish','szymborska','heaney','paz',
     'plath','ginsberg','thomas','celan','gluck','holub',
     'beidao','hankang','kimhyesoon','tanikawa','xixi','walcott',
-    'carson','vuong','harjo','limon','gorman','borges'
+    'carson','vuong','harjo','limon','gorman','borges',
+    'yeshi','transtromer','haizi','mandelstam','zagajewski','lofu','vallejo','liaowei',
+    'adonis','pessoa','yugwongchung','zhengchouyu','rilke','eliot','akhmatova','lorca',
+    'dickinson','whitman','baudelaire','tagore','rimbaud','basho','sushi','libai'
   ];
   const portraitImages = {};
   RASTER_PORTRAIT_IDS.forEach(id => {
@@ -198,6 +201,11 @@ window.POET_SPRITES = (function(){
       ctx.arc(0, -R*0.42, R*1.06, Math.PI*1.08, Math.PI*1.92);
       ctx.lineWidth = R*0.32; ctx.strokeStyle = '#e01e37'; ctx.stroke();
       ctx.lineWidth = 2; ctx.strokeStyle = ink; ctx.stroke();
+    } else if(hs === 'fedora'){
+      // Fernando Pessoa's Lisbon fedora hat!
+      ctx.fillStyle = '#181a24';
+      ctx.beginPath(); ctx.ellipse(0, -R*0.86, R*1.42, R*0.26, -0.04, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-R*0.82, -R*1.48, R*1.64, R*0.64, 8); ctx.fill(); ctx.stroke();
     }
 
     // Glasses
@@ -442,9 +450,27 @@ window.POET_SPRITES = (function(){
       ctx.fillStyle = c.accentCol;
       ctx.beginPath(); ctx.moveTo(0, -20); ctx.lineTo(-24, -36); ctx.lineTo(-6, -8); ctx.lineTo(24, -36); ctx.closePath();
       ctx.fill(); ctx.stroke();
-    } else if(p === 'harmonium' || p === 'typewriter'){
+    } else if(p === 'harmonium' || p === 'typewriter' || p === 'camera'){
       ctx.fillStyle = '#2d2438'; ctx.fillRect(-18, -22, 36, 22); ctx.strokeRect(-18, -22, 36, 22);
-      ctx.fillStyle = '#f5f2eb'; ctx.fillRect(-13, -18, 26, 7);
+      ctx.fillStyle = p === 'camera' ? '#70d6ff' : '#f5f2eb';
+      if(p === 'camera'){ ctx.beginPath(); ctx.arc(0, -11, 8, 0, Math.PI*2); ctx.fill(); ctx.stroke(); }
+      else { ctx.fillRect(-13, -18, 26, 7); }
+    } else if(p === 'teacup'){
+      ctx.fillStyle = '#f2efe6';
+      ctx.beginPath(); ctx.arc(0, -14, 12, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#80ed99'; ctx.fillRect(-9, -15, 18, 3);
+    } else if(p === 'wheat'){
+      ctx.rotate(-0.35);
+      ctx.fillStyle = '#ffd166';
+      [-6, 0, 6].forEach(wx => { ctx.fillRect(wx-2, -48, 4, 52); ctx.beginPath(); ctx.ellipse(wx, -54, 4, 10, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke(); });
+    } else if(p === 'stele' || p === 'ice'){
+      ctx.fillStyle = p === 'ice' ? '#9bf6ff' : '#3d394a';
+      ctx.beginPath(); ctx.roundRect(-10, -56, 20, 64, 4); ctx.fill(); ctx.stroke();
+    } else if(c.id === 'libai'){
+      ctx.rotate(-0.45);
+      ctx.fillStyle = '#70d6ff';
+      ctx.beginPath(); ctx.moveTo(-4, 6); ctx.lineTo(-5, -72); ctx.lineTo(0, -88); ctx.lineTo(5, -72); ctx.lineTo(4, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffd166'; ctx.fillRect(-11, -2, 22, 6);
     } else {
       ctx.fillStyle = c.accentCol;
       ctx.beginPath(); ctx.arc(0, -18, 11, 0, Math.PI*2); ctx.fill(); ctx.stroke();
@@ -717,9 +743,8 @@ window.POET_SPRITES = (function(){
       ctx.rotate(f.facing * -1.48);
       ctx.translate(-34, -36);
     } else if(f.rollT > 0){
-      ctx.translate(0, -85);
-      ctx.rotate(f.facing * (0.30 - f.rollT) * 20);
-      ctx.translate(0, 85);
+      ctx.rotate(f.facing * 0.16);
+      ctx.globalAlpha = 0.68;
     }
 
     ctx.scale(f.facing, 1);
@@ -733,16 +758,26 @@ window.POET_SPRITES = (function(){
 
     // Flowing Long Coat / Poncho / Hanbok / Wings behind body
     const coatCol = c.id === 'gorman' ? '#f4b41a' : (c.id === 'holub' ? '#eef4fa' : c.topCol);
-    if(c.id === 'carson'){
-      // Geryon's translucent red volcano wings!
+    if(c.id === 'carson' || c.id === 'rilke' || c.id === 'baudelaire'){
+      // Bespoke glowing wings for Carson, Rilke (Duino Angel), and Baudelaire (Albatross)
       ctx.save();
-      ctx.fillStyle = 'rgba(255, 65, 75, 0.78)';
+      ctx.fillStyle = c.id === 'carson' ? 'rgba(255, 65, 75, 0.78)' : (c.id === 'rilke' ? 'rgba(232, 224, 181, 0.72)' : 'rgba(42, 28, 62, 0.85)');
       ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2.4;
       ctx.beginPath();
       ctx.moveTo(-12, pose.shoY + 12);
-      ctx.quadraticCurveTo(-78, pose.shoY - 62, -96, pose.shoY + 15);
-      ctx.quadraticCurveTo(-55, pose.shoY + 32, -22, pose.hipY - 8);
+      ctx.quadraticCurveTo(-88, pose.shoY - 72, -106, pose.shoY + 18);
+      ctx.quadraticCurveTo(-55, pose.shoY + 34, -22, pose.hipY - 8);
       ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    } else if(c.id === 'libai' || c.id === 'lofu'){
+      // Immortal Milky Way Celestial Ribbon / Poetry Devil Storm Aura
+      ctx.save();
+      ctx.strokeStyle = c.id === 'libai' ? 'rgba(112, 214, 255, 0.82)' : 'rgba(184, 184, 255, 0.72)';
+      ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-10, pose.shoY);
+      ctx.bezierCurveTo(-72, pose.shoY - 40 + Math.sin(time*5)*16, -82, pose.hipY + 25, -24, pose.hipY - 12);
+      ctx.stroke();
       ctx.restore();
     }
     if(c.outfit === 'longcoat' || c.outfit === 'trench' || c.outfit === 'hanbok' || c.outfit === 'shawl' || c.id === 'gorman' || c.id === 'holub'){

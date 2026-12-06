@@ -31,16 +31,16 @@
     const gl = p.glyph || '';
     if(gl === '蔥') return 'onion';
     if(p.shape === 'table' || id === 'beidao') return 'desk';
-    if(p.shape === 'textwave' || id === 'harjo' || id === 'ginsberg') return 'saxwave';
-    if(gl === '鶴' || gl === '燕' || id === 'xixi') return 'crane';
-    if(gl === '鴉' || gl === '蠅' || id === 'kimhyesoon' || id === 'holub') return 'raven';
+    if(p.shape === 'textwave' || ['harjo','ginsberg','liaowei','lorca','whitman'].includes(id)) return 'saxwave';
+    if(['鶴','燕','翅'].includes(gl) || ['xixi','zagajewski','rilke','yeshi'].includes(id)) return 'crane';
+    if(['鴉','蠅'].includes(gl) || ['kimhyesoon','holub','baudelaire'].includes(id)) return 'raven';
     if(gl === '蝶' || id === 'vuong') return 'butterflies';
-    if(gl === '鳶' || gl === '冬' || gl === '蔓' || gl === '雪' || id === 'gluck' || id === 'hankang') return 'iris';
-    if(gl === '晶' || gl === '沙' || id === 'celan' || id === 'szymborska') return 'ice';
-    if(gl === '蜂' || id === 'plath') return 'phoenix';
-    if(gl === '星' || gl === '宙' || gl === '鏡' || id === 'borges' || id === 'tanikawa') return 'aleph';
-    if(gl === '海' || gl === '波' || id === 'walcott') return 'ice';
-    if(gl === '碑' || id === 'darwish') return 'stele';
+    if(['鳶','冬','蔓','雪','蓮','草'].includes(gl) || ['gluck','hankang','zhengchouyu','tagore','basho','sushi'].includes(id)) return 'iris';
+    if(['晶','沙','雨','鋼','劍','羽'].includes(gl) || ['celan','szymborska','transtromer','vallejo','yugwongchung','akhmatova','dickinson','rimbaud','libai'].includes(id)) return 'ice';
+    if(['蜂','鳳'].includes(gl) || ['plath','adonis'].includes(id)) return 'phoenix';
+    if(['星','宙','鏡','異','靜'].includes(gl) || ['borges','tanikawa','pessoa','eliot'].includes(id)) return 'aleph';
+    if(['海','波'].includes(gl) || ['walcott','haizi'].includes(id)) return 'ice';
+    if(['碑','石','魔'].includes(gl) || ['darwish','lofu','mandelstam'].includes(id)) return 'stele';
     return 'sunstone';
   }
 
@@ -51,23 +51,32 @@
       thomas:'sunstone', celan:'ice', gluck:'iris', holub:'ice',
       beidao:'desk', hankang:'iris', kimhyesoon:'raven', tanikawa:'aleph',
       xixi:'crane', walcott:'ice', carson:'phoenix', vuong:'butterflies',
-      harjo:'saxwave', limon:'sunstone', gorman:'phoenix', borges:'aleph'
+      harjo:'saxwave', limon:'sunstone', gorman:'phoenix', borges:'aleph',
+      yeshi:'iris', transtromer:'ice', haizi:'sunstone', mandelstam:'stele',
+      zagajewski:'crane', lofu:'stele', vallejo:'ice', liaowei:'saxwave',
+      adonis:'phoenix', pessoa:'aleph', yugwongchung:'iris', zhengchouyu:'butterflies',
+      rilke:'crane', eliot:'pillar', akhmatova:'ice', lorca:'saxwave',
+      dickinson:'crane', whitman:'sunstone', baudelaire:'raven', tagore:'sunstone',
+      rimbaud:'ice', basho:'iris', sushi:'stele', libai:'aleph'
     };
     return map[id] || 'sunstone';
   }
 
   // === POET CULTURAL BGM ENGINE + ARCHETYPE PASSIVES & ELEMENTS ===
   const MOV_PASSIVES = {
-    giants:   { name:'LAUREATE CROWN · 桂冠護佑', desc:'4+ hit Stanza heals +4 HP & buffs next Special +20% DMG' },
-    beat:     { name:'ARIEL OVERDRIVE · 狂飆覺醒', desc:'Below 45 HP: +15% Speed & +25% POW Meter gain' },
-    eastasia: { name:'INK PARRY · 行氣拆招',      desc:'Block within 0.22s of impact: 0 chip, +20% POW & stuns foe' },
-    vanguard: { name:'MYTHIC ECHO · 星辰連環',   desc:'3 Special hits halve [O] Striker/EX cost to 15% POW + double blast' }
+    giants:    { name:'LAUREATE CROWN · 桂冠護佑',  desc:'4+ hit Stanza heals +4 HP & buffs next Special +20% DMG' },
+    beat:      { name:'ARIEL OVERDRIVE · 狂飆覺醒', desc:'Below 45 HP: +15% Speed & +25% POW Meter gain' },
+    eastasia:  { name:'INK PARRY · 行氣拆招',       desc:'Block within 0.22s of impact: 0 chip, +20% POW & stuns foe' },
+    vanguard:  { name:'MYTHIC ECHO · 星辰連環',   desc:'3 Special hits halve [O] Striker/EX cost to 15% POW + double blast' },
+    sinophone: { name:'HARBOUR INK · 雙城水墨韻',   desc:'Special hits grant +4% extra POW & Couplet Link deals +8 DMG' },
+    european:  { name:'ACMEIST MARBLE · 石雕格律盾', desc:'Reduces chip dmg & Guard Gauge regenerates +50% faster' },
+    timeless:  { name:'IMMORTAL MUSE · 詩神傳世境',  desc:'Match opens at +15% extra POW & 4-Stanza triggers heal +5 HP' }
   };
 
   function getCharElement(id){
-    if(['plath','thomas','paz','carson','gorman'].includes(id)) return 'burn';
-    if(['celan','hankang','szymborska','beidao','gluck'].includes(id)) return 'frost';
-    if(['ginsberg','harjo','angelou','tanikawa','limon'].includes(id)) return 'rhythm';
+    if(['plath','thomas','paz','carson','gorman','adonis','haizi','baudelaire'].includes(id)) return 'burn';
+    if(['celan','hankang','szymborska','beidao','gluck','transtromer','akhmatova','vallejo','lofu','libai'].includes(id)) return 'frost';
+    if(['ginsberg','harjo','angelou','tanikawa','limon','lorca','whitman','zhengchouyu','liaowei'].includes(id)) return 'rhythm';
     return 'spirit';
   }
 
@@ -95,10 +104,17 @@
     },
     eastasia: {
       label: 'PENTATONIC VANGUARD · SHENYANG (絲竹二胡琵琶)', bpm: 136,
-      poets: 'Bei Dao 北島 · Han Kang 韓江 · Kim Hyesoon 金惠順 · Xi Xi 西西 · Tanikawa',
+      poets: 'Bei Dao 北島 · Han Kang 韓江 · Kim Hyesoon · Xi Xi · Tanikawa',
       bass: [146.8,0,146.8,220, 164.8,0,196,220, 146.8,146.8,246.9,220, 196,164.8,146.8,110],
       lead: [587.3,659.2,784,880, 987.8,880,784,659.2, 587.3,0,440,587.3, 659.2,784,880,1174.7],
       pad:  [293.7,392,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2600
+    },
+    sinophone: {
+      label: 'HARBOUR NIGHT TEAHOUSE · EASTMINSTER (港台現代詩情)', bpm: 130,
+      poets: '也斯 Yesi · 海子 Haizi · 洛夫 Lo Fu · 廖偉棠 · 余光中 · 鄭愁予',
+      bass: [146.8,0,196,220, 130.8,0,164.8,196, 146.8,196,220,246.9, 196,164.8,146.8,110],
+      lead: [440,523.2,587.3,659.2, 587.3,523.2,440,392, 523.2,587.3,659.2,784, 659.2,587.3,440,0],
+      pad:  [220,293.7,329.6], bassWave:'triangle', leadWave:'sine', leadCut:2000
     },
     celtic: {
       label: 'MOSSBAWN DORIAN REEL · CELTIC IMPULSE (愛爾蘭凱爾特)', bpm: 148,
@@ -108,22 +124,57 @@
       pad:  [293.7,349.2,440], bassWave:'triangle', leadWave:'square', leadCut:1800
     },
     levant: {
-      label: 'GALILEE MAQAM HIJAZ · IBN AL-NOOR (地中海烏德琴)', bpm: 134,
-      poets: 'Mahmoud Darwish (Palestine) · Anne Carson',
+      label: 'GALILEE & DAMASCUS · IBN AL-NOOR (地中海烏德琴)', bpm: 134,
+      poets: 'Mahmoud Darwish (Palestine) · Adonis 阿多尼斯 · Anne Carson',
       bass: [146.8,0,220,146.8, 155.6,0,220,146.8, 146.8,220,233.1,220, 155.6,146.8,130.8,146.8],
       lead: [587.3,622.3,739.9,784, 880,784,739.9,622.3, 587.3,739.9,880,932.3, 880,784,739.9,587.3],
       pad:  [293.7,370,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2100
     },
+    nordic: {
+      label: 'BALTIC AURORA · PIPPIN HUNCHBACK (北歐極光鋼琴)', bpm: 126,
+      poets: 'Tomas Tranströmer 特朗斯特羅默 · R.M. Rilke 里爾克',
+      bass: [130.8,0,196,0, 116.5,0,174.6,0, 103.8,0,155.6,0, 98,130.8,146.8,196],
+      lead: [523.2,622.3,784,932.3, 880,784,622.3,523.2, 466.2,587.3,698.5,587.3, 523.2,466.2,392,523.2],
+      pad:  [261.6,311.1,392], bassWave:'triangle', leadWave:'sine', leadCut:1800
+    },
+    slavic: {
+      label: 'SILVER AGE NEVA · UNDAUNTED (涅瓦白銀交響詩)', bpm: 146,
+      poets: 'Osip Mandelstam · Anna Akhmatova · Adam Zagajewski',
+      bass: [110,110,164.8,110, 130.8,130.8,196,130.8, 146.8,146.8,220,146.8, 164.8,146.8,130.8,110],
+      lead: [440,523.2,659.2,880, 784,659.2,587.3,523.2, 440,587.3,698.5,880, 830.6,659.2,523.2,440],
+      pad:  [220,261.6,329.6], bassWave:'sawtooth', leadWave:'sawtooth', leadCut:2300
+    },
+    andes: {
+      label: 'THURSDAY RAIN TANGO · TANGO DE MANZANA (秘魯巴黎探戈)', bpm: 134,
+      poets: 'César Vallejo 巴略霍',
+      bass: [146.8,0,220,174.6, 146.8,0,196,164.8, 130.8,0,196,146.8, 110,146.8,196,130.8],
+      lead: [587.3,698.5,880,698.5, 659.2,587.3,554.4,587.3, 523.2,659.2,784,659.2, 587.3,554.4,440,587.3],
+      pad:  [293.7,349.2,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2000
+    },
+    fado: {
+      label: 'LISBON & GRANADA · SARDANA FADO (伊比利吉他與惡之華)', bpm: 138,
+      poets: 'Fernando Pessoa · Federico García Lorca · Baudelaire · Rimbaud',
+      bass: [164.8,0,246.9,164.8, 146.8,0,220,146.8, 130.8,0,196,130.8, 123.5,146.8,164.8,246.9],
+      lead: [659.2,698.5,784,880, 784,698.5,659.2,587.3, 523.2,587.3,659.2,698.5, 659.2,587.3,493.9,659.2],
+      pad:  [329.6,392,493.9], bassWave:'triangle', leadWave:'sawtooth', leadCut:2100
+    },
     babel: {
       label: 'BABEL ALEPH FUGUE · SINFONIA NO.5 (巴別圖書館賦格)', bpm: 142,
-      poets: '★ Jorge Luis Borges · Paul Celan · Wisława Szymborska · M. Holub',
+      poets: '★ Jorge Luis Borges · Paul Celan · Szymborska · M. Holub · Eliot',
       bass: [130.8,261.6,196,261.6, 138.6,261.6,207.7,261.6, 116.5,233.1,174.6,233.1, 123.5,246.9,196,146.8],
       lead: [523.2,622.3,784,622.3, 554.4,698.5,830.6,698.5, 466.2,587.3,698.5,587.3, 493.9,587.3,784,987.8],
       pad:  [261.6,311.1,392], bassWave:'square', leadWave:'sawtooth', leadCut:2500
     },
+    tang: {
+      label: 'CELESTIAL TANG & LOTUS · SENBAZURU (盛唐劍氣與東方古典)', bpm: 140,
+      poets: '★ 李白 Li Bai · 蘇軾 Su Shi · 松尾芭蕉 Bashō · Tagore',
+      bass: [130.8,0,196,261.6, 146.8,0,220,261.6, 164.8,0,246.9,293.7, 196,164.8,146.8,130.8],
+      lead: [523.2,587.3,659.2,784, 880,1046.5,880,784, 659.2,587.3,659.2,784, 1046.5,880,784,523.2],
+      pad:  [261.6,392,523.2], bassWave:'triangle', leadWave:'sine', leadCut:2500
+    },
     nocturne: {
       label: '4 A.M. ARIEL CONCERTO · VOLATILE REACTION (破曉狂飆)', bpm: 150,
-      poets: 'Sylvia Plath · Louise Glück · Ocean Vuong · Ada Limón',
+      poets: 'Sylvia Plath · Louise Glück · Ocean Vuong · Dickinson · Whitman',
       bass: [164.8,164.8,329.6,164.8, 146.8,146.8,293.7,146.8, 130.8,130.8,261.6,130.8, 123.5,146.8,164.8,246.9],
       lead: [659.2,784,987.8,784, 587.3,739.9,880,739.9, 523.2,659.2,784,659.2, 493.9,622.3,739.9,987.8],
       pad:  [329.6,392,493.9], bassWave:'sawtooth', leadWave:'triangle', leadCut:2400
@@ -134,22 +185,34 @@
     if(['neruda','paz'].includes(id)) return 'latin';
     if(['ginsberg','harjo','angelou','gorman'].includes(id)) return 'jazzbeat';
     if(['beidao','hankang','kimhyesoon','tanikawa','xixi'].includes(id)) return 'eastasia';
+    if(['yeshi','haizi','liaowei','lofu','yugwongchung','zhengchouyu'].includes(id)) return 'sinophone';
     if(['heaney','thomas','walcott'].includes(id)) return 'celtic';
-    if(['darwish','carson'].includes(id)) return 'levant';
-    if(['borges','celan','szymborska','holub'].includes(id)) return 'babel';
+    if(['darwish','carson','adonis'].includes(id)) return 'levant';
+    if(['transtromer','rilke'].includes(id)) return 'nordic';
+    if(['mandelstam','akhmatova','zagajewski'].includes(id)) return 'slavic';
+    if(id === 'vallejo') return 'andes';
+    if(['pessoa','lorca','baudelaire','rimbaud'].includes(id)) return 'fado';
+    if(['borges','celan','szymborska','holub','eliot'].includes(id)) return 'babel';
+    if(['libai','sushi','basho','tagore'].includes(id)) return 'tang';
     return 'nocturne';
   }
 
   // Real CC-BY 4.0 Cultural Poet MP3 Tracks (Kevin MacLeod, incompetech.com)
   const EXTERNAL_BGM_FILES = {
-    arcade:   'assets/bgm/arcade.mp3',
-    latin:    'assets/bgm/latin.mp3',
-    jazzbeat: 'assets/bgm/jazzbeat.mp3',
-    eastasia: 'assets/bgm/eastasia.mp3',
-    celtic:   'assets/bgm/celtic.mp3',
-    levant:   'assets/bgm/levant.mp3',
-    babel:    'assets/bgm/babel.mp3',
-    nocturne: 'assets/bgm/nocturne.mp3'
+    arcade:    'assets/bgm/arcade.mp3',
+    latin:     'assets/bgm/latin.mp3',
+    jazzbeat:  'assets/bgm/jazzbeat.mp3',
+    eastasia:  'assets/bgm/eastasia.mp3',
+    sinophone: 'assets/bgm/sinophone.mp3',
+    celtic:    'assets/bgm/celtic.mp3',
+    levant:    'assets/bgm/levant.mp3',
+    nordic:    'assets/bgm/nordic.mp3',
+    slavic:    'assets/bgm/slavic.mp3',
+    andes:     'assets/bgm/andes.mp3',
+    fado:      'assets/bgm/fado.mp3',
+    babel:     'assets/bgm/babel.mp3',
+    tang:      'assets/bgm/tang.mp3',
+    nocturne:  'assets/bgm/nocturne.mp3'
   };
 
   // Preload CC0 Sound Effects & Arcade Announcer Clips (OpenGameArt / Kenney CC0)
@@ -317,9 +380,79 @@
     }catch(e){}
   }
 
+  // === PERSISTENT SAVE PROFILE, VAULT, UPGRADES & UNLOCK SYSTEM ===
+  const SAVE_KEY = 'kop_save_v2';
+  function defaultSave(){
+    return { ink: 80, verses: {}, poetExp: {}, unlocked: [], bestTower: 0, arcadeWins: 0, maxCombo: 0, wins: 0 };
+  }
+  let SAVE = defaultSave();
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && typeof parsed === 'object') SAVE = Object.assign(defaultSave(), parsed);
+    }
+  }catch(e){}
+  function saveProgress(){
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); }catch(e){}
+  }
+  function isPoetUnlocked(c){
+    if(!c || !c.unlockReq) return true;
+    return SAVE.unlocked.includes(c.id);
+  }
+  function getPoetExp(id){ return (SAVE.poetExp && SAVE.poetExp[id]) || 0; }
+  function getMasteryRank(id){
+    const exp = getPoetExp(id);
+    let rank = D.MASTERY_RANKS[0];
+    for(const r of D.MASTERY_RANKS){ if(exp >= r.expNeed) rank = r; }
+    return rank;
+  }
+  function checkAutoUnlocks(){
+    const verseCount = Object.keys(SAVE.verses || {}).length;
+    const newly = [];
+    D.CHARS.forEach(c=>{
+      if(!c.unlockReq || isPoetUnlocked(c)) return;
+      const req = c.unlockReq;
+      let ok = false;
+      if(req.type === 'verses' && verseCount >= req.target) ok = true;
+      else if(req.type === 'combo' && (SAVE.maxCombo || 0) >= req.target) ok = true;
+      else if(req.type === 'tower' && (SAVE.bestTower || 0) >= req.target) ok = true;
+      else if(req.type === 'arcade_or_tower' && ((SAVE.arcadeWins || 0) >= 1 || (SAVE.bestTower || 0) >= req.target)) ok = true;
+      if(ok){
+        SAVE.unlocked.push(c.id);
+        newly.push(c);
+      }
+    });
+    if(newly.length > 0){
+      saveProgress();
+      newly.forEach(c => ann('HIDDEN POET UNLOCKED! · 解鎖隱藏詩神', 2.4, `${c.fullName} · ${c.nameZh}`));
+    }
+    return newly;
+  }
+  function unlockWithInk(c){
+    if(!c || !c.unlockReq || isPoetUnlocked(c)) return false;
+    const cost = c.unlockReq.inkCost || 300;
+    if(SAVE.ink < cost){ sfx.deny(); return false; }
+    SAVE.ink -= cost;
+    SAVE.unlocked.push(c.id);
+    saveProgress();
+    sfx.super();
+    return true;
+  }
+  function trainPoetWithInk(c){
+    if(!c) return false;
+    const cost = 100;
+    if(SAVE.ink < cost){ sfx.deny(); return false; }
+    SAVE.ink -= cost;
+    SAVE.poetExp[c.id] = (SAVE.poetExp[c.id] || 0) + 120;
+    saveProgress();
+    sfx.orb();
+    return true;
+  }
+
   // === GLOBAL GAME STATE ===
-  let scene = 'title'; // title | select | stageSelect | codex | fight
-  let gameMode = 'team3v3'; // arcade1v1 | team3v3 | quick1v1
+  let scene = 'title'; // title | select | stageSelect | codex | vault | fight
+  let gameMode = 'team3v3'; // arcade1v1 | tower | team3v3 | quick1v1
   let vsHuman = false;
   let aiDiff = 'NORMAL'; // EASY | NORMAL | HARD
   let time = 0;
@@ -327,13 +460,14 @@
   let p1Team = [], p2Team = [], p1Idx = 0, p2Idx = 0;
   let p1Wins = 0, p2Wins = 0; // For 1v1 Best-of-3 rounds
   let arcadeStageNum = 0; // 0..3 in 1P Arcade ladder
+  let towerFloor = 1, towerCarryHp = 100, towerMaxHp = 100, towerRelics = [], towerRelicChoices = null, towerClearedReward = null;
   let p1 = null, p2 = null, striker = null;
 
-  let cursor = 0;
+  let cursor = 0, selectPage = 0, stagePage = 0;
   let filterMov = 'all';
   let stageCursor = 0;
   let currentStage = D.STAGES[0];
-  let codexIdx = 0;
+  let codexIdx = 0, vaultTab = 'verses', vaultPage = 0;
   let coverIdx = 0, coverTimer = 0;
 
   let projectiles = [], particles = [], hazards = [], popups = [], museOrbs = [], hitSparks = [];
@@ -377,7 +511,8 @@
     popups.push({ x, y: Math.max(125, py), vy: big ? -65 : -45, textEn: textEn||'', textZh: textZh||'', color: color||'#ffd166', life: 1.15, max: 1.15, big: !!big });
   }
   function displayTitle(c){
-    return c.fullName.includes(c.nameZh) ? c.fullName : `${c.fullName} · ${c.nameZh}`;
+    const zhHead = c.nameZh.split('·')[0];
+    return (c.fullName.includes(c.nameZh) || c.fullName.includes(zhHead)) ? c.fullName : `${c.fullName} · ${c.nameZh}`;
   }
   function fitText(text, maxW){
     if(!text) return '';
@@ -480,8 +615,9 @@
           <div class="move-row"><span class="move-key">Couplet Link · 雙技聯韻</span><span>Chain Special 1 &rarr; Special 2 within 3s for <b>+5 Bonus DMG</b>!</span></div>
           <div class="move-row"><span class="move-key">Enjambment · 跨行閃避</span><span>Press <b>I</b> mid-attack (25% Meter) to dash-cancel recovery (跨行取消)!</span></div>
           <div class="move-row"><span class="move-key">Verse Clash · 詩行交鋒</span><span>Colliding shots clash for +15% POW &amp; spawn Muse Orbs (飛彈相抵爆靈感球)!</span></div>
-          <div class="move-row"><span class="move-key">School Passive · 流派被動</span><span>Each movement grants a passive aura (桂冠回血 / 狂飆加速 / 行氣彈反 / 減耗)!</span></div>
-          <div class="move-row"><span class="move-key">12 Active Arenas · 主題戰場</span><span>Every stage has real physics/portals/wind/petals/tides/pillars (12座互動關卡)!</span></div>
+          <div class="move-row"><span class="move-key">School Passive · 流派被動</span><span>Each movement grants a passive aura (桂冠回血 / 狂飆加速 / 行氣彈反 / 雙城增氣 / 歐陸盾甲)!</span></div>
+          <div class="move-row"><span class="move-key">24 Active Arenas · 主題戰場</span><span>Every stage has real physics/portals/wind/petals/steam/piano-stasis/wine (24座互動關卡)!</span></div>
+          <div class="move-row"><span class="move-key">Tower &amp; Vault · 詩塔典藏</span><span>Climb the Endless Poetry Tower for Relics, earn Ink to upgrade poets Lv.1–5, &amp; unlock 4 Hidden Archons!</span></div>
         </div>
       </div>`;
 
@@ -535,7 +671,7 @@
     });
     html += `</div>
       <div style="margin-top:12px; font-size:11px; color:#8ea0bf;">
-        BGM Credits: Kevin MacLeod (incompetech.com) Licensed under CC-BY 4.0 · SFX &amp; Voiceovers: Independent.nu, artisticdude, &amp; Kenney (OpenGameArt.org, CC0 Public Domain).
+        BGM Credits: Kevin MacLeod (incompetech.com — <i>8bit Dungeon Boss, No Frills Salsa, Hot Swing, Shenyang, Celtic Impulse, Ibn Al-Noor, Eastminster, Pippin the Hunchback, Undaunted, Tango de Manzana, Sardana, Senbazuru, Sinfonia Number 5, Volatile Reaction</i>) Licensed under CC-BY 4.0 · SFX &amp; Voiceovers: Independent.nu, artisticdude, &amp; Kenney (OpenGameArt.org, CC0 Public Domain).
       </div>`;
 
     modalBody.innerHTML = html;
@@ -686,6 +822,16 @@
       runeTimer: 4.5, runes: [],
       orbTimer: 7.0,
       echoZones: [],
+      steamTimer: 7.5, steamUp: false, steamX: W/2,
+      wheatTimer: 7.0,
+      pianoTimer: 9.5, pianoFreeze: 0,
+      bellTimer: 9.0, bellWave: 0,
+      driftTimer: 8.5,
+      rainTimer: 10.0,
+      heteroTimer: 8.5, heteroMode: 'power',
+      duendeTimer: 0, duendeGreen: false,
+      lotusTimer: 8.0,
+      wineTimer: 7.5,
       climaxTriggered: false,
       suddenDeath: false
     };
@@ -701,10 +847,34 @@
     p2 = makeFighter(id2, W - 340, -1, !vsHuman);
     p1.meter = m1; p2.meter = m2;
 
+    // Timeless Archons Start Meter Passive
+    if(p1.char.movement === 'timeless') p1.meter = Math.min(100, p1.meter + 15);
+    if(p2.char.movement === 'timeless') p2.meter = Math.min(100, p2.meter + 15);
+
+    // Apply Poet Mastery Upgrades in single-player PvE modes!
+    if(!vsHuman){
+      const r1 = getMasteryRank(id1);
+      p1.maxHp += r1.hpBonus; p1.hp += r1.hpBonus; p1.displayHp = p1.hp;
+      p1.buffDmg *= r1.dmgMult;
+      if(round === 1 && gameMode !== 'tower') p1.meter = Math.max(p1.meter, r1.meterStart);
+    }
+
     // Team Synergy passive bonuses in 3v3
     if(gameMode === 'team3v3'){
       const syn1 = D.getSynergy(p1Team);
-      if(syn1.bonus.includes('Vitality')){ p1.maxHp = 112; p1.hp = 112; p1.displayHp = 112; }
+      if(syn1.bonus.includes('Vitality')){ p1.maxHp += 12; p1.hp += 12; p1.displayHp = p1.hp; }
+    }
+
+    // Tower Mode persistent HP + Active Relics + Floor Boss scaling!
+    if(gameMode === 'tower'){
+      p1.maxHp = towerMaxHp;
+      p1.hp = clamp(towerCarryHp, 20, towerMaxHp);
+      p1.displayHp = p1.hp;
+      if(towerRelics.includes('green_ink')) p1.buffDmg *= 1.18;
+      if(towerRelics.includes('jade_gourd')) p1.meter = Math.min(100, p1.meter + 40);
+      if(towerRelics.includes('duende_string')){ p1.buffSpeed *= 1.18; spawnMuseOrb(); }
+      const scaleHp = 90 + (towerFloor - 1) * 14;
+      p2.maxHp = scaleHp; p2.hp = scaleHp; p2.displayHp = scaleHp;
     }
 
     const RIVALRY_QUOTES = {
@@ -718,11 +888,23 @@
       'angelou|gorman':  ['「如塵土與星辰，我仍將奮起！」 vs 「光明永遠存在，只要我們敢於成為它！」', 'Generations of Presidential Poets Unite'],
       'szymborska|holub':['「沒什麼事會發生兩次。」 vs 「去開那扇門吧，外頭也許有奇蹟！」', 'Central European Wit & Microscope'],
       'heaney|thomas':   ['「安臥如槍的筆，準備深掘泥炭！」 vs 「怒吼，抗拒那將盡的夜色吧！」', 'Celtic Giants Collide'],
-      'carson|vuong':    ['「[括號]之中沉默開始呼吸。」 vs 「你看帝王蝶與星光如何照亮夜空。」', '21st-Century Formal Inventors']
+      'carson|vuong':    ['「[括號]之中沉默開始呼吸。」 vs 「你看帝王蝶與星光如何照亮夜空。」', '21st-Century Formal Inventors'],
+      'yeshi|liaowei':   ['「茶室蒸籠熱氣與城市記憶並肩浮現。」 vs 「快門定影午夜霓虹與反叛少年游！」', 'Hong Kong Everyday vs Nocturnal Lens'],
+      'haizi|zhengchouyu':['「我有一所房子，面朝大海，春暖花開。」 vs 「我達達的馬蹄是美麗的錯誤！」', 'Wheatfield Dawn Meets Errant Hooves'],
+      'lofu|yugwongchung':['「石室無光，唯有一筆狂墨照明幽冥。」 vs 「一隻白玉苦瓜清涼地凝視永恆時間！」', 'Poetry Devil vs Poetry Sage of Taiwan'],
+      'mandelstam|akhmatova':['「我們會在彼得堡重逢，如重埋太陽！」 vs 「我始終站在我的人民與暴雪之中！」', 'Silver Age Acmeist Guardians'],
+      'transtromer|rilke':['「未完成的天堂在波羅的海冰上停駐。」 vs 「必須改變你的生活——每道光都在看你！」', 'Nordic Silence vs Duino Angel'],
+      'adonis|darwish':  ['「從自己的鏡像火中重生吧！」 vs 「我們的思想比刀劍更加堅韌！」', 'Pillars of Modern Arabic Verse'],
+      'pessoa|borges':   ['「要像整個宇宙一樣充滿七十二重異名！」 vs 「我從阿萊夫之中看見全宇宙同時運轉！」', 'Labyrinth of Lisbon Meets Library of Babel'],
+      'libai|sushi':     ['「飛流直下三千尺，疑是銀河落九天！」 vs 「大江東去，浪淘盡千古風流人物！」', 'Immortal Tang Sword vs Song Red Cliff'],
+      'whitman|dickinson':['「我頌讚自己，我包羅萬象！」 vs 「我棲居於可能性之中——更勝散文殿堂！」', 'Titans of American Free & Slant Verse'],
+      'rimbaud|baudelaire':['「我即是他者！縱身躍入醉舟星海！」 vs 「躍入深淵尋找前所未見的嶄新之美！」', 'Symbolist Rebels of Paris'],
+      'basho|tanikawa':  ['「古池呀——青蛙躍入的水聲震動萬古。」 vs 「二十億光年的孤獨令我打了個噴嚏！」', 'Zen Haiku Meets Cosmic Wonder']
     };
     function findRivalry(a, b){
       return RIVALRY_QUOTES[`${a}|${b}`] || RIVALRY_QUOTES[`${b}|${a}`] ||
-        (a === 'borges' || b === 'borges' ? ['「我從阿萊夫之中凝視無限宇宙與巴別圖書館！」', 'Final Archon: Jorge Luis Borges'] : null);
+        (a === 'libai' || b === 'libai' ? ['「天生我材必有用，千金散盡還復來！」', 'Celestial Archon: Li Bai 李白·詩仙'] :
+        (a === 'borges' || b === 'borges' ? ['「我從阿萊夫之中凝視無限宇宙與巴別圖書館！」', 'Final Archon: Jorge Luis Borges'] : null));
     }
 
     projectiles = []; particles = []; hazards = []; popups = []; museOrbs = []; hitSparks = [];
@@ -731,7 +913,8 @@
     fightPhase = 'intro'; phaseTimer = 1.9;
     initStageGimmick();
     const rv = findRivalry(id1, id2);
-    ann('ROUND ' + round, 1.0, p1.char.name + '  VS  ' + p2.char.name);
+    const introSub = gameMode === 'tower' ? `TOWER FLOOR ${towerFloor}F · ${p1.char.name} VS ${p2.char.name}` : (p1.char.name + '  VS  ' + p2.char.name);
+    ann(gameMode === 'tower' ? `FLOOR ${towerFloor}F · 第 ${towerFloor} 層` : 'ROUND ' + round, 1.0, introSub);
     if(rv){
       poemCard = { title:'POETIC RIVALRY · 詩壇交鋒', titleZh:rv[1], line:rv[0], lineZh:currentStage.gimmick, src:currentStage.name, t:3.0, color:'#ffd166' };
     }
@@ -754,11 +937,57 @@
   }
 
   function buildArcadeOpponent(stageNum){
-    const pool = D.CHARS.filter(c => c.id !== p1Team[0] && c.id !== 'borges');
-    const opp = stageNum >= 3 ? D.charById('borges') : pool[(stageNum * 5 + Math.floor(Math.random()*pool.length)) % pool.length];
+    const pool = D.CHARS.filter(c => c.id !== p1Team[0] && c.id !== 'borges' && c.id !== 'libai');
+    const opp = stageNum >= 3 ? D.charById(stageNum % 2 === 1 ? 'borges' : 'libai') : pool[(stageNum * 7 + Math.floor(Math.random()*pool.length)) % pool.length];
     p2Team = [opp.id];
-    const stgIdx = stageNum >= 3 ? 10 : (opp.homeStage || stageNum);
+    const stgIdx = stageNum >= 3 ? (opp.homeStage || 10) : (opp.homeStage || stageNum);
     startMatch(p1Team, p2Team, stgIdx, 'arcade1v1');
+  }
+
+  function pickTowerRelicChoices(){
+    const pool = D.TOWER_RELICS.filter(r => !towerRelics.includes(r.id));
+    const list = (pool.length >= 3 ? pool : D.TOWER_RELICS.slice()).slice();
+    for(let i = list.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list.slice(0, 3);
+  }
+
+  function awardMatchEnd(won, isTowerFloor){
+    const floorBonus = isTowerFloor ? towerFloor * 15 : 0;
+    const inkGain = (won ? 45 : 15) + floorBonus;
+    const expGain = (won ? 35 : 12) + (isTowerFloor ? towerFloor * 10 : 0);
+    SAVE.ink += inkGain;
+    if(won){
+      SAVE.wins = (SAVE.wins || 0) + 1;
+      if(gameMode === 'arcade1v1' && arcadeStageNum >= 3) SAVE.arcadeWins = (SAVE.arcadeWins || 0) + 1;
+      if(isTowerFloor && towerFloor > (SAVE.bestTower || 0)) SAVE.bestTower = towerFloor;
+    }
+    p1Team.forEach(id => {
+      if(id) SAVE.poetExp[id] = (SAVE.poetExp[id] || 0) + expGain;
+    });
+    saveProgress();
+    checkAutoUnlocks();
+    return { ink: inkGain, exp: expGain };
+  }
+
+  function startTowerFloor(floorNum){
+    towerFloor = floorNum;
+    towerRelicChoices = null;
+    towerClearedReward = null;
+    let oppId;
+    if(floorNum === 3) oppId = 'sushi';
+    else if(floorNum === 5) oppId = 'libai';
+    else if(floorNum >= 8 && floorNum % 4 === 0) oppId = 'borges';
+    else {
+      const pool = D.CHARS.filter(c => c.id !== p1Team[0] && c.id !== 'libai' && c.id !== 'borges');
+      oppId = pool[Math.floor(Math.random() * pool.length)].id;
+    }
+    const opp = D.charById(oppId);
+    p2Team = [oppId];
+    stageCursor = opp.homeStage !== undefined ? opp.homeStage : Math.floor(Math.random()*D.STAGES.length);
+    startMatch(p1Team, p2Team, stageCursor, 'tower');
   }
 
   // === COMBAT HIT, STANZA COMBO & SPECIALS ===
@@ -776,9 +1005,19 @@
       f.verseLog.push({ poem: mv.poem, poemZh: mv.poemZh || '', nameZh: mv.nameZh || mv.name || '', src: mv.src || '' });
       if(f.verseLog.length === 4){
         f.meter = clamp((f.meter || 0) + 12, 0, 100);
+        if(f.char.movement === 'timeless') f.hp = Math.min(f.maxHp, f.hp + 5);
         spawnPopup(f.x, f.y - 220, 'QUATRAIN STANZA COMPLETE! +12% POW', '四行絕句成章！戰詩增氣', '#ffd166', true);
       }
       if(f.verseLog.length > 5) f.verseLog.shift();
+    }
+    if(f === p1 && SAVE && SAVE.verses && !SAVE.verses[mv.poem]){
+      SAVE.verses[mv.poem] = {
+        poetId: f.char.id, nameZh: f.char.nameZh, name: f.char.fullName,
+        poem: mv.poem, poemZh: mv.poemZh || '', src: mv.src || ''
+      };
+      SAVE.ink += 10;
+      saveProgress();
+      checkAutoUnlocks();
     }
   }
 
@@ -811,6 +1050,7 @@
     if(currentStage.gimmickId === 'fever4am' && atk.hp <= 45) stageMult = 1.25;
     if(currentStage.gimmickId === 'sunstone' && gState.solarPhase && (opts.isSpecial || opts.isSuper)) stageMult = 1.25;
     if(currentStage.gimmickId === 'jazzbeat' && gState.jazzPulse) stageMult = 1.20;
+    if(currentStage.gimmickId === 'duendemoon' && gState.duendeGreen && (opts.isSpecial || opts.isSuper)) stageMult = 1.15;
 
     let actual;
     const isEastParry = blocked && def.char.movement === 'eastasia' && (time - (def.blockStartT || -9)) <= 0.22;
@@ -824,7 +1064,7 @@
       spawnPopup(def.x, def.y - 245, 'INK PARRY! +20% POW', '行氣拆招！', '#80ed99', true);
       hitStop = Math.max(hitStop, 0.08);
     } else if(blocked){
-      const chip = currentStage.gimmickId === 'roots' ? 0 : 0.16;
+      const chip = currentStage.gimmickId === 'roots' ? 0 : (def.char.movement === 'european' ? 0.08 : 0.16);
       actual = chip === 0 ? 0 : Math.max(1, dmg * chip);
       def.guardHp = Math.max(0, (def.guardHp || 100) - (dmg >= 12 ? 26 : 12));
       if(def.guardHp <= 0){
@@ -860,11 +1100,15 @@
       actual = (Number(dmg) || 0) * (atk.buffDmg || 1) * stageMult * comboScale * laureateMult;
       if(!Number.isFinite(actual)) actual = 0;
 
-      // Couplet Link: Alternating Special 1 -> Special 2 within 3.0s grants +5 Bonus DMG!
+      // Couplet Link: Alternating Special 1 -> Special 2 within 3.0s grants Bonus DMG!
       if(opts.isSpecial && opts.moveObj && !opts.isSuper){
+        if(atk.char.movement === 'sinophone'){
+          atk.meter = clamp((atk.meter || 0) + 4, 0, 100);
+        }
         if(time - (atk.lastSpecTime || -9) <= 3.0 && atk.lastSpecId && atk.lastSpecId !== opts.moveObj.name){
-          actual += 5;
-          spawnPopup(def.x, def.y - 275, 'COUPLET LINK! +5 DMG', '雙技聯韻連攜！', '#9bf6ff', true);
+          const cBonus = atk.char.movement === 'sinophone' ? 8 : 5;
+          actual += cBonus;
+          spawnPopup(def.x, def.y - 275, `COUPLET LINK! +${cBonus} DMG`, '雙技聯韻連攜！', '#9bf6ff', true);
         }
         atk.lastSpecTime = time;
         atk.lastSpecId = opts.moveObj.name;
@@ -873,12 +1117,23 @@
       const snowStunMod = currentStage.gimmickId === 'whitesnow' ? 0.88 : 1;
       def.hitstun = Math.max(def.hitstun, (opts.stun || 0.34) * snowStunMod);
       def.vx = Math.sign(def.x - atk.x) * (kb || 140);
-      if(opts.launch || !def.onGround){ def.vy = opts.launch || -240; def.onGround = false; }
+      if(opts.launch || !def.onGround){
+        const duendeAir = (currentStage.gimmickId === 'duendemoon' && gState.duendeGreen) ? 1.18 : 1;
+        def.vy = (opts.launch || -240) * duendeAir;
+        def.onGround = false;
+      }
       def.attack = null;
 
       atk.combo = atkCombo + 1;
       atk.comboTimer = 2.4;
-      if(atk === p1) p1Score += Math.round(actual * 140 * (1 + atk.combo*0.1));
+      if(atk === p1){
+        p1Score += Math.round(actual * 140 * (1 + atk.combo*0.1));
+        if(atk.combo > (SAVE.maxCombo || 0)){
+          SAVE.maxCombo = atk.combo;
+          saveProgress();
+          checkAutoUnlocks();
+        }
+      }
 
       sfx.hit();
       if(dmg >= 12 || opts.isSuper){ sfx.heavy(); hitStop = Math.max(hitStop, 0.095); }
@@ -1165,6 +1420,48 @@
         sfx.orb();
       }});
     }
+    if(sp === 'camera_flash'){
+      return Object.assign(base, { startup:0.12, recovery:0.24, onFire(f, o){
+        spawnSpark(f.x + f.facing*85, f.y - 125, '#ffffff', true, false);
+        if(o && Math.abs(o.x - f.x) < 320 && o.state !== 'ko'){
+          applyHit(f, o, m.dmg, 190, { stun:0.65, launch:-160, showPoem:true, isSpecial:true, moveObj:m });
+          spawnPopup(o.x, o.y - 205, 'SHUTTER FLASH! 快門定格', '', col, true);
+        } else {
+          projectiles.push({ shape:'textwave', text:'FLASH!', x:f.x+f.facing*50, y:f.y-115, vx:720*f.facing, vy:0, dmg:m.dmg, r:22, color:col, glyph:gl, owner:f, life:1.6, moveObj:m });
+        }
+        sfx.select();
+      }});
+    }
+    if(sp === 'heteronym_clone'){
+      return Object.assign(base, { startup:0.15, onFire(f, o){
+        projectiles.push({ shape:'prism', x:f.x+f.facing*48, y:f.y-115, vx:600*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.65), r:19, color:col, glyph:gl, owner:f, life:1.8, spin:12, moveObj:m });
+        if(o){
+          const mx = clamp(o.x + (o.x > W/2 ? 210 : -210), 100, W - 100);
+          const mdir = o.x > mx ? 1 : -1;
+          projectiles.push({ shape:'prism', x:mx, y:f.y-115, vx:540*mdir, vy:0, dmg:Math.ceil(m.dmg*0.65), r:19, color:col, glyph:gl, owner:f, life:1.7, spin:12, moveObj:m });
+        }
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'tea_steam_heal'){
+      return Object.assign(base, { startup:0.13, onFire(f){
+        f.hp = Math.min(f.maxHp, f.hp + 6); f.burnT = 0;
+        spawnPopup(f.x, f.y - 165, '+6 HP WARM TEA! 清茶回血', '', '#80ed99', false);
+        hazards.push({ type:'pillar', x:clamp(f.x + f.facing*105, LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:0.06, life:1.0, owner:f, dmg:m.dmg, color:col, hit:false, moveObj:m });
+        sfx.orb();
+      }});
+    }
+    if(sp === 'ink_rain_slash'){
+      return Object.assign(base, { startup:0.14, recovery:0.25, dash:true, dashTime:0.22, dashSpeed:340, dashDmg:m.dmg, dashHit:false, onFire(f, o){
+        if(o){
+          f.x = clamp(o.x - o.facing*60, LEFT_WALL+45, RIGHT_WALL-45);
+          f.y = Math.min(f.y, FLOOR - 180); f.onGround = false; f.vy = 240;
+          f.facing = o.x > f.x ? 1 : -1;
+        }
+        [-1, 0, 1].forEach(k => projectiles.push({ shape:'prism', x:f.x, y:f.y-90, vx:k*160 + f.facing*140, vy:420, dmg:5, r:17, color:col, glyph:gl, owner:f, life:1.4, spin:12, moveObj:m }));
+        sfx.shoot();
+      }});
+    }
 
     // Default fast_proj
     return Object.assign(base, { startup:0.14, onFire(f){
@@ -1334,6 +1631,103 @@
         hazards.push({ type:'pillar', x:clamp(f.x + dir*(95 + k*145), LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:-k*0.14, life:1.5, owner:f, dmg:8, color:col, hit:false, fromStage:true, moveObj:sm });
       }
       closeHit(13, -410);
+    } else if(st === 'tea_dimsum_feast'){
+      f.hp = Math.min(f.maxHp, f.hp + 14);
+      [-110, 110].forEach(dx => hazards.push({ type:'pillar', x:clamp((o?o.x:f.x)+dx, LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:0, life:1.4, owner:f, dmg:8, color:col, hit:false, fromStage:true, moveObj:sm }));
+      for(let k=0; k<4; k++) projectiles.push({ vfxKey:'iris', shape:'orb', x:clamp((o?o.x:W/2)+(k-1.5)*95, 110, W-110), y:70+k*22, vx:140*(k%2?1:-1), vy:150, g:580, bounce:true, dmg:6, r:21, color:col, owner:f, life:2.5, spin:9, moveObj:sm });
+      closeHit(12, -380);
+    } else if(st === 'baltic_piano_stasis'){
+      if(o){ applyHit(f, o, 14, 140, { unblockable:true, stun:1.45, launch:-190, showPoem:true, isSuper:true, moveObj:sm }); o.buffSpeed = 0.42; o.buffTime = 5.0; o.buffColor = '#9bf6ff'; }
+      for(let k=0; k<5; k++) projectiles.push({ vfxKey:'ice', shape:'prism', x:clamp((o?o.x:W/2)+(k-2)*85, 110, W-110), y:60+k*15, vx:0, vy:420, dmg:6, r:20, color:col, owner:f, life:1.9, spin:12, moveObj:sm });
+    } else if(st === 'facing_sea_bloom'){
+      f.hp = Math.min(f.maxHp, f.hp + 10);
+      projectiles.push({ vfxKey:'sunstone', shape:'wave', x:115, y:FLOOR-45, vx:640, vy:0, dmg:12, r:28, color:col, owner:f, life:2.0, moveObj:sm });
+      projectiles.push({ vfxKey:'sunstone', shape:'wave', x:W-115, y:FLOOR-45, vx:-640, vy:0, dmg:12, r:28, color:col, owner:f, life:2.0, moveObj:sm });
+      closeHit(13, -380);
+    } else if(st === 'tristia_violin_arch'){
+      [-150, 150].forEach(dx => hazards.push({ type:'wall', x:clamp((o?o.x:W/2)+dx, LEFT_WALL+50, RIGHT_WALL-50), y:FLOOR, t:0, life:4.6, owner:f, dmg:6, color:col, cd:0, moveObj:sm }));
+      for(let k=0; k<4; k++) projectiles.push({ vfxKey:'stele', shape:'prism', x:k<2?120:W-120, y:FLOOR-100-(k%2)*75, vx:(k<2?620:-620), vy:0, dmg:7, r:21, color:col, owner:f, life:2.0, spin:11, moveObj:sm });
+      closeHit(12, -350);
+    } else if(st === 'mutilated_world_swifts'){
+      f.hp = Math.min(f.maxHp, f.hp + 12);
+      for(let k=0; k<6; k++) projectiles.push({ vfxKey:'crane', shape:'swarm', homing:true, x:f.x+dir*35, y:f.y-95-k*24, vx:290*dir, vy:-220+k*30, dmg:5, r:18, color:col, owner:f, life:2.7, spin:7, moveObj:sm });
+      closeHit(11, -330);
+    } else if(st === 'death_stone_void'){
+      for(let k=-2; k<=2; k++) hazards.push({ type:'pillar', x:clamp(W/2+k*185, LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:-Math.abs(k)*0.12, life:1.6, owner:f, dmg:8, color:col, hit:false, fromStage:true, moveObj:sm });
+      closeHit(13, -410);
+    } else if(st === 'thursday_black_rain'){
+      if(o){ o.buffSpeed = 0.52; o.buffTime = 4.5; o.buffColor = '#70d6ff'; }
+      for(let k=0; k<7; k++) projectiles.push({ vfxKey:'ice', shape:'orb', x:clamp(160+k*155, 100, W-100), y:45+(k%2)*25, vx:-140, vy:460, slow:true, dmg:5, r:19, color:col, owner:f, life:1.8, spin:14, moveObj:sm });
+      closeHit(12, -360);
+    } else if(st === 'leica_night_shutter'){
+      if(o) applyHit(f, o, 14, 180, { unblockable:true, stun:1.1, launch:-240, showPoem:true, isSuper:true, moveObj:sm });
+      for(let k=0; k<5; k++) projectiles.push({ vfxKey:'saxwave', shape:'textwave', text:'CLICK!', x:f.x+dir*(40+k*30), y:FLOOR-90-(k%3)*45, vx:(580+k*85)*dir, vy:(k-2)*35, dmg:6, r:24, color:col, owner:f, life:1.7, moveObj:sm });
+    } else if(st === 'mihyar_phoenix_mirror'){
+      f.vx = dir * 920; f.invuln = 0.7; if(o) o.burnT = 4.8;
+      closeHit(16, -400);
+      [-1, 1].forEach(dx => [-1, 1].forEach(dy => projectiles.push({ vfxKey:'phoenix', shape:'orb', x:f.x, y:FLOOR-140, vx:dx*460, vy:dy*140, dmg:7, r:22, color:col, owner:f, life:1.8, spin:14, moveObj:sm })));
+    } else if(st === 'heteronym_quartet'){
+      [[110, 140, 560, 220],[W-110, 140, -560, 220],[110, FLOOR-100, 620, 0],[W-110, FLOOR-100, -620, 0]].forEach(([sx, sy, vx, vy])=>{
+        projectiles.push({ vfxKey:'aleph', shape:'prism', x:sx, y:sy, vx, vy, dmg:8, r:23, color:col, owner:f, life:2.1, spin:14, moveObj:sm });
+      });
+      closeHit(12, -360);
+    } else if(st === 'jade_gourd_nostalgia'){
+      projectiles.push({ vfxKey:'iris', shape:'orb', x:f.x+dir*50, y:FLOOR-170, vx:480*dir, vy:-220, g:520, bounce:true, dmg:13, r:34, color:col, owner:f, life:2.8, spin:10, moveObj:sm });
+      projectiles.push({ vfxKey:'ice', shape:'wave', x:f.x+dir*45, y:FLOOR-30, vx:640*dir, vy:0, dmg:9, r:24, color:'#70d6ff', owner:f, life:1.9, moveObj:sm });
+      closeHit(12, -370);
+    } else if(st === 'mistake_hooves_gallop'){
+      f.vx = dir * 940; f.invuln = 0.65;
+      if(o) hazards.push({ type:'bog', x:clamp(o.x, LEFT_WALL+60, RIGHT_WALL-60), y:FLOOR, t:0, life:5.5, owner:f, dmg:6, color:col, cd:0, moveObj:sm });
+      closeHit(18, -420);
+    } else if(st === 'duino_angel_chorus'){
+      for(let k=-2; k<=3; k++) projectiles.push({ vfxKey:'crane', shape:'prism', x:f.x+dir*45, y:FLOOR-135+k*26, vx:660*dir, vy:k*38, dmg:6, r:19, color:col, owner:f, life:1.9, spin:10, moveObj:sm });
+      closeHit(12, -360);
+    } else if(st === 'thunder_datta_triad'){
+      if(o) o.burnT = 4.0;
+      [-125, 0, 125].forEach((dx, k) => hazards.push({ type:'pillar', x:clamp((o?o.x:W/2)+dx, LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:-k*0.16, life:1.5, owner:f, dmg:9, color:col, hit:false, fromStage:true, moveObj:sm }));
+      closeHit(13, -400);
+    } else if(st === 'neva_requiem_ice'){
+      if(o){ o.buffSpeed = 0.48; o.buffTime = 5.0; }
+      for(let k=0; k<6; k++) projectiles.push({ vfxKey:'ice', shape:'prism', x:f.x+dir*(40+k*25), y:FLOOR-70-(k%3)*55, vx:(580+k*45)*dir, vy:0, slow:true, dmg:5, r:19, color:col, owner:f, life:1.9, spin:14, moveObj:sm });
+      closeHit(12, -340);
+    } else if(st === 'green_moon_duende'){
+      for(let k=0; k<5; k++) projectiles.push({ vfxKey:'saxwave', shape:'orb', x:f.x+dir*45, y:FLOOR-140, vx:(380+k*70)*dir, vy:-220-(k%2)*110, g:560, bounce:true, dmg:6, r:22, color:'#80ed99', owner:f, life:2.6, spin:10, moveObj:sm });
+      closeHit(13, -410);
+    } else if(st === 'feathered_hope_barrage'){
+      for(let k=0; k<6; k++){
+        const fromL = k % 2 === 0;
+        projectiles.push({ vfxKey:'crane', shape:'prism', x:fromL?95:W-95, y:FLOOR-70-Math.floor(k/2)*65, vx:(fromL?650:-650), vy:0, dmg:6, r:19, color:col, owner:f, life:2.1, spin:9, moveObj:sm });
+      }
+      closeHit(11, -350);
+    } else if(st === 'barbaric_yawp_cosmos'){
+      f.buffDmg = Math.max(f.buffDmg, 1.35); f.buffSpeed = Math.max(f.buffSpeed, 1.25); f.buffTime = 6.0; f.buffColor = col;
+      [-1, 1].forEach(d => projectiles.push({ vfxKey:'saxwave', shape:'textwave', text:'YAWP!', x:f.x+d*45, y:FLOOR-125, vx:660*d, vy:0, dmg:13, r:36, grow:true, color:col, owner:f, life:2.0, moveObj:sm }));
+      if(o && Math.abs(o.x - f.x) < 420) applyHit(f, o, 17, 410, { unblockable:true, stun:0.85, launch:-410, showPoem:true, isSuper:true, moveObj:sm });
+    } else if(st === 'albatross_abyss'){
+      if(o) o.burnT = 4.2;
+      for(let k=0; k<6; k++) projectiles.push({ vfxKey:'raven', shape:'orb', x:clamp(180+k*165, 100, W-100), y:60+(k%2)*35, vx:(k%2?90:-90), vy:320, slow:true, dmg:6, r:20, color:col, owner:f, life:2.3, spin:10, moveObj:sm });
+      closeHit(12, -370);
+    } else if(st === 'gitanjali_lotus_rain'){
+      f.hp = Math.min(f.maxHp, f.hp + 15);
+      spawnPopup(f.x, f.y - 210, '+15 HP GITANJALI GRACE!', '吉檀迦利蓮華護體 +15 HP', '#fcbf49', true);
+      for(let k=0; k<6; k++) projectiles.push({ vfxKey:'sunstone', shape:'orb', x:180+k*180, y:55+(k%2)*30, vx:0, vy:350, dmg:6, r:21, color:col, owner:f, life:2.2, spin:9, moveObj:sm });
+      closeHit(12, -360);
+    } else if(st === 'drunken_boat_maelstrom'){
+      for(let k=0; k<6; k++) projectiles.push({ vfxKey:'ice', shape:'swarm', waveMove:true, x:f.x+dir*(30+k*30), y:FLOOR-70-(k%3)*55, vx:(480+k*65)*dir, vy:0, dmg:6, r:21, color:col, owner:f, life:2.3, spin:12, moveObj:sm });
+      closeHit(13, -390);
+    } else if(st === 'haiku_frog_ripple'){
+      f.hp = Math.min(f.maxHp, f.hp + 10);
+      [-1, 1].forEach(d => [1, 2].forEach(m => projectiles.push({ vfxKey:'iris', shape:'wave', x:f.x+d*35, y:FLOOR-26-m*12, vx:d*(420+m*180), vy:0, dmg:8, r:24, color:col, owner:f, life:2.0, moveObj:sm })));
+      closeHit(13, -380);
+    } else if(st === 'red_cliff_ink_scroll'){
+      f.hp = Math.min(f.maxHp, f.hp + 12); f.meter = Math.min(100, f.meter + 20);
+      projectiles.push({ vfxKey:'stele', shape:'textwave', text:'大江東去!', x:f.x+dir*50, y:FLOOR-135, vx:660*dir, vy:0, dmg:14, r:36, grow:true, color:col, owner:f, life:2.1, moveObj:sm });
+      closeHit(14, -400);
+    } else if(st === 'milky_way_sword_immortal'){
+      f.hp = Math.min(f.maxHp, f.hp + 15); f.invuln = 0.9; f.buffDmg = Math.max(f.buffDmg, 1.35); f.buffTime = 6.5; f.buffColor = col;
+      spawnPopup(f.x, f.y - 215, 'MILKY WAY SWORD IMMORTAL!', '飛流直下三千尺 · 銀河萬劍降臨', '#70d6ff', true);
+      for(let k=0; k<9; k++) projectiles.push({ vfxKey:'ice', shape:'prism', x:clamp(140+k*125, 90, W-90), y:40+(k%3)*25, vx:220*dir, vy:520, dmg:5, r:19, color:col, owner:f, life:1.9, spin:18, moveObj:sm });
+      closeHit(14, -430);
     } else {
       // aleph_singularity (Borges Final Boss) + fallback
       const cx = (f.x + (o ? o.x : W/2)) / 2;
@@ -1560,6 +1954,140 @@
       }
     }
 
+    // 10. Yau Ma Tei Dim Sum Steam (heal +4 HP & launch boost)
+    if(currentStage.gimmickId === 'teasteam'){
+      gState.steamTimer -= dt;
+      if(gState.steamTimer <= 0){
+        gState.steamTimer = 8.0; gState.steamUp = true; gState.steamX = 240 + Math.random()*(W - 480);
+        [p1, p2].forEach(f=>{
+          if(f && f.state !== 'ko' && Math.abs(f.x - gState.steamX) < 120){
+            f.hp = Math.min(f.maxHp, f.hp + 4); f.vy = -520; f.onGround = false;
+            spawnPopup(f.x, f.y - 175, '+4 HP TEA STEAM!', '茶室熱霧回血！', '#80ed99', true);
+          }
+        });
+      }
+    }
+
+    // 11. Qinghai Wheatfield Dawn (bloom heal <40HP & +5 POW)
+    if(currentStage.gimmickId === 'wheatdawn'){
+      gState.wheatTimer -= dt;
+      if(gState.wheatTimer <= 0){
+        gState.wheatTimer = 8.0;
+        [p1, p2].forEach(f=>{
+          if(f && f.state !== 'ko'){
+            f.meter = Math.min(100, f.meter + 5);
+            if(f.hp < 40){ f.hp = Math.min(f.maxHp, f.hp + 5); spawnPopup(f.x, f.y-175, '+5 HP SPRING BLOOM!', '春暖花開補血！', '#ffd166', true); }
+          }
+        });
+      }
+    }
+
+    // 12. Stockholm Baltic Piano Stasis
+    if(currentStage.gimmickId === 'pianostill'){
+      if(gState.pianoFreeze > 0) gState.pianoFreeze -= dt;
+      gState.pianoTimer -= dt;
+      if(gState.pianoTimer <= 0){
+        gState.pianoTimer = 10.0; gState.pianoFreeze = 1.6;
+        projectiles.forEach(pr => { pr.vx *= 0.25; pr.vy *= 0.25; });
+        spawnPopup(W/2, 225, 'BLACK POSTCARD CHORD!', '鋼琴靜謐凝結飛彈！', '#9bf6ff', true);
+      }
+    }
+
+    // 13. St. Petersburg Neva Cathedral Bells
+    if(currentStage.gimmickId === 'nevabells'){
+      if(gState.bellWave > 0) gState.bellWave = Math.max(0, gState.bellWave - dt * 1.4);
+      gState.bellTimer -= dt;
+      if(gState.bellTimer <= 0){
+        gState.bellTimer = 9.0; gState.bellWave = 1.0;
+        [p1, p2].forEach(f=>{ if(f && f.state !== 'ko'){ f.meter = Math.min(100, f.meter + 8); f.hitstun = 0; }});
+        spawnPopup(W/2, 225, 'NEVA CATHEDRAL BELLS! +8% POW', '涅瓦鐘鳴共振！', '#e8c87d', true);
+      }
+    }
+
+    // 14. Lvov Sunlit Center Sanctuary
+    if(currentStage.gimmickId === 'mutilatedsun'){
+      [p1, p2].forEach(f=>{
+        if(f && f.state !== 'ko' && Math.abs(f.x - W/2) < 140){
+          f.guardHp = Math.min(100, (f.guardHp || 100) + 18 * dt);
+          if(!f.attack) f.hp = Math.min(f.maxHp, f.hp + 1.5 * dt);
+        }
+      });
+    }
+
+    // 15. Taipei Stone Chamber & Driftwood Ink Orbs
+    if(currentStage.gimmickId === 'driftwood'){
+      gState.driftTimer -= dt;
+      if(gState.driftTimer <= 0){
+        gState.driftTimer = 8.5;
+        hazards.push({ type:'wall', x:clamp(220 + Math.random()*(W - 440), 140, W-140), y:FLOOR, t:0, life:3.5, owner:null, dmg:5, color:'#b8b8ff', cd:0 });
+        spawnPopup(W/2, 220, 'SURREAL INK MONOLITH!', '石室超現實墨碑浮現！', '#d5b8ff', true);
+      }
+    }
+
+    // 16. Lima & Paris Thursday Rain (extinguishes burn + lightning pillar)
+    if(currentStage.gimmickId === 'thursdayrain'){
+      [p1, p2].forEach(f=>{ if(f && f.burnT > 0) f.burnT = Math.max(0, f.burnT - 2 * dt); });
+      gState.rainTimer -= dt;
+      if(gState.rainTimer <= 0){
+        gState.rainTimer = 10.0;
+        const lx = clamp(240 + Math.random()*(W - 480), 130, W-130);
+        hazards.push({ type:'pillar', x:lx, y:FLOOR, t:-0.4, life:1.1, owner:null, dmg:7, color:'#70d6ff', hit:false, fromStage:true });
+        spawnPopup(lx, FLOOR - 175, 'THURSDAY LIGHTNING!', '星期四巴黎落雷！', '#70d6ff', true);
+      }
+    }
+
+    // 17. Damascus Phoenix Braziers
+    if(currentStage.gimmickId === 'mihyarfire'){
+      [p1, p2].forEach(f=>{
+        if(f && f.state !== 'ko' && (Math.abs(f.x - 240) < 55 || Math.abs(f.x - (W - 240)) < 55)){
+          f.buffDmg = Math.max(f.buffDmg, 1.25); f.buffTime = Math.max(f.buffTime, 2.5); f.buffColor = '#ffb703';
+        }
+      });
+    }
+
+    // 18. Lisbon 72 Heteronym Tram Shift
+    if(currentStage.gimmickId === 'heteronym'){
+      gState.heteroTimer -= dt;
+      if(gState.heteroTimer <= 0){
+        gState.heteroTimer = 9.0;
+        const modes = ['power', 'speed', 'meter'];
+        gState.heteroMode = modes[Math.floor(Math.random()*modes.length)];
+        [p1, p2].forEach(f=>{
+          if(!f || f.state==='ko') return;
+          if(gState.heteroMode === 'power'){ f.buffDmg = Math.max(f.buffDmg, 1.25); f.buffTime = 5; }
+          else if(gState.heteroMode === 'speed'){ f.buffSpeed = Math.max(f.buffSpeed, 1.22); f.buffTime = 5; }
+          else { f.meter = Math.min(100, f.meter + 15); }
+        });
+        spawnPopup(W/2, 220, `HETERONYM SHIFT: ${gState.heteroMode.toUpperCase()}!`, '里斯本異名切換加成！', '#ffd166', true);
+      }
+    }
+
+    // 19. Granada Duende Emerald Moon
+    if(currentStage.gimmickId === 'duendemoon'){
+      gState.duendeTimer = (gState.duendeTimer + dt) % 10.0;
+      gState.duendeGreen = gState.duendeTimer > 5.5;
+    }
+
+    // 20. Shantiniketan Lotus Monsoon
+    if(currentStage.gimmickId === 'lotusmonsoon'){
+      gState.lotusTimer -= dt;
+      if(gState.lotusTimer <= 0){
+        gState.lotusTimer = 8.0;
+        [p1, p2].forEach(f=>{ if(f && f.state!=='ko'){ f.guardHp = Math.min(100, (f.guardHp||100)+14); f.meter = Math.min(100, f.meter+10); }});
+        spawnPopup(W/2, 225, 'LOTUS MONSOON! +10% POW & GUARD', '蓮池詩頌祈福！', '#fcbf49', true);
+      }
+    }
+
+    // 21. Chang'an Celestial Wine & Sword Qi
+    if(currentStage.gimmickId === 'celestialwine'){
+      gState.wineTimer -= dt;
+      if(gState.wineTimer <= 0){
+        gState.wineTimer = 7.5;
+        museOrbs.push({ tpl: { id:'meter', label:'IMMORTAL WINE 仙酒', col:'#70d6ff', desc:'+35% POW & BUFF!' }, x: 240 + Math.random()*(W-480), baseY: FLOOR - 110, y: FLOOR - 110, t:0, life:9 });
+        spawnPopup(W/2, 220, 'MILKY WAY WINE GOURD!', '長安銀河仙酒降臨！', '#70d6ff', true);
+      }
+    }
+
     // Muse Word Orbs spawning (faster in Final Climax!)
     gState.orbTimer -= dt * (gState.climaxTriggered ? 1.65 : 1);
     if(gState.orbTimer <= 0 && museOrbs.length < 3){
@@ -1653,7 +2181,8 @@
       }
     }
     if(!f.blocking && (f.guardHp || 100) < 100){
-      f.guardHp = Math.min(100, (f.guardHp || 100) + 12 * dt);
+      const guardRate = f.char.movement === 'european' ? 18 : 12;
+      f.guardHp = Math.min(100, (f.guardHp || 100) + guardRate * dt);
     }
 
     if(f.attack){
@@ -1706,7 +2235,8 @@
         }
         const feverSpd = (currentStage.gimmickId === 'fever4am' && f.hp <= 40) ? 1.18 : 1;
         const beatOverSpd = (f.char.movement === 'beat' && f.hp <= 45) ? 1.15 : 1;
-        const spd = 310 * f.buffSpeed * feverSpd * beatOverSpd * (0.88 + f.char.stats[1]*0.06);
+        const pianoSlow = (gState.pianoFreeze > 0) ? 0.62 : 1;
+        const spd = 310 * f.buffSpeed * feverSpd * beatOverSpd * pianoSlow * (0.88 + f.char.stats[1]*0.06);
         if(f.onGround){
           if(move !== 0){ f.vx = move*spd; f.state = 'walk'; }
           else { f.vx *= Math.pow(0.001, dt); if(Math.abs(f.vx)<6) f.vx=0; f.state = f.blocking ? 'block' : 'idle'; }
@@ -1941,9 +2471,23 @@
           }
         }
       } else if(h.type === 'wall'){
-        if(target && Math.abs(target.x - h.x) < 58 && h.cd <= 0 && target.state !== 'ko'){
-          h.cd = 0.55;
-          applyHit(h.owner, target, h.dmg, 160, { stun:0.25, isSpecial:true, moveObj:h.moveObj });
+        const checkList = target ? [target] : [p1, p2].filter(Boolean);
+        if(h.cd <= 0){
+          for(const tg of checkList){
+            if(tg.state !== 'ko' && Math.abs(tg.x - h.x) < 58){
+              h.cd = 0.55;
+              if(h.owner){
+                applyHit(h.owner, tg, h.dmg, 160, { stun:0.25, isSpecial:true, moveObj:h.moveObj });
+              } else {
+                tg.hp = clamp(tg.hp - h.dmg, 1, tg.maxHp);
+                tg.hitstun = Math.max(tg.hitstun, 0.25);
+                tg.vx = Math.sign(tg.x - h.x || 1) * 160;
+                spawnParticles(tg.x, tg.y - 120, 10, h.color || '#b8b8ff', 220, 0.4, '碑');
+                spawnPopup(tg.x, tg.y - 210, 'MONOLITH! -' + h.dmg, '超現實墨碑震盪！', '#d5b8ff', false);
+              }
+              break;
+            }
+          }
         }
       } else if(h.type === 'bog'){
         if(target && Math.abs(target.x - h.x) < 96 && target.onGround && h.cd <= 0 && target.state !== 'ko'){
@@ -2023,9 +2567,19 @@
       if(pressed['ArrowRight'] || pressed['KeyD']){ coverIdx = (coverIdx+1)%D.CHARS.length; coverTimer=0; sfx.move(); }
       if(pressed['ArrowLeft']  || pressed['KeyA']){ coverIdx = (coverIdx+D.CHARS.length-1)%D.CHARS.length; coverTimer=0; sfx.move(); }
       if(pressed['Enter'] || pressed['Space']){
-        sfx.select(); gameMode = 'team3v3'; scene = 'select'; p1Team = []; p2Team = []; cursor = 0;
+        sfx.select(); gameMode = 'team3v3'; scene = 'select'; p1Team = []; p2Team = []; cursor = 0; selectPage = 0;
       }
       if(pressed['KeyC']){ sfx.select(); scene = 'codex'; codexIdx = coverIdx; }
+      if(pressed['KeyV']){ sfx.select(); scene = 'vault'; vaultPage = 0; }
+      for(const k in pressed) delete pressed[k];
+      return;
+    }
+
+    if(scene === 'vault'){
+      if(pressed['Escape'] || pressed['KeyV']){ sfx.select(); scene = 'title'; }
+      if(pressed['Tab'] || pressed['KeyQ']){ vaultTab = vaultTab === 'verses' ? 'upgrades' : 'verses'; vaultPage = 0; sfx.move(); }
+      if(pressed['ArrowRight'] || pressed['KeyD']){ vaultPage++; sfx.move(); }
+      if(pressed['ArrowLeft']  || pressed['KeyA']){ vaultPage = Math.max(0, vaultPage - 1); sfx.move(); }
       for(const k in pressed) delete pressed[k];
       return;
     }
@@ -2040,12 +2594,16 @@
 
     if(scene === 'select'){
       const list = filteredChars();
-      cursor = clamp(cursor, 0, list.length - 1);
+      cursor = clamp(cursor, 0, Math.max(0, list.length - 1));
+      const totalPages = Math.max(1, Math.ceil(list.length / 24));
+      selectPage = clamp(selectPage, 0, totalPages - 1);
       const COLS = 6;
-      if(pressed['ArrowRight'] || pressed['KeyD']){ cursor = (cursor + 1) % list.length; sfx.move(); }
-      if(pressed['ArrowLeft']  || pressed['KeyA']){ cursor = (cursor + list.length - 1) % list.length; sfx.move(); }
-      if(pressed['ArrowDown']  || pressed['KeyS']){ cursor = (cursor + COLS) % list.length; sfx.move(); }
-      if(pressed['ArrowUp']    || pressed['KeyW']){ cursor = (cursor + list.length - COLS) % list.length; sfx.move(); }
+      if(pressed['BracketRight'] || pressed['PageDown']){ selectPage = (selectPage + 1) % totalPages; cursor = selectPage * 24; sfx.move(); }
+      if(pressed['BracketLeft']  || pressed['PageUp']){ selectPage = (selectPage + totalPages - 1) % totalPages; cursor = selectPage * 24; sfx.move(); }
+      if(pressed['ArrowRight'] || pressed['KeyD']){ cursor = (cursor + 1) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
+      if(pressed['ArrowLeft']  || pressed['KeyA']){ cursor = (cursor + list.length - 1) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
+      if(pressed['ArrowDown']  || pressed['KeyS']){ cursor = (cursor + COLS) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
+      if(pressed['ArrowUp']    || pressed['KeyW']){ cursor = (cursor + list.length - COLS) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
       if(pressed['Enter'] || pressed['Space'] || pressed['KeyJ']) pickPoetFromSelect(list[cursor]);
       if(pressed['Escape']){
         if(p1Team.length > 0){ p1Team.pop(); sfx.deny(); }
@@ -2061,6 +2619,7 @@
       if(pressed['ArrowLeft']  || pressed['KeyA']){ stageCursor = (stageCursor + D.STAGES.length - 1) % D.STAGES.length; sfx.move(); }
       if(pressed['ArrowDown']  || pressed['KeyS']){ stageCursor = (stageCursor + COLS) % D.STAGES.length; sfx.move(); }
       if(pressed['ArrowUp']    || pressed['KeyW']){ stageCursor = (stageCursor + D.STAGES.length - COLS) % D.STAGES.length; sfx.move(); }
+      stagePage = Math.floor(stageCursor / 12);
       if(pressed['Enter'] || pressed['Space'] || pressed['KeyJ']){
         sfx.select();
         startMatch(p1Team, p2Team, stageCursor, gameMode);
@@ -2116,10 +2675,26 @@
       } else if(fightPhase === 'ko'){
         phaseTimer -= dt;
         if(phaseTimer <= 0){
-          if(gameMode === 'team3v3'){
+          if(gameMode === 'tower'){
+            if(koWinner === p1){
+              const healAmt = 14 + (towerRelics.includes('camellia') ? 10 : 0);
+              towerCarryHp = Math.min(towerMaxHp, Math.max(20, Math.round(p1.hp + healAmt)));
+              towerClearedReward = awardMatchEnd(true, true);
+              towerRelicChoices = pickTowerRelicChoices();
+              matchWinner = p1;
+              fightPhase = 'over';
+              sfx.annVoice('you_win');
+            } else {
+              towerClearedReward = awardMatchEnd(false, true);
+              matchWinner = p2;
+              fightPhase = 'over';
+              sfx.annVoice('you_lose');
+            }
+          } else if(gameMode === 'team3v3'){
             if(koWinner === p1) p2Idx++; else p1Idx++;
             if(p1Idx >= p1Team.length || p2Idx >= p2Team.length){
               matchWinner = (p2Idx >= p2Team.length) ? p1 : p2;
+              towerClearedReward = awardMatchEnd(matchWinner === p1, false);
               fightPhase = 'over';
               sfx.annVoice(matchWinner === p1 ? 'you_win' : 'you_lose');
             } else { round++; spawnActiveFighters(); }
@@ -2132,6 +2707,7 @@
                 buildArcadeOpponent(arcadeStageNum);
               } else {
                 matchWinner = (p1Wins >= 2) ? p1 : p2;
+                towerClearedReward = awardMatchEnd(matchWinner === p1, false);
                 fightPhase = 'over';
                 sfx.annVoice(matchWinner === p1 ? 'you_win' : 'you_lose');
               }
@@ -2139,7 +2715,18 @@
           }
         }
       } else if(fightPhase === 'over'){
-        if(pressed['Enter'] || pressed['Space'] || pressed['Escape']){ scene = 'title'; sfx.select(); }
+        if(pressed['Escape']){ scene = 'title'; sfx.select(); }
+        else if(pressed['Enter'] || pressed['Space']){
+          if(gameMode === 'tower' && matchWinner === p1 && towerRelicChoices && towerRelicChoices.length){
+            const rel = towerRelicChoices[0];
+            if(!towerRelics.includes(rel.id)) towerRelics.push(rel.id);
+            if(rel.id === 'camellia'){ towerMaxHp += 10; towerCarryHp = Math.min(towerMaxHp, towerCarryHp + 28); }
+            sfx.super();
+            startTowerFloor(towerFloor + 1);
+          } else {
+            scene = 'title'; sfx.select();
+          }
+        }
       }
 
       const sdt = cine ? dt*0.16 : dt;
@@ -2212,19 +2799,21 @@
   }
 
   function pickPoetFromSelect(chosen){
-    const needCount = gameMode === 'team3v3' ? 3 : (vsHuman ? 2 : 1);
+    if(!chosen) return;
+    if(!isPoetUnlocked(chosen)){ sfx.deny(); return; }
     if(gameMode === 'team3v3'){
       if(p1Team.includes(chosen.id)){ sfx.deny(); return; }
       p1Team.push(chosen.id);
       sfx.select(); say(chosen.fullName);
       if(p1Team.length === 3){
         p2Team = [];
-        const pool = D.CHARS.map(c=>c.id).filter(id=>!p1Team.includes(id) && id !== 'borges');
+        const pool = D.CHARS.map(c=>c.id).filter(id=>!p1Team.includes(id) && id !== 'borges' && id !== 'libai');
         while(p2Team.length < 2 && pool.length > 0){
           p2Team.push(pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
         }
-        p2Team.push(p1Team.includes('borges') ? pool[0] : 'borges');
+        p2Team.push(p1Team.includes('borges') ? 'libai' : 'borges');
         stageCursor = D.charById(p1Team[0]).homeStage || 0;
+        stagePage = Math.floor(stageCursor / 12);
         scene = 'stageSelect';
       }
     } else if(gameMode === 'arcade1v1'){
@@ -2232,6 +2821,14 @@
       arcadeStageNum = 0;
       sfx.select(); say(chosen.fullName);
       buildArcadeOpponent(0);
+    } else if(gameMode === 'tower'){
+      p1Team = [chosen.id];
+      const rank = getMasteryRank(chosen.id);
+      towerMaxHp = 100 + rank.hpBonus;
+      towerCarryHp = towerMaxHp;
+      towerRelics = [];
+      sfx.select(); say(chosen.fullName);
+      startTowerFloor(1);
     } else {
       // Quick 1v1
       if(p1Team.length === 0){
@@ -2240,11 +2837,13 @@
           const pool = D.CHARS.filter(c=>c.id !== chosen.id);
           p2Team = [pool[Math.floor(Math.random()*pool.length)].id];
           stageCursor = chosen.homeStage || 0;
+          stagePage = Math.floor(stageCursor / 12);
           scene = 'stageSelect';
         }
       } else {
         p2Team = [chosen.id]; sfx.select();
         stageCursor = chosen.homeStage || 0;
+        stagePage = Math.floor(stageCursor / 12);
         scene = 'stageSelect';
       }
     }
@@ -2263,12 +2862,12 @@
 
     ctx.textAlign = 'center';
     ctx.fillStyle = hovered || active ? '#ffd166' : '#ffffff';
-    ctx.font = 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText(label, x + w/2, y + (sub ? h*0.46 : h*0.6));
+    ctx.font = (h <= 30 ? 'bold 12px ' : (h <= 42 ? 'bold 14.5px ' : 'bold 16.5px ')) + '"Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(label, w - 14), x + w/2, y + (sub ? h*0.44 : h*0.62));
     if(sub){
       ctx.fillStyle = '#a8b8d0';
-      ctx.font = '12px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(sub, x + w/2, y + h*0.78);
+      ctx.font = '11.5px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(sub, w - 14), x + w/2, y + h*0.78);
     }
     ctx.restore();
   }
@@ -2305,62 +2904,83 @@
 
     // Cinematic dark vignette over left side only so right stage & fighter shine vividly
     const vg = ctx.createLinearGradient(0, 0, W, 0);
-    vg.addColorStop(0, 'rgba(6, 9, 22, 0.90)');
-    vg.addColorStop(0.55, 'rgba(6, 9, 22, 0.62)');
-    vg.addColorStop(0.76, 'rgba(6, 9, 22, 0)');
+    vg.addColorStop(0, 'rgba(6, 9, 22, 0.92)');
+    vg.addColorStop(0.57, 'rgba(6, 9, 22, 0.66)');
+    vg.addColorStop(0.78, 'rgba(6, 9, 22, 0)');
     vg.addColorStop(1, 'rgba(6, 9, 22, 0)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 
-    // Title Logo
-    drawOutlinedText('THE KING OF POETS', 56, 96, 'italic 900 58px "Impact", "Segoe UI", sans-serif', '#ffd166', '#050710');
-    drawOutlinedText('當代詩皇爭霸戰 · CONTEMPORARY WORLD POETRY EDITION', 58, 134, 'bold 20px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
+    // Top-Right Persistent Save Profile Ribbon
+    const verseCnt = Object.keys(SAVE.verses || {}).length;
+    const unlCnt = D.CHARS.filter(c => c.unlockReq && isPoetUnlocked(c)).length;
+    drawPanel(782, 16, 474, 40, 'rgba(8, 13, 28, 0.88)', '#ffd166');
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12.5px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(`墨韻 INK: ${SAVE.ink}  |  詩句: ${verseCnt}  |  詩塔: ${SAVE.bestTower || 0}F  |  隱藏解鎖: ${unlCnt}/4`, 1019, 41);
 
-    // Mode Buttons (Mouse & Keyboard Accessible!)
-    addBtn(56, 166, 265, 62, '3v3 KOF TEAM BATTLE', '三人詩隊接力 · 隊友援護 [ENTER]', '#ffd166', ()=>{
-      sfx.select(); gameMode='team3v3'; scene='select'; p1Team=[]; p2Team=[]; cursor=0;
+    // Title Logo
+    drawOutlinedText('THE KING OF POETS', 56, 86, 'italic 900 54px "Impact", "Segoe UI", sans-serif', '#ffd166', '#050710');
+    drawOutlinedText('當代詩皇爭霸戰 · 48 POETS & 24 STAGES WORLD EXPANSION', 58, 120, 'bold 17.5px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
+
+    // Mode Buttons (2 Rows x 3 Columns, crisp & spacious!)
+    addBtn(56, 142, 208, 58, '3v3 KOF TEAM', '三人接力 · 隊友援護 [ENTER]', '#ffd166', ()=>{
+      sfx.select(); gameMode='team3v3'; scene='select'; p1Team=[]; p2Team=[]; cursor=0; selectPage=0;
     }, true);
-    addBtn(335, 166, 250, 62, '1P ARCADE TOURNAMENT', '單人街機四連戰 · 挑戰波赫士', '#ff9f43', ()=>{
-      sfx.select(); gameMode='arcade1v1'; vsHuman=false; syncTopBar(); scene='select'; p1Team=[]; p2Team=[]; cursor=0;
+    addBtn(276, 142, 208, 58, '1P ARCADE', '單人街機四戰 · 挑戰詩皇', '#ff9f43', ()=>{
+      sfx.select(); gameMode='arcade1v1'; vsHuman=false; syncTopBar(); scene='select'; p1Team=[]; p2Team=[]; cursor=0; selectPage=0;
     });
-    addBtn(56, 240, 265, 58, 'QUICK 1v1 VERSUS', vsHuman ? '1P vs 2P 雙人同機對決' : '1P vs CPU 自由單挑選關', '#5ce1e6', ()=>{
-      sfx.select(); gameMode='quick1v1'; scene='select'; p1Team=[]; p2Team=[]; cursor=0;
+    addBtn(496, 142, 218, 58, 'ENDLESS TOWER · 詩塔', '無盡爬塔 · 詩魔聖物加成', '#ff6b9d', ()=>{
+      sfx.select(); gameMode='tower'; vsHuman=false; syncTopBar(); scene='select'; p1Team=[]; p2Team=[]; cursor=0; selectPage=0;
     });
-    addBtn(335, 240, 250, 58, 'POETRY CODEX · 詩人圖鑑', '24 位當代世界詩人 · 詩學檔案 [C]', '#d5b8ff', ()=>{
+
+    addBtn(56, 210, 208, 54, 'QUICK 1v1 VERSUS', vsHuman ? '1P vs 2P 雙人同機對決' : '1P vs CPU 自由單挑選關', '#5ce1e6', ()=>{
+      sfx.select(); gameMode='quick1v1'; scene='select'; p1Team=[]; p2Team=[]; cursor=0; selectPage=0;
+    });
+    addBtn(276, 210, 208, 54, 'POETRY CODEX · 圖鑑', `48位世界詩人檔案 [C]`, '#d5b8ff', ()=>{
       sfx.select(); scene='codex'; codexIdx=coverIdx;
+    });
+    addBtn(496, 210, 218, 54, 'VAULT & UPGRADES', `詩集典藏 · 升階解鎖 [V]`, '#80ed99', ()=>{
+      sfx.select(); scene='vault'; vaultPage=0;
     });
 
     // Featured Contemporary Poet Card
-    drawPanel(56, 320, 660, 348, 'rgba(8, 13, 28, 0.90)', feat.accentCol);
-    SPRITES.drawPortrait(ctx, feat, 76, 336, 148, 178, false, 'idle');
+    drawPanel(56, 280, 660, 392, 'rgba(8, 13, 28, 0.91)', feat.accentCol);
+    SPRITES.drawPortrait(ctx, feat, 76, 298, 148, 178, false, 'idle');
 
+    const lockTag = (feat.unlockReq && !isPoetUnlocked(feat)) ? ' 🔒 HIDDEN' : '';
     ctx.textAlign = 'left';
     ctx.fillStyle = feat.accentCol; ctx.font = 'bold 12px monospace';
-    ctx.fillText(fitText(`${feat.country} · ${feat.years} · ${feat.archetype}`, 455), 240, 354);
-    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 24px "Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(displayTitle(feat), 455), 240, 384);
+    ctx.fillText(fitText(`${feat.country} · ${feat.years} · ${feat.archetype}${lockTag}`, 455), 240, 316);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 23px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(displayTitle(feat), 455), 240, 346);
 
     ctx.fillStyle = '#d9e4f5'; ctx.font = '13px Georgia, serif';
-    let ny = wrapText(feat.bio, 240, 408, 455, 18, 3);
+    let ny = wrapText(feat.bio, 240, 370, 455, 18, 3);
     ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Segoe UI", "Noto Sans TC", sans-serif';
     ny = wrapText(feat.bioZh, 240, ny + 2, 455, 18, 3);
 
     ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
-    let ky = wrapText(`✦ ${feat.knowledge} · ${feat.knowledgeZh}`, 76, Math.max(534, ny + 4), 620, 16, 2);
+    let ky = wrapText(`✦ ${feat.knowledge} · ${feat.knowledgeZh}`, 76, Math.max(496, ny + 6), 620, 16.5, 2);
     ctx.fillStyle = '#ff8fa3'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(`★ Specials 特技: ${feat.moves.special.name} (${feat.moves.special.nameZh}) & ${feat.moves.special2.name} (${feat.moves.special2.nameZh})`, 620), 76, ky + 6);
+    ctx.fillText(fitText(`★ Specials 特技: ${feat.moves.special.name} (${feat.moves.special.nameZh}) & ${feat.moves.special2.name} (${feat.moves.special2.nameZh})`, 620), 76, ky + 8);
     ctx.fillStyle = '#ffd166';
-    ctx.fillText(fitText(`★ MAX Super 大絕: ${feat.moves.super.name} (${feat.moves.super.nameZh}) — ${feat.moves.super.effectDescZh || feat.moves.super.poemZh}`, 620), 76, ky + 25);
+    ctx.fillText(fitText(`★ MAX Super 大絕: ${feat.moves.super.name} (${feat.moves.super.nameZh}) — ${feat.moves.super.effectDescZh || feat.moves.super.poemZh}`, 620), 76, ky + 28);
 
-    addBtn(76, 628, 150, 30, '◀ PREV POET 上位', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+D.CHARS.length-1)%D.CHARS.length; coverTimer=0; sfx.move(); });
-    addBtn(238, 628, 150, 30, 'NEXT POET 下位 ▶', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+1)%D.CHARS.length; coverTimer=0; sfx.move(); });
+    addBtn(76, 630, 150, 30, '◀ PREV POET 上位', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+D.CHARS.length-1)%D.CHARS.length; coverTimer=0; sfx.move(); });
+    addBtn(238, 630, 150, 30, 'NEXT POET 下位 ▶', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+1)%D.CHARS.length; coverTimer=0; sfx.move(); });
     ctx.fillStyle = '#9aa8c4'; ctx.font = '12px monospace'; ctx.textAlign = 'right';
-    ctx.fillText(`FEATURED ${coverIdx+1} / ${D.CHARS.length}`, 696, 648);
+    ctx.fillText(`FEATURED ${coverIdx+1} / ${D.CHARS.length}`, 696, 650);
   }
 
   function renderSelect(){
     const list = filteredChars();
-    cursor = clamp(cursor, 0, list.length - 1);
+    cursor = clamp(cursor, 0, Math.max(0, list.length - 1));
+    const totalPages = Math.max(1, Math.ceil(list.length / 24));
+    selectPage = clamp(selectPage, 0, totalPages - 1);
+    const pageStart = selectPage * 24;
+    const pageList = list.slice(pageStart, pageStart + 24);
     const sel = list[cursor];
+    const selUnlocked = isPoetUnlocked(sel);
+    const selRank = getMasteryRank(sel.id);
     const p2Preview = D.charById('plath');
 
     // KOF XIII Deep Royal Navy Cyber-Ring Backdrop
@@ -2373,7 +2993,7 @@
     [175, 255, 345].forEach(r => { ctx.beginPath(); ctx.arc(W/2, 340, r, 0, Math.PI*2); ctx.stroke(); });
     ctx.restore();
 
-    // Top KOF XIII Header Bars: PLAYER 1 (Red), MEMBER SELECT (Gold/Silver), PLAYER 2 (Blue)
+    // Top KOF XIII Header Bars
     addBtn(18, 14, 92, 34, '◀ BACK', '', '#ff6b6b', ()=>{
       if(p1Team.length > 0){ p1Team.pop(); sfx.deny(); } else { scene='title'; sfx.select(); }
     });
@@ -2387,16 +3007,21 @@
     p2G.addColorStop(0, '#00b4d8'); p2G.addColorStop(1, '#00509e');
     ctx.fillStyle = p2G; ctx.fillRect(W - 430, 22, 310, 32);
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.strokeRect(W - 430, 22, 310, 32);
-    drawOutlinedText(vsHuman ? 'PLAYER 2' : 'CPU RIVAL', W - 275, 45, 'bold 21px Georgia, serif', '#ffffff', '#000', 'center');
+    drawOutlinedText(vsHuman ? 'PLAYER 2' : (gameMode === 'tower' ? 'TOWER GAUNTLET' : 'CPU RIVAL'), W - 275, 45, 'bold 20px Georgia, serif', '#ffffff', '#000', 'center');
 
-    drawOutlinedText('MEMBER SELECT', W/2, 54, '900 42px Georgia, "Times New Roman", serif', '#f5f2eb', '#001233', 'center');
+    drawOutlinedText('MEMBER SELECT', W/2, 54, '900 40px Georgia, "Times New Roman", serif', '#f5f2eb', '#001233', 'center');
 
-    // LEFT HUGE KOF XIII 1P PORTRAIT + BIO/MOVES STRIP
-    drawPanel(36, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', '#ff4d6d');
+    // LEFT HUGE KOF XIII 1P PORTRAIT + MASTERY BADGE
+    drawPanel(36, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', selUnlocked ? '#ff4d6d' : '#ffd166');
     SPRITES.drawPortrait(ctx, sel, 42, 78, 316, 384, false, 'attack');
-    // Nameplate (KOF XIII beveled metallic bar)
+    if(!selUnlocked){
+      ctx.fillStyle = 'rgba(8, 6, 20, 0.62)'; ctx.fillRect(42, 78, 316, 384);
+      drawOutlinedText('🔒 HIDDEN ARCHON', 200, 260, 'bold 22px Impact, sans-serif', '#ffd166', '#000', 'center');
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      wrapText(sel.unlockReq.label, 200, 290, 280, 17, 2);
+    }
     drawPanel(36, 474, 328, 44, '#140818', '#ffffff');
-    drawOutlinedText(displayTitle(sel), 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+    drawOutlinedText(fitText(displayTitle(sel), 312), 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
 
     // 1P 3-Slot Team Boxes (Bottom Left)
     const slotCount = gameMode === 'team3v3' ? 3 : 1;
@@ -2412,10 +3037,15 @@
         drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#ff4d6d' : '#3a425c', '#000', 'center');
       }
     }
-    ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(`[L] ${sel.moves.special.name} (${sel.moves.special.nameZh}) · [;] ${sel.moves.special2.nameZh}`, 328), 36, 650);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(`[L] ${sel.moves.special.nameZh} · [;] ${sel.moves.special2.nameZh}`, 328), 36, 648);
     ctx.fillStyle = '#ffd166';
-    ctx.fillText(fitText(`[SPACE] ${sel.moves.super.name} (${sel.moves.super.nameZh})`, 328), 36, 670);
+    ctx.fillText(fitText(`[SPACE] ${sel.moves.super.nameZh}  |  Lv.${selRank.lv} ${selRank.zh}`, 328), 36, 667);
+    if(selUnlocked){
+      addBtn(36, 676, 196, 26, `TRAIN +120 EXP (100墨)`, '', '#80ed99', ()=>{ trainPoetWithInk(sel); });
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'right';
+      ctx.fillText(`INK 墨韻: ${SAVE.ink}`, 364, 694);
+    }
 
     // RIGHT HUGE KOF XIII 2P / RIVAL PORTRAIT
     const rightC = (p1Team.length > 0 && gameMode !== 'team3v3') ? p2Preview : D.charById(D.CHARS[(cursor+1)%D.CHARS.length].id);
@@ -2438,67 +3068,86 @@
     ctx.fillStyle = '#ffe8a3'; ctx.font = '11px "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(`♫ ${BGM_THEMES[themeForChar(sel.id)].label}`, 328), W - 36, 688);
 
-    // CENTRAL COMPACT KOF XIII ICON GRID (6x4 = 24 Poets)
-    const cols = 6, cw = 76, ch = 76, gap = 8;
-    const gridW = cols*cw + (cols-1)*gap; // 496px centered!
-    const gx = Math.floor((W - gridW) / 2), gy = 86;
-    list.forEach((c, i)=>{
-      const col = i % cols, row = Math.floor(i / cols);
+    // CENTRAL KOF XIII ICON GRID (6x4 per page, up to 48 Poets!)
+    const cols = 6, cw = 74, ch = 68, gap = 6;
+    const gridW = cols*cw + (cols-1)*gap; // 474px centered!
+    const gx = Math.floor((W - gridW) / 2), gy = 80;
+    pageList.forEach((c, idx)=>{
+      const absIdx = pageStart + idx;
+      const col = idx % cols, row = Math.floor(idx / cols);
       const x = gx + col*(cw + gap), y = gy + row*(ch + gap);
-      const isCur = (i === cursor);
+      const isCur = (absIdx === cursor);
+      const unlocked = isPoetUnlocked(c);
       const pickedIdx = p1Team.indexOf(c.id);
       const hovered = mouseX >= x && mouseX <= x + cw && mouseY >= y && mouseY <= y + ch;
-      hitBoxes.push({ x, y, w:cw, h:ch, onClick: ()=>{ cursor = i; pickPoetFromSelect(c); } });
-      if(hovered && cursor !== i) cursor = i;
+      hitBoxes.push({ x, y, w:cw, h:ch, onClick: ()=>{ cursor = absIdx; if(unlocked) pickPoetFromSelect(c); else unlockWithInk(c); } });
+      if(hovered && cursor !== absIdx) cursor = absIdx;
 
       ctx.save();
-      // Fiery orange/gold bevel tile like KOF XIII
-      ctx.fillStyle = pickedIdx >= 0 ? '#1d4d32' : (isCur ? '#ff9f1c' : '#3a1a08');
+      ctx.fillStyle = pickedIdx >= 0 ? '#1d4d32' : (isCur ? '#ff9f1c' : (unlocked ? '#3a1a08' : '#1b1132'));
       ctx.fillRect(x - 2, y - 2, cw + 4, ch + 4);
       SPRITES.drawPortrait(ctx, c, x, y, cw, ch, false, isCur ? 'attack' : 'idle');
-      ctx.strokeStyle = isCur ? '#ffffff' : (pickedIdx >= 0 ? '#80ed99' : '#ff7b00');
+      if(!unlocked){
+        ctx.fillStyle = 'rgba(10, 8, 26, 0.62)'; ctx.fillRect(x, y, cw, ch);
+      }
+      ctx.strokeStyle = isCur ? '#ffffff' : (pickedIdx >= 0 ? '#80ed99' : (unlocked ? '#ff7b00' : '#d5b8ff'));
       ctx.lineWidth = isCur ? 3.5 : 2;
       ctx.strokeRect(x, y, cw, ch);
 
-      // Tiny corner tag: P-1 / #1 / short name
-      ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.fillRect(x, y + ch - 18, cw, 18);
-      ctx.fillStyle = isCur ? '#ffd166' : '#ffffff';
-      ctx.font = 'bold 10px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(c.nameZh.split('·').pop(), x + cw/2, y + ch - 5);
+      ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(x, y + ch - 16, cw, 16);
+      ctx.fillStyle = isCur ? '#ffd166' : (unlocked ? '#ffffff' : '#d5b8ff');
+      ctx.font = 'bold 9.5px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText((unlocked ? '' : '🔒') + c.nameZh.split('·').pop(), x + cw/2, y + ch - 4);
       if(isCur){
-        ctx.fillStyle = '#c90016'; ctx.fillRect(x, y, 28, 16);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 10px monospace'; ctx.fillText('P-1', x+14, y+12);
+        ctx.fillStyle = '#c90016'; ctx.fillRect(x, y, 26, 15);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px monospace'; ctx.fillText('P-1', x+13, y+11);
       }
       if(pickedIdx >= 0){
-        ctx.fillStyle = '#80ed99'; ctx.fillRect(x + cw - 24, y, 24, 16);
-        ctx.fillStyle = '#000'; ctx.font = 'bold 10px monospace'; ctx.fillText(`#${pickedIdx+1}`, x+cw-12, y+12);
+        ctx.fillStyle = '#80ed99'; ctx.fillRect(x + cw - 22, y, 22, 15);
+        ctx.fillStyle = '#000'; ctx.font = 'bold 9.5px monospace'; ctx.fillText(`#${pickedIdx+1}`, x+cw-11, y+11);
       }
       ctx.restore();
     });
 
-    // Movement Filters + Confirm Button under Central Grid
-    const shortLabels = ['ALL 全部', 'LAUREATE 桂冠', 'BEAT 自白', 'E.ASIA 東亞', '21ST 新銳'];
+    // Page Toggle Strip (y=376..402)
+    addBtn(gx, 376, 232, 26, `◀ PAGE 1 (${Math.min(24, list.length)})`, '', '#5ce1e6', ()=>{
+      selectPage = 0; cursor = 0; sfx.move();
+    }, selectPage === 0);
+    addBtn(gx + 242, 376, 232, 26, `PAGE 2 (${Math.max(0, list.length - 24)}) ▶`, '', '#ffd166', ()=>{
+      if(totalPages > 1){ selectPage = 1; cursor = 24; sfx.move(); } else { sfx.deny(); }
+    }, selectPage === 1);
+
+    // 8 Movement Filters in 2 neat rows of 4 (y=408 & y=438)
+    const shortLabels = ['ALL 48 全部', 'LAUREATE 桂冠', 'BEAT 自白', 'E.ASIA 東亞', '21ST 新銳', 'SINOPHONE 華語', 'EURO 歐陸', 'TIMELESS 隱藏'];
     D.MOVEMENTS.forEach((mv, idx)=>{
-      const bw = 96, bx = gx + idx*100, by = 430;
-      const lbl = shortLabels[idx] || mv.labelZh.slice(0, 4);
-      const hovered = mouseX >= bx && mouseX <= bx + bw && mouseY >= by && mouseY <= by + 30;
-      hitBoxes.push({ x:bx, y:by, w:bw, h:30, onClick:()=>{ filterMov = mv.id; cursor = 0; sfx.move(); } });
+      const col = idx % 4, row = Math.floor(idx / 4);
+      const bw = 114, bx = gx + col * 120, by = 408 + row * 30;
+      const lbl = shortLabels[idx] || mv.labelZh.slice(0, 5);
+      const hovered = mouseX >= bx && mouseX <= bx + bw && mouseY >= by && mouseY <= by + 26;
+      hitBoxes.push({ x:bx, y:by, w:bw, h:26, onClick:()=>{ filterMov = mv.id; cursor = 0; selectPage = 0; sfx.move(); } });
       ctx.save();
-      ctx.fillStyle = filterMov === mv.id ? 'rgba(255,190,60,0.25)' : (hovered ? 'rgba(255,255,255,0.14)' : 'rgba(11,17,36,0.88)');
-      ctx.beginPath(); ctx.roundRect(bx, by, bw, 30, 6); ctx.fill();
-      ctx.strokeStyle = hovered || filterMov === mv.id ? '#ffd166' : mv.color; ctx.lineWidth = 2; ctx.stroke();
-      ctx.textAlign = 'center'; ctx.fillStyle = filterMov === mv.id ? '#ffd166' : '#fff'; ctx.font = 'bold 10.5px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(lbl, bx + bw/2, by + 19);
+      ctx.fillStyle = filterMov === mv.id ? 'rgba(255,190,60,0.28)' : (hovered ? 'rgba(255,255,255,0.14)' : 'rgba(11,17,36,0.88)');
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, 26, 5); ctx.fill();
+      ctx.strokeStyle = hovered || filterMov === mv.id ? '#ffd166' : mv.color; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.fillStyle = filterMov === mv.id ? '#ffd166' : '#fff'; ctx.font = 'bold 10px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText(lbl, bx + bw/2, by + 17);
       ctx.restore();
     });
 
-    addBtn(gx + 40, 470, gridW - 80, 46, fitText(`SELECT ${sel.name} · ${sel.nameZh} [ENTER]`, gridW - 96),
-      gameMode === 'team3v3' ? `還需挑選 Select ${3 - p1Team.length} more poet(s)` : '前往選擇舞台 Stage Select',
-      '#ffd166', ()=>pickPoetFromSelect(sel), true);
+    // Select OR Unlock Button (y=470)
+    if(!selUnlocked){
+      const cost = sel.unlockReq.inkCost || 300;
+      addBtn(gx + 24, 470, gridW - 48, 44, fitText(`🔒 UNLOCK ${sel.nameZh} · 消耗 ${cost} 墨韻解鎖`, gridW - 64),
+        fitText(`或達成: ${sel.unlockReq.label}`, gridW - 64), '#d5b8ff', ()=>unlockWithInk(sel), SAVE.ink >= cost);
+    } else {
+      addBtn(gx + 24, 470, gridW - 48, 44, fitText(`SELECT ${sel.name} · ${sel.nameZh} [ENTER]`, gridW - 64),
+        gameMode === 'team3v3' ? `還需挑選 Select ${3 - p1Team.length} more poet(s)` : (gameMode === 'tower' ? '進入無盡詩塔 Tower Floor 1' : '前往選擇舞台 Stage Select'),
+        '#ffd166', ()=>pickPoetFromSelect(sel), true);
+    }
 
-    drawPanel(gx, 522, gridW, 174, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
+    drawPanel(gx, 520, gridW, 176, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
     ctx.textAlign = 'left'; ctx.fillStyle = '#d9e4f5'; ctx.font = '11.5px Georgia, serif';
-    let sy = wrapText(sel.bio, gx + 14, 542, gridW - 28, 15, 2);
+    let sy = wrapText(sel.bio, gx + 14, 540, gridW - 28, 15, 2);
     ctx.fillStyle = '#ffe8a3'; ctx.font = '11.5px "Noto Sans TC", sans-serif';
     sy = wrapText(sel.bioZh, gx + 14, sy + 2, gridW - 28, 16, 2);
     ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
@@ -2511,22 +3160,34 @@
     ctx.fillStyle = 'rgba(6, 9, 20, 0.65)'; ctx.fillRect(0, 0, W, H);
 
     addBtn(24, 16, 110, 40, '◀ BACK', '', '#ff6b6b', ()=>{ scene='select'; p1Team.pop(); sfx.select(); });
-    drawOutlinedText('STAGE SELECT · 選擇詩歌歷史戰場與場地機關', W/2, 46, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+    drawOutlinedText(`STAGE SELECT · 24座世界詩歌歷史戰場 (${stageCursor+1}/${D.STAGES.length})`, W/2, 46, 'bold 25px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
 
-    drawPanel(24, 72, W-48, 156, 'rgba(10, 15, 32, 0.92)', stg.accent);
+    drawPanel(24, 68, W-48, 144, 'rgba(10, 15, 32, 0.92)', stg.accent);
     ctx.textAlign = 'left';
-    ctx.fillStyle = stg.accent; ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(`${stageCursor+1}. ${stg.name}  ·  ${stg.nameZh}`, 1184), 46, 102);
-    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(`Poets 代表詩人: ${stg.poet}   |   Gimmick 舞台機關: ${stg.gimmick}`, 1184), 46, 128);
-    ctx.fillStyle = '#d9e4f5'; ctx.font = '13.5px Georgia, serif';
-    const ly = wrapText(stg.lore, 46, 154, 1184, 18, 2);
-    ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-    wrapText(stg.loreZh, 46, ly + 2, 1184, 18, 2);
+    ctx.fillStyle = stg.accent; ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(`${stageCursor+1}. ${stg.name}  ·  ${stg.nameZh}`, 1184), 46, 96);
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12.5px "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(`Poets 代表詩人: ${stg.poet}   |   Gimmick 舞台機關: ${stg.gimmick}`, 1184), 46, 120);
+    ctx.fillStyle = '#d9e4f5'; ctx.font = '13px Georgia, serif';
+    const ly = wrapText(stg.lore, 46, 144, 1184, 17, 2);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
+    wrapText(stg.loreZh, 46, ly + 2, 1184, 17, 2);
 
-    const cols = 4, gx = 24, gy = 240, cw = 302, ch = 128, gap = 8;
-    D.STAGES.forEach((s, i)=>{
-      const col = i%cols, row = Math.floor(i/cols);
+    // Pager Bar for Stages 1-12 vs 13-24
+    addBtn(24, 218, 250, 30, '◀ STAGES 1–12 · 初代戰場', '', '#5ce1e6', ()=>{
+      stagePage = 0; stageCursor = 0; sfx.move();
+    }, stagePage === 0);
+    addBtn(286, 218, 250, 30, 'STAGES 13–24 · 世界新章 ▶', '', '#ffd166', ()=>{
+      stagePage = 1; stageCursor = 12; sfx.move();
+    }, stagePage === 1);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 12px monospace';
+    ctx.fillText(`SHOWING STAGES ${stagePage*12 + 1}–${Math.min(D.STAGES.length, stagePage*12 + 12)} OF ${D.STAGES.length}`, W - 28, 238);
+
+    const cols = 4, gx = 24, gy = 256, cw = 302, ch = 122, gap = 8;
+    const pageStages = D.STAGES.slice(stagePage * 12, stagePage * 12 + 12);
+    pageStages.forEach((s, localIdx)=>{
+      const i = stagePage * 12 + localIdx;
+      const col = localIdx % cols, row = Math.floor(localIdx / cols);
       const x = gx + col*(cw+gap), y = gy + row*(ch+gap);
       const act = (i === stageCursor);
       const hovered = mouseX >= x && mouseX <= x + cw && mouseY >= y && mouseY <= y + ch;
@@ -2535,14 +3196,14 @@
 
       drawPanel(x, y, cw, ch, act ? '#243563' : 'rgba(10, 16, 36, 0.90)', act ? '#ffd166' : 'rgba(255,255,255,0.18)');
       ctx.textAlign = 'left';
-      ctx.fillStyle = act ? '#ffd166' : '#ffffff'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(`${i+1}. ${s.nameZh}`, cw - 28), x+14, y+26);
+      ctx.fillStyle = act ? '#ffd166' : '#ffffff'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(`${i+1}. ${s.nameZh}`, cw - 28), x+14, y+25);
       ctx.fillStyle = s.accent; ctx.font = 'bold 11px monospace';
-      ctx.fillText(fitText(s.name, cw - 28), x+14, y+46);
-      ctx.fillStyle = '#a8b8d0'; ctx.font = '11.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(s.poet, cw - 28), x+14, y+68);
+      ctx.fillText(fitText(s.name, cw - 28), x+14, y+44);
+      ctx.fillStyle = '#a8b8d0'; ctx.font = '11px "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(s.poet, cw - 28), x+14, y+64);
       ctx.fillStyle = '#80ed99'; ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
-      wrapText(s.gimmick.split('(')[0], x+14, y+90, cw - 28, 15, 2);
+      wrapText(s.gimmick.split('(')[0], x+14, y+86, cw - 28, 15, 2);
     });
 
     addBtn(W/2 - 200, 654, 400, 48, 'FIGHT ON THIS STAGE · 開戰 [ENTER]', '', '#ffd166', ()=>{
@@ -2550,16 +3211,115 @@
     }, true);
   }
 
+  function renderVault(){
+    STAGES_API.drawStage(ctx, D.STAGES[12], time, gState);
+    ctx.fillStyle = 'rgba(6, 9, 22, 0.90)'; ctx.fillRect(0, 0, W, H);
+
+    addBtn(24, 16, 120, 40, '◀ TITLE 返回', '', '#ff6b6b', ()=>{ scene='title'; sfx.select(); });
+    drawOutlinedText('POETRY VAULT & MASTERY · 詩集典藏室與詩人升階', W/2, 46, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+
+    const verseList = Object.values(SAVE.verses || {});
+    drawPanel(960, 16, 296, 40, 'rgba(12, 18, 42, 0.95)', '#5ce1e6');
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12.5px monospace';
+    ctx.fillText(`INK 墨韻: ${SAVE.ink} | MAX COMBO: ${SAVE.maxCombo||0} | TOWER: ${SAVE.bestTower||0}F`, 1108, 41);
+
+    // Tabs
+    addBtn(24, 68, 280, 38, `📖 VERSE ANTHOLOGY (${verseList.length})`, '對戰收集的雙語詩集 [TAB]', '#5ce1e6', ()=>{
+      vaultTab = 'verses'; vaultPage = 0; sfx.move();
+    }, vaultTab === 'verses');
+    addBtn(316, 68, 290, 38, `⚒ MASTERY & UNLOCKS (48)`, '升階 Lv.1–5 與隱藏詩神解鎖', '#ffd166', ()=>{
+      vaultTab = 'upgrades'; vaultPage = 0; sfx.move();
+    }, vaultTab === 'upgrades');
+
+    if(vaultTab === 'verses'){
+      const perPage = 6;
+      const totalP = Math.max(1, Math.ceil(verseList.length / perPage));
+      vaultPage = clamp(vaultPage, 0, totalP - 1);
+      addBtn(W-280, 68, 120, 36, '◀ PREV', '', '#5ce1e6', ()=>{ vaultPage = (vaultPage + totalP - 1) % totalP; sfx.move(); });
+      addBtn(W-148, 68, 124, 36, 'NEXT ▶', '', '#ffd166', ()=>{ vaultPage = (vaultPage + 1) % totalP; sfx.move(); });
+
+      // Secret Archon Milestone Bar
+      drawPanel(24, 114, W-48, 48, 'rgba(16, 22, 48, 0.92)', '#d5b8ff');
+      ctx.textAlign = 'left'; ctx.fillStyle = '#d5b8ff'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+      const unlStr = D.CHARS.filter(c=>c.unlockReq).map(c => `${c.nameZh.split('·').pop()}: ${isPoetUnlocked(c) ? '✓已解鎖' : c.unlockReq.label}`).join('   |   ');
+      ctx.fillText(fitText(`★ 隱藏詩神解鎖條件: ${unlStr}`, W - 80), 40, 143);
+
+      if(verseList.length === 0){
+        drawPanel(24, 174, W-48, 510, 'rgba(10, 16, 36, 0.90)', '#5ce1e6');
+        ctx.textAlign = 'center'; ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
+        ctx.fillText('尚無已收集詩句 — 在對戰中命中重擊、必殺技或大絕招即可自動收錄！', W/2, 390);
+        ctx.fillStyle = '#a8b8d0'; ctx.font = '15px Georgia, serif';
+        ctx.fillText('No verses collected yet — Land Heavy, Special, or Super moves in battle to earn +10 Ink & collect verses!', W/2, 428);
+      } else {
+        const slice = verseList.slice(vaultPage * perPage, vaultPage * perPage + perPage);
+        slice.forEach((v, idx)=>{
+          const col = idx % 2, row = Math.floor(idx / 2);
+          const x = 24 + col * 620, y = 174 + row * 170, w = 608, h = 158;
+          drawPanel(x, y, w, h, 'rgba(10, 16, 36, 0.92)', 'rgba(255, 209, 102, 0.45)');
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffd166'; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
+          ctx.fillText(fitText(`✦ ${v.name} · ${v.nameZh}`, w - 28), x + 16, y + 26);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'italic 13px Georgia, serif';
+          const ey = wrapText(v.poem, x + 16, y + 50, w - 32, 18, 2);
+          ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+          wrapText(v.poemZh, x + 16, ey + 4, w - 32, 19, 2);
+          ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 11px monospace';
+          ctx.fillText(fitText(v.src || '', w - 28), x + 16, y + 142);
+        });
+      }
+      ctx.textAlign = 'center'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 12px monospace';
+      ctx.fillText(`PAGE ${vaultPage + 1} / ${totalP}`, W/2, 704);
+    } else {
+      const perPage = 12;
+      const totalP = Math.ceil(D.CHARS.length / perPage);
+      vaultPage = clamp(vaultPage, 0, totalP - 1);
+      addBtn(W-280, 68, 120, 36, '◀ PREV 12', '', '#5ce1e6', ()=>{ vaultPage = (vaultPage + totalP - 1) % totalP; sfx.move(); });
+      addBtn(W-148, 68, 124, 36, 'NEXT 12 ▶', '', '#ffd166', ()=>{ vaultPage = (vaultPage + 1) % totalP; sfx.move(); });
+
+      const slice = D.CHARS.slice(vaultPage * perPage, vaultPage * perPage + perPage);
+      slice.forEach((c, idx)=>{
+        const col = idx % 3, row = Math.floor(idx / 3);
+        const x = 24 + col * 414, y = 120 + row * 144, w = 402, h = 132;
+        const unlocked = isPoetUnlocked(c);
+        const rank = getMasteryRank(c.id);
+        drawPanel(x, y, w, h, 'rgba(10, 16, 36, 0.94)', unlocked ? c.accentCol : '#d5b8ff');
+        SPRITES.drawPortrait(ctx, c, x + 10, y + 10, 88, 112, false, 'idle');
+        if(!unlocked){ ctx.fillStyle='rgba(8,6,22,0.58)'; ctx.fillRect(x+10,y+10,88,112); }
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = c.accentCol; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
+        ctx.fillText(fitText(displayTitle(c), 282), x + 108, y + 26);
+        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px monospace';
+        ctx.fillText(unlocked ? `Lv.${rank.lv} ${rank.zh} · ${rank.en} (${getPoetExp(c.id)} EXP)` : `🔒 SECRET ARCHON`, x + 108, y + 48);
+        ctx.fillStyle = '#a8b8d0'; ctx.font = '11px "Noto Sans TC", sans-serif';
+        ctx.fillText(unlocked ? `+${rank.hpBonus} HP · ×${rank.dmgMult.toFixed(2)} DMG · Start ${rank.meterStart}% POW` : fitText(c.unlockReq.label, 282), x + 108, y + 68);
+
+        if(unlocked){
+          addBtn(x + 108, y + 84, 276, 36, 'TRAIN +120 EXP (100 INK 墨韻)', '', '#80ed99', ()=>{ trainPoetWithInk(c); });
+        } else {
+          const cost = c.unlockReq.inkCost || 300;
+          addBtn(x + 108, y + 84, 276, 36, `🔓 UNLOCK NOW (${cost} INK)`, '', '#d5b8ff', ()=>{ unlockWithInk(c); });
+        }
+      });
+      ctx.textAlign = 'center'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 12px monospace';
+      ctx.fillText(`POETS PAGE ${vaultPage + 1} / ${totalP} (${D.CHARS.length} POETS)`, W/2, 706);
+    }
+  }
+
   function renderCodex(){
     const c = D.CHARS[codexIdx];
+    const unlocked = isPoetUnlocked(c);
+    const rank = getMasteryRank(c.id);
     STAGES_API.drawStage(ctx, D.STAGES[c.homeStage || 0], time, gState);
     ctx.fillStyle = 'rgba(6, 9, 20, 0.86)'; ctx.fillRect(0, 0, W, H);
 
     addBtn(24, 16, 120, 40, '◀ TITLE 返回', '', '#ff6b6b', ()=>{ scene='title'; sfx.select(); });
-    drawOutlinedText(`CONTEMPORARY POETRY CODEX · 當代世界詩人圖鑑 (${codexIdx+1}/${D.CHARS.length})`, W/2, 46, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+    drawOutlinedText(`WORLD POETRY CODEX · 世界詩人全圖鑑 (${codexIdx+1}/${D.CHARS.length})`, W/2, 46, 'bold 25px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
 
-    addBtn(24, 68, 160, 36, '◀ PREV POET 上一位', '', c.accentCol, ()=>{ codexIdx=(codexIdx+D.CHARS.length-1)%D.CHARS.length; sfx.move(); });
-    addBtn(W-184, 68, 160, 36, 'NEXT POET 下一位 ▶', '', c.accentCol, ()=>{ codexIdx=(codexIdx+1)%D.CHARS.length; sfx.move(); });
+    addBtn(24, 68, 150, 36, '◀ PREV 上一位', '', c.accentCol, ()=>{ codexIdx=(codexIdx+D.CHARS.length-1)%D.CHARS.length; sfx.move(); });
+    addBtn(184, 68, 130, 36, '◀◀ JUMP -8', '', '#5ce1e6', ()=>{ codexIdx=(codexIdx+D.CHARS.length-8)%D.CHARS.length; sfx.move(); });
+    addBtn(W-314, 68, 130, 36, 'JUMP +8 ▶▶', '', '#5ce1e6', ()=>{ codexIdx=(codexIdx+8)%D.CHARS.length; sfx.move(); });
+    addBtn(W-174, 68, 150, 36, 'NEXT 下一位 ▶', '', c.accentCol, ()=>{ codexIdx=(codexIdx+1)%D.CHARS.length; sfx.move(); });
 
     drawPanel(24, 116, W-48, 574, 'rgba(10, 16, 36, 0.94)', c.accentCol);
     SPRITES.drawPortrait(ctx, c, 48, 138, 220, 265, false, 'idle');
@@ -2569,10 +3329,10 @@
     SPRITES.drawFighter(ctx, demo, time, 650);
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = c.accentCol; ctx.font = 'bold 28px "Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(displayTitle(c), 926), 296, 152);
+    ctx.fillStyle = c.accentCol; ctx.font = 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(displayTitle(c) + (unlocked ? '' : '  🔒 HIDDEN'), 926), 296, 152);
     ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13.5px monospace';
-    ctx.fillText(fitText(`${c.country} (${c.years}) · ${c.archetype} · ${c.style}`, 926), 296, 176);
+    ctx.fillText(fitText(`${c.country} (${c.years}) · ${c.archetype} · Mastery Lv.${rank.lv} ${rank.zh}`, 926), 296, 176);
 
     ctx.fillStyle = '#ffffff'; ctx.font = '13.5px Georgia, serif';
     let cy = wrapText(c.bio, 296, 202, 926, 18, 3);
@@ -2775,23 +3535,36 @@
       const sIm = VFX_IMGS[sKey];
       const pIm = VFX_IMGS.pillar;
       ctx.save();
-      if(st === 'crow_eclipse' || st === 'aleph_singularity' || st === 'chronos_freeze'){
-        ctx.fillStyle = st === 'chronos_freeze' ? `rgba(120, 220, 255, ${0.22 * p})` : `rgba(8, 4, 24, ${0.46 * p})`;
+      if(st === 'crow_eclipse' || st === 'aleph_singularity' || st === 'chronos_freeze' || st === 'drunken_boat_cosmos' || st === 'wasteland_thunder'){
+        ctx.fillStyle = (st === 'chronos_freeze' || st === 'baltic_piano_stasis') ? `rgba(120, 220, 255, ${0.24 * p})` : `rgba(8, 4, 24, ${0.46 * p})`;
         ctx.fillRect(0, 0, W, FLOOR);
       }
       ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = clamp(p * 0.9, 0, 0.9);
-      if(st === 'golden_shockwave' || st === 'hawk_brass' || st === 'sonic_howl'){
+      if(st === 'golden_shockwave' || st === 'hawk_brass' || st === 'sonic_howl' || st === 'barbaric_yawp_cosmos' || st === 'gourd_immortal_song'){
         const rad = 120 + superFX.t * 420;
         ctx.strokeStyle = superFX.color; ctx.lineWidth = 8 * p;
         ctx.beginPath(); ctx.arc(fxPos, FLOOR - 135, rad, 0, Math.PI*2); ctx.stroke();
         ctx.beginPath(); ctx.arc(fxPos, FLOOR - 135, rad * 0.65, 0, Math.PI*2); ctx.stroke();
-      } else if(st === 'bog_eruption' || st === 'dawn_beacon' || st === 'stele_fortress'){
+      } else if(st === 'milky_way_sword_immortal' || st === 'crimson_cliff_moon' || st === 'jade_melon_rain'){
+        ctx.strokeStyle = superFX.color; ctx.lineWidth = 5 * p;
+        for(let k=-2; k<=2; k++){
+          ctx.beginPath(); ctx.moveTo(clamp(fxPos + k*110 - 90, 40, W-40), 40); ctx.lineTo(clamp(fxPos + k*65 + 70, 40, W-40), FLOOR); ctx.stroke();
+        }
+      } else if(st === 'leica_night_shutter'){
+        ctx.strokeStyle = '#ff6b9d'; ctx.lineWidth = 6 * p;
+        ctx.strokeRect(fxPos - 140, 120, 280, 320);
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.28 * Math.max(0, 1 - superFX.t * 2)})`;
+        ctx.fillRect(0, 0, W, FLOOR);
+      } else if(st === 'green_moon_duende' || st === 'baltic_piano_stasis' || st === 'old_pond_cosmos'){
+        ctx.fillStyle = st === 'green_moon_duende' ? `rgba(128, 237, 153, ${0.24*p})` : `rgba(155, 246, 255, ${0.22*p})`;
+        ctx.fillRect(0, 0, W, FLOOR);
+      } else if(st === 'bog_eruption' || st === 'dawn_beacon' || st === 'stele_fortress' || st === 'stone_chamber_inferno'){
         if(pIm && pIm.complete && pIm.naturalWidth > 0){
           [-160, 0, 160].forEach(dx => ctx.drawImage(pIm, clamp(ox+dx, 100, W-100)-95, 0, 190, FLOOR));
         }
-      } else if(st === 'iris_bloom' || st === 'worldtree_snow'){
-        ctx.fillStyle = st === 'worldtree_snow' ? `rgba(230, 255, 233, ${0.22*p})` : `rgba(184, 184, 255, ${0.24*p})`;
+      } else if(st === 'iris_bloom' || st === 'worldtree_snow' || st === 'sun_flower_blaze'){
+        ctx.fillStyle = st === 'worldtree_snow' ? `rgba(230, 255, 233, ${0.22*p})` : (st === 'sun_flower_blaze' ? `rgba(255, 210, 90, ${0.24*p})` : `rgba(184, 184, 255, ${0.24*p})`);
         ctx.fillRect(0, 0, W, FLOOR);
       } else if(pIm && pIm.complete && pIm.naturalWidth > 0){
         ctx.drawImage(pIm, ox - 130, 0, 260, FLOOR);
@@ -2987,47 +3760,84 @@
       SPRITES.drawPortrait(ctx, matchWinner.char, 154, 82, 165, 195, false, 'idle');
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#ffd166'; ctx.font = 'italic bold 36px "Impact", "Noto Sans TC", sans-serif';
-      ctx.fillText(matchWinner === p1 ? '1P VICTORY! · 詩壇桂冠誕生' : 'OPPONENT VICTORY! · 對手勝出', 344, 124);
-      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 15px monospace';
-      ctx.fillText(`WINNER: ${displayTitle(matchWinner.char)}  ·  SCORE: ${p1Score}`, 344, 154);
+      ctx.fillStyle = '#ffd166'; ctx.font = 'italic bold 34px "Impact", "Noto Sans TC", sans-serif';
+      const titleBanner = (gameMode === 'tower' && matchWinner === p1)
+        ? `TOWER FLOOR ${towerFloor}F CLEARED! · 登頂第 ${towerFloor} 層`
+        : (matchWinner === p1 ? '1P VICTORY! · 詩壇桂冠誕生' : 'OPPONENT VICTORY! · 對手勝出');
+      ctx.fillText(titleBanner, 344, 120);
+      const rewardTxt = towerClearedReward ? `  |  +${towerClearedReward.ink} INK 墨韻  +${towerClearedReward.exp} EXP` : '';
+      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14.5px monospace';
+      ctx.fillText(fitText(`WINNER: ${displayTitle(matchWinner.char)}  ·  SCORE: ${p1Score}${rewardTxt}`, 770), 344, 148);
 
       ctx.fillStyle = '#ffffff'; ctx.font = 'italic 15px Georgia, serif';
-      const vy1 = wrapText(matchWinner.char.moves.super.poem, 344, 188, 770, 21, 2);
+      const vy1 = wrapText(matchWinner.char.moves.super.poem, 344, 182, 770, 21, 2);
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 16px "Noto Sans TC", sans-serif';
       wrapText(matchWinner.char.moves.super.poemZh, 344, vy1 + 2, 770, 22, 2);
 
-      // Composed Battle Stanza Box
-      drawPanel(154, 294, W - 308, 286, 'rgba(255,255,255,0.04)', 'rgba(92,225,230,0.45)');
-      ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 14px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText('✎ COMPOSED BATTLE POEM · 本場實戰即興組詩 (Generated from Landed Moves)', 176, 322);
+      if(gameMode === 'tower' && matchWinner === p1 && towerRelicChoices && towerRelicChoices.length){
+        drawPanel(154, 292, W - 308, 290, 'rgba(255,255,255,0.04)', 'rgba(255, 209, 102, 0.55)');
+        ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 16px "Segoe UI", "Noto Sans TC", sans-serif';
+        ctx.fillText(`✦ CHOOSE A POETIC RELIC TO ASCEND TO FLOOR ${towerFloor + 1}F · 選擇詩魔聖物進發下一層`, W/2, 322);
+        towerRelicChoices.forEach((rel, rIdx)=>{
+          const rx = 174 + rIdx * 318, ry = 340, rw = 300, rh = 224;
+          const hovered = mouseX >= rx && mouseX <= rx + rw && mouseY >= ry && mouseY <= ry + rh;
+          hitBoxes.push({ x:rx, y:ry, w:rw, h:rh, onClick: ()=>{
+            if(!towerRelics.includes(rel.id)) towerRelics.push(rel.id);
+            if(rel.id === 'camellia'){ towerMaxHp += 10; towerCarryHp = Math.min(towerMaxHp, towerCarryHp + 28); }
+            sfx.super();
+            startTowerFloor(towerFloor + 1);
+          }});
+          drawPanel(rx, ry, rw, rh, hovered ? 'rgba(255, 209, 102, 0.16)' : 'rgba(12, 18, 42, 0.94)', hovered ? '#ffd166' : '#5ce1e6');
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffd166'; ctx.font = 'bold 15px "Noto Sans TC", sans-serif';
+          ctx.fillText(fitText(rel.nameZh, rw - 24), rx + rw/2, ry + 38);
+          ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 12px monospace';
+          ctx.fillText(fitText(rel.name, rw - 24), rx + rw/2, ry + 62);
+          ctx.fillStyle = '#d9e4f5'; ctx.font = '13px Georgia, serif';
+          const ry2 = wrapText(rel.desc, rx + rw/2 - 125, ry + 96, 250, 18, 3);
+          ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
+          wrapText(rel.descZh, rx + rw/2 - 125, ry2 + 4, 250, 19, 3);
+          ctx.fillStyle = '#80ed99'; ctx.font = 'bold 12px monospace';
+          ctx.fillText('[ CLICK TO EQUIP · 點擊裝備 ]', rx + rw/2, ry + 206);
+        });
+        addBtn(W/2 - 150, 596, 300, 48, 'SAVE & EXIT · 暫退主選單', '', '#ff6b6b', ()=>{
+          sfx.select(); scene = 'title';
+        });
+      } else {
+        // Composed Battle Stanza Box
+        drawPanel(154, 294, W - 308, 286, 'rgba(255,255,255,0.04)', 'rgba(92,225,230,0.45)');
+        ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 14px "Segoe UI", "Noto Sans TC", sans-serif';
+        ctx.fillText('✎ COMPOSED BATTLE POEM · 本場實戰即興組詩 (Generated from Landed Moves)', 176, 322);
 
-      const vLines = (matchWinner.verseLog && matchWinner.verseLog.length > 0)
-        ? matchWinner.verseLog.slice(-4)
-        : [
-            { nameZh: matchWinner.char.moves.heavy.nameZh, poem: matchWinner.char.moves.heavy.poem, poemZh: matchWinner.char.moves.heavy.poemZh },
-            { nameZh: matchWinner.char.moves.special.nameZh, poem: matchWinner.char.moves.special.poem, poemZh: matchWinner.char.moves.special.poemZh },
-            { nameZh: matchWinner.char.moves.super.nameZh, poem: matchWinner.char.moves.super.poem, poemZh: matchWinner.char.moves.super.poemZh }
-          ];
-      let ly = 352;
-      vLines.forEach((vl, idx)=>{
-        const tagTxt = `Line ${idx+1} [${vl.nameZh}]:`;
-        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
-        ctx.fillText(tagTxt, 176, ly);
-        const tagW = ctx.measureText(tagTxt).width;
-        ctx.fillStyle = '#d9e4f5'; ctx.font = 'italic 12.5px Georgia, serif';
-        ctx.fillText(fitText(vl.poem, 916 - tagW), 176 + tagW + 10, ly);
-        ctx.fillStyle = '#ffe8a3'; ctx.font = '12.5px "Noto Sans TC", sans-serif';
-        ctx.fillText(fitText(vl.poemZh, 920), 192, ly + 19);
-        ly += 48;
-      });
+        const vLines = (matchWinner.verseLog && matchWinner.verseLog.length > 0)
+          ? matchWinner.verseLog.slice(-4)
+          : [
+              { nameZh: matchWinner.char.moves.heavy.nameZh, poem: matchWinner.char.moves.heavy.poem, poemZh: matchWinner.char.moves.heavy.poemZh },
+              { nameZh: matchWinner.char.moves.special.nameZh, poem: matchWinner.char.moves.special.poem, poemZh: matchWinner.char.moves.special.poemZh },
+              { nameZh: matchWinner.char.moves.super.nameZh, poem: matchWinner.char.moves.super.poem, poemZh: matchWinner.char.moves.super.poemZh }
+            ];
+        let ly = 352;
+        vLines.forEach((vl, idx)=>{
+          const tagTxt = `Line ${idx+1} [${vl.nameZh}]:`;
+          ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
+          ctx.fillText(tagTxt, 176, ly);
+          const tagW = ctx.measureText(tagTxt).width;
+          ctx.fillStyle = '#d9e4f5'; ctx.font = 'italic 12.5px Georgia, serif';
+          ctx.fillText(fitText(vl.poem, 916 - tagW), 176 + tagW + 10, ly);
+          ctx.fillStyle = '#ffe8a3'; ctx.font = '12.5px "Noto Sans TC", sans-serif';
+          ctx.fillText(fitText(vl.poemZh, 920), 192, ly + 19);
+          ly += 48;
+        });
 
-      addBtn(W/2 - 230, 594, 210, 52, 'REMATCH · 再戰 [ENTER]', '', '#80ed99', ()=>{
-        sfx.select(); startMatch(p1Team, p2Team, stageCursor, gameMode);
-      });
-      addBtn(W/2 + 20, 594, 210, 52, 'MAIN TITLE · 主選單', '', '#ffd166', ()=>{
-        sfx.select(); scene = 'title';
-      }, true);
+        addBtn(W/2 - 230, 594, 210, 52, 'REMATCH · 再戰 [ENTER]', '', '#80ed99', ()=>{
+          sfx.select();
+          if(gameMode === 'tower'){ towerCarryHp = towerMaxHp; towerRelics = []; startTowerFloor(1); }
+          else { startMatch(p1Team, p2Team, stageCursor, gameMode); }
+        });
+        addBtn(W/2 + 20, 594, 210, 52, 'MAIN TITLE · 主選單', '', '#ffd166', ()=>{
+          sfx.select(); scene = 'title';
+        }, true);
+      }
     }
 
     if(paused && modalOverlay.classList.contains('hidden')){
@@ -3053,6 +3863,7 @@
     else if(scene === 'select') renderSelect();
     else if(scene === 'stageSelect') renderStageSelect();
     else if(scene === 'codex') renderCodex();
+    else if(scene === 'vault') renderVault();
     else if(scene === 'fight') renderFight();
     ctx.restore();
   }
