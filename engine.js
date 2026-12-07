@@ -3476,14 +3476,28 @@
         ctx.drawImage(im, -sz*0.5, -sz*0.5, sz, sz);
         // Additive energy glow pass
         ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = 0.24;
-        ctx.drawImage(im, -sz*0.54, -sz*0.54, sz*1.08, sz*1.08);
+        ctx.globalAlpha = 0.28;
+        ctx.drawImage(im, -sz*0.56, -sz*0.56, sz*1.12, sz*1.12);
+      } else {
+        ctx.fillStyle = p.color || '#ffd166';
+        ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI*2); ctx.fill();
+      }
+      // Signature Poet Accent Ring & Floating Glyph around projectiles
+      if(p.color){
+        ctx.strokeStyle = p.color; ctx.lineWidth = 2.2; ctx.globalAlpha = 0.55;
+        ctx.beginPath(); ctx.arc(0, 0, sz*0.42, 0, Math.PI*2); ctx.stroke();
+      }
+      if(p.glyph && p.shape !== 'textwave'){
+        ctx.restore();
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        drawOutlinedText(p.glyph, 0, 6, 'bold 18px "Noto Sans TC", sans-serif', '#ffffff', p.color || '#000', 'center');
       }
       if(p.shape === 'textwave' && p.text){
         ctx.restore();
         ctx.save();
         ctx.translate(p.x, p.y - sz*0.42);
-        drawOutlinedText(p.text, 0, 0, 'italic 900 16px "Impact", sans-serif', '#ffffff', '#120a24', 'center');
+        drawOutlinedText(p.text, 0, 0, 'italic 900 17px "Impact", "Noto Sans TC", sans-serif', '#ffffff', '#120a24', 'center');
       }
       ctx.restore();
     }
@@ -3535,36 +3549,51 @@
       const sIm = VFX_IMGS[sKey];
       const pIm = VFX_IMGS.pillar;
       ctx.save();
-      if(st === 'crow_eclipse' || st === 'aleph_singularity' || st === 'chronos_freeze' || st === 'drunken_boat_cosmos' || st === 'wasteland_thunder'){
-        ctx.fillStyle = (st === 'chronos_freeze' || st === 'baltic_piano_stasis') ? `rgba(120, 220, 255, ${0.24 * p})` : `rgba(8, 4, 24, ${0.46 * p})`;
+      if(st === 'crow_eclipse' || st === 'aleph_singularity' || st === 'chronos_freeze' || st === 'baltic_piano_stasis' || st === 'death_stone_void' || st === 'neva_requiem_ice' || st === 'albatross_abyss' || st === 'drunken_boat_maelstrom'){
+        ctx.fillStyle = (st === 'chronos_freeze' || st === 'baltic_piano_stasis' || st === 'neva_requiem_ice') ? `rgba(120, 225, 255, ${0.26 * p})` : `rgba(8, 4, 24, ${0.50 * p})`;
         ctx.fillRect(0, 0, W, FLOOR);
       }
       ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = clamp(p * 0.9, 0, 0.9);
-      if(st === 'golden_shockwave' || st === 'hawk_brass' || st === 'sonic_howl' || st === 'barbaric_yawp_cosmos' || st === 'gourd_immortal_song'){
-        const rad = 120 + superFX.t * 420;
+      ctx.globalAlpha = clamp(p * 0.92, 0, 0.92);
+      if(st === 'golden_shockwave' || st === 'hawk_brass' || st === 'sonic_howl' || st === 'barbaric_yawp_cosmos' || st === 'jade_gourd_nostalgia' || st === 'haiku_frog_ripple'){
+        const rad = 110 + superFX.t * 440;
         ctx.strokeStyle = superFX.color; ctx.lineWidth = 8 * p;
         ctx.beginPath(); ctx.arc(fxPos, FLOOR - 135, rad, 0, Math.PI*2); ctx.stroke();
         ctx.beginPath(); ctx.arc(fxPos, FLOOR - 135, rad * 0.65, 0, Math.PI*2); ctx.stroke();
-      } else if(st === 'milky_way_sword_immortal' || st === 'crimson_cliff_moon' || st === 'jade_melon_rain'){
-        ctx.strokeStyle = superFX.color; ctx.lineWidth = 5 * p;
-        for(let k=-2; k<=2; k++){
-          ctx.beginPath(); ctx.moveTo(clamp(fxPos + k*110 - 90, 40, W-40), 40); ctx.lineTo(clamp(fxPos + k*65 + 70, 40, W-40), FLOOR); ctx.stroke();
+        if(st === 'haiku_frog_ripple'){
+          ctx.beginPath(); ctx.ellipse(fxPos, FLOOR, rad*1.2, rad*0.24, 0, 0, Math.PI*2); ctx.stroke();
+        }
+      } else if(st === 'milky_way_sword_immortal' || st === 'red_cliff_ink_scroll' || st === 'feathered_hope_barrage' || st === 'mutilated_world_swifts'){
+        ctx.strokeStyle = superFX.color; ctx.lineWidth = 6 * p;
+        for(let k=-3; k<=3; k++){
+          ctx.beginPath(); ctx.moveTo(clamp(ox + k*95 - 110, 40, W-40), 30); ctx.lineTo(clamp(ox + k*55 + 80, 40, W-40), FLOOR); ctx.stroke();
+        }
+        if(st === 'red_cliff_ink_scroll'){
+          ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 10 * p;
+          ctx.beginPath(); ctx.moveTo(60, FLOOR - 135); ctx.bezierCurveTo(W*0.35, FLOOR-220, W*0.65, FLOOR-50, W-60, FLOOR-135); ctx.stroke();
         }
       } else if(st === 'leica_night_shutter'){
-        ctx.strokeStyle = '#ff6b9d'; ctx.lineWidth = 6 * p;
-        ctx.strokeRect(fxPos - 140, 120, 280, 320);
-        ctx.fillStyle = `rgba(255, 255, 255, ${0.28 * Math.max(0, 1 - superFX.t * 2)})`;
+        ctx.strokeStyle = '#ff6b9d'; ctx.lineWidth = 7 * p;
+        ctx.strokeRect(ox - 165, 105, 330, 340);
+        ctx.beginPath(); ctx.arc(ox, 275, 110 * p, 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.34 * Math.max(0, 1 - superFX.t * 2.2)})`;
         ctx.fillRect(0, 0, W, FLOOR);
-      } else if(st === 'green_moon_duende' || st === 'baltic_piano_stasis' || st === 'old_pond_cosmos'){
-        ctx.fillStyle = st === 'green_moon_duende' ? `rgba(128, 237, 153, ${0.24*p})` : `rgba(155, 246, 255, ${0.22*p})`;
+      } else if(st === 'green_moon_duende' || st === 'baltic_piano_stasis' || st === 'heteronym_quartet' || st === 'gitanjali_lotus_rain'){
+        ctx.fillStyle = st === 'green_moon_duende' ? `rgba(128, 237, 153, ${0.24*p})` : (st === 'gitanjali_lotus_rain' ? `rgba(252, 191, 73, ${0.24*p})` : `rgba(155, 246, 255, ${0.22*p})`);
         ctx.fillRect(0, 0, W, FLOOR);
-      } else if(st === 'bog_eruption' || st === 'dawn_beacon' || st === 'stele_fortress' || st === 'stone_chamber_inferno'){
-        if(pIm && pIm.complete && pIm.naturalWidth > 0){
-          [-160, 0, 160].forEach(dx => ctx.drawImage(pIm, clamp(ox+dx, 100, W-100)-95, 0, 190, FLOOR));
+        if(st === 'baltic_piano_stasis'){
+          ctx.strokeStyle = '#9bf6ff'; ctx.lineWidth = 3 * p;
+          for(let l=0; l<5; l++){ ctx.beginPath(); ctx.moveTo(0, 200+l*24); ctx.lineTo(W, 200+l*24); ctx.stroke(); }
+        } else if(st === 'green_moon_duende'){
+          ctx.strokeStyle = '#80ed99'; ctx.lineWidth = 6 * p;
+          ctx.beginPath(); ctx.arc(W*0.72, 175, 115, 0, Math.PI*2); ctx.stroke();
         }
-      } else if(st === 'iris_bloom' || st === 'worldtree_snow' || st === 'sun_flower_blaze'){
-        ctx.fillStyle = st === 'worldtree_snow' ? `rgba(230, 255, 233, ${0.22*p})` : (st === 'sun_flower_blaze' ? `rgba(255, 210, 90, ${0.24*p})` : `rgba(184, 184, 255, ${0.24*p})`);
+      } else if(st === 'bog_eruption' || st === 'dawn_beacon' || st === 'stele_fortress' || st === 'death_stone_void' || st === 'thunder_datta_triad' || st === 'tea_dimsum_feast'){
+        if(pIm && pIm.complete && pIm.naturalWidth > 0){
+          [-170, 0, 170].forEach(dx => ctx.drawImage(pIm, clamp(ox+dx, 100, W-100)-95, 0, 190, FLOOR));
+        }
+      } else if(st === 'iris_bloom' || st === 'worldtree_snow' || st === 'facing_sea_bloom' || st === 'duino_angel_chorus' || st === 'mihyar_phoenix_mirror'){
+        ctx.fillStyle = st === 'worldtree_snow' ? `rgba(230, 255, 233, ${0.24*p})` : (st === 'facing_sea_bloom' || st === 'mihyar_phoenix_mirror' ? `rgba(255, 195, 80, ${0.25*p})` : `rgba(184, 184, 255, ${0.24*p})`);
         ctx.fillRect(0, 0, W, FLOOR);
       } else if(pIm && pIm.complete && pIm.naturalWidth > 0){
         ctx.drawImage(pIm, ox - 130, 0, 260, FLOOR);

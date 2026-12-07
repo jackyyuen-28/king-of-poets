@@ -7,11 +7,12 @@
 window.POET_STAGES = (function(){
   const W = 1280, H = 720, FLOOR = 636;
 
-  // Preload 15 bespoke hand-painted Capcom/SNK-style stage backgrounds (+ 9 multi-layer painterly stages)
+  // Preload all 24 bespoke hand-painted Capcom/SNK-style stage backgrounds
   const PAINTED_IDS = [
     'islanegra', 'sixgallery', 'londonflat', 'apollo', 'galilee',
     'krakow', 'mossbawn', 'coyoacan', 'victoria', 'seoul', 'babel', 'wasteland',
-    'yatou', 'qinghai', 'stockholm'
+    'yatou', 'qinghai', 'stockholm', 'petersburg', 'lvov', 'taipei_deathroom',
+    'lima_rain', 'damascus', 'lisbon', 'granada', 'shantiniketan', 'changan'
   ];
   const stageImages = {};
   PAINTED_IDS.forEach(id => {
@@ -241,150 +242,189 @@ window.POET_STAGES = (function(){
     },
 
     yatou(ctx, time, gState){
-      // Dim sum rising bamboo steam wisps & floating jasmine motes
+      // Dim sum rising bamboo steam vents, neon Hong Kong plaque glow & heal vent ring
       ctx.save();
-      for(let i=0; i<10; i++){
-        const sy = FLOOR - 40 - ((time*48 + i*55) % 280);
-        const sx = 220 + Math.sin(time*2 + i)*24 + (i%2)*820;
-        const g = ctx.createRadialGradient(sx, sy, 4, sx, sy, 52);
-        g.addColorStop(0, 'rgba(255, 248, 232, 0.22)');
-        g.addColorStop(1, 'rgba(255, 248, 232, 0)');
-        ctx.fillStyle = g; ctx.fillRect(sx-55, sy-55, 110, 110);
+      for(let i=0; i<12; i++){
+        const sy = FLOOR - 40 - ((time*52 + i*52) % 300);
+        const sx = 200 + Math.sin(time*2.2 + i)*28 + (i%2)*860;
+        const g = ctx.createRadialGradient(sx, sy, 4, sx, sy, 58);
+        g.addColorStop(0, 'rgba(255, 248, 224, 0.25)');
+        g.addColorStop(1, 'rgba(255, 248, 224, 0)');
+        ctx.fillStyle = g; ctx.fillRect(sx-60, sy-60, 120, 120);
       }
       if(gState && gState.steamUp){
-        ctx.strokeStyle = 'rgba(128, 237, 153, 0.6)'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.ellipse(gState.steamX || 640, FLOOR, 75, 16, 0, 0, Math.PI*2); ctx.stroke();
+        const sx = gState.steamX || 640;
+        const rg = ctx.createRadialGradient(sx, FLOOR, 8, sx, FLOOR, 95);
+        rg.addColorStop(0, 'rgba(128, 237, 153, 0.36)'); rg.addColorStop(1, 'rgba(128, 237, 153, 0)');
+        ctx.fillStyle = rg; ctx.fillRect(sx - 95, FLOOR - 65, 190, 90);
+        ctx.strokeStyle = 'rgba(128, 237, 153, 0.78)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(sx, FLOOR, 84, 18, 0, 0, Math.PI*2); ctx.stroke();
       }
       ctx.restore();
     },
 
     qinghai(ctx, time){
-      // Drifting golden wheat motes & sunlight rays
-      ctx.save(); ctx.fillStyle = 'rgba(255, 224, 102, 0.65)';
-      for(let i=0; i<20; i++){
-        const wx = (i*83 + time*48) % W;
-        const wy = 240 + ((i*41 + Math.sin(time*2+i)*35) % 360);
-        ctx.beginPath(); ctx.ellipse(wx, wy, 5, 2, time+i, 0, Math.PI*2); ctx.fill();
+      // Sweeping sunrise rays & swirling golden wheat chaff
+      ctx.save();
+      const ray = ctx.createRadialGradient(W*0.5, 160, 30, W*0.5, 160, 620);
+      ray.addColorStop(0, 'rgba(255, 224, 115, 0.16)'); ray.addColorStop(1, 'rgba(255, 200, 70, 0)');
+      ctx.fillStyle = ray; ctx.fillRect(0, 0, W, FLOOR);
+      ctx.fillStyle = 'rgba(255, 224, 102, 0.72)';
+      for(let i=0; i<24; i++){
+        const wx = (i*79 + time*54) % W;
+        const wy = 220 + ((i*43 + Math.sin(time*2.1+i)*38) % 380);
+        ctx.beginPath(); ctx.ellipse(wx, wy, 5.5, 2, time*1.5+i, 0, Math.PI*2); ctx.fill();
       }
       ctx.restore();
     },
 
     stockholm(ctx, time, gState){
-      // Nordic snowfall & Baltic chord pause shimmer
+      // Nordic snowfall + floating translucent piano musical stave lines + stasis frost wave
       ctx.save();
-      if(gState && gState.pianoFreeze > 0){
-        ctx.fillStyle = 'rgba(155, 246, 255, 0.14)'; ctx.fillRect(0, 0, W, FLOOR);
+      ctx.strokeStyle = 'rgba(155, 246, 255, 0.22)'; ctx.lineWidth = 1.5;
+      for(let s=0; s<4; s++){
+        const sy = 150 + s*14 + Math.sin(time*1.3 + s)*4;
+        ctx.beginPath(); ctx.moveTo(0, sy); ctx.bezierCurveTo(W*0.33, sy-16, W*0.66, sy+16, W, sy); ctx.stroke();
       }
-      ctx.fillStyle = 'rgba(235, 248, 255, 0.72)';
-      for(let i=0; i<32; i++){
-        ctx.beginPath(); ctx.arc((i*61 + time*22)%W, (i*47 + time*38)%FLOOR, 2.2, 0, Math.PI*2); ctx.fill();
+      if(gState && gState.pianoFreeze > 0){
+        ctx.fillStyle = 'rgba(155, 246, 255, 0.18)'; ctx.fillRect(0, 0, W, FLOOR);
+        ctx.strokeStyle = 'rgba(200, 250, 255, 0.85)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(W/2, FLOOR - 140, 260, 140, 0, 0, Math.PI*2); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(235, 248, 255, 0.76)';
+      for(let i=0; i<34; i++){
+        ctx.beginPath(); ctx.arc((i*61 + time*22)%W, (i*47 + time*38)%FLOOR, 2.3, 0, Math.PI*2); ctx.fill();
       }
       ctx.restore();
     },
 
     petersburg(ctx, time, gState){
-      // Heavy Neva snow & resonant cathedral bell ripples
+      // Heavy Neva snow, lantern shimmer & cathedral bell shockwave rings
       ctx.save();
-      ctx.fillStyle = 'rgba(240, 248, 255, 0.78)';
-      for(let i=0; i<38; i++){
+      ctx.fillStyle = 'rgba(240, 248, 255, 0.80)';
+      for(let i=0; i<40; i++){
         ctx.beginPath(); ctx.arc((i*53 + Math.sin(time+i)*22)%W, (i*39 + time*58)%FLOOR, 2.4, 0, Math.PI*2); ctx.fill();
       }
       if(gState && gState.bellWave > 0){
-        const r = (1 - gState.bellWave) * 580;
-        ctx.strokeStyle = 'rgba(255, 215, 130, 0.55)'; ctx.lineWidth = 5;
+        const r = (1 - gState.bellWave) * 620;
+        ctx.strokeStyle = 'rgba(255, 215, 130, 0.65)'; ctx.lineWidth = 6;
         ctx.beginPath(); ctx.arc(W/2, 220, r, 0, Math.PI*2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(155, 246, 255, 0.45)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(W/2, 220, r * 0.72, 0, Math.PI*2); ctx.stroke();
       }
       ctx.restore();
     },
 
     lvov(ctx, time){
-      // Sweeping golden center sunlight shafts & wheeling swift silhouettes
+      // Sweeping golden center sun sanctuary beacon + soaring swifts
       ctx.save();
       const sg = ctx.createLinearGradient(W/2, 0, W/2, FLOOR);
-      sg.addColorStop(0, 'rgba(255, 220, 130, 0.18)'); sg.addColorStop(1, 'rgba(255, 220, 130, 0)');
+      sg.addColorStop(0, 'rgba(255, 220, 130, 0.24)'); sg.addColorStop(1, 'rgba(255, 220, 130, 0.04)');
       ctx.fillStyle = sg; ctx.fillRect(W/2 - 140, 0, 280, FLOOR);
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.72)'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(W/2, FLOOR, 140, 18, 0, 0, Math.PI*2); ctx.stroke();
       ctx.fillStyle = '#241c18';
-      for(let s=0; s<6; s++){
-        const sx = (s*220 + time*115) % (W+100) - 50, sy = 120 + Math.sin(time*2.2+s)*45;
-        ctx.beginPath(); ctx.moveTo(sx-12, sy-3); ctx.quadraticCurveTo(sx, sy+4, sx+12, sy-3); ctx.lineTo(sx, sy+2); ctx.closePath(); ctx.fill();
+      for(let s=0; s<7; s++){
+        const sx = (s*210 + time*125) % (W+100) - 50, sy = 110 + Math.sin(time*2.3+s)*45;
+        ctx.beginPath(); ctx.moveTo(sx-14, sy-3); ctx.quadraticCurveTo(sx, sy+5, sx+14, sy-3); ctx.lineTo(sx, sy+3); ctx.closePath(); ctx.fill();
       }
       ctx.restore();
     },
 
     taipei_deathroom(ctx, time){
-      // Floating dark surreal ink wisps & moonlight dust
+      // Surreal luminous amethyst ink spirals & moonlight dust
       ctx.save();
-      for(let i=0; i<16; i++){
-        const ix = (i*117 + Math.sin(time*1.8+i)*35) % W, iy = 140 + ((i*67 + time*26) % 440);
-        ctx.fillStyle = i%2===0 ? 'rgba(213, 184, 255, 0.45)' : 'rgba(20, 15, 32, 0.72)';
-        ctx.beginPath(); ctx.arc(ix, iy, 3.5, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = 'rgba(213, 184, 255, 0.32)'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(W/2, 270, 120 + Math.sin(time*1.5)*16, 175, Math.sin(time*0.7)*0.1, 0, Math.PI*2); ctx.stroke();
+      for(let i=0; i<20; i++){
+        const ix = (i*117 + Math.sin(time*1.8+i)*35) % W, iy = 120 + ((i*67 + time*26) % 480);
+        ctx.fillStyle = i%2===0 ? 'rgba(213, 184, 255, 0.55)' : 'rgba(112, 214, 255, 0.45)';
+        ctx.beginPath(); ctx.arc(ix, iy, 3.2, 0, Math.PI*2); ctx.fill();
       }
       ctx.restore();
     },
 
-    lima_rain(ctx, time){
-      // Slanting Parisian Thursday rain streaks across screen!
-      ctx.save(); ctx.strokeStyle = 'rgba(180, 220, 255, 0.34)'; ctx.lineWidth = 1.6;
-      for(let i=0; i<48; i++){
-        const rx = (i*31 + time*180) % W, ry = (i*59 + time*620) % FLOOR;
-        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 12, ry + 30); ctx.stroke();
+    lima_rain(ctx, time, gState){
+      // Slanting Thursday storm rain + street puddle ripples + lightning telegraph flicker
+      ctx.save();
+      if(gState && gState.rainTimer < 1.0){
+        ctx.fillStyle = 'rgba(140, 220, 255, 0.14)'; ctx.fillRect(0, 0, W, FLOOR);
+      }
+      ctx.strokeStyle = 'rgba(180, 225, 255, 0.38)'; ctx.lineWidth = 1.6;
+      for(let i=0; i<52; i++){
+        const rx = (i*31 + time*190) % W, ry = (i*59 + time*640) % FLOOR;
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 14, ry + 32); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(112, 214, 255, 0.42)';
+      for(let p=0; p<5; p++){
+        const px = 160 + p*240, pr = ((time*38 + p*12)%32);
+        ctx.beginPath(); ctx.ellipse(px, FLOOR + 12, pr, pr*0.25, 0, 0, Math.PI*2); ctx.stroke();
       }
       ctx.restore();
     },
 
     damascus(ctx, time){
-      // Dual flaming desert braziers at x=240 & x=1040 + rising phoenix sparks
+      // Dual flaming desert braziers at x=240 & x=1040 + glowing ground flame buff zones!
       ctx.save();
       [240, W - 240].forEach(bx => {
-        ctx.fillStyle = '#4a3525'; ctx.fillRect(bx-18, FLOOR-42, 36, 42);
-        const fg = ctx.createRadialGradient(bx, FLOOR-56, 4, bx, FLOOR-56, 48);
-        fg.addColorStop(0, 'rgba(255, 225, 110, 0.92)'); fg.addColorStop(0.5, 'rgba(255, 95, 30, 0.65)'); fg.addColorStop(1, 'rgba(255, 60, 0, 0)');
-        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(bx, FLOOR-56 + Math.sin(time*12+bx)*4, 46, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 183, 3, 0.68)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(bx, FLOOR, 55, 13, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = '#4a3525'; ctx.fillRect(bx-16, FLOOR-42, 32, 42);
+        const fg = ctx.createRadialGradient(bx, FLOOR-56, 4, bx, FLOOR-56, 52);
+        fg.addColorStop(0, 'rgba(255, 235, 130, 0.95)'); fg.addColorStop(0.5, 'rgba(255, 95, 30, 0.72)'); fg.addColorStop(1, 'rgba(255, 60, 0, 0)');
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(bx, FLOOR-56 + Math.sin(time*12+bx)*4, 50, 0, Math.PI*2); ctx.fill();
       });
       ctx.restore();
     },
 
     lisbon(ctx, time, gState){
-      // Lisbon tramway glowing cable spark + Atlantic breeze motes
+      // Overhead Lisbon tram cable spark + gliding vintage tram aura badge
       ctx.save();
       const badge = gState && gState.heteroMode ? gState.heteroMode : 'power';
-      ctx.strokeStyle = 'rgba(255, 209, 102, 0.35)'; ctx.lineWidth = 2;
+      const sparkCol = badge === 'speed' ? '#80ed99' : (badge === 'meter' ? '#70d6ff' : '#ffd166');
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.42)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(0, 145); ctx.lineTo(W, 145); ctx.stroke();
-      ctx.fillStyle = badge === 'speed' ? '#80ed99' : '#ffd166';
-      ctx.beginPath(); ctx.arc((time*260)%W, 145, 5, 0, Math.PI*2); ctx.fill();
+      const tx = (time*240)%W;
+      ctx.fillStyle = sparkCol; ctx.beginPath(); ctx.arc(tx, 145, 5.5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = 'rgba(10, 16, 36, 0.78)'; ctx.fillRect(W/2 - 110, 114, 220, 24);
+      ctx.strokeStyle = sparkCol; ctx.lineWidth = 1.5; ctx.strokeRect(W/2 - 110, 114, 220, 24);
+      ctx.fillStyle = sparkCol; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`HETERONYM AURA: ${badge.toUpperCase()}`, W/2, 130);
       ctx.restore();
     },
 
     granada(ctx, time, gState){
-      // Emerald Alhambra moonbeams + fireflies
+      // Emerald Alhambra moonbeams + duende acoustic halo + fireflies
       ctx.save();
       if(gState && gState.duendeGreen){
-        ctx.fillStyle = 'rgba(80, 237, 153, 0.14)'; ctx.fillRect(0, 0, W, FLOOR);
+        ctx.fillStyle = 'rgba(80, 237, 153, 0.16)'; ctx.fillRect(0, 0, W, FLOOR);
+        ctx.strokeStyle = 'rgba(128, 237, 153, 0.52)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(W*0.72, 175, 110 + Math.sin(time*6)*12, 0, Math.PI*2); ctx.stroke();
       }
       ctx.fillStyle = '#80ed99';
-      for(let i=0; i<16; i++){
-        ctx.beginPath(); ctx.arc((i*97 + Math.sin(time*1.6+i)*40)%W, 200 + ((i*53 + time*22)%380), 2.5, 0, Math.PI*2); ctx.fill();
+      for(let i=0; i<20; i++){
+        ctx.beginPath(); ctx.arc((i*97 + Math.sin(time*1.6+i)*40)%W, 180 + ((i*53 + time*22)%400), 2.5, 0, Math.PI*2); ctx.fill();
       }
       ctx.restore();
     },
 
     shantiniketan(ctx, time){
-      // Floating golden lotus petals & sunlight sparkles
+      // Floating golden lotus petals & water ripple glints
       ctx.save(); ctx.fillStyle = '#fcbf49';
-      for(let i=0; i<18; i++){
+      for(let i=0; i<22; i++){
         const px = (i*89 + Math.sin(time*1.2+i)*35)%W, py = FLOOR - ((time*28 + i*43)%360);
-        ctx.beginPath(); ctx.ellipse(px, py, 5, 2.5, time+i, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(px, py, 5.5, 2.5, time+i, 0, Math.PI*2); ctx.fill();
       }
       ctx.restore();
     },
 
     changan(ctx, time){
-      // Celestial Milky Way sword-starlight cascades
+      // Celestial Milky Way sword-starlight cascades & moonbeam glow
       ctx.save();
-      ctx.strokeStyle = 'rgba(112, 214, 255, 0.42)'; ctx.lineWidth = 2;
-      for(let i=0; i<14; i++){
+      ctx.strokeStyle = 'rgba(112, 214, 255, 0.48)'; ctx.lineWidth = 2;
+      for(let i=0; i<18; i++){
         const sx = (i*107 + time*85)%W, sy = (i*79 + time*260)%FLOOR;
-        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 8, sy + 26); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 8, sy + 28); ctx.stroke();
       }
       ctx.restore();
     }

@@ -28,7 +28,10 @@ window.POET_SPRITES = (function(){
     'neruda','angelou','darwish','szymborska','heaney','paz',
     'plath','ginsberg','thomas','celan','gluck','holub',
     'beidao','hankang','kimhyesoon','tanikawa','xixi','walcott',
-    'carson','vuong','harjo','limon','gorman','borges'
+    'carson','vuong','harjo','limon','gorman','borges',
+    'yeshi','transtromer','haizi','mandelstam','zagajewski','lofu','vallejo','liaowei',
+    'adonis','pessoa','yugwongchung','zhengchouyu','rilke','eliot','akhmatova','lorca',
+    'dickinson','whitman','baudelaire','tagore','rimbaud','basho','sushi','libai'
   ];
   const POSE_MAP_STD = { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 };
   RASTER_SPRITE_IDS.forEach(id => {
@@ -689,16 +692,50 @@ window.POET_SPRITES = (function(){
       else if(f.hitstun > 0){ ctx.rotate(f.facing * -0.14); }
       ctx.scale(f.facing, 1);
 
-      // Subtle breathing / walk bob / crouch squash so even 4-pose sheet animates vibrantly
-      let sx = 1, sy = 1, bobY = 0;
+      // Subtle breathing / walk bob / crouch squash / attack lunge so every sprite animates vibrantly
+      let sx = 1, sy = 1, bobY = 0, pushX = 0;
       if(f.rollT > 0){ sx = 1.12; sy = 0.90; bobY = -8; }
       else if(f.crouching || f.blocking){ sy = 0.80; sx = 1.08; }
+      else if(f.attack){
+        const p = Math.min(1, f.attack.t / 0.14);
+        if(f.attack.kind === 'light'){ pushX = 14 * Math.sin(p * Math.PI); sx = 1.07; sy = 0.96; }
+        else if(f.attack.kind === 'heavy' || f.attack.kind === 'sweep'){ pushX = 20 * Math.sin(p * Math.PI); bobY = f.attack.kind === 'heavy' ? -14 * Math.sin(p * Math.PI) : 8; sx = 1.10; sy = f.attack.kind === 'sweep' ? 0.84 : 1.04; }
+        else if(f.attack.kind === 'special' || f.attack.kind === 'special2' || f.attack.kind === 'super'){ pushX = 16; bobY = -10; sx = 1.10; sy = 1.06; }
+      }
+      else if(!f.onGround){ bobY = -6; sy = 1.04; sx = 0.96; }
       else if(f.state === 'walk'){ bobY = -Math.abs(Math.sin(f.anim*13))*10; sx = 1 + Math.sin(f.anim*13)*0.03; }
-      else if(!f.attack && f.state === 'idle'){ sy = 1 + Math.sin(f.anim*5.5)*0.025; }
+      else if(f.state === 'idle'){ sy = 1 + Math.sin(f.anim*5.5)*0.025; }
       if(f.dashT > 0){ ctx.rotate(0.24); }
 
+      // Active Buff / Counter / Enjambment Aura around raster fighters too
+      if(f.buffTime > 0 || f.counter > 0 || f.enjabGlow > 0){
+        ctx.save();
+        ctx.strokeStyle = f.counter > 0 ? '#ffd166' : (f.buffColor || c.accentCol);
+        ctx.lineWidth = 3.5;
+        ctx.globalAlpha = 0.45 + 0.35 * Math.sin(time * 14);
+        ctx.beginPath(); ctx.ellipse(0, -130, 74, 134, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.restore();
+      }
+
       ctx.scale(sx, sy);
-      ctx.drawImage(rs.img, frameIdx*rs.cellW, 0, rs.cellW, rs.cellH, -162, -304 + bobY, 324, 324);
+      ctx.drawImage(rs.img, frameIdx*rs.cellW, 0, rs.cellW, rs.cellH, -162 + pushX, -304 + bobY, 324, 324);
+
+      // Stylized KOF attack slash smear for energetic attacks
+      if(f.attack && f.attack.t >= (f.attack.startup || 0.06) && f.attack.t <= (f.attack.startup || 0.06) + 0.16){
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = c.accentCol || '#ffd166';
+        ctx.lineWidth = 7; ctx.lineCap = 'round';
+        ctx.globalAlpha = 0.72;
+        ctx.beginPath();
+        ctx.arc(46 + pushX, -155 + bobY, 88, -0.85, 0.75);
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(46 + pushX, -155 + bobY, 84, -0.7, 0.6);
+        ctx.stroke();
+        ctx.restore();
+      }
 
       if(f.hitstun > 0 && Math.floor(time*30)%2 === 0){
         ctx.globalCompositeOperation = 'lighter';
