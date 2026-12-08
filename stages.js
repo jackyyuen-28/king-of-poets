@@ -242,7 +242,7 @@ window.POET_STAGES = (function(){
     },
 
     yatou(ctx, time, gState){
-      // Dim sum rising bamboo steam vents, neon Hong Kong plaque glow & heal vent ring
+      // Dim sum rising bamboo steam vents, neon Hong Kong plaque glow & telegraphed heal vent ring
       ctx.save();
       for(let i=0; i<12; i++){
         const sy = FLOOR - 40 - ((time*52 + i*52) % 300);
@@ -252,26 +252,42 @@ window.POET_STAGES = (function(){
         g.addColorStop(1, 'rgba(255, 248, 224, 0)');
         ctx.fillStyle = g; ctx.fillRect(sx-60, sy-60, 120, 120);
       }
-      if(gState && gState.steamUp){
+      if(gState && (gState.steamWarn > 0 || gState.steamUp)){
         const sx = gState.steamX || 640;
-        const rg = ctx.createRadialGradient(sx, FLOOR, 8, sx, FLOOR, 95);
-        rg.addColorStop(0, 'rgba(128, 237, 153, 0.36)'); rg.addColorStop(1, 'rgba(128, 237, 153, 0)');
-        ctx.fillStyle = rg; ctx.fillRect(sx - 95, FLOOR - 65, 190, 90);
-        ctx.strokeStyle = 'rgba(128, 237, 153, 0.78)'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.ellipse(sx, FLOOR, 84, 18, 0, 0, Math.PI*2); ctx.stroke();
+        const isBurst = gState.steamBurst > 0;
+        const pulse = 0.55 + 0.45 * Math.sin(time * 12);
+        const rg = ctx.createRadialGradient(sx, FLOOR, 8, sx, FLOOR, isBurst ? 135 : 95);
+        rg.addColorStop(0, isBurst ? 'rgba(128, 237, 153, 0.62)' : `rgba(255, 209, 102, ${0.32 * pulse})`);
+        rg.addColorStop(1, 'rgba(128, 237, 153, 0)');
+        ctx.fillStyle = rg; ctx.fillRect(sx - 135, FLOOR - 140, 270, 165);
+        ctx.strokeStyle = isBurst ? '#80ed99' : '#ffd166'; ctx.lineWidth = isBurst ? 4 : 2.5;
+        ctx.beginPath(); ctx.ellipse(sx, FLOOR, isBurst ? 118 : 88, 18, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = isBurst ? '#80ed99' : '#ffe8a3';
+        ctx.font = 'bold 11px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(isBurst ? '♨ TEA STEAM BURST! 茶霧回血' : '♨ STEAM VENT · 蒸籠即將噴發', sx, FLOOR - 26);
       }
       ctx.restore();
     },
 
-    qinghai(ctx, time){
-      // Sweeping sunrise rays & swirling golden wheat chaff
+    qinghai(ctx, time, gState){
+      // Sweeping sunrise rays, golden wheat bloom wave & swirling chaff
       ctx.save();
+      const flash = (gState && gState.wheatFlash > 0) ? gState.wheatFlash : 0;
       const ray = ctx.createRadialGradient(W*0.5, 160, 30, W*0.5, 160, 620);
-      ray.addColorStop(0, 'rgba(255, 224, 115, 0.16)'); ray.addColorStop(1, 'rgba(255, 200, 70, 0)');
+      ray.addColorStop(0, `rgba(255, 224, 115, ${0.16 + flash * 0.28})`);
+      ray.addColorStop(1, 'rgba(255, 200, 70, 0)');
       ctx.fillStyle = ray; ctx.fillRect(0, 0, W, FLOOR);
+      if(flash > 0){
+        const waveX = (1 - flash) * W;
+        const wg = ctx.createLinearGradient(waveX - 110, 0, waveX + 110, 0);
+        wg.addColorStop(0, 'rgba(255, 224, 102, 0)');
+        wg.addColorStop(0.5, `rgba(255, 230, 128, ${0.42 * flash})`);
+        wg.addColorStop(1, 'rgba(255, 224, 102, 0)');
+        ctx.fillStyle = wg; ctx.fillRect(waveX - 110, 0, 220, FLOOR);
+      }
       ctx.fillStyle = 'rgba(255, 224, 102, 0.72)';
       for(let i=0; i<24; i++){
-        const wx = (i*79 + time*54) % W;
+        const wx = (i*79 + time*(54 + flash*90)) % W;
         const wy = 220 + ((i*43 + Math.sin(time*2.1+i)*38) % 380);
         ctx.beginPath(); ctx.ellipse(wx, wy, 5.5, 2, time*1.5+i, 0, Math.PI*2); ctx.fill();
       }
@@ -279,7 +295,7 @@ window.POET_STAGES = (function(){
     },
 
     stockholm(ctx, time, gState){
-      // Nordic snowfall + floating translucent piano musical stave lines + stasis frost wave
+      // Nordic snowfall + floating translucent piano musical stave lines + stasis frost keys
       ctx.save();
       ctx.strokeStyle = 'rgba(155, 246, 255, 0.22)'; ctx.lineWidth = 1.5;
       for(let s=0; s<4; s++){
@@ -287,9 +303,18 @@ window.POET_STAGES = (function(){
         ctx.beginPath(); ctx.moveTo(0, sy); ctx.bezierCurveTo(W*0.33, sy-16, W*0.66, sy+16, W, sy); ctx.stroke();
       }
       if(gState && gState.pianoFreeze > 0){
-        ctx.fillStyle = 'rgba(155, 246, 255, 0.18)'; ctx.fillRect(0, 0, W, FLOOR);
+        ctx.fillStyle = 'rgba(155, 246, 255, 0.16)'; ctx.fillRect(0, 0, W, FLOOR);
         ctx.strokeStyle = 'rgba(200, 250, 255, 0.85)'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.ellipse(W/2, FLOOR - 140, 260, 140, 0, 0, Math.PI*2); ctx.stroke();
+        // Translucent floating piano keys bar
+        for(let k=0; k<14; k++){
+          const kx = W/2 - 210 + k*30;
+          ctx.fillStyle = 'rgba(240, 252, 255, 0.34)'; ctx.fillRect(kx, 128, 26, 46);
+          ctx.strokeStyle = 'rgba(155, 246, 255, 0.65)'; ctx.lineWidth = 1; ctx.strokeRect(kx, 128, 26, 46);
+          if(k % 7 !== 2 && k % 7 !== 6 && k < 13){
+            ctx.fillStyle = 'rgba(10, 24, 48, 0.65)'; ctx.fillRect(kx + 18, 128, 14, 28);
+          }
+        }
       }
       ctx.fillStyle = 'rgba(235, 248, 255, 0.76)';
       for(let i=0; i<34; i++){
@@ -331,8 +356,8 @@ window.POET_STAGES = (function(){
       ctx.restore();
     },
 
-    taipei_deathroom(ctx, time){
-      // Surreal luminous amethyst ink spirals & moonlight dust
+    taipei_deathroom(ctx, time, gState){
+      // Surreal luminous amethyst ink spirals, moonlight dust & drifting bursting ink orbs
       ctx.save();
       ctx.strokeStyle = 'rgba(213, 184, 255, 0.32)'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.ellipse(W/2, 270, 120 + Math.sin(time*1.5)*16, 175, Math.sin(time*0.7)*0.1, 0, Math.PI*2); ctx.stroke();
@@ -341,14 +366,37 @@ window.POET_STAGES = (function(){
         ctx.fillStyle = i%2===0 ? 'rgba(213, 184, 255, 0.55)' : 'rgba(112, 214, 255, 0.45)';
         ctx.beginPath(); ctx.arc(ix, iy, 3.2, 0, Math.PI*2); ctx.fill();
       }
+      if(gState && gState.inkOrbs){
+        gState.inkOrbs.forEach(ob=>{
+          ctx.save(); ctx.translate(ob.x, ob.y);
+          const og = ctx.createRadialGradient(0, 0, 4, 0, 0, 28);
+          og.addColorStop(0, 'rgba(20, 10, 40, 0.95)'); og.addColorStop(0.65, 'rgba(184, 155, 255, 0.75)'); og.addColorStop(1, 'rgba(184, 155, 255, 0)');
+          ctx.fillStyle = og; ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#d5b8ff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 15 + Math.sin(time*8)*2, 0, Math.PI*2); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px "Noto Sans TC", serif'; ctx.textAlign = 'center';
+          ctx.fillText('墨', 0, 5);
+          ctx.restore();
+        });
+      }
       ctx.restore();
     },
 
     lima_rain(ctx, time, gState){
-      // Slanting Thursday storm rain + street puddle ripples + lightning telegraph flicker
+      // Slanting Thursday storm rain + street puddle ripples + vertical lightning telegraph shaft
       ctx.save();
-      if(gState && gState.rainTimer < 1.0){
-        ctx.fillStyle = 'rgba(140, 220, 255, 0.14)'; ctx.fillRect(0, 0, W, FLOOR);
+      if(gState && gState.rainWarn > 0 && gState.rainStrikeX){
+        const lx = gState.rainStrikeX;
+        const pulse = 0.45 + 0.55 * Math.abs(Math.sin(time * 18));
+        const lg = ctx.createLinearGradient(lx - 42, 0, lx + 42, 0);
+        lg.addColorStop(0, 'rgba(112, 214, 255, 0)');
+        lg.addColorStop(0.5, `rgba(140, 230, 255, ${0.38 * pulse})`);
+        lg.addColorStop(1, 'rgba(112, 214, 255, 0)');
+        ctx.fillStyle = lg; ctx.fillRect(lx - 42, 0, 84, FLOOR);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${0.85 * pulse})`; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(lx, FLOOR, 44, 11, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = '#9bf6ff'; ctx.font = 'bold 11px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('⚡ LIGHTNING · 落雷預警', lx, FLOOR - 24);
       }
       ctx.strokeStyle = 'rgba(180, 225, 255, 0.38)'; ctx.lineWidth = 1.6;
       for(let i=0; i<52; i++){
@@ -367,7 +415,7 @@ window.POET_STAGES = (function(){
       // Dual flaming desert braziers at x=240 & x=1040 + glowing ground flame buff zones!
       ctx.save();
       [240, W - 240].forEach(bx => {
-        ctx.strokeStyle = 'rgba(255, 183, 3, 0.68)'; ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(255, 183, 3, 0.72)'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.ellipse(bx, FLOOR, 55, 13, 0, 0, Math.PI*2); ctx.stroke();
         ctx.fillStyle = '#4a3525'; ctx.fillRect(bx-16, FLOOR-42, 32, 42);
         const fg = ctx.createRadialGradient(bx, FLOOR-56, 4, bx, FLOOR-56, 52);
@@ -378,28 +426,35 @@ window.POET_STAGES = (function(){
     },
 
     lisbon(ctx, time, gState){
-      // Overhead Lisbon tram cable spark + gliding vintage tram aura badge
+      // Overhead Lisbon tram cable spark + bilingual Pessoa Heteronym Aura badge
       ctx.save();
       const badge = gState && gState.heteroMode ? gState.heteroMode : 'power';
       const sparkCol = badge === 'speed' ? '#80ed99' : (badge === 'meter' ? '#70d6ff' : '#ffd166');
+      const heteroLabel = badge === 'speed'
+        ? 'CAMPOS 坎波斯 · SPEED 疾風 +22%'
+        : (badge === 'meter' ? 'REIS 雷斯 · METER 靈感 +15%' : 'CAEIRO 卡埃羅 · POWER 力量 +25%');
       ctx.strokeStyle = 'rgba(255, 209, 102, 0.42)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(0, 145); ctx.lineTo(W, 145); ctx.stroke();
-      const tx = (time*240)%W;
-      ctx.fillStyle = sparkCol; ctx.beginPath(); ctx.arc(tx, 145, 5.5, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = 'rgba(10, 16, 36, 0.78)'; ctx.fillRect(W/2 - 110, 114, 220, 24);
-      ctx.strokeStyle = sparkCol; ctx.lineWidth = 1.5; ctx.strokeRect(W/2 - 110, 114, 220, 24);
-      ctx.fillStyle = sparkCol; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'center';
-      ctx.fillText(`HETERONYM AURA: ${badge.toUpperCase()}`, W/2, 130);
+      ctx.beginPath(); ctx.moveTo(0, 148); ctx.lineTo(W, 148); ctx.stroke();
+      const tx = (time*260)%W;
+      ctx.fillStyle = sparkCol; ctx.beginPath(); ctx.arc(tx, 148, 6, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = 'rgba(10, 16, 36, 0.84)'; ctx.fillRect(W/2 - 155, 122, 310, 22);
+      ctx.strokeStyle = sparkCol; ctx.lineWidth = 1.5; ctx.strokeRect(W/2 - 155, 122, 310, 22);
+      ctx.fillStyle = sparkCol; ctx.font = 'bold 11px "Noto Sans TC", monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`🚋 ${heteroLabel}`, W/2, 137);
       ctx.restore();
     },
 
     granada(ctx, time, gState){
-      // Emerald Alhambra moonbeams + duende acoustic halo + fireflies
+      // Emerald Alhambra moonbeams + duende acoustic halo + bilingual moon badge + fireflies
       ctx.save();
       if(gState && gState.duendeGreen){
-        ctx.fillStyle = 'rgba(80, 237, 153, 0.16)'; ctx.fillRect(0, 0, W, FLOOR);
-        ctx.strokeStyle = 'rgba(128, 237, 153, 0.52)'; ctx.lineWidth = 2.5;
+        ctx.fillStyle = 'rgba(80, 237, 153, 0.14)'; ctx.fillRect(0, 0, W, FLOOR);
+        ctx.strokeStyle = 'rgba(128, 237, 153, 0.56)'; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(W*0.72, 175, 110 + Math.sin(time*6)*12, 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = 'rgba(5, 31, 24, 0.84)'; ctx.fillRect(W/2 - 150, 122, 300, 22);
+        ctx.strokeStyle = '#80ed99'; ctx.lineWidth = 1.5; ctx.strokeRect(W/2 - 150, 122, 300, 22);
+        ctx.fillStyle = '#80ed99'; ctx.font = 'bold 11px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('☾ GREEN MOON DUENDE · 綠月浮空與必殺增傷', W/2, 137);
       }
       ctx.fillStyle = '#80ed99';
       for(let i=0; i<20; i++){
@@ -408,12 +463,28 @@ window.POET_STAGES = (function(){
       ctx.restore();
     },
 
-    shantiniketan(ctx, time){
-      // Floating golden lotus petals & water ripple glints
+    shantiniketan(ctx, time, gState){
+      // Floating golden lotus petals & catchable Golden Lotus Blossoms
       ctx.save(); ctx.fillStyle = '#fcbf49';
       for(let i=0; i<22; i++){
         const px = (i*89 + Math.sin(time*1.2+i)*35)%W, py = FLOOR - ((time*28 + i*43)%360);
         ctx.beginPath(); ctx.ellipse(px, py, 5.5, 2.5, time+i, 0, Math.PI*2); ctx.fill();
+      }
+      if(gState && gState.lotuses){
+        gState.lotuses.forEach(lt=>{
+          ctx.save(); ctx.translate(lt.x, lt.y);
+          const lg = ctx.createRadialGradient(0, 0, 4, 0, 0, 28);
+          lg.addColorStop(0, 'rgba(255, 240, 160, 0.92)'); lg.addColorStop(1, 'rgba(252, 191, 73, 0)');
+          ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#ffd166';
+          for(let p=0; p<6; p++){
+            ctx.save(); ctx.rotate((p/6)*Math.PI*2 + time*1.4);
+            ctx.beginPath(); ctx.ellipse(0, -10, 5, 11, 0, 0, Math.PI*2); ctx.fill();
+            ctx.restore();
+          }
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI*2); ctx.fill();
+          ctx.restore();
+        });
       }
       ctx.restore();
     },

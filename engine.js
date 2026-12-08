@@ -798,7 +798,7 @@
       combo: 0, comboTimer: 0, wordIdx: 0,
       verseLog: [], lastSpecTime: -9, lastSpecId: '', portalCd: 0, rootBlocks: 0,
       onGround: true, crouching: false, blocking: false, blockStartT: -9, wasBlocking: false,
-      guardHp: 100, burnT: 0, burnAcc: 0, specCharge: 0, museCount: 0, laureateReady: false,
+      guardHp: 100, burnT: 0, burnAcc: 0, armorT: 0, phoenixCoat: 0, specCharge: 0, museCount: 0, laureateReady: false,
       hitstun: 0, invuln: 0, freeze: 0, counter: 0, rollT: 0, dashT: 0, dashDir: 1,
       attack: null, state: 'idle', anim: Math.random()*10,
       buffDmg: 1, buffSpeed: 1, buffTime: 0, buffColor: null, enjabGlow: 0,
@@ -822,15 +822,16 @@
       runeTimer: 4.5, runes: [],
       orbTimer: 7.0,
       echoZones: [],
-      steamTimer: 7.5, steamUp: false, steamX: W/2,
-      wheatTimer: 7.0,
+      steamTimer: 5.5, steamWarn: 0, steamBurst: 0, steamUp: false, steamX: W/2,
+      wheatTimer: 7.0, wheatFlash: 0,
       pianoTimer: 9.5, pianoFreeze: 0,
       bellTimer: 9.0, bellWave: 0,
-      driftTimer: 8.5,
-      rainTimer: 10.0,
+      lvovPopCd: 0,
+      driftTimer: 8.0, inkOrbs: [],
+      rainTimer: 8.5, rainWarn: 0, rainStrikeX: W/2,
       heteroTimer: 8.5, heteroMode: 'power',
       duendeTimer: 0, duendeGreen: false,
-      lotusTimer: 8.0,
+      lotusTimer: 5.5, lotuses: [],
       wineTimer: 7.5,
       climaxTriggered: false,
       suddenDeath: false
@@ -899,7 +900,15 @@
       'libai|sushi':     ['「飛流直下三千尺，疑是銀河落九天！」 vs 「大江東去，浪淘盡千古風流人物！」', 'Immortal Tang Sword vs Song Red Cliff'],
       'whitman|dickinson':['「我頌讚自己，我包羅萬象！」 vs 「我棲居於可能性之中——更勝散文殿堂！」', 'Titans of American Free & Slant Verse'],
       'rimbaud|baudelaire':['「我即是他者！縱身躍入醉舟星海！」 vs 「躍入深淵尋找前所未見的嶄新之美！」', 'Symbolist Rebels of Paris'],
-      'basho|tanikawa':  ['「古池呀——青蛙躍入的水聲震動萬古。」 vs 「二十億光年的孤獨令我打了個噴嚏！」', 'Zen Haiku Meets Cosmic Wonder']
+      'basho|tanikawa':  ['「古池呀——青蛙躍入的水聲震動萬古。」 vs 「二十億光年的孤獨令我打了個噴嚏！」', 'Zen Haiku Meets Cosmic Wonder'],
+      'vallejo|neruda':  ['「我將死在巴黎有雨的星期四。」 vs 「我能寫出最悲傷的詩句，就在今夜。」', 'Andean Storm Meets Pacific Odes'],
+      'lorca|neruda':    ['「綠啊，我多愛這片綠——綠風，綠枝！」 vs 「大海與船首像為馬德里歌唱！」', 'Granada Duende & Chilean Brotherhood'],
+      'tagore|whitman':  ['「讓我的生命如夏花般燦爛！」 vs 「草葉間我向宇宙發出野性的吶喊！」', 'Song of Gitanjali Meets Leaves of Grass'],
+      'eliot|borges':    ['「四月是最殘忍的月份，在荒原催生丁香。」 vs 「我在巴別圖書館的鏡中看見時間盡頭。」', 'The Waste Land Meets Infinite Library'],
+      'zagajewski|szymborska':['「嘗試讚美這殘缺的世界與歸巢雨燕。」 vs 「沒什麼事會發生兩次，微笑迎向謎題！」', 'Polish Laureates of Kraków & Lvov'],
+      'liaowei|beidao':  ['「快門定影香港午夜霓虹與反叛少年！」 vs 「告訴世界，我不相信既定的高牆！」', 'Nocturnal Lens Meets Misty Generation'],
+      'haizi|libai':     ['「從明天起，面朝大海，春暖花開！」 vs 「長風破浪會有時，直掛雲帆濟滄海！」', 'Modern Wheatfield Meets Tang Immortal'],
+      'yeshi|xixi':      ['「在蒸籠白霧與清茶間細讀香港日常。」 vs 「浮城之上，我以童真之眼重建我城！」', 'Founding Pillars of Hong Kong Literature']
     };
     function findRivalry(a, b){
       return RIVALRY_QUOTES[`${a}|${b}`] || RIVALRY_QUOTES[`${b}|${a}`] ||
@@ -916,7 +925,7 @@
     const introSub = gameMode === 'tower' ? `TOWER FLOOR ${towerFloor}F · ${p1.char.name} VS ${p2.char.name}` : (p1.char.name + '  VS  ' + p2.char.name);
     ann(gameMode === 'tower' ? `FLOOR ${towerFloor}F · 第 ${towerFloor} 層` : 'ROUND ' + round, 1.0, introSub);
     if(rv){
-      poemCard = { title:'POETIC RIVALRY · 詩壇交鋒', titleZh:rv[1], line:rv[0], lineZh:currentStage.gimmick, src:currentStage.name, t:3.0, color:'#ffd166' };
+      poemCard = { title:'POETIC RIVALRY · 詩壇交鋒', titleZh:rv[1], line:rv[1], lineZh:rv[0], src:currentStage.nameZh || currentStage.name, t:3.6, color:'#ffd166' };
     }
     if(round === 1) sfx.annVoice('round_1');
     else if(round === 2) sfx.annVoice('round_2');
@@ -1115,14 +1124,27 @@
       }
 
       const snowStunMod = currentStage.gimmickId === 'whitesnow' ? 0.88 : 1;
-      def.hitstun = Math.max(def.hitstun, (opts.stun || 0.34) * snowStunMod);
-      def.vx = Math.sign(def.x - atk.x) * (kb || 140);
-      if(opts.launch || !def.onGround){
-        const duendeAir = (currentStage.gimmickId === 'duendemoon' && gState.duendeGreen) ? 1.18 : 1;
-        def.vy = (opts.launch || -240) * duendeAir;
-        def.onGround = false;
+      const hasArmor = (def.armorT > 0 && !opts.isSuper && !opts.unblockable && dmg < 14);
+      if(hasArmor){
+        actual *= 0.65;
+        spawnPopup(def.x, def.y - 230, 'SWORD-QI ARMOR! 劍氣霸體', '', '#70d6ff', false);
+      } else {
+        def.hitstun = Math.max(def.hitstun, (opts.stun || 0.34) * snowStunMod);
+        def.vx = Math.sign(def.x - atk.x) * (kb || 140);
+        if(opts.launch || !def.onGround){
+          const duendeAir = (currentStage.gimmickId === 'duendemoon' && gState.duendeGreen) ? 1.18 : 1;
+          def.vy = (opts.launch || -240) * duendeAir;
+          def.onGround = false;
+        }
+        def.attack = null;
       }
-      def.attack = null;
+      // Damascus Phoenix Brazier weapon flame-coat ignition!
+      if(atk.phoenixCoat > 0 && (dmg >= 12 || opts.isSpecial || opts.isSuper)){
+        atk.phoenixCoat = 0;
+        def.burnT = Math.max(def.burnT || 0, 3.2);
+        spawnParticles(def.x, def.y - 125, 16, '#ffb703', 280, 0.55, '焰');
+        spawnPopup(def.x, def.y - 245, 'PHOENIX IGNITE! 煉金鳳火灼燒', '', '#ffb703', true);
+      }
 
       atk.combo = atkCombo + 1;
       atk.comboTimer = 2.4;
@@ -1954,111 +1976,176 @@
       }
     }
 
-    // 10. Yau Ma Tei Dim Sum Steam (heal +4 HP & launch boost)
+    // 10. Yau Ma Tei Dim Sum Steam (2.2s telegraphed floor vent -> +6 HP, cleanse burn & launch boost!)
     if(currentStage.gimmickId === 'teasteam'){
-      gState.steamTimer -= dt;
-      if(gState.steamTimer <= 0){
-        gState.steamTimer = 8.0; gState.steamUp = true; gState.steamX = 240 + Math.random()*(W - 480);
-        [p1, p2].forEach(f=>{
-          if(f && f.state !== 'ko' && Math.abs(f.x - gState.steamX) < 120){
-            f.hp = Math.min(f.maxHp, f.hp + 4); f.vy = -520; f.onGround = false;
-            spawnPopup(f.x, f.y - 175, '+4 HP TEA STEAM!', '茶室熱霧回血！', '#80ed99', true);
-          }
-        });
+      if(gState.steamBurst > 0) gState.steamBurst = Math.max(0, gState.steamBurst - dt);
+      if(gState.steamWarn > 0){
+        gState.steamWarn -= dt;
+        if(gState.steamWarn <= 0){
+          gState.steamBurst = 1.2; gState.steamUp = true;
+          [p1, p2].forEach(f=>{
+            if(f && f.state !== 'ko' && Math.abs(f.x - gState.steamX) < 125){
+              f.hp = Math.min(f.maxHp, f.hp + 6); f.burnT = 0; f.vy = -540; f.onGround = false;
+              spawnParticles(f.x, FLOOR - 20, 18, '#80ed99', 260, 0.55, '茶');
+              spawnPopup(f.x, f.y - 175, '+6 HP TEA STEAM! 茶霧回血淨化', '', '#80ed99', true);
+            }
+          });
+        }
+      } else {
+        gState.steamTimer -= dt;
+        if(gState.steamTimer <= 0){
+          gState.steamTimer = 7.5; gState.steamWarn = 2.2; gState.steamUp = true;
+          gState.steamX = 240 + Math.random()*(W - 480);
+        }
       }
     }
 
-    // 11. Qinghai Wheatfield Dawn (bloom heal <40HP & +5 POW)
+    // 11. Qinghai Wheatfield Dawn (sweeping sunrise wave: +5% POW & +6 HP bloom below 45 HP)
     if(currentStage.gimmickId === 'wheatdawn'){
+      if(gState.wheatFlash > 0) gState.wheatFlash = Math.max(0, gState.wheatFlash - dt * 0.9);
       gState.wheatTimer -= dt;
       if(gState.wheatTimer <= 0){
-        gState.wheatTimer = 8.0;
+        gState.wheatTimer = 8.0; gState.wheatFlash = 1.0;
         [p1, p2].forEach(f=>{
           if(f && f.state !== 'ko'){
-            f.meter = Math.min(100, f.meter + 5);
-            if(f.hp < 40){ f.hp = Math.min(f.maxHp, f.hp + 5); spawnPopup(f.x, f.y-175, '+5 HP SPRING BLOOM!', '春暖花開補血！', '#ffd166', true); }
+            f.meter = Math.min(100, f.meter + 6);
+            if(f.hp < 45){
+              f.hp = Math.min(f.maxHp, f.hp + 6);
+              spawnParticles(f.x, f.y - 110, 14, '#ffd166', 240, 0.55, '麥');
+              spawnPopup(f.x, f.y-175, '+6 HP SPRING BLOOM!', '春暖花開靈風回血！', '#ffd166', true);
+            }
           }
         });
       }
     }
 
-    // 12. Stockholm Baltic Piano Stasis
+    // 12. Stockholm Baltic Piano Stasis (slows projectiles + restores +15% Guard + floating piano keys)
     if(currentStage.gimmickId === 'pianostill'){
       if(gState.pianoFreeze > 0) gState.pianoFreeze -= dt;
       gState.pianoTimer -= dt;
       if(gState.pianoTimer <= 0){
-        gState.pianoTimer = 10.0; gState.pianoFreeze = 1.6;
-        projectiles.forEach(pr => { pr.vx *= 0.25; pr.vy *= 0.25; });
-        spawnPopup(W/2, 225, 'BLACK POSTCARD CHORD!', '鋼琴靜謐凝結飛彈！', '#9bf6ff', true);
+        gState.pianoTimer = 10.0; gState.pianoFreeze = 2.2;
+        projectiles.forEach(pr => { pr.vx *= 0.22; pr.vy *= 0.22; });
+        [p1, p2].forEach(f=>{ if(f && f.state !== 'ko') f.guardHp = Math.min(100, (f.guardHp || 100) + 15); });
+        spawnPopup(W/2, 225, 'BLACK POSTCARD STASIS!', '黑明信片琴韻凝結飛彈＋護盾', '#9bf6ff', true);
       }
     }
 
-    // 13. St. Petersburg Neva Cathedral Bells
+    // 13. St. Petersburg Neva Cathedral Bells (corner-escape resonance push + frees hitstun + +8% POW)
     if(currentStage.gimmickId === 'nevabells'){
-      if(gState.bellWave > 0) gState.bellWave = Math.max(0, gState.bellWave - dt * 1.4);
+      if(gState.bellWave > 0) gState.bellWave = Math.max(0, gState.bellWave - dt * 1.3);
       gState.bellTimer -= dt;
       if(gState.bellTimer <= 0){
         gState.bellTimer = 9.0; gState.bellWave = 1.0;
-        [p1, p2].forEach(f=>{ if(f && f.state !== 'ko'){ f.meter = Math.min(100, f.meter + 8); f.hitstun = 0; }});
-        spawnPopup(W/2, 225, 'NEVA CATHEDRAL BELLS! +8% POW', '涅瓦鐘鳴共振！', '#e8c87d', true);
+        [p1, p2].forEach(f=>{
+          if(f && f.state !== 'ko'){
+            f.meter = Math.min(100, f.meter + 8); f.hitstun = 0;
+            if(f.x < 190) f.vx += 240;
+            else if(f.x > W - 190) f.vx -= 240;
+          }
+        });
+        spawnPopup(W/2, 225, 'NEVA CATHEDRAL BELLS! +8% POW', '涅瓦鐘鳴共振解圍！', '#e8c87d', true);
       }
     }
 
-    // 14. Lvov Sunlit Center Sanctuary
+    // 14. Lvov Sunlit Center Sanctuary (king-of-the-hill sunlit heal + guard restore)
     if(currentStage.gimmickId === 'mutilatedsun'){
+      if(gState.lvovPopCd > 0) gState.lvovPopCd -= dt;
       [p1, p2].forEach(f=>{
         if(f && f.state !== 'ko' && Math.abs(f.x - W/2) < 140){
-          f.guardHp = Math.min(100, (f.guardHp || 100) + 18 * dt);
-          if(!f.attack) f.hp = Math.min(f.maxHp, f.hp + 1.5 * dt);
+          f.guardHp = Math.min(100, (f.guardHp || 100) + 20 * dt);
+          if(!f.attack){
+            f.hp = Math.min(f.maxHp, f.hp + 2.0 * dt);
+            if(gState.lvovPopCd <= 0){
+              gState.lvovPopCd = 3.2;
+              spawnParticles(f.x, f.y - 110, 8, '#f4d35e', 160, 0.45, '光');
+              spawnPopup(f.x, f.y - 190, 'SUNLIT SANCTUARY · 陽光撫慰', '', '#f4d35e', false);
+            }
+          }
         }
       });
     }
 
-    // 15. Taipei Stone Chamber & Driftwood Ink Orbs
+    // 15. Taipei Stone Chamber & Driftwood Ink Orbs (monolith + drifting bursting ink orb!)
     if(currentStage.gimmickId === 'driftwood'){
       gState.driftTimer -= dt;
       if(gState.driftTimer <= 0){
         gState.driftTimer = 8.5;
-        hazards.push({ type:'wall', x:clamp(220 + Math.random()*(W - 440), 140, W-140), y:FLOOR, t:0, life:3.5, owner:null, dmg:5, color:'#b8b8ff', cd:0 });
-        spawnPopup(W/2, 220, 'SURREAL INK MONOLITH!', '石室超現實墨碑浮現！', '#d5b8ff', true);
+        const wx = clamp(220 + Math.random()*(W - 440), 140, W-140);
+        hazards.push({ type:'wall', x:wx, y:FLOOR, t:0, life:3.5, owner:null, dmg:5, color:'#b8b8ff', cd:0 });
+        gState.inkOrbs.push({ x: clamp(W - wx, 180, W - 180), y: FLOOR - 125, vx: (Math.random() < 0.5 ? 1 : -1) * 95, life: 6.5 });
+        spawnPopup(W/2, 220, 'SURREAL INK MONOLITH & ORB!', '石室超現實墨碑與水墨球浮現！', '#d5b8ff', true);
+      }
+      for(let i=gState.inkOrbs.length-1; i>=0; i--){
+        const ob = gState.inkOrbs[i];
+        ob.x += ob.vx * dt; ob.life -= dt;
+        if(ob.x < 120 || ob.x > W - 120) ob.vx *= -1;
+        let hitF = null;
+        for(const f of [p1, p2]){
+          if(f && f.state !== 'ko' && Math.abs(f.x - ob.x) < 48 && Math.abs((f.y - 110) - ob.y) < 75){ hitF = f; break; }
+        }
+        if(hitF){
+          const opp = hitF === p1 ? p2 : p1;
+          hitF.meter = Math.min(100, hitF.meter + 14);
+          if(opp && opp.state !== 'ko'){
+            const dir = opp.x >= ob.x ? 1 : -1;
+            projectiles.push({ shape:'orb', x:ob.x, y:ob.y, vx:dir*520, vy:-90, dmg:7, r:19, color:'#d5b8ff', glyph:'墨', owner:hitF, life:1.5 });
+          }
+          spawnParticles(ob.x, ob.y, 18, '#d5b8ff', 280, 0.5, '墨');
+          spawnPopup(ob.x, ob.y - 40, 'INK ORB BURST! +14% POW', '墨球爆裂追擊！', '#d5b8ff', false);
+          gState.inkOrbs.splice(i, 1);
+        } else if(ob.life <= 0){ gState.inkOrbs.splice(i, 1); }
       }
     }
 
-    // 16. Lima & Paris Thursday Rain (extinguishes burn + lightning pillar)
+    // 16. Lima & Paris Thursday Rain (extinguishes burn + 1.3s telegraphed lightning pillar!)
     if(currentStage.gimmickId === 'thursdayrain'){
-      [p1, p2].forEach(f=>{ if(f && f.burnT > 0) f.burnT = Math.max(0, f.burnT - 2 * dt); });
-      gState.rainTimer -= dt;
-      if(gState.rainTimer <= 0){
-        gState.rainTimer = 10.0;
-        const lx = clamp(240 + Math.random()*(W - 480), 130, W-130);
-        hazards.push({ type:'pillar', x:lx, y:FLOOR, t:-0.4, life:1.1, owner:null, dmg:7, color:'#70d6ff', hit:false, fromStage:true });
-        spawnPopup(lx, FLOOR - 175, 'THURSDAY LIGHTNING!', '星期四巴黎落雷！', '#70d6ff', true);
+      [p1, p2].forEach(f=>{ if(f && f.burnT > 0) f.burnT = Math.max(0, f.burnT - 2.2 * dt); });
+      if(gState.rainWarn > 0){
+        gState.rainWarn -= dt;
+        if(gState.rainWarn <= 0){
+          const lx = gState.rainStrikeX || W/2;
+          hazards.push({ type:'pillar', x:lx, y:FLOOR, t:0.05, life:1.05, owner:null, dmg:8, color:'#70d6ff', hit:false, fromStage:true });
+          spawnPopup(lx, FLOOR - 175, 'THURSDAY LIGHTNING!', '星期四巴黎落雷！', '#70d6ff', true);
+          shake(10, 0.25);
+        }
+      } else {
+        gState.rainTimer -= dt;
+        if(gState.rainTimer <= 0){
+          gState.rainTimer = 9.0; gState.rainWarn = 1.3;
+          const target = Math.random() < 0.5 ? p1 : p2;
+          gState.rainStrikeX = clamp((target ? target.x : W/2) + (Math.random()-0.5)*140, 150, W-150);
+        }
       }
     }
 
-    // 17. Damascus Phoenix Braziers
+    // 17. Damascus Phoenix Braziers (damage buff + coats weapon in Phoenix Burn flame!)
     if(currentStage.gimmickId === 'mihyarfire'){
       [p1, p2].forEach(f=>{
         if(f && f.state !== 'ko' && (Math.abs(f.x - 240) < 55 || Math.abs(f.x - (W - 240)) < 55)){
-          f.buffDmg = Math.max(f.buffDmg, 1.25); f.buffTime = Math.max(f.buffTime, 2.5); f.buffColor = '#ffb703';
+          const wasCoated = f.phoenixCoat > 1.0;
+          f.buffDmg = Math.max(f.buffDmg, 1.25); f.buffTime = Math.max(f.buffTime, 3.0); f.buffColor = '#ffb703';
+          f.phoenixCoat = 5.0;
+          if(!wasCoated) spawnPopup(f.x, f.y - 190, 'PHOENIX FLAME COAT!', '煉金火盆鳳火附魔！', '#ffb703', false);
         }
       });
     }
 
-    // 18. Lisbon 72 Heteronym Tram Shift
+    // 18. Lisbon 72 Heteronym Tram Shift (Caeiro / Campos / Reis bilingual stance shift!)
     if(currentStage.gimmickId === 'heteronym'){
       gState.heteroTimer -= dt;
       if(gState.heteroTimer <= 0){
         gState.heteroTimer = 9.0;
         const modes = ['power', 'speed', 'meter'];
         gState.heteroMode = modes[Math.floor(Math.random()*modes.length)];
+        const zhName = gState.heteroMode === 'power' ? '卡埃羅·力量+25%' : (gState.heteroMode === 'speed' ? '坎波斯·疾風+22%' : '雷斯·靈感+15%');
         [p1, p2].forEach(f=>{
           if(!f || f.state==='ko') return;
-          if(gState.heteroMode === 'power'){ f.buffDmg = Math.max(f.buffDmg, 1.25); f.buffTime = 5; }
-          else if(gState.heteroMode === 'speed'){ f.buffSpeed = Math.max(f.buffSpeed, 1.22); f.buffTime = 5; }
+          if(gState.heteroMode === 'power'){ f.buffDmg = Math.max(f.buffDmg, 1.25); f.buffTime = 5; f.buffColor = '#ffd166'; }
+          else if(gState.heteroMode === 'speed'){ f.buffSpeed = Math.max(f.buffSpeed, 1.22); f.buffTime = 5; f.buffColor = '#80ed99'; }
           else { f.meter = Math.min(100, f.meter + 15); }
         });
-        spawnPopup(W/2, 220, `HETERONYM SHIFT: ${gState.heteroMode.toUpperCase()}!`, '里斯本異名切換加成！', '#ffd166', true);
+        spawnPopup(W/2, 220, `HETERONYM SHIFT · ${zhName}`, '里斯本異名電車換陣！', '#ffd166', true);
       }
     }
 
@@ -2068,22 +2155,39 @@
       gState.duendeGreen = gState.duendeTimer > 5.5;
     }
 
-    // 20. Shantiniketan Lotus Monsoon
+    // 20. Shantiniketan Lotus Monsoon (drifting catchable Golden Lotus Blossoms!)
     if(currentStage.gimmickId === 'lotusmonsoon'){
       gState.lotusTimer -= dt;
-      if(gState.lotusTimer <= 0){
-        gState.lotusTimer = 8.0;
-        [p1, p2].forEach(f=>{ if(f && f.state!=='ko'){ f.guardHp = Math.min(100, (f.guardHp||100)+14); f.meter = Math.min(100, f.meter+10); }});
-        spawnPopup(W/2, 225, 'LOTUS MONSOON! +10% POW & GUARD', '蓮池詩頌祈福！', '#fcbf49', true);
+      if(gState.lotusTimer <= 0 && gState.lotuses.length < 2){
+        gState.lotusTimer = 6.5;
+        gState.lotuses.push({ x: 200 + Math.random()*(W - 400), y: 120, vy: 58, life: 9.5 });
+      }
+      for(let i=gState.lotuses.length-1; i>=0; i--){
+        const lt = gState.lotuses[i];
+        lt.y += lt.vy * dt; lt.x += Math.sin(time * 2.5 + i) * 32 * dt; lt.life -= dt;
+        if(lt.y > FLOOR - 26) lt.vy = 0;
+        let caught = null;
+        for(const f of [p1, p2]){
+          if(f && f.state !== 'ko' && Math.abs(f.x - lt.x) < 52 && Math.abs((f.y - 85) - lt.y) < 76){ caught = f; break; }
+        }
+        if(caught){
+          caught.guardHp = Math.min(100, (caught.guardHp || 100) + 16);
+          caught.meter = Math.min(100, caught.meter + 12);
+          caught.hp = Math.min(caught.maxHp, caught.hp + 5);
+          sfx.orb();
+          spawnParticles(lt.x, lt.y, 16, '#fcbf49', 240, 0.5, '蓮');
+          spawnPopup(caught.x, caught.y - 185, 'GOLDEN LOTUS! +5HP +12%POW', '蓮池詩頌祈福！', '#fcbf49', true);
+          gState.lotuses.splice(i, 1);
+        } else if(lt.life <= 0){ gState.lotuses.splice(i, 1); }
       }
     }
 
-    // 21. Chang'an Celestial Wine & Sword Qi
+    // 21. Chang'an Celestial Wine & Sword Qi (+25% POW & 2.5s Sword-Qi Super Armor!)
     if(currentStage.gimmickId === 'celestialwine'){
       gState.wineTimer -= dt;
       if(gState.wineTimer <= 0){
         gState.wineTimer = 7.5;
-        museOrbs.push({ tpl: { id:'meter', label:'IMMORTAL WINE 仙酒', col:'#70d6ff', desc:'+35% POW & BUFF!' }, x: 240 + Math.random()*(W-480), baseY: FLOOR - 110, y: FLOOR - 110, t:0, life:9 });
+        museOrbs.push({ tpl: { id:'celestial_wine', label:'IMMORTAL WINE 仙酒劍氣', col:'#70d6ff', desc:'+25% POW & 2.5s ARMOR!' }, x: 240 + Math.random()*(W-480), baseY: FLOOR - 110, y: FLOOR - 110, t:0, life:9 });
         spawnPopup(W/2, 220, 'MILKY WAY WINE GOURD!', '長安銀河仙酒降臨！', '#70d6ff', true);
       }
     }
@@ -2124,6 +2228,7 @@
     spawnParticles(ob.x, ob.y, 20, tp.col, 260, 0.5, '靈');
     spawnPopup(f.x, f.y - 175, tp.label + ' · ' + tp.desc, '', tp.col, true);
     if(tp.id === 'meter') f.meter = Math.min(100, f.meter + 35);
+    else if(tp.id === 'celestial_wine'){ f.meter = Math.min(100, f.meter + 25); f.armorT = Math.max(f.armorT || 0, 2.5); f.buffColor = '#70d6ff'; }
     else if(tp.id === 'power'){ f.buffDmg = Math.max(f.buffDmg, 1.35); f.buffTime = 6.0; f.buffColor = tp.col; }
     else if(tp.id === 'speed'){ f.buffSpeed = Math.max(f.buffSpeed, 1.25); f.buffTime = 6.0; f.buffColor = tp.col; }
     else if(tp.id === 'heal'){ f.hp = Math.min(f.maxHp, f.hp + 14); }
@@ -2171,6 +2276,8 @@
       f.buffTime -= dt;
       if(f.buffTime <= 0){ f.buffDmg = 1; f.buffSpeed = 1; f.buffColor = null; }
     }
+    if(f.armorT > 0) f.armorT = Math.max(0, f.armorT - dt);
+    if(f.phoenixCoat > 0) f.phoenixCoat = Math.max(0, f.phoenixCoat - dt);
     if(f.burnT > 0){
       f.burnT -= dt;
       f.burnAcc = (f.burnAcc || 0) + dt;
@@ -3583,6 +3690,51 @@
         if(st === 'red_cliff_ink_scroll'){
           ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 10 * p;
           ctx.beginPath(); ctx.moveTo(60, FLOOR - 135); ctx.bezierCurveTo(W*0.35, FLOOR-220, W*0.65, FLOOR-50, W-60, FLOOR-135); ctx.stroke();
+        } else if(st === 'mutilated_world_swifts'){
+          ctx.strokeStyle = '#f4d35e'; ctx.lineWidth = 4 * p;
+          for(let s=0; s<8; s++){
+            const a = (s/8)*Math.PI*2 + superFX.t*3.2;
+            const sx = ox + Math.cos(a)*165, sy = FLOOR - 180 + Math.sin(a)*85;
+            ctx.beginPath(); ctx.moveTo(sx-18, sy-5); ctx.quadraticCurveTo(sx, sy+8, sx+18, sy-5); ctx.stroke();
+          }
+        } else if(st === 'feathered_hope_barrage'){
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5 * p;
+          for(let d=0; d<6; d++){
+            const dy = 150 + d*72;
+            ctx.beginPath(); ctx.moveTo(ox - 190, dy); ctx.lineTo(ox - 110, dy); ctx.moveTo(ox + 110, dy); ctx.lineTo(ox + 190, dy); ctx.stroke();
+          }
+        }
+      } else if(st === 'tristia_violin_arch'){
+        // Shimmering Neva marble arches + vibrating golden violin strings
+        ctx.strokeStyle = '#e8c87d'; ctx.lineWidth = 4 * p;
+        for(let s=0; s<4; s++){
+          const sy = 190 + s*48;
+          ctx.beginPath(); ctx.moveTo(80, sy); ctx.quadraticCurveTo(W/2, sy + Math.sin(superFX.t*28 + s)*36*p, W-80, sy); ctx.stroke();
+        }
+        ctx.strokeStyle = '#c8d6f0'; ctx.lineWidth = 6 * p;
+        [-180, 0, 180].forEach(dx => {
+          const ax = clamp(ox + dx, 110, W-110);
+          ctx.beginPath(); ctx.arc(ax, FLOOR - 170, 74, Math.PI, 0); ctx.lineTo(ax + 74, FLOOR); ctx.moveTo(ax - 74, FLOOR - 170); ctx.lineTo(ax - 74, FLOOR); ctx.stroke();
+        });
+      } else if(st === 'thursday_black_rain'){
+        // Diagonal obsidian storm rain + forked white-cyan Thursday thunderbolts
+        ctx.fillStyle = `rgba(12, 24, 48, ${0.34 * p})`; ctx.fillRect(0, 0, W, FLOOR);
+        ctx.strokeStyle = '#9bf6ff'; ctx.lineWidth = 5 * p;
+        [-140, 0, 140].forEach((dx, idx) => {
+          const bx = clamp(ox + dx, 100, W-100);
+          ctx.beginPath(); ctx.moveTo(bx - 35, 20); ctx.lineTo(bx + 22, 210); ctx.lineTo(bx - 18, 390); ctx.lineTo(bx + 15, FLOOR); ctx.stroke();
+        });
+      } else if(st === 'mistake_hooves_gallop'){
+        // Galloping golden hoof-spark arcs + drifting autumn willow petals
+        ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 6 * p;
+        for(let h=0; h<5; h++){
+          const hx = clamp(fxPos + (h - 2)*115, 90, W-90);
+          ctx.beginPath(); ctx.arc(hx, FLOOR - 45, 58 * p, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+        }
+        ctx.strokeStyle = '#ff9f43'; ctx.lineWidth = 3.5 * p;
+        for(let w=0; w<9; w++){
+          const a = (w/9)*Math.PI*2 + superFX.t*2.4;
+          ctx.beginPath(); ctx.ellipse(ox + Math.cos(a)*145, FLOOR - 140 + Math.sin(a)*65, 24*p, 8*p, a, 0, Math.PI*2); ctx.stroke();
         }
       } else if(st === 'leica_night_shutter'){
         ctx.strokeStyle = '#ff6b9d'; ctx.lineWidth = 7 * p;
@@ -3619,6 +3771,15 @@
         } else if(st === 'death_stone_void'){
           ctx.strokeStyle = '#9d4edd'; ctx.lineWidth = 5 * p;
           for(let c=0; c<8; c++){ const a = (c/8)*Math.PI*2; ctx.beginPath(); ctx.moveTo(ox, FLOOR-140); ctx.lineTo(ox + Math.cos(a)*260*p, FLOOR-140 + Math.sin(a)*260*p); ctx.stroke(); }
+        } else if(st === 'tea_dimsum_feast'){
+          ctx.strokeStyle = '#80ed99'; ctx.lineWidth = 5 * p;
+          for(let r=0; r<4; r++){ ctx.beginPath(); ctx.ellipse(ox, FLOOR - 40 - r*55, 110 + r*28, 26, 0, 0, Math.PI*2); ctx.stroke(); }
+        } else if(st === 'thunder_datta_triad'){
+          ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 6 * p;
+          [-135, 0, 135].forEach(dx => {
+            const tx = clamp(ox + dx, 95, W-95);
+            ctx.beginPath(); ctx.moveTo(tx - 16, 30); ctx.lineTo(tx + 24, 240); ctx.lineTo(tx - 20, 420); ctx.lineTo(tx + 12, FLOOR); ctx.stroke();
+          });
         }
       } else if(st === 'iris_bloom' || st === 'worldtree_snow' || st === 'facing_sea_bloom' || st === 'duino_angel_chorus' || st === 'mihyar_phoenix_mirror' || st === 'albatross_abyss' || st === 'neva_requiem_ice'){
         ctx.fillStyle = st === 'worldtree_snow' ? `rgba(230, 255, 233, ${0.24*p})` : (st === 'facing_sea_bloom' || st === 'mihyar_phoenix_mirror' ? `rgba(255, 195, 80, ${0.25*p})` : `rgba(184, 184, 255, ${0.24*p})`);
@@ -3633,6 +3794,13 @@
         } else if(st === 'facing_sea_bloom'){
           ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 4 * p;
           for(let b=0; b<9; b++){ const a = (b/9)*Math.PI*2; ctx.beginPath(); ctx.ellipse(ox + Math.cos(a)*110, FLOOR - 150 + Math.sin(a)*70, 26*p, 12*p, a, 0, Math.PI*2); ctx.stroke(); }
+        } else if(st === 'mihyar_phoenix_mirror'){
+          ctx.strokeStyle = '#ffb703'; ctx.lineWidth = 5.5 * p;
+          for(let s=0; s<8; s++){
+            const a = (s/8)*Math.PI*2 + superFX.t*1.8;
+            const a2 = a + Math.PI*0.75;
+            ctx.beginPath(); ctx.moveTo(ox + Math.cos(a)*155, FLOOR - 160 + Math.sin(a)*155); ctx.lineTo(ox + Math.cos(a2)*155, FLOOR - 160 + Math.sin(a2)*155); ctx.stroke();
+          }
         }
       } else if(pIm && pIm.complete && pIm.naturalWidth > 0){
         ctx.drawImage(pIm, ox - 130, 0, 260, FLOOR);
@@ -3708,14 +3876,15 @@
     drawOutlinedText(String(Math.ceil(roundTimer)).padStart(2,'0'), W/2, 72, '900 54px "Impact", sans-serif', gState.climaxTriggered ? '#ff4d6d' : '#ff9f1c', '#1a0600', 'center');
     drawPanel(W/2 - 195, 80, 390, 38, 'rgba(8,12,24,0.86)', currentStage.accent);
     ctx.textAlign = 'center'; ctx.fillStyle = currentStage.accent; ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
-    ctx.fillText('STAGE: ' + currentStage.gimmick.split('(')[0], W/2, 95);
+    ctx.fillText(fitText('STAGE: ' + currentStage.gimmick.split('(')[0].trim(), 372), W/2, 95);
     const ostLabel = (BGM_THEMES[SND.curTheme] || BGM_THEMES.arcade).label;
     ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 10.5px "Noto Sans TC", sans-serif';
-    ctx.fillText(`♫ ${ostLabel}${gState.climaxTriggered ? ' · CLIMAX!' : ''}`, W/2, 111);
+    ctx.fillText(fitText(`♫ ${ostLabel}${gState.climaxTriggered ? ' · CLIMAX!' : ''}`, 372), W/2, 111);
 
     // Classic Arcade Blue/Red Nameplates below HP Bar + Guard Gauge
-    drawOutlinedText(`${p1.char.name} · ${p1.char.nameZh}`, 124, 78, 'bold 17px "Impact", "Noto Sans TC", sans-serif', '#9bf6ff', '#001233', 'left');
-    drawOutlinedText(`${p2.char.nameZh} · ${p2.char.name}`, W - 124, 78, 'bold 17px "Impact", "Noto Sans TC", sans-serif', '#ff8fa3', '#330000', 'right');
+    ctx.font = 'bold 17px "Impact", "Noto Sans TC", sans-serif';
+    drawOutlinedText(fitText(`${p1.char.name} · ${p1.char.nameZh}`, 310), 124, 78, 'bold 17px "Impact", "Noto Sans TC", sans-serif', '#9bf6ff', '#001233', 'left');
+    drawOutlinedText(fitText(`${p2.char.nameZh} · ${p2.char.name}`, 310), W - 124, 78, 'bold 17px "Impact", "Noto Sans TC", sans-serif', '#ff8fa3', '#330000', 'right');
     [[124, p1, true], [W - 124 - 92, p2, false]].forEach(([gx, f, isLeft])=>{
       const gp = clamp((f.guardHp || 100)/100, 0, 1);
       ctx.fillStyle = '#0d1526'; ctx.fillRect(gx, 88, 92, 6);
@@ -3772,10 +3941,14 @@
       ctx.fillText(fitText(poemCard.lineZh, 536), W/2 - 268, H - 35);
     }
 
-    // Center Round / KO Announce
+    // Center Round / KO Announce (clamped so long stage gimmick subtitles never clip off-screen!)
     if(announce.t > 0){
-      drawOutlinedText(announce.text, W/2, 280, 'italic 900 66px "Impact", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
-      if(announce.sub) drawOutlinedText(announce.sub, W/2, 326, 'bold 24px "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+      ctx.font = 'italic 900 66px "Impact", "Noto Sans TC", sans-serif';
+      drawOutlinedText(fitText(announce.text, 1160), W/2, 280, 'italic 900 66px "Impact", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+      if(announce.sub){
+        ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+        drawOutlinedText(fitText(announce.sub, 1140), W/2, 326, 'bold 24px "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+      }
     }
 
     // Super Move Cut-In (2000s Street Fighter Alpha 3 / SF3 Speedline Super Flash!)
@@ -3832,7 +4005,7 @@
       const titleBanner = (gameMode === 'tower' && matchWinner === p1)
         ? `TOWER FLOOR ${towerFloor}F CLEARED! · 登頂第 ${towerFloor} 層`
         : (matchWinner === p1 ? '1P VICTORY! · 詩壇桂冠誕生' : 'OPPONENT VICTORY! · 對手勝出');
-      ctx.fillText(titleBanner, 344, 120);
+      ctx.fillText(fitText(titleBanner, 770), 344, 120);
       const rewardTxt = towerClearedReward ? `  |  +${towerClearedReward.ink} INK 墨韻  +${towerClearedReward.exp} EXP` : '';
       ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14.5px monospace';
       ctx.fillText(fitText(`WINNER: ${displayTitle(matchWinner.char)}  ·  SCORE: ${p1Score}${rewardTxt}`, 770), 344, 148);
