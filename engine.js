@@ -1620,6 +1620,73 @@
         sfx.shoot();
       }});
     }
+    if(sp === 'spiral_orbit'){
+      return Object.assign(base, { startup:0.14, onFire(f){
+        [0, Math.PI].forEach(ph => {
+          projectiles.push({ shape:'orb', x:f.x+f.facing*48, y:f.y-112, vx:470*f.facing, vy:0, spiral:true, spiralPhase:ph, dmg:Math.ceil(m.dmg*0.6), r:19, color:col, glyph:gl, owner:f, life:2.2, spin:10, moveObj:m });
+        });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'rain_barrage'){
+      return Object.assign(base, { startup:0.15, onFire(f, o){
+        const tx = o ? o.x : (f.x + f.facing * 260);
+        [-1, 0, 1].forEach(k => {
+          projectiles.push({ shape:'prism', x:clamp(tx + k*88 - f.facing*85, 80, W-80), y:70 + Math.abs(k)*26, vx:f.facing*220, vy:470, dmg:Math.ceil(m.dmg*0.55), r:18, color:col, glyph:gl, owner:f, life:1.7, spin:11, moveObj:m });
+        });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'split_shot'){
+      return Object.assign(base, { startup:0.14, onFire(f){
+        projectiles.push({ shape:'orb', x:f.x+f.facing*50, y:f.y-115, vx:580*f.facing, vy:0, splitT:0.34, dmg:m.dmg, r:23, color:col, glyph:gl, owner:f, life:1.9, spin:10, moveObj:m });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'ground_eruption'){
+      return Object.assign(base, { startup:0.15, onFire(f, o){
+        projectiles.push({ shape:'wave', x:f.x+f.facing*42, y:FLOOR-24, vx:560*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.65), r:22, color:col, glyph:gl, owner:f, life:1.5, moveObj:m });
+        if(o){
+          hazards.push({ type:'pillar', x:clamp(o.x, LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:-0.28, life:1.15, owner:f, dmg:Math.ceil(m.dmg*0.75), color:col, hit:false, moveObj:m });
+        }
+        sfx.heavy();
+      }});
+    }
+    if(sp === 'homing_flock'){
+      return Object.assign(base, { startup:0.15, onFire(f){
+        [-1, 0, 1].forEach(k => {
+          projectiles.push({ shape:'swarm', homing:true, x:f.x+f.facing*40, y:f.y-115+k*30, vx:340*f.facing, vy:k*110-70, dmg:Math.ceil(m.dmg*0.48), r:16, color:col, glyph:gl, owner:f, life:2.4, spin:6, moveObj:m });
+        });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'piano_stasis_wave'){
+      return Object.assign(base, { startup:0.16, onFire(f){
+        f.guardHp = Math.min(100, (f.guardHp || 100) + 12);
+        projectiles.push({ shape:'wave', x:f.x+f.facing*50, y:f.y-108, vx:410*f.facing, vy:0, slow:true, grow:true, dmg:m.dmg, r:26, color:col, glyph:gl, owner:f, life:2.3, spin:5, moveObj:m });
+        sfx.orb();
+      }});
+    }
+    if(sp === 'mirror_snipe'){
+      return Object.assign(base, { startup:0.14, onFire(f, o){
+        projectiles.push({ shape:'prism', x:f.x+f.facing*48, y:f.y-115, vx:680*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.6), r:18, color:col, glyph:gl, owner:f, life:1.6, spin:14, moveObj:m });
+        if(o){
+          const bx = clamp(o.x + (o.x < W/2 ? 220 : -220), 95, W-95);
+          const bdir = o.x > bx ? 1 : -1;
+          projectiles.push({ shape:'prism', x:bx, y:f.y-145, vx:bdir*500, vy:55, dmg:Math.ceil(m.dmg*0.65), r:19, color:col, glyph:gl, owner:f, life:1.6, spin:14, moveObj:m });
+        }
+        sfx.select();
+      }});
+    }
+    if(sp === 'sword_dash_flurry'){
+      return Object.assign(base, { startup:0.11, recovery:0.25, dash:true, dashTime:0.22, dashSpeed:780, dashDmg:Math.ceil(m.dmg*0.8), dashHit:false, onFire(f){
+        f.vx = f.facing * 780;
+        [0, 1].forEach(k => {
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(35+k*25), y:f.y-95-k*40, vx:(640+k*90)*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.5), r:18, color:col, glyph:gl, owner:f, life:1.6, spin:16, moveObj:m });
+        });
+        sfx.shoot();
+      }});
+    }
 
     // Default fast_proj
     return Object.assign(base, { startup:0.14, onFire(f){
@@ -2615,6 +2682,22 @@
       p.life -= dt;
       if(p.boomerang) p.vx += p.accel*dt;
       if(p.waveMove) p.vy = Math.sin(time*18 + i)*150;
+      if(p.spiral) p.vy = Math.sin(time*14 + (p.spiralPhase || 0)) * 270;
+      if(p.splitT > 0){
+        p.splitT -= dt;
+        if(p.splitT <= 0){
+          [-1, 0, 1].forEach(k => {
+            projectiles.push({
+              vfxKey: p.vfxKey, shape:'prism', x:p.x, y:p.y, vx:p.vx*1.05, vy:k*165,
+              dmg:Math.max(4, Math.ceil(p.dmg*0.48)), r:Math.max(14, p.r*0.72), color:p.color,
+              glyph:p.glyph, owner:p.owner, life:1.25, spin:14, moveObj:p.moveObj
+            });
+          });
+          spawnParticles(p.x, p.y, 12, p.color, 240, 0.35, p.glyph || '✦');
+          projectiles.splice(i, 1);
+          continue;
+        }
+      }
       const target = (p.owner === p1) ? p2 : ((p.owner === p2) ? p1 : null);
       if(p.homing && target && target.state !== 'ko'){
         const dx = target.x - p.x, dy = (target.y - 115) - p.y;
@@ -3622,6 +3705,107 @@
     wrapText(`${sm.poem}  ${sm.poemZh}  (${sm.src})`, 310, supY + 62, 904, 16, 2);
   }
 
+  function drawPoetProjectileMotif(pid, p, sz, t){
+    const col = p.color || '#ffd166';
+    const r = sz * 0.44;
+    ctx.save();
+    ctx.strokeStyle = col;
+    ctx.fillStyle = col;
+    ctx.lineWidth = 2.4;
+
+    if(pid === 'libai'){
+      // Tang Spirit Sword cross-star & celestial slash trail
+      ctx.rotate(t * 7);
+      for(let k=0; k<4; k++){
+        ctx.rotate(Math.PI * 0.5);
+        ctx.beginPath(); ctx.moveTo(0, -r*1.25); ctx.lineTo(5, -r*0.25); ctx.lineTo(-5, -r*0.25); ctx.closePath(); ctx.fill();
+      }
+    } else if(pid === 'sushi' || pid === 'lofu'){
+      // Calligraphic ink brush ring + 3 ink droplets
+      ctx.lineWidth = 4; ctx.globalAlpha = 0.72;
+      ctx.beginPath(); ctx.arc(0, 0, r*0.95, t*4, t*4 + Math.PI*1.55); ctx.stroke();
+      for(let k=0; k<3; k++){
+        const a = t*5 + k*2.1;
+        ctx.beginPath(); ctx.arc(Math.cos(a)*r*1.08, Math.sin(a)*r*1.08, 4.5, 0, Math.PI*2); ctx.fill();
+      }
+    } else if(pid === 'liaowei'){
+      // Leica camera shutter aperture blades
+      ctx.globalAlpha = 0.82;
+      ctx.strokeRect(-r*0.92, -r*0.72, r*1.84, r*1.44);
+      for(let k=0; k<6; k++){
+        const a = (k/6)*Math.PI*2 + t*3;
+        ctx.beginPath(); ctx.moveTo(Math.cos(a)*r*0.28, Math.sin(a)*r*0.28); ctx.lineTo(Math.cos(a+0.4)*r*0.85, Math.sin(a+0.4)*r*0.85); ctx.stroke();
+      }
+    } else if(pid === 'transtromer'){
+      // Floating glowing piano keys & stave
+      ctx.globalAlpha = 0.78;
+      for(let k=-2; k<=2; k++){
+        ctx.strokeRect(k*9 - 4, -r*0.95, 7, 14);
+      }
+    } else if(pid === 'pessoa' || pid === 'eliot' || pid === 'adonis'){
+      // Rotating twin heteronym squares / Damascus 8-point mirror star
+      ctx.globalAlpha = 0.75;
+      ctx.rotate(t * 3.2);
+      ctx.strokeRect(-r*0.72, -r*0.72, r*1.44, r*1.44);
+      ctx.rotate(Math.PI * 0.25);
+      ctx.strokeRect(-r*0.72, -r*0.72, r*1.44, r*1.44);
+    } else if(pid === 'lorca'){
+      // Green Duende crescent moon + guitar string rays
+      ctx.globalAlpha = 0.85;
+      ctx.beginPath(); ctx.arc(0, 0, r*0.95, -Math.PI*0.65, Math.PI*0.65); ctx.stroke();
+      for(let s=-1; s<=1; s++){ ctx.beginPath(); ctx.moveTo(-r*0.7, s*8); ctx.lineTo(r*0.7, s*8); ctx.stroke(); }
+    } else if(pid === 'haizi' || pid === 'whitman' || pid === 'zhengchouyu'){
+      // Radiating golden wheat / prairie grass / willow rays
+      ctx.globalAlpha = 0.76;
+      for(let k=0; k<8; k++){
+        const a = (k/8)*Math.PI*2 + t*2.5;
+        ctx.beginPath(); ctx.moveTo(Math.cos(a)*r*0.55, Math.sin(a)*r*0.55); ctx.lineTo(Math.cos(a)*r*1.15, Math.sin(a)*r*1.15); ctx.stroke();
+      }
+    } else if(pid === 'basho' || pid === 'yeshi' || pid === 'yugwongchung'){
+      // Concentric Zen pond / tea steam / jade ripples
+      ctx.globalAlpha = 0.72;
+      ctx.beginPath(); ctx.ellipse(0, 0, r*1.05, r*0.45, 0, 0, Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 0, r*0.68, r*0.28, 0, 0, Math.PI*2); ctx.stroke();
+    } else if(pid === 'vallejo' || pid === 'mandelstam' || pid === 'akhmatova'){
+      // Jagged storm lightning / hexagonal ice crystal
+      ctx.globalAlpha = 0.82;
+      ctx.beginPath();
+      for(let k=0; k<6; k++){
+        const a = (k/6)*Math.PI*2 + t*2.2;
+        const px = Math.cos(a)*r*0.95, py = Math.sin(a)*r*0.95;
+        if(k===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath(); ctx.stroke();
+    } else if(pid === 'dickinson' || pid === 'rilke' || pid === 'zagajewski'){
+      // Twin luminous angel / swift / hope wing arcs
+      ctx.globalAlpha = 0.80;
+      [-1, 1].forEach(d => {
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(d*r*0.8, -r*0.95, d*r*1.2, -r*0.2); ctx.stroke();
+      });
+    } else if(pid === 'baudelaire' || pid === 'hankang' || pid === 'beidao'){
+      // Blooming 5-petal rose / camellia outline
+      ctx.globalAlpha = 0.78;
+      for(let k=0; k<5; k++){
+        const a = (k/5)*Math.PI*2 + t*2;
+        ctx.beginPath(); ctx.ellipse(Math.cos(a)*r*0.65, Math.sin(a)*r*0.65, r*0.36, r*0.18, a, 0, Math.PI*2); ctx.stroke();
+      }
+    } else if(pid === 'tagore' || pid === 'rimbaud'){
+      // Orbiting lotus/starlight dots
+      ctx.globalAlpha = 0.82;
+      for(let k=0; k<6; k++){
+        const a = (k/6)*Math.PI*2 + t*4.5;
+        ctx.beginPath(); ctx.arc(Math.cos(a)*r*0.98, Math.sin(a)*r*0.98, 3.8, 0, Math.PI*2); ctx.fill();
+      }
+    } else {
+      // Distinct dashed geometric accent ring for Wave 1 poets
+      ctx.globalAlpha = 0.65;
+      ctx.setLineDash([7, 5]);
+      ctx.beginPath(); ctx.arc(0, 0, r*0.92, t*3, t*3 + Math.PI*2); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
+
   function renderFight(){
     const p1Bench = gameMode === 'team3v3' ? p1Team.filter((_, i)=>i!==p1Idx).map(D.charById) : [];
     const p2Bench = gameMode === 'team3v3' ? p2Team.filter((_, i)=>i!==p2Idx).map(D.charById) : [];
@@ -3726,11 +3910,9 @@
         ctx.fillStyle = p.color || '#ffd166';
         ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI*2); ctx.fill();
       }
-      // Signature Poet Accent Ring & Floating Glyph around projectiles
-      if(p.color){
-        ctx.strokeStyle = p.color; ctx.lineWidth = 2.2; ctx.globalAlpha = 0.55;
-        ctx.beginPath(); ctx.arc(0, 0, sz*0.42, 0, Math.PI*2); ctx.stroke();
-      }
+      // Signature Poet Motif Aura & Floating Glyph around projectiles
+      const pid = p.owner && p.owner.char ? p.owner.char.id : '';
+      drawPoetProjectileMotif(pid, p, sz, time);
       if(p.glyph && p.shape !== 'textwave'){
         ctx.restore();
         ctx.save();
