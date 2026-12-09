@@ -82,137 +82,260 @@
 
   const BGM_THEMES = {
     arcade: {
-      label: 'ARCADE KOF MAIN · 8-BIT BOSS (街機爭霸主旋律)', bpm: 138,
-      poets: 'Main Menu & Member Select · Kevin MacLeod (CC-BY 4.0)',
-      bass: [110,0,110,220, 130.8,0,146.8,164.8, 110,0,196,110, 146.8,164.8,196,164.8],
-      lead: [440,523.2,659.2,0, 587.3,523.2,493.9,523.2, 440,0,392,440, 523.2,659.2,784,659.2],
-      pad:  [220,261.6,329.6], bassWave:'sawtooth', leadWave:'square', leadCut:2200
+      label: 'HEROIC POET ARCHONS · HEROIC AGE (交響詩皇開場主題曲)', bpm: 128,
+      poets: 'Title & Main Theme · Kevin MacLeod (CC-BY 4.0)',
+      bass: [110,0,110,164.8, 130.8,0,146.8,164.8, 110,0,196,146.8, 130.8,146.8,164.8,196],
+      lead: [440,523.2,659.2,784, 659.2,587.3,523.2,440, 523.2,659.2,784,880, 784,659.2,587.3,523.2],
+      pad:  [220,261.6,329.6], bassWave:'triangle', leadWave:'triangle', leadCut:2000
     },
-    latin: {
-      label: 'ANDES & SUNSTONE · NO FRILLS SALSA (拉美高原銅管)', bpm: 132,
-      poets: 'Pablo Neruda (Chile) · Octavio Paz (Mexico)',
-      bass: [130.8,130.8,196,146.8, 164.8,0,196,130.8, 174.6,174.6,220,196, 146.8,196,246.9,196],
-      lead: [523.2,659.2,784,0, 659.2,587.3,523.2,440, 587.3,698.5,880,784, 659.2,587.3,523.2,0],
-      pad:  [261.6,329.6,392], bassWave:'triangle', leadWave:'sawtooth', leadCut:1900
+    charselect: {
+      label: 'LITERARY LOUNGE SELECT · COOL VIBES (街機爵士選角)', bpm: 118,
+      poets: 'Member Select · Stage Select · Codex · Vault',
+      bass: [130.8,0,164.8,196, 146.8,0,174.6,220, 130.8,0,164.8,196, 123.5,146.8,196,164.8],
+      lead: [523.2,622.3,698.5,622.3, 523.2,466.2,392,466.2, 523.2,622.3,784,698.5, 622.3,523.2,466.2,392],
+      pad:  [261.6,311.1,392], bassWave:'triangle', leadWave:'sine', leadCut:1700
     },
-    jazzbeat: {
-      label: 'SIX GALLERY BEBOP · HOT SWING (1955爵士搖擺)', bpm: 144,
-      poets: 'Allen Ginsberg · Joy Harjo · Maya Angelou · Amanda Gorman',
-      bass: [174.6,220,261.6,293.7, 233.1,293.7,349.2,261.6, 261.6,311.1,349.2,392, 349.2,293.7,261.6,220],
-      lead: [523.2,622.3,698.5,739.9, 784,0,698.5,622.3, 523.2,466.2,523.2,0, 784,739.9,698.5,587.3],
-      pad:  [261.6,311.1,392,466.2], bassWave:'triangle', leadWave:'sawtooth', leadCut:1450
-    },
-    eastasia: {
-      label: 'PENTATONIC VANGUARD · SHENYANG (絲竹二胡琵琶)', bpm: 136,
-      poets: 'Bei Dao 北島 · Han Kang 韓江 · Kim Hyesoon · Xi Xi · Tanikawa',
-      bass: [146.8,0,146.8,220, 164.8,0,196,220, 146.8,146.8,246.9,220, 196,164.8,146.8,110],
-      lead: [587.3,659.2,784,880, 987.8,880,784,659.2, 587.3,0,440,587.3, 659.2,784,880,1174.7],
-      pad:  [293.7,392,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2600
-    },
-    sinophone: {
-      label: 'HARBOUR NIGHT TEAHOUSE · EASTMINSTER (港台現代詩情)', bpm: 130,
-      poets: '也斯 Yesi · 海子 Haizi · 洛夫 Lo Fu · 廖偉棠 · 余光中 · 鄭愁予',
+    hk_nocturne: {
+      label: 'HONG KONG HARBOUR NIGHT · BOSSA ANTIGUA (香港夜茶與浮城)', bpm: 124,
+      poets: '也斯 Yesi · 西西 Xi Xi · 廖偉棠 Liao Weitang',
       bass: [146.8,0,196,220, 130.8,0,164.8,196, 146.8,196,220,246.9, 196,164.8,146.8,110],
       lead: [440,523.2,587.3,659.2, 587.3,523.2,440,392, 523.2,587.3,659.2,784, 659.2,587.3,440,0],
-      pad:  [220,293.7,329.6], bassWave:'triangle', leadWave:'sine', leadCut:2000
+      pad:  [220,293.7,329.6], bassWave:'triangle', leadWave:'sine', leadCut:1900
     },
-    celtic: {
-      label: 'MOSSBAWN DORIAN REEL · CELTIC IMPULSE (愛爾蘭凱爾特)', bpm: 148,
-      poets: 'Seamus Heaney (Ireland) · Dylan Thomas (Wales) · Derek Walcott',
-      bass: [146.8,146.8,220,146.8, 130.8,130.8,196,130.8, 146.8,146.8,220,261.6, 196,174.6,164.8,146.8],
-      lead: [587.3,659.2,698.5,784, 880,784,698.5,659.2, 587.3,523.2,587.3,698.5, 784,659.2,587.3,440],
-      pad:  [293.7,349.2,440], bassWave:'triangle', leadWave:'square', leadCut:1800
+    taiwan_ink: {
+      label: 'TAIWAN MODERNIST INK · ISHIKARI LORE (台灣現代詩水墨笛韻)', bpm: 126,
+      poets: '洛夫 Lo Fu · 余光中 Yu Kwang-chung · 鄭愁予 Zheng Chouyu',
+      bass: [146.8,0,220,196, 164.8,0,220,246.9, 146.8,0,196,164.8, 130.8,146.8,196,146.8],
+      lead: [587.3,659.2,784,659.2, 587.3,440,523.2,587.3, 659.2,784,880,784, 659.2,587.3,440,0],
+      pad:  [293.7,392,440], bassWave:'triangle', leadWave:'sine', leadCut:2100
     },
-    levant: {
-      label: 'GALILEE & DAMASCUS · IBN AL-NOOR (地中海烏德琴)', bpm: 134,
-      poets: 'Mahmoud Darwish (Palestine) · Adonis 阿多尼斯 · Anne Carson',
+    haizi_dawn: {
+      label: 'DELINGHA WHEAT DAWN · TOUCHING MOMENTS (海子與北島破曉鋼琴)', bpm: 120,
+      poets: '海子 Haizi · 北島 Bei Dao',
+      bass: [130.8,0,196,261.6, 146.8,0,220,261.6, 164.8,0,246.9,293.7, 196,164.8,146.8,130.8],
+      lead: [523.2,587.3,659.2,784, 880,784,659.2,587.3, 523.2,659.2,784,1046.5, 880,784,659.2,523.2],
+      pad:  [261.6,329.6,392], bassWave:'triangle', leadWave:'sine', leadCut:2100
+    },
+    tang_epic: {
+      label: 'CHANG’AN IMMORTAL SWORD · EASTERN THOUGHT (盛唐古箏與赤壁長風)', bpm: 136,
+      poets: '★ 李白 Li Bai · 蘇軾 Su Shi',
+      bass: [146.8,0,220,293.7, 164.8,0,246.9,293.7, 146.8,220,293.7,329.6, 220,196,164.8,146.8],
+      lead: [587.3,659.2,784,880, 1046.5,880,784,659.2, 587.3,784,880,1174.7, 1046.5,880,784,587.3],
+      pad:  [293.7,392,440], bassWave:'triangle', leadWave:'sine', leadCut:2500
+    },
+    edo_haiku: {
+      label: 'EDO HAIKU POND · WATER LILY (芭蕉古池與谷川星語)', bpm: 122,
+      poets: '★ 松尾芭蕉 Bashō · 谷川俊太郎 Tanikawa',
+      bass: [130.8,0,196,261.6, 146.8,0,220,261.6, 164.8,0,246.9,293.7, 196,164.8,146.8,130.8],
+      lead: [523.2,587.3,659.2,784, 880,1046.5,880,784, 659.2,587.3,659.2,784, 1046.5,880,784,523.2],
+      pad:  [261.6,392,523.2], bassWave:'triangle', leadWave:'sine', leadCut:2400
+    },
+    seoul_snow: {
+      label: 'SEOUL WHITE SNOW · GYMNOPÉDIE NO. 1 (首爾白雪極簡鋼琴)', bpm: 112,
+      poets: '韓江 Han Kang · 金惠順 Kim Hyesoon',
+      bass: [146.8,0,220,0, 130.8,0,196,0, 146.8,0,220,0, 123.5,0,185,0],
+      lead: [587.3,739.9,659.2,587.3, 523.2,493.9,440,493.9, 587.3,739.9,880,739.9, 659.2,587.3,493.9,440],
+      pad:  [293.7,370,440], bassWave:'triangle', leadWave:'sine', leadCut:1700
+    },
+    india_lotus: {
+      label: 'SHANTINIKETAN LOTUS · DESERT CITY (泰戈爾印度西塔琴與蓮池)', bpm: 132,
+      poets: 'Rabindranath Tagore 泰戈爾',
       bass: [146.8,0,220,146.8, 155.6,0,220,146.8, 146.8,220,233.1,220, 155.6,146.8,130.8,146.8],
       lead: [587.3,622.3,739.9,784, 880,784,739.9,622.3, 587.3,739.9,880,932.3, 880,784,739.9,587.3],
-      pad:  [293.7,370,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2100
+      pad:  [293.7,370,440], bassWave:'triangle', leadWave:'triangle', leadCut:2100
+    },
+    paris_waltz: {
+      label: 'PARIS SYMBOLIST NIGHT · PARISIAN (巴黎惡之華與醉舟手風琴)', bpm: 132,
+      poets: 'Charles Baudelaire 波特萊爾 · ★ Arthur Rimbaud 蘭波',
+      bass: [164.8,0,246.9,164.8, 146.8,0,220,146.8, 130.8,0,196,130.8, 123.5,146.8,164.8,246.9],
+      lead: [659.2,698.5,784,880, 784,698.5,659.2,587.3, 523.2,587.3,659.2,698.5, 659.2,587.3,493.9,659.2],
+      pad:  [329.6,392,493.9], bassWave:'triangle', leadWave:'triangle', leadCut:2000
+    },
+    granada: {
+      label: 'GRANADA GREEN MOON · LAID BACK GUITARS (格拉納達綠月古典吉他)', bpm: 128,
+      poets: 'Federico García Lorca 羅爾卡',
+      bass: [164.8,0,246.9,164.8, 174.6,0,261.6,174.6, 146.8,0,220,146.8, 130.8,146.8,164.8,123.5],
+      lead: [659.2,698.5,830.6,880, 830.6,698.5,659.2,587.3, 523.2,659.2,698.5,830.6, 698.5,659.2,523.2,659.2],
+      pad:  [329.6,415.3,493.9], bassWave:'triangle', leadWave:'triangle', leadCut:2100
+    },
+    fado: {
+      label: 'LISBON HETERONYM TRAM · SARDANA FADO (里斯本異名吉他)', bpm: 136,
+      poets: 'Fernando Pessoa 佩索亞',
+      bass: [164.8,0,246.9,164.8, 146.8,0,220,146.8, 130.8,0,196,130.8, 123.5,146.8,164.8,246.9],
+      lead: [659.2,698.5,784,880, 784,698.5,659.2,587.3, 523.2,587.3,659.2,698.5, 659.2,587.3,493.9,659.2],
+      pad:  [329.6,392,493.9], bassWave:'triangle', leadWave:'sawtooth', leadCut:2100
     },
     nordic: {
-      label: 'BALTIC AURORA · PIPPIN HUNCHBACK (北歐極光鋼琴)', bpm: 126,
-      poets: 'Tomas Tranströmer 特朗斯特羅默 · R.M. Rilke 里爾克',
+      label: 'BALTIC AURORA PIANO · PIPPIN HUNCHBACK (斯德哥爾摩北歐極光)', bpm: 126,
+      poets: 'Tomas Tranströmer 特朗斯特羅默',
       bass: [130.8,0,196,0, 116.5,0,174.6,0, 103.8,0,155.6,0, 98,130.8,146.8,196],
       lead: [523.2,622.3,784,932.3, 880,784,622.3,523.2, 466.2,587.3,698.5,587.3, 523.2,466.2,392,523.2],
       pad:  [261.6,311.1,392], bassWave:'triangle', leadWave:'sine', leadCut:1800
     },
+    vienna_elegy: {
+      label: 'DUINO & CRYSTAL ELEGY · SUONATORE DI LIUTO (維也納魯特琴與哀歌)', bpm: 126,
+      poets: 'R.M. Rilke 里爾克 · Paul Celan 保羅·策蘭',
+      bass: [146.8,0,220,174.6, 130.8,0,196,164.8, 116.5,0,174.6,146.8, 110,130.8,146.8,164.8],
+      lead: [587.3,659.2,698.5,880, 784,698.5,659.2,587.3, 523.2,587.3,659.2,698.5, 659.2,587.3,523.2,440],
+      pad:  [293.7,349.2,440], bassWave:'triangle', leadWave:'sine', leadCut:2000
+    },
     slavic: {
-      label: 'SILVER AGE NEVA · UNDAUNTED (涅瓦白銀交響詩)', bpm: 146,
-      poets: 'Osip Mandelstam · Anna Akhmatova · Adam Zagajewski',
+      label: 'SILVER AGE NEVA · UNDAUNTED (聖彼得堡涅瓦白銀交響詩)', bpm: 146,
+      poets: 'Osip Mandelstam 曼德爾施塔姆 · Anna Akhmatova 阿赫瑪托娃',
       bass: [110,110,164.8,110, 130.8,130.8,196,130.8, 146.8,146.8,220,146.8, 164.8,146.8,130.8,110],
       lead: [440,523.2,659.2,880, 784,659.2,587.3,523.2, 440,587.3,698.5,880, 830.6,659.2,523.2,440],
       pad:  [220,261.6,329.6], bassWave:'sawtooth', leadWave:'sawtooth', leadCut:2300
     },
+    chopin_salon: {
+      label: 'KRAKÓW & LVOV SALON · BARROOM BALLET (中歐圓舞曲與雨燕沙龍)', bpm: 132,
+      poets: 'Wisława Szymborska 辛波絲卡 · Adam Zagajewski · Miroslav Holub',
+      bass: [130.8,196,261.6,196, 146.8,220,293.7,220, 164.8,246.9,329.6,246.9, 146.8,196,246.9,196],
+      lead: [523.2,659.2,784,659.2, 587.3,698.5,880,698.5, 659.2,784,987.8,784, 659.2,587.3,523.2,0],
+      pad:  [261.6,329.6,392], bassWave:'triangle', leadWave:'triangle', leadCut:2100
+    },
+    london_chamber: {
+      label: 'THE WASTE LAND & 4 A.M. · MOONLIGHT HALL (倫敦荒原與月光室內樂)', bpm: 128,
+      poets: 'T.S. Eliot 艾略特 · Sylvia Plath 普拉斯 · Louise Glück 格麗克',
+      bass: [164.8,0,246.9,329.6, 146.8,0,220,293.7, 130.8,0,196,261.6, 123.5,146.8,164.8,246.9],
+      lead: [659.2,784,987.8,784, 587.3,739.9,880,739.9, 523.2,659.2,784,659.2, 493.9,622.3,739.9,987.8],
+      pad:  [329.6,392,493.9], bassWave:'triangle', leadWave:'triangle', leadCut:2200
+    },
+    americana: {
+      label: 'LEAVES OF GRASS & QUILL · PORCH SWING DAYS (美國草原與新英格蘭民謠)', bpm: 132,
+      poets: 'Emily Dickinson 狄金森 · Walt Whitman 惠特曼 · Ocean Vuong 王鷗行',
+      bass: [130.8,0,196,130.8, 174.6,0,220,174.6, 196,0,246.9,196, 130.8,164.8,196,130.8],
+      lead: [523.2,587.3,659.2,784, 659.2,587.3,523.2,440, 587.3,659.2,784,880, 784,659.2,587.3,523.2],
+      pad:  [261.6,329.6,392], bassWave:'triangle', leadWave:'triangle', leadCut:2100
+    },
+    jazzbeat: {
+      label: 'SIX GALLERY BEBOP · HOT SWING (1955 舊金山爵士搖擺)', bpm: 144,
+      poets: 'Allen Ginsberg 金斯堡 · Joy Harjo 哈喬',
+      bass: [174.6,220,261.6,293.7, 233.1,293.7,349.2,261.6, 261.6,311.1,349.2,392, 349.2,293.7,261.6,220],
+      lead: [523.2,622.3,698.5,739.9, 784,0,698.5,622.3, 523.2,466.2,523.2,0, 784,739.9,698.5,587.3],
+      pad:  [261.6,311.1,392,466.2], bassWave:'triangle', leadWave:'sawtooth', leadCut:1450
+    },
+    harlem_swing: {
+      label: 'HARLEM APOLLO DAWN · FASTER DOES IT (哈林阿波羅靈魂搖擺)', bpm: 142,
+      poets: 'Maya Angelou 瑪雅·安傑洛 · Amanda Gorman 阿曼達·戈爾曼',
+      bass: [174.6,220,261.6,293.7, 233.1,293.7,349.2,261.6, 261.6,311.1,349.2,392, 349.2,293.7,261.6,220],
+      lead: [587.3,698.5,784,880, 784,698.5,659.2,587.3, 523.2,659.2,784,880, 784,698.5,587.3,523.2],
+      pad:  [293.7,349.2,440], bassWave:'triangle', leadWave:'triangle', leadCut:1800
+    },
+    celtic: {
+      label: 'MOSSBAWN DORIAN REEL · CELTIC IMPULSE (愛爾蘭凱爾特舞曲)', bpm: 148,
+      poets: 'Seamus Heaney 希尼 · Dylan Thomas 狄蘭·湯瑪斯 · Derek Walcott',
+      bass: [146.8,146.8,220,146.8, 130.8,130.8,196,130.8, 146.8,146.8,220,261.6, 196,174.6,164.8,146.8],
+      lead: [587.3,659.2,698.5,784, 880,784,698.5,659.2, 587.3,523.2,587.3,698.5, 784,659.2,587.3,440],
+      pad:  [293.7,349.2,440], bassWave:'triangle', leadWave:'square', leadCut:1800
+    },
+    latin: {
+      label: 'ANDES & SUNSTONE · NO FRILLS SALSA (拉美太平洋與太陽石銅管)', bpm: 132,
+      poets: 'Pablo Neruda 聶魯達 · Octavio Paz 帕斯 · Ada Limón 利蒙',
+      bass: [130.8,130.8,196,146.8, 164.8,0,196,130.8, 174.6,174.6,220,196, 146.8,196,246.9,196],
+      lead: [523.2,659.2,784,0, 659.2,587.3,523.2,440, 587.3,698.5,880,784, 659.2,587.3,523.2,0],
+      pad:  [261.6,329.6,392], bassWave:'triangle', leadWave:'sawtooth', leadCut:1900
+    },
     andes: {
-      label: 'THURSDAY RAIN TANGO · TANGO DE MANZANA (秘魯巴黎探戈)', bpm: 134,
+      label: 'THURSDAY RAIN TANGO · TANGO DE MANZANA (秘魯巴黎小調探戈)', bpm: 134,
       poets: 'César Vallejo 巴略霍',
       bass: [146.8,0,220,174.6, 146.8,0,196,164.8, 130.8,0,196,146.8, 110,146.8,196,130.8],
       lead: [587.3,698.5,880,698.5, 659.2,587.3,554.4,587.3, 523.2,659.2,784,659.2, 587.3,554.4,440,587.3],
       pad:  [293.7,349.2,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2000
     },
-    fado: {
-      label: 'LISBON & GRANADA · SARDANA FADO (伊比利吉他與惡之華)', bpm: 138,
-      poets: 'Fernando Pessoa · Federico García Lorca · Baudelaire · Rimbaud',
-      bass: [164.8,0,246.9,164.8, 146.8,0,220,146.8, 130.8,0,196,130.8, 123.5,146.8,164.8,246.9],
-      lead: [659.2,698.5,784,880, 784,698.5,659.2,587.3, 523.2,587.3,659.2,698.5, 659.2,587.3,493.9,659.2],
-      pad:  [329.6,392,493.9], bassWave:'triangle', leadWave:'sawtooth', leadCut:2100
+    levant: {
+      label: 'GALILEE & DAMASCUS · IBN AL-NOOR (地中海與大馬士革烏德琴)', bpm: 134,
+      poets: 'Mahmoud Darwish 達爾維什 · Adonis 阿多尼斯 · Anne Carson 安妮·卡森',
+      bass: [146.8,0,220,146.8, 155.6,0,220,146.8, 146.8,220,233.1,220, 155.6,146.8,130.8,146.8],
+      lead: [587.3,622.3,739.9,784, 880,784,739.9,622.3, 587.3,739.9,880,932.3, 880,784,739.9,587.3],
+      pad:  [293.7,370,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2100
     },
-    babel: {
-      label: 'BABEL ALEPH FUGUE · SINFONIA NO.5 (巴別圖書館賦格)', bpm: 142,
-      poets: '★ Jorge Luis Borges · Paul Celan · Szymborska · M. Holub · Eliot',
+    babel_boss: {
+      label: 'THE ALEPH FINALE · DANSE MACABRE (巴別圖書館魔王終章)', bpm: 148,
+      poets: '★ Jorge Luis Borges 波赫士 (Final Archon & Tower Boss)',
       bass: [130.8,261.6,196,261.6, 138.6,261.6,207.7,261.6, 116.5,233.1,174.6,233.1, 123.5,246.9,196,146.8],
       lead: [523.2,622.3,784,622.3, 554.4,698.5,830.6,698.5, 466.2,587.3,698.5,587.3, 493.9,587.3,784,987.8],
       pad:  [261.6,311.1,392], bassWave:'square', leadWave:'sawtooth', leadCut:2500
     },
-    tang: {
-      label: 'CELESTIAL TANG & LOTUS · SENBAZURU (盛唐劍氣與東方古典)', bpm: 140,
-      poets: '★ 李白 Li Bai · 蘇軾 Su Shi · 松尾芭蕉 Bashō · Tagore',
-      bass: [130.8,0,196,261.6, 146.8,0,220,261.6, 164.8,0,246.9,293.7, 196,164.8,146.8,130.8],
-      lead: [523.2,587.3,659.2,784, 880,1046.5,880,784, 659.2,587.3,659.2,784, 1046.5,880,784,523.2],
-      pad:  [261.6,392,523.2], bassWave:'triangle', leadWave:'sine', leadCut:2500
+    eastasia: {
+      label: 'EAST ASIAN CLASSIC · SHENYANG (絲竹二胡琵琶典藏版)', bpm: 136,
+      poets: 'Jukebox Bonus · East Asian Classical Ensemble',
+      bass: [146.8,0,146.8,220, 164.8,0,196,220, 146.8,146.8,246.9,220, 196,164.8,146.8,110],
+      lead: [587.3,659.2,784,880, 987.8,880,784,659.2, 587.3,0,440,587.3, 659.2,784,880,1174.7],
+      pad:  [293.7,392,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2600
     },
-    nocturne: {
-      label: '4 A.M. ARIEL CONCERTO · VOLATILE REACTION (破曉狂飆)', bpm: 150,
-      poets: 'Sylvia Plath · Louise Glück · Ocean Vuong · Dickinson · Whitman',
-      bass: [164.8,164.8,329.6,164.8, 146.8,146.8,293.7,146.8, 130.8,130.8,261.6,130.8, 123.5,146.8,164.8,246.9],
-      lead: [659.2,784,987.8,784, 587.3,739.9,880,739.9, 523.2,659.2,784,659.2, 493.9,622.3,739.9,987.8],
-      pad:  [329.6,392,493.9], bassWave:'sawtooth', leadWave:'triangle', leadCut:2400
+    sinophone: {
+      label: 'HARBOUR NIGHT CLASSIC · EASTMINSTER (現代詩情弦樂典藏)', bpm: 130,
+      poets: 'Jukebox Bonus · Sinophone Modernist Strings',
+      bass: [146.8,0,196,220, 130.8,0,164.8,196, 146.8,196,220,246.9, 196,164.8,146.8,110],
+      lead: [440,523.2,587.3,659.2, 587.3,523.2,440,392, 523.2,587.3,659.2,784, 659.2,587.3,440,0],
+      pad:  [220,293.7,329.6], bassWave:'triangle', leadWave:'sine', leadCut:2000
+    },
+    babel: {
+      label: 'BABEL FUGUE CLASSIC · SINFONIA NO.5 (巴別賦格交響典藏)', bpm: 142,
+      poets: 'Jukebox Bonus · Baroque Literary Fugue',
+      bass: [130.8,261.6,196,261.6, 138.6,261.6,207.7,261.6, 116.5,233.1,174.6,233.1, 123.5,246.9,196,146.8],
+      lead: [523.2,622.3,784,622.3, 554.4,698.5,830.6,698.5, 466.2,587.3,698.5,587.3, 493.9,587.3,784,987.8],
+      pad:  [261.6,311.1,392], bassWave:'square', leadWave:'sawtooth', leadCut:2500
     }
   };
 
   function themeForChar(id){
-    if(['neruda','paz'].includes(id)) return 'latin';
-    if(['ginsberg','harjo','angelou','gorman'].includes(id)) return 'jazzbeat';
-    if(['beidao','hankang','kimhyesoon','tanikawa','xixi'].includes(id)) return 'eastasia';
-    if(['yeshi','haizi','liaowei','lofu','yugwongchung','zhengchouyu'].includes(id)) return 'sinophone';
+    if(['yeshi','xixi','liaowei'].includes(id)) return 'hk_nocturne';
+    if(['lofu','yugwongchung','zhengchouyu'].includes(id)) return 'taiwan_ink';
+    if(['haizi','beidao'].includes(id)) return 'haizi_dawn';
+    if(['libai','sushi'].includes(id)) return 'tang_epic';
+    if(['basho','tanikawa'].includes(id)) return 'edo_haiku';
+    if(['hankang','kimhyesoon'].includes(id)) return 'seoul_snow';
+    if(id === 'tagore') return 'india_lotus';
+    if(['baudelaire','rimbaud'].includes(id)) return 'paris_waltz';
+    if(id === 'lorca') return 'granada';
+    if(id === 'pessoa') return 'fado';
+    if(id === 'transtromer') return 'nordic';
+    if(['rilke','celan'].includes(id)) return 'vienna_elegy';
+    if(['mandelstam','akhmatova'].includes(id)) return 'slavic';
+    if(['szymborska','zagajewski','holub'].includes(id)) return 'chopin_salon';
+    if(['eliot','plath','gluck'].includes(id)) return 'london_chamber';
+    if(['dickinson','whitman','vuong'].includes(id)) return 'americana';
+    if(['ginsberg','harjo'].includes(id)) return 'jazzbeat';
+    if(['angelou','gorman'].includes(id)) return 'harlem_swing';
     if(['heaney','thomas','walcott'].includes(id)) return 'celtic';
-    if(['darwish','carson','adonis'].includes(id)) return 'levant';
-    if(['transtromer','rilke'].includes(id)) return 'nordic';
-    if(['mandelstam','akhmatova','zagajewski'].includes(id)) return 'slavic';
+    if(['neruda','paz','limon'].includes(id)) return 'latin';
     if(id === 'vallejo') return 'andes';
-    if(['pessoa','lorca','baudelaire','rimbaud'].includes(id)) return 'fado';
-    if(['borges','celan','szymborska','holub','eliot'].includes(id)) return 'babel';
-    if(['libai','sushi','basho','tagore'].includes(id)) return 'tang';
-    return 'nocturne';
+    if(['darwish','adonis','carson'].includes(id)) return 'levant';
+    if(id === 'borges') return 'babel_boss';
+    return 'london_chamber';
   }
 
-  // Real CC-BY 4.0 Cultural Poet MP3 Tracks (Kevin MacLeod, incompetech.com)
+  // Real CC-BY 4.0 & Public Domain Classical Cultural Poet MP3 Tracks (Kevin MacLeod, incompetech.com)
   const EXTERNAL_BGM_FILES = {
-    arcade:    'assets/bgm/arcade.mp3',
-    latin:     'assets/bgm/latin.mp3',
-    jazzbeat:  'assets/bgm/jazzbeat.mp3',
-    eastasia:  'assets/bgm/eastasia.mp3',
-    sinophone: 'assets/bgm/sinophone.mp3',
-    celtic:    'assets/bgm/celtic.mp3',
-    levant:    'assets/bgm/levant.mp3',
-    nordic:    'assets/bgm/nordic.mp3',
-    slavic:    'assets/bgm/slavic.mp3',
-    andes:     'assets/bgm/andes.mp3',
-    fado:      'assets/bgm/fado.mp3',
-    babel:     'assets/bgm/babel.mp3',
-    tang:      'assets/bgm/tang.mp3',
-    nocturne:  'assets/bgm/nocturne.mp3'
+    arcade:         'assets/bgm/arcade.mp3',
+    charselect:     'assets/bgm/charselect.mp3',
+    hk_nocturne:    'assets/bgm/hk_nocturne.mp3',
+    taiwan_ink:     'assets/bgm/taiwan_ink.mp3',
+    haizi_dawn:     'assets/bgm/haizi_dawn.mp3',
+    tang_epic:      'assets/bgm/tang_epic.mp3',
+    edo_haiku:      'assets/bgm/edo_haiku.mp3',
+    seoul_snow:     'assets/bgm/seoul_snow.mp3',
+    india_lotus:    'assets/bgm/india_lotus.mp3',
+    paris_waltz:    'assets/bgm/paris_waltz.mp3',
+    granada:        'assets/bgm/granada.mp3',
+    fado:           'assets/bgm/fado.mp3',
+    nordic:         'assets/bgm/nordic.mp3',
+    vienna_elegy:   'assets/bgm/vienna_elegy.mp3',
+    slavic:         'assets/bgm/slavic.mp3',
+    chopin_salon:   'assets/bgm/chopin_salon.mp3',
+    london_chamber: 'assets/bgm/london_chamber.mp3',
+    americana:      'assets/bgm/americana.mp3',
+    jazzbeat:       'assets/bgm/jazzbeat.mp3',
+    harlem_swing:   'assets/bgm/harlem_swing.mp3',
+    celtic:         'assets/bgm/celtic.mp3',
+    latin:          'assets/bgm/latin.mp3',
+    andes:          'assets/bgm/andes.mp3',
+    levant:         'assets/bgm/levant.mp3',
+    babel_boss:     'assets/bgm/babel_boss.mp3',
+    eastasia:       'assets/bgm/eastasia.mp3',
+    sinophone:      'assets/bgm/sinophone.mp3',
+    babel:          'assets/bgm/babel.mp3'
   };
 
   // Preload CC0 Sound Effects & Arcade Announcer Clips (OpenGameArt / Kenney CC0)
@@ -294,11 +417,21 @@
       this.curTheme = target;
       this.step = 0;
       this.audioReady = false;
-      if(this.audioEl){ try{ this.audioEl.pause(); }catch(e){} this.audioEl = null; }
+      // Smooth fade-out of previous track
+      if(this.audioEl){
+        const prev = this.audioEl;
+        this.audioEl = null;
+        try{
+          const fadeOut = setInterval(()=>{
+            if(prev.volume > 0.04){ prev.volume = Math.max(0, prev.volume - 0.05); }
+            else { clearInterval(fadeOut); try{ prev.pause(); }catch(e){} }
+          }, 35);
+        }catch(e){ try{ prev.pause(); }catch(e2){} }
+      }
       if(EXTERNAL_BGM_FILES[target]){
         try{
           const a = new Audio(EXTERNAL_BGM_FILES[target]);
-          a.loop = true; a.volume = 0.34;
+          a.loop = true; a.volume = 0.02;
           a.addEventListener('playing', ()=>{ this.audioReady = true; });
           a.addEventListener('error', ()=>{ this.audioReady = false; this.audioEl = null; });
           if(this.bgmOn && !this.muted && this.unlocked) a.play().catch(()=>{});
@@ -313,7 +446,10 @@
           if(!this.audioEl.paused) this.audioEl.pause();
           return;
         }
-        try{ this.audioEl.playbackRate = fast ? 1.10 : 1.0; }catch(e){}
+        try{
+          this.audioEl.playbackRate = fast ? 1.08 : 1.0;
+          if(this.audioEl.volume < 0.34) this.audioEl.volume = Math.min(0.34, this.audioEl.volume + dt * 0.55);
+        }catch(e){}
         if(this.audioEl.paused && this.unlocked) this.audioEl.play().catch(()=>{});
         if(this.audioReady) return;
       }
@@ -671,7 +807,7 @@
     });
     html += `</div>
       <div style="margin-top:12px; font-size:11px; color:#8ea0bf;">
-        BGM Credits: Kevin MacLeod (incompetech.com — <i>8bit Dungeon Boss, No Frills Salsa, Hot Swing, Shenyang, Celtic Impulse, Ibn Al-Noor, Eastminster, Pippin the Hunchback, Undaunted, Tango de Manzana, Sardana, Senbazuru, Sinfonia Number 5, Volatile Reaction</i>) Licensed under CC-BY 4.0 · SFX &amp; Voiceovers: Independent.nu, artisticdude, &amp; Kenney (OpenGameArt.org, CC0 Public Domain).
+        BGM Credits (28 Copyright-Free Tracks): Kevin MacLeod (incompetech.com — <i>Heroic Age, Cool Vibes, Bossa Antigua, Ishikari Lore, Touching Moments Two, Eastern Thought, Water Lily, Gymnopédie No. 1, Desert City, Parisian, Laid Back Guitars, Sardana, Pippin the Hunchback, Suonatore di Liuto, Undaunted, Barroom Ballet, Moonlight Hall, Porch Swing Days, Hot Swing, Faster Does It, Celtic Impulse, No Frills Salsa, Tango de Manzana, Ibn Al-Noor, Danse Macabre, Shenyang, Eastminster, Sinfonia Number 5</i>) Licensed under CC-BY 4.0 · SFX &amp; Voiceovers: Independent.nu, artisticdude, &amp; Kenney (OpenGameArt.org, CC0 Public Domain).
       </div>`;
 
     modalBody.innerHTML = html;
@@ -2647,8 +2783,9 @@
   }
 
   function activeThemeForScene(){
-    if(scene !== 'fight' || !p1) return 'arcade';
-    if(p2 && p2.char.id === 'borges') return 'babel';
+    if(scene === 'title') return 'arcade';
+    if(scene !== 'fight' || !p1) return 'charselect';
+    if((p2 && p2.char.id === 'borges') || (gameMode === 'tower' && towerFloor >= 5)) return 'babel_boss';
     return themeForChar(p1.char.id);
   }
 
