@@ -851,20 +851,49 @@
   btnMoves.addEventListener('click', ()=>{ SND.init(); SND.resume(); openMoveModal(); });
   if(btnJukebox) btnJukebox.addEventListener('click', ()=>{ SND.init(); SND.resume(); openJukeboxModal(); });
   btnCloseModal.addEventListener('click', closeMoveModal);
+  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  let touchManualOverride = false;
+  function setTouchPadVisible(show){
+    touchPad.classList.toggle('hidden', !show);
+    touchPad.setAttribute('aria-hidden', show ? 'false' : 'true');
+    btnTouch.textContent = show ? 'Pad: ON' : 'Pad: OFF';
+  }
+  if(isTouchDevice) setTouchPadVisible(false);
+
   btnTouch.addEventListener('click', ()=>{
-    const isHidden = touchPad.classList.toggle('hidden');
-    btnTouch.textContent = isHidden ? 'Pad: OFF' : 'Pad: ON';
+    touchManualOverride = true;
+    const willShow = touchPad.classList.contains('hidden');
+    setTouchPadVisible(willShow);
   });
 
-  // On-screen touch/pointer pad bindings
+  // On-screen multi-touch/pointer pad bindings (tracks pointerId so multi-finger combos never stick)
   document.querySelectorAll('.pad-btn').forEach(btn=>{
     const code = btn.getAttribute('data-key');
-    const down = e => { e.preventDefault(); SND.init(); SND.resume(); if(!keys[code]) pressed[code] = true; keys[code] = true; };
-    const up   = e => { e.preventDefault(); keys[code] = false; };
-    btn.addEventListener('pointerdown', down);
-    btn.addEventListener('pointerup', up);
-    btn.addEventListener('pointerleave', up);
-    btn.addEventListener('pointercancel', up);
+    const activePts = new Set();
+    const syncBtn = ()=>{
+      const held = activePts.size > 0;
+      if(held && !keys[code]) pressed[code] = true;
+      keys[code] = held;
+      btn.classList.toggle('is-down', held);
+    };
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+    btn.addEventListener('pointerdown', e=>{
+      e.preventDefault();
+      SND.init(); SND.resume();
+      try{ btn.setPointerCapture(e.pointerId); }catch(_){}
+      activePts.add(e.pointerId);
+      syncBtn();
+    });
+    const release = e=>{
+      e.preventDefault();
+      if(activePts.has(e.pointerId)){
+        activePts.delete(e.pointerId);
+        syncBtn();
+      }
+    };
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('lostpointercapture', release);
   });
 
   // === INPUT LISTENERS ===
@@ -875,8 +904,8 @@
       y: (e.clientY - r.top)  * (H / r.height)
     };
   }
-  cv.addEventListener('mousemove', e=>{ const p = getCanvasCoords(e); mouseX = p.x; mouseY = p.y; });
-  cv.addEventListener('mousedown', e=>{
+  cv.addEventListener('pointermove', e=>{ const p = getCanvasCoords(e); mouseX = p.x; mouseY = p.y; });
+  cv.addEventListener('pointerdown', e=>{
     SND.init(); SND.resume();
     const p = getCanvasCoords(e); mouseX = p.x; mouseY = p.y;
     for(let i=hitBoxes.length-1; i>=0; i--){
@@ -2878,6 +2907,10 @@
     const lowHp = p1 && p2 && (p1.hp < 30 || p2.hp < 30 || gState.climaxTriggered) && scene === 'fight';
     SND.updateBGM(dt, lowHp, activeThemeForScene());
 
+    if(isTouchDevice && !touchManualOverride){
+      const shouldShow = (scene === 'fight' && fightPhase !== 'over');
+      if(touchPad.classList.contains('hidden') === shouldShow) setTouchPadVisible(shouldShow);
+    }
     coverTimer += dt;
     if(coverTimer > 5.5){ coverTimer = 0; coverIdx = (coverIdx + 1) % D.CHARS.length; }
     if(shakeT > 0){ shakeT -= dt; if(shakeT <= 0) shakeMag = 0; }
