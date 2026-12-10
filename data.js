@@ -1,12 +1,12 @@
 /* ============================================================================
-   THE KING OF POETS — DATA ARCHIVE (48 POETS & 24 STAGES EXPANSION EDITION)
+   THE KING OF POETS — DATA ARCHIVE (56 POETS & 30 STAGES EXPANSION EDITION)
    ============================================================================ */
 'use strict';
 
 window.POET_DATA = (function(){
 
   const MOVEMENTS = [
-    { id: 'all',       label: 'ALL 48 POETS',         labelZh: '全部 48 位詩人', color: '#ffd166' },
+    { id: 'all',       label: 'ALL 56 POETS',         labelZh: '全部 56 位詩人', color: '#ffd166' },
     { id: 'giants',    label: 'MODERN LAUREATES',     labelZh: '世界桂冠巨匠',   color: '#5ce1e6' },
     { id: 'beat',      label: 'BEAT & CONFESSIONAL',  labelZh: '垮掉與自白派',   color: '#ff6b6b' },
     { id: 'eastasia',  label: 'EAST ASIAN VANGUARD',  labelZh: '東亞當代先鋒',   color: '#80ed99' },
@@ -16,7 +16,7 @@ window.POET_DATA = (function(){
     { id: 'timeless',  label: 'CLASSICS & ARCHONS',   labelZh: '經典與隱藏詩神', color: '#f72585' }
   ];
 
-  // 12 Unique Stages with real, visible interactive battlefield gimmicks
+  // Interactive literary battlefields
   const STAGES = [
     {
       id: 'islanegra', name: 'ISLA NEGRA PACIFIC CLIFFS', nameZh: '智利黑島 · 太平洋懸崖',
@@ -233,10 +233,64 @@ window.POET_DATA = (function(){
       gimmick: 'MILKY WAY WINE & SWORD · 九天酒劍仙氣 (Falling celestial gourds & sword-qi grant instant +25% POW & brief Super Armor 仙酒劍氣急遽回氣護體)',
       lore: 'Carved vermilion eaves floating above the cascade of the Milky Way and moonlit Yangtze clouds—apex arena of Classical Archons.',
       loreZh: '朱紅飛簷矗立於銀漢瀑布與長江明月之間，專為詩仙李白與東坡居士打造的東方浪漫巔峰殿堂。'
+    },
+    {
+      id: 'dufu_cottage', name: 'CHENGDU DU FU THATCHED COTTAGE', nameZh: '成都杜甫草堂 · 秋風茅屋',
+      poet: '杜甫 Du Fu · 白居易 Bai Juyi',
+      sky: ['#202a36', '#53616c', '#c99b65'], accent: '#e6c27a', floorCol: '#665748',
+      gimmickId: 'roots',
+      gimmick: 'THATCHED ROOTS · 草堂根系守護 (Blocking removes chip damage; every second guard answers with a counter shockwave 防禦免削血並反震)',
+      lore: 'A thatched cottage beside Huanhua Brook, where autumn leaves gather beneath old trees and a quiet scholar’s desk.',
+      loreZh: '浣花溪畔的草堂竹籬與秋葉，茅簷在風雨間低伏，留下詩人關懷亂世蒼生的筆墨。'
+    },
+    {
+      id: 'wangchuan_bamboo', name: 'WANGCHUAN BAMBOO RETREAT', nameZh: '終南山輞川 · 空翠竹林',
+      poet: '王維 Wang Wei',
+      sky: ['#102a32', '#376b65', '#a8b88b'], accent: '#9be0b0', floorCol: '#405749',
+      gimmickId: 'bogtremor',
+      gimmick: 'BAMBOO SHOOTS · 竹林地脈 (Periodic ground pillars interrupt camping and reward movement 竹根定時破土，逼使雙方走位)',
+      lore: 'Misty bamboo groves and a secluded pavilion along Wangchuan, with mountain water glimmering through the leaves.',
+      loreZh: '輞川山居雲霧繚繞，竹影、溪石與遠山層層相映，呈現王維詩畫相生的幽靜意境。'
+    },
+    {
+      id: 'miluo_dragon_boat', name: 'MILUO RIVER DRAGON BOAT', nameZh: '汨羅江 · 端午龍舟競渡',
+      poet: '屈原 Qu Yuan',
+      sky: ['#102b42', '#39788b', '#a7c7af'], accent: '#70d6ff', floorCol: '#4d695f',
+      gimmickId: 'tide',
+      gimmick: 'MILUO RIVER SURGE · 汨羅江潮 (A periodic river surge sweeps across the floor; jump to evade 定時江潮橫掃地面，跳躍閃避)',
+      lore: 'Dragon boats cut across a broad river beneath distant green hills, banners snapping in the wind.',
+      loreZh: '青山遠列、龍舟競渡，汨羅江水映著天光與彩旗，化為紀念屈原的節日擂台。'
+    },
+    {
+      id: 'jiangnan_rain_alley', name: 'JIANGNAN RAIN ALLEY', nameZh: '江南雨巷 · 青石長街',
+      poet: '李清照 Li Qingzhao · 李商隱 Li Shangyin',
+      sky: ['#17202b', '#495861', '#a2a19a'], accent: '#b8d5d3', floorCol: '#555b5a',
+      gimmickId: 'typhoon',
+      gimmick: 'ALLEY GUSTS · 巷口疾風 (Alternating winds shift fighters and speed projectiles 風向交替，推移格鬥者並加快飛行道具)',
+      lore: 'Rain-dark flagstones, paper lanterns and tiled eaves recede into a narrow Jiangnan lane.',
+      loreZh: '雨絲斜落青石板，紙傘與燈籠掩映在粉牆黛瓦之間，深巷盡頭仍有一線微光。'
+    },
+    {
+      id: 'beigu_pavilion', name: 'BEIGU PAVILION BEACON', nameZh: '鎮江北固亭 · 烽火江天',
+      poet: '辛棄疾 Xin Qiji',
+      sky: ['#241b20', '#704638', '#d39b5d'], accent: '#ffb35c', floorCol: '#66534a',
+      gimmickId: 'mihyarfire',
+      gimmick: 'BEACON FIRE · 烽火增勢 (Cross the two beacon points to gain a brief damage boost 踏過兩處烽火位，短暫提升攻勢)',
+      lore: 'A fortified hilltop pavilion overlooks the Yangtze as signal fires glow against a bronze evening sky.',
+      loreZh: '北固亭高踞江岸，烽煙映照長江與遠山，辛棄疾登臨懷古的豪情化作戰場氣勢。'
+    },
+    {
+      id: 'westlake_snow_bridge', name: 'WEST LAKE BROKEN BRIDGE SNOW', nameZh: '杭州西湖 · 斷橋殘雪',
+      poet: '李清照 Li Qingzhao · 陶淵明 Tao Yuanming',
+      sky: ['#293849', '#8297a2', '#d8d8d0'], accent: '#d8eff2', floorCol: '#747e82',
+      gimmickId: 'whitesnow',
+      gimmick: 'SNOWFALL PETALS · 雪瓣療癒 (Catch drifting snow-bright petals to recover health 接住飄落雪瓣可回復生命)',
+      lore: 'The broken arch of West Lake’s bridge rests under fresh snow, with winter reeds fading into silver mist.',
+      loreZh: '斷橋橫臥西湖，薄雪覆上橋欄與蘆岸，遠山沉入銀白水霧之中。'
     }
   ];
 
-  // 24 Contemporary & Modern World Poets
+  // World poets
   const CHARS = [
     // === MOVEMENT 1: MODERN LAUREATES (6) ===
     {
@@ -1501,6 +1555,214 @@ window.POET_DATA = (function(){
         super:{name:'Milky Way Nine-Heaven Cascade', nameZh:'飛流直下三千尺銀河萬劍', superType:'milky_way_sword_immortal', dmg:24, color:'#70d6ff',
           effectDesc:'9 Milky Way Celestial Swords rain across screen + heals 15 HP', effectDescZh:'九天銀河飛劍斜貫天際降臨＋仙酒回復15HP與霸體強化',
           poem:'"Wait for the White Cascade plunging three thousand feet—as if the Milky Way fell from Ninth Heaven!"', poemZh:'「飛流直下三千尺，疑是銀河落九天！詩仙劍氣照破盛唐長安！」', src:'望廬山瀑布'}
+      }
+    },
+    {
+      id:'dufu', name:'DU FU', fullName:'DU FU 杜甫 · 詩聖', nameZh:'杜甫·詩聖',
+      country:'TANG CHINA', flag:'🇨🇳', years:'712–770', movement:'timeless',
+      archetype:'POET SAGE · 沉鬱頓挫', style:'AUTUMN GALE & INK',
+      topCol:'#465460', accentCol:'#e6c27a', pantsCol:'#252c32', skin:'#dfc2a4', hair:'#d8dce6', eyeCol:'#1e2028',
+      outfit:'longcoat', hairStyle:'parted', glasses:false, facial:'beard', prop:'stele', companion:'none',
+      homeStage:24, pitch:0.78, stats:[4,2,4,5],
+      words:['AUTUMN! 秋風','SAGE! 詩聖','SPRING! 春望','RIVER! 江山'],
+      bio:'The Poet-Sage of Tang China, whose compassionate realism chronicled war, displacement, and ordinary lives.',
+      bioZh:'盛唐詩人杜甫，以〈春望〉〈登高〉與〈茅屋為秋風所破歌〉寫下時代動盪、民間疾苦與深厚悲憫。',
+      knowledge:'His masterful regulated verse earned him the title Poet-Sage; later readers also call his work a history in poetry.',
+      knowledgeZh:'杜甫精於律詩，與李白並稱「李杜」；其作品兼具藝術成就與時代記錄，後世譽為「詩史」。',
+      moves:{
+        light:{name:'Regulated Brush', nameZh:'律詩點墨擊', dmg:6, range:105, startup:0.06, active:0.08, recovery:0.11, kb:65,
+          poem:'Mountains remain beneath the spring sky.', poemZh:'「國破山河在，城春草木深。」', src:'春望'},
+        heavy:{name:'Three-River Heavy Slam', nameZh:'三峽登高重破', dmg:16, range:128, startup:0.16, active:0.11, recovery:0.24, kb:235,
+          poem:'Falling leaves descend; the river rolls on.', poemZh:'「無邊落木蕭蕭下，不盡長江滾滾來。」', src:'登高'},
+        special:{name:'Thatched Roof Gale', nameZh:'秋風破茅氣旋', spType:'ground_eruption', dmg:12, color:'#e6c27a', glyph:'秋',
+          poem:'May every weary soul find shelter.', poemZh:'「安得廣廈千萬間，大庇天下寒士俱歡顏！」', src:'茅屋為秋風所破歌'},
+        special2:{name:'Night Rain Spring', nameZh:'春夜喜雨潤澤', spType:'counter', dmg:13, color:'#80ed99', glyph:'雨',
+          poem:'Good rain arrives in its own season.', poemZh:'「好雨知時節，當春乃發生。」', src:'春夜喜雨'},
+        super:{name:'Eight-Autumn Starlight', nameZh:'秋興八首鎮山河', superType:'stele_fortress', dmg:23, color:'#ffd166',
+          effectDesc:'Four stone steles and a calligraphy barrage', effectDescZh:'四座詩碑鎮壓全場並連發書法氣波',
+          poem:'The mountains darken; the long river endures.', poemZh:'「玉露凋傷楓樹林，巫山巫峽氣蕭森。」', src:'秋興八首'}
+      }
+    },
+    {
+      id:'baijuyi', name:'BAI JUYI', fullName:'BAI JUYI 白居易 · 詩魔', nameZh:'白居易·詩魔',
+      country:'TANG CHINA', flag:'🇨🇳', years:'772–846', movement:'timeless',
+      archetype:'RHYTHM STRIKER · 琵琶弦韻', style:'MOONLIGHT & PIPA',
+      topCol:'#72563d', accentCol:'#ffbf69', pantsCol:'#342a24', skin:'#dfb895', hair:'#242128', eyeCol:'#211a18',
+      outfit:'longcoat', hairStyle:'topknot', glasses:false, facial:'beard', prop:'pen', companion:'none',
+      homeStage:24, pitch:0.88, stats:[3,4,4,4],
+      words:['PIPA! 琵琶','MOON! 明月','LONG SONG! 長恨','PEACH! 桃花'],
+      bio:'A major Tang poet known for lucid, accessible verse, social observation, and narrative poems such as “Song of Everlasting Sorrow.”',
+      bioZh:'中唐詩人白居易，主張文章合為時而著、歌詩合為事而作，擅長明白流暢的敘事與諷喻。',
+      knowledge:'His long narrative poems include “Song of Everlasting Sorrow” and “Song of the Pipa Player.”',
+      knowledgeZh:'〈長恨歌〉與〈琵琶行〉以敘事和音樂意象傳誦千古，亦留下「同是天涯淪落人」的名句。',
+      moves:{
+        light:{name:'Pipa String Flick', nameZh:'琵琶弦音快撥', dmg:6, range:102, startup:0.05, active:0.08, recovery:0.12, kb:72,
+          poem:'A single string rings across the river.', poemZh:'「轉軸撥弦三兩聲，未成曲調先有情。」', src:'琵琶行'},
+        heavy:{name:'Everlasting Song Crescendo', nameZh:'長恨歌弦震', dmg:15, range:126, startup:0.15, active:0.12, recovery:0.24, kb:220,
+          poem:'A song carries longing through the years.', poemZh:'「天長地久有時盡，此恨綿綿無絕期。」', src:'長恨歌'},
+        special:{name:'Pipa Soundwave', nameZh:'琵琶行音浪', spType:'text_wave', dmg:12, color:'#ffbf69', glyph:'弦',
+          poem:'The strings sweep like rain and thunder.', poemZh:'「大弦嘈嘈如急雨，小弦切切如私語。」', src:'琵琶行'},
+        special2:{name:'Moonlit Peach Blossom', nameZh:'花非花月影', spType:'fast_proj', dmg:11, color:'#ff8fa3', glyph:'花',
+          poem:'A flower, a mist, a dream at dawn.', poemZh:'「花非花，霧非霧，夜半來，天明去。」', src:'花非花'},
+        super:{name:'Pipa Night Refrain', nameZh:'琵琶夜曲裂空聲', superType:'sonic_howl', dmg:23, color:'#ffbf69',
+          effectDesc:'A three-part sound barrage that steals the rival’s meter', effectDescZh:'三段音波連擊並汲取對手氣條',
+          poem:'The moon sinks; the music lingers.', poemZh:'「東船西舫悄無言，唯見江心秋月白。」', src:'琵琶行'}
+      }
+    },
+    {
+      id:'wangwei', name:'WANG WEI', fullName:'WANG WEI 王維 · 詩佛', nameZh:'王維·詩佛',
+      country:'TANG CHINA', flag:'🇨🇳', years:'c. 699–761', movement:'timeless',
+      archetype:'MOUNTAIN COUNTER · 山水入定', style:'PINE SHADE & MIST',
+      topCol:'#43634f', accentCol:'#9be0b0', pantsCol:'#293b34', skin:'#e0c2a2', hair:'#202522', eyeCol:'#17221d',
+      outfit:'hanbok', hairStyle:'topknot', glasses:false, facial:'beard', prop:'iris', companion:'crane',
+      homeStage:25, pitch:0.72, stats:[3,3,5,4],
+      words:['EMPTY MOUNTAIN! 空山','PINE! 松間','MIST! 雲霧','MOON! 明月'],
+      bio:'Tang poet, painter, and musician whose landscape poetry joins precise observation with Buddhist-inflected quietude.',
+      bioZh:'盛唐詩人、畫家與音樂家王維，山水詩以清新幽遠見長，常融入禪意與自然觀照。',
+      knowledge:'His “Wang River Collection” poems form a celebrated poetic landscape cycle.',
+      knowledgeZh:'〈輞川集〉以短章描摹山居景色，詩中有畫的特質尤為後世稱道。',
+      moves:{
+        light:{name:'Pine Needle Touch', nameZh:'松間露華點', dmg:6, range:104, startup:0.06, active:0.08, recovery:0.12, kb:70,
+          poem:'The moon shines between the pines.', poemZh:'「明月松間照，清泉石上流。」', src:'山居秋暝'},
+        heavy:{name:'Deer Enclosure Silence', nameZh:'鹿柴空山震', dmg:15, range:124, startup:0.16, active:0.1, recovery:0.23, kb:220,
+          poem:'No one is seen; an echo answers.', poemZh:'「空山不見人，但聞人語響。」', src:'鹿柴'},
+        special:{name:'Bamboo Grove Echo', nameZh:'竹里館清音', spType:'grow_arc', dmg:12, color:'#9be0b0', glyph:'竹',
+          poem:'Alone, I play beneath the moon.', poemZh:'「獨坐幽篁裡，彈琴復長嘯。」', src:'竹里館'},
+        special2:{name:'Mountain Mist Step', nameZh:'山水無痕步', spType:'teleport_strike', dmg:13, color:'#70d6ff', glyph:'山',
+          poem:'Clouds return; the mountain is still.', poemZh:'「行到水窮處，坐看雲起時。」', src:'終南別業'},
+        super:{name:'Wang River Sanctuary', nameZh:'輞川空翠蓮華境', superType:'iris_bloom', dmg:22, color:'#9be0b0',
+          effectDesc:'A quiet field of healing blooms and restraining vines', effectDescZh:'蓮華花域回復生命並以藤蔓限制對手',
+          poem:'A spring flows over stone; the pines breathe clear.', poemZh:'「明月松間照，清泉石上流。」', src:'山居秋暝'}
+      }
+    },
+    {
+      id:'lishangyin', name:'LI SHANGYIN', fullName:'LI SHANGYIN 李商隱', nameZh:'李商隱',
+      country:'TANG CHINA', flag:'🇨🇳', years:'c. 813–858', movement:'timeless',
+      archetype:'MIRAGE TRAPPER · 無題幻影', style:'BROCADE & CANDLELIGHT',
+      topCol:'#67394e', accentCol:'#d5b8ff', pantsCol:'#30243a', skin:'#e0bea7', hair:'#1f1923', eyeCol:'#201a2a',
+      outfit:'longcoat', hairStyle:'flowing', glasses:false, facial:'stache', prop:'origami', companion:'butterfly',
+      homeStage:27, pitch:0.76, stats:[3,4,5,3],
+      words:['UNTITLED! 無題','BROCADE! 錦瑟','CANDLE! 蠟炬','BLUEBIRD! 青鳥'],
+      bio:'Late Tang poet celebrated for richly layered imagery, intricate allusion, and poems whose meanings invite interpretation.',
+      bioZh:'晚唐詩人李商隱，以綺麗深婉、用典精妙著稱；〈無題〉與〈錦瑟〉留下悠長而多義的詩境。',
+      knowledge:'His “Jinse” is famous for its sequence of vivid images and elusive emotional meaning.',
+      knowledgeZh:'〈錦瑟〉以錦瑟、蝴蝶、杜鵑與滄海珠淚等意象交織，歷來引發不同解讀。',
+      moves:{
+        light:{name:'Jade Dew Needle', nameZh:'玉露微光刺', dmg:6, range:102, startup:0.05, active:0.08, recovery:0.12, kb:68,
+          poem:'A small light trembles behind the curtain.', poemZh:'「昨夜星辰昨夜風，畫樓西畔桂堂東。」', src:'無題'},
+        heavy:{name:'Jinse String Break', nameZh:'錦瑟弦斷重擊', dmg:15, range:124, startup:0.16, active:0.11, recovery:0.24, kb:215,
+          poem:'Fifty strings remember a vanished spring.', poemZh:'「錦瑟無端五十弦，一弦一柱思華年。」', src:'錦瑟'},
+        special:{name:'Untitled Mirror Doubles', nameZh:'無題鏡影夾擊', spType:'heteronym_clone', dmg:12, color:'#d5b8ff', glyph:'影',
+          poem:'A hidden image crosses the blue sky.', poemZh:'「蓬山此去無多路，青鳥殷勤為探看。」', src:'無題'},
+        special2:{name:'Bluebird Crossfire', nameZh:'青鳥傳書狙擊', spType:'mirror_snipe', dmg:12, color:'#70d6ff', glyph:'青',
+          poem:'The bluebird carries a message through the mist.', poemZh:'「蓬山此去無多路，青鳥殷勤為探看。」', src:'無題'},
+        super:{name:'Jinse Cosmic Orbit', nameZh:'錦瑟五十弦星軌', superType:'cosmic_orbit', dmg:23, color:'#d5b8ff',
+          effectDesc:'A returning constellation of spinning prism blades', effectDescZh:'星軌幻刃往返穿梭，形成交錯狙擊',
+          poem:'The sea keeps its pearl; the moon keeps its blue.', poemZh:'「滄海月明珠有淚，藍田日暖玉生煙。」', src:'錦瑟'}
+      }
+    },
+    {
+      id:'liqzhao', name:'LI QINGZHAO', fullName:'LI QINGZHAO 李清照', nameZh:'李清照',
+      country:'SONG CHINA', flag:'🇨🇳', years:'1084–c. 1155', movement:'timeless',
+      archetype:'DRUNKEN DANCER · 婉約醉步', style:'OSMANTHUS & AUTUMN WINE',
+      topCol:'#9a5368', accentCol:'#ffb6c1', pantsCol:'#4a3544', skin:'#eed0ba', hair:'#251d26', eyeCol:'#241a24',
+      outfit:'shawl', hairStyle:'flowing', glasses:false, facial:'none', prop:'iris', companion:'butterfly',
+      homeStage:29, pitch:0.82, stats:[3,5,4,3],
+      words:['OSMANTHUS! 桂花','DRUNK! 醉花','AUTUMN! 秋愁','SLOW SONG! 慢詞'],
+      bio:'Song-dynasty poet and prose writer renowned for technically refined ci poetry, intimate emotion, and a distinctive female voice.',
+      bioZh:'宋代女詞人李清照，前期詞作清麗活潑，南渡後轉為深沉蒼涼，並以精湛詞論立名。',
+      knowledge:'Her “Shuyu Ci” essays discuss the craft and musical forms of ci poetry.',
+      knowledgeZh:'李清照提出詞「別是一家」的創作見解，〈聲聲慢〉與〈如夢令〉是其代表作。',
+      moves:{
+        light:{name:'Drunken Osmanthus Step', nameZh:'醉花陰輕旋', dmg:6, range:100, startup:0.05, active:0.08, recovery:0.11, kb:65,
+          poem:'A faint fragrance lingers after dusk.', poemZh:'「東籬把酒黃昏後，有暗香盈袖。」', src:'醉花陰'},
+        heavy:{name:'Slow Song Fan Arc', nameZh:'慢詞團扇斜斬', dmg:14, range:118, startup:0.14, active:0.11, recovery:0.22, kb:205,
+          poem:'The west wind thins the curtain of jade.', poemZh:'「莫道不銷魂，簾卷西風，人比黃花瘦。」', src:'醉花陰'},
+        special:{name:'Pipa Memory Fan', nameZh:'琵琶舊夢扇', spType:'crystal_fan', dmg:10, color:'#ffb6c1', glyph:'花',
+          poem:'A cup of wine recalls the old season.', poemZh:'「常記溪亭日暮，沉醉不知歸路。」', src:'如夢令'},
+        special2:{name:'Warm Wine and Rain', nameZh:'暖酒清茶回春', spType:'tea_steam_heal', dmg:11, color:'#80ed99', glyph:'酒',
+          poem:'The rain falls softly beyond the screen.', poemZh:'「梧桐更兼細雨，到黃昏、點點滴滴。」', src:'聲聲慢'},
+        super:{name:'Twin Suns of Two Seasons', nameZh:'兩重天光照故園', superType:'twin_suns', dmg:23, color:'#ffb6c1',
+          effectDesc:'A blazing double-sun assault with a damage surge', effectDescZh:'雙重日輪降下光雨並短暫強化攻勢',
+          poem:'I remember the stream, the dusk, and the way home.', poemZh:'「常記溪亭日暮，沉醉不知歸路。」', src:'如夢令'}
+      }
+    },
+    {
+      id:'xinqiji', name:'XIN QIJI', fullName:'XIN QIJI 辛棄疾 · 詞中之龍', nameZh:'辛棄疾·詞中之龍',
+      country:'SONG CHINA', flag:'🇨🇳', years:'1140–1207', movement:'timeless',
+      archetype:'BATTLEFIELD RUSHER · 鐵馬冰河', style:'SWORD & FRONTIER DUST',
+      topCol:'#75452f', accentCol:'#ff9f43', pantsCol:'#302a2a', skin:'#d9b392', hair:'#201a18', eyeCol:'#1d1716',
+      outfit:'brawler', hairStyle:'topknot', glasses:false, facial:'beard', prop:'oar', companion:'tiger',
+      homeStage:28, pitch:0.94, stats:[5,4,3,4],
+      words:['BATTLE! 沙場','IRON HORSE! 鐵馬','NORTH! 北望','DRUNK! 醉裡'],
+      bio:'Song-dynasty poet and military leader whose forceful ci poems unite battlefield memory, political longing, and vernacular wit.',
+      bioZh:'南宋詞人、將領辛棄疾，詞風豪邁沉雄，融入戰場記憶、復國之志與生動口語。',
+      knowledge:'His ci poems range from martial declarations to the playful village scene of “Qing Ping Yue.”',
+      knowledgeZh:'〈破陣子〉抒寫沙場壯志，〈清平樂·村居〉則描繪平實閒適的田園生活。',
+      moves:{
+        light:{name:'Iron Hoof Jab', nameZh:'鐵騎衝陣快刺', dmg:7, range:106, startup:0.05, active:0.08, recovery:0.11, kb:76,
+          poem:'A blade remembers the northern frontier.', poemZh:'「醉裡挑燈看劍，夢回吹角連營。」', src:'破陣子'},
+        heavy:{name:'Frontier Saber Break', nameZh:'沙場秋點兵重斬', dmg:16, range:128, startup:0.16, active:0.11, recovery:0.24, kb:235,
+          poem:'The horse runs fast; the bow rings like thunder.', poemZh:'「馬作的盧飛快，弓如霹靂弦驚。」', src:'破陣子'},
+        special:{name:'Iron Horse Charge', nameZh:'鐵馬冰河突進', spType:'dash_bees', dmg:13, color:'#ff9f43', glyph:'馬',
+          poem:'A charge breaks through the dust of battle.', poemZh:'「金戈鐵馬，氣吞萬里如虎。」', src:'永遇樂'},
+        special2:{name:'Frontier Battle Cry', nameZh:'沙場豪氣爆發', spType:'rage_dash', dmg:12, color:'#ff595e', glyph:'戰',
+          poem:'The old soldier’s spirit does not fade.', poemZh:'「廉頗老矣，尚能飯否？」', src:'永遇樂'},
+        super:{name:'Beacon at the Northern Frontier', nameZh:'烽火北望破陣曲', superType:'dawn_beacon', dmg:23, color:'#ff9f43',
+          effectDesc:'A rushing assault followed by a line of beacon pillars', effectDescZh:'突進破陣後，烽火柱列接連升起',
+          poem:'The dream returns to the camp beneath the horns.', poemZh:'「醉裡挑燈看劍，夢回吹角連營。」', src:'破陣子'}
+      }
+    },
+    {
+      id:'quyuan', name:'QU YUAN', fullName:'QU YUAN 屈原', nameZh:'屈原',
+      country:'ANCIENT CHU', flag:'🇨🇳', years:'c. 340–278 BCE', movement:'timeless',
+      archetype:'EXILE SUMMONER · 香草離騷', style:'MILUO & ORCHID',
+      topCol:'#496447', accentCol:'#80ed99', pantsCol:'#273832', skin:'#dfc1a2', hair:'#171e1c', eyeCol:'#15201d',
+      outfit:'longcoat', hairStyle:'flowing', glasses:false, facial:'beard', prop:'olive', companion:'crane',
+      homeStage:26, pitch:0.68, stats:[4,3,5,4],
+      words:['ORCHID! 蘭芷','MILUO! 汨羅','LONG ROAD! 修遠','NINE SONGS! 九歌'],
+      bio:'Warring States poet and minister traditionally associated with “Li Sao” and the enduring cultural memory of the Dragon Boat Festival.',
+      bioZh:'戰國楚國詩人屈原，傳統上被視為〈離騷〉作者；其作品與端午節紀念傳說深植華夏文化。',
+      knowledge:'The “Chu Ci” tradition preserves an imaginative world of journey, ritual, plants, and divine encounter.',
+      knowledgeZh:'楚辭以瑰麗想像、香草美人與神遊意象開拓中國古典詩歌的重要傳統。',
+      moves:{
+        light:{name:'Orchid Blade', nameZh:'蘭芷清鋒', dmg:6, range:104, startup:0.06, active:0.08, recovery:0.12, kb:68,
+          poem:'I gather orchids on the road ahead.', poemZh:'「扈江離與辟芷兮，紉秋蘭以為佩。」', src:'離騷'},
+        heavy:{name:'Nine Songs Crescent', nameZh:'九歌招魂重斬', dmg:15, range:124, startup:0.16, active:0.11, recovery:0.23, kb:218,
+          poem:'The long road stretches beyond the dawn.', poemZh:'「路漫漫其修遠兮，吾將上下而求索。」', src:'離騷'},
+        special:{name:'River Banner Rain', nameZh:'汨羅旗雨', spType:'rain_barrage', dmg:12, color:'#70d6ff', glyph:'江',
+          poem:'The river carries a vow through the storm.', poemZh:'「乘騏驥以馳騁兮，來吾道夫先路。」', src:'離騷'},
+        special2:{name:'Orchid Shrine', nameZh:'蘭芷詩碑結界', spType:'wall_trap', dmg:10, color:'#80ed99', glyph:'蘭',
+          poem:'Fragrant grasses mark the path of integrity.', poemZh:'「扈江離與辟芷兮，紉秋蘭以為佩。」', src:'離騷'},
+        super:{name:'Thunder of the Nine Songs', nameZh:'九歌雷霆三響', superType:'thunder_datta_triad', dmg:23, color:'#70d6ff',
+          effectDesc:'Three timed pillars of thunder and a close-range strike', effectDescZh:'三道雷柱依序落下並接續近身重擊',
+          poem:'I seek the way, though the road is long.', poemZh:'「路漫漫其修遠兮，吾將上下而求索。」', src:'離騷'}
+      }
+    },
+    {
+      id:'taoyuanming', name:'TAO YUANMING', fullName:'TAO YUANMING 陶淵明 · 五柳先生', nameZh:'陶淵明·五柳先生',
+      country:'EASTERN JIN CHINA', flag:'🇨🇳', years:'365–427', movement:'timeless',
+      archetype:'GARDEN HERMIT · 歸田療癒', style:'CHRYSANTHEMUM & WINE',
+      topCol:'#687247', accentCol:'#c8d68a', pantsCol:'#393b2d', skin:'#dfc1a2', hair:'#28261d', eyeCol:'#1c1c16',
+      outfit:'longcoat', hairStyle:'parted', glasses:false, facial:'beard', prop:'teacup', companion:'butterfly',
+      homeStage:29, pitch:0.74, stats:[3,3,4,5],
+      words:['GARDEN! 田園','CHRYSANTHEMUM! 菊','RETURN! 歸去','PEACH SPRING! 桃源'],
+      bio:'Eastern Jin poet whose plainspoken, influential verse celebrates rural life, moral independence, and retreat from office.',
+      bioZh:'東晉詩人陶淵明，辭官歸隱後寫下田園生活與精神自守，風格平淡自然而影響深遠。',
+      knowledge:'“Returning to the Fields” and “The Peach Blossom Spring” shaped lasting ideals of pastoral independence.',
+      knowledgeZh:'〈歸園田居〉與〈桃花源記〉寄託對自然生活、自由人格與理想社會的想像。',
+      moves:{
+        light:{name:'Chrysanthemum Tap', nameZh:'東籬採菊點', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.12, kb:68,
+          poem:'I pick chrysanthemums by the eastern fence.', poemZh:'「採菊東籬下，悠然見南山。」', src:'飲酒·其五'},
+        heavy:{name:'Peach Spring Staff', nameZh:'桃源竹杖重擊', dmg:15, range:123, startup:0.16, active:0.1, recovery:0.23, kb:215,
+          poem:'A village rests beyond the peach blossoms.', poemZh:'「忽逢桃花林，夾岸數百步。」', src:'桃花源記'},
+        special:{name:'Garden Vine Remedy', nameZh:'田園藤蔓療癒', spType:'heal_vine', dmg:11, color:'#c8d68a', glyph:'菊',
+          poem:'The garden returns what the world has taken.', poemZh:'「久在樊籠裡，復得返自然。」', src:'歸園田居·其一'},
+        special2:{name:'Returning Gourd', nameZh:'歸去來兮酒壺', spType:'boomerang', dmg:12, color:'#d5b86b', glyph:'酒',
+          poem:'I come home to the fields and the evening light.', poemZh:'「雲無心以出岫，鳥倦飛而知還。」', src:'歸去來兮辭'},
+        super:{name:'Worldtree Snow of Peach Spring', nameZh:'桃源白雪返自然', superType:'worldtree_snow', dmg:22, color:'#c8d68a',
+          effectDesc:'Restorative snow and a field of drifting blossoms', effectDescZh:'雪瓣淨化回復，落花形成追擊彈幕',
+          poem:'The garden gate opens onto another world.', poemZh:'「土地平曠，屋舍儼然，有良田、美池、桑竹之屬。」', src:'桃花源記'}
       }
     }
   ];

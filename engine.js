@@ -752,7 +752,7 @@
           <div class="move-row"><span class="move-key">Enjambment · 跨行閃避</span><span>Press <b>I</b> mid-attack (25% Meter) to dash-cancel recovery (跨行取消)!</span></div>
           <div class="move-row"><span class="move-key">Verse Clash · 詩行交鋒</span><span>Colliding shots clash for +15% POW &amp; spawn Muse Orbs (飛彈相抵爆靈感球)!</span></div>
           <div class="move-row"><span class="move-key">School Passive · 流派被動</span><span>Each movement grants a passive aura (桂冠回血 / 狂飆加速 / 行氣彈反 / 雙城增氣 / 歐陸盾甲)!</span></div>
-          <div class="move-row"><span class="move-key">24 Active Arenas · 主題戰場</span><span>Every stage has real physics/portals/wind/petals/steam/piano-stasis/wine (24座互動關卡)!</span></div>
+          <div class="move-row"><span class="move-key">${D.STAGES.length} Active Arenas · 主題戰場</span><span>Every stage has real physics/portals/wind/petals/steam/piano-stasis/wine (${D.STAGES.length}座互動關卡)!</span></div>
           <div class="move-row"><span class="move-key">Tower &amp; Vault · 詩塔典藏</span><span>Climb the Endless Poetry Tower for Relics, earn Ink to upgrade poets Lv.1–5, &amp; unlock 4 Hidden Archons!</span></div>
         </div>
       </div>`;
@@ -3279,7 +3279,7 @@
 
     // Title Logo
     drawOutlinedText('THE KING OF POETS', 56, 86, 'italic 900 54px "Impact", "Segoe UI", sans-serif', '#ffd166', '#050710');
-    drawOutlinedText('當代詩皇爭霸戰 · 48 POETS & 24 STAGES WORLD EXPANSION', 58, 120, 'bold 17.5px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
+    drawOutlinedText(`當代詩皇爭霸戰 · ${D.CHARS.length} POETS & ${D.STAGES.length} STAGES WORLD EXPANSION`, 58, 120, 'bold 17.5px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
 
     // Mode Buttons (2 Rows x 3 Columns, crisp & spacious!)
     addBtn(56, 142, 208, 58, '3v3 KOF TEAM', '三人接力 · 隊友援護 [ENTER]', '#ffd166', ()=>{
@@ -3295,7 +3295,7 @@
     addBtn(56, 210, 208, 54, 'QUICK 1v1 VERSUS', vsHuman ? '1P vs 2P 雙人同機對決' : '1P vs CPU 自由單挑選關', '#5ce1e6', ()=>{
       sfx.select(); gameMode='quick1v1'; scene='select'; p1Team=[]; p2Team=[]; cursor=0; selectPage=0;
     });
-    addBtn(276, 210, 208, 54, 'POETRY CODEX · 圖鑑', `48位世界詩人檔案 [C]`, '#d5b8ff', ()=>{
+    addBtn(276, 210, 208, 54, 'POETRY CODEX · 圖鑑', `${D.CHARS.length}位世界詩人檔案 [C]`, '#d5b8ff', ()=>{
       sfx.select(); scene='codex'; codexIdx=coverIdx;
     });
     addBtn(496, 210, 218, 54, 'VAULT & UPGRADES', `詩集典藏 · 升階解鎖 [V]`, '#80ed99', ()=>{
@@ -3428,7 +3428,7 @@
     ctx.fillStyle = '#ffe8a3'; ctx.font = '11px "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(`♫ ${BGM_THEMES[themeForChar(sel.id)].label}`, 328), W - 36, 688);
 
-    // CENTRAL KOF XIII ICON GRID (6x4 per page, up to 48 Poets!)
+    // CENTRAL ICON GRID (6x4 per page)
     const cols = 6, cw = 74, ch = 68, gap = 6;
     const gridW = cols*cw + (cols-1)*gap; // 474px centered!
     const gx = Math.floor((W - gridW) / 2), gy = 80;
@@ -3470,15 +3470,17 @@
     });
 
     // Page Toggle Strip (y=376..402)
-    addBtn(gx, 376, 232, 26, `◀ PAGE 1 (${Math.min(24, list.length)})`, '', '#5ce1e6', ()=>{
-      selectPage = 0; cursor = 0; sfx.move();
-    }, selectPage === 0);
-    addBtn(gx + 242, 376, 232, 26, `PAGE 2 (${Math.max(0, list.length - 24)}) ▶`, '', '#ffd166', ()=>{
-      if(totalPages > 1){ selectPage = 1; cursor = 24; sfx.move(); } else { sfx.deny(); }
-    }, selectPage === 1);
+    for(let page=0; page<totalPages; page++){
+      const count = Math.min(24, Math.max(0, list.length - page*24));
+      addBtn(gx + page*160, 376, 154, 26, `PAGE ${page+1} (${count})`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
+        selectPage = page;
+        cursor = Math.min(page*24, Math.max(0, list.length-1));
+        sfx.move();
+      }, selectPage === page);
+    }
 
     // 8 Movement Filters in 2 neat rows of 4 (y=408 & y=438)
-    const shortLabels = ['ALL 48 全部', 'LAUREATE 桂冠', 'BEAT 自白', 'E.ASIA 東亞', '21ST 新銳', 'SINOPHONE 華語', 'EURO 歐陸', 'TIMELESS 隱藏'];
+    const shortLabels = [`ALL ${D.CHARS.length} 全部`, 'LAUREATE 桂冠', 'BEAT 自白', 'E.ASIA 東亞', '21ST 新銳', 'SINOPHONE 華語', 'EURO 歐陸', 'TIMELESS 隱藏'];
     D.MOVEMENTS.forEach((mv, idx)=>{
       const col = idx % 4, row = Math.floor(idx / 4);
       const bw = 114, bx = gx + col * 120, by = 408 + row * 30;
@@ -3520,7 +3522,7 @@
     ctx.fillStyle = 'rgba(6, 9, 20, 0.65)'; ctx.fillRect(0, 0, W, H);
 
     addBtn(24, 16, 110, 40, '◀ BACK', '', '#ff6b6b', ()=>{ scene='select'; p1Team.pop(); sfx.select(); });
-    drawOutlinedText(`STAGE SELECT · 24座世界詩歌歷史戰場 (${stageCursor+1}/${D.STAGES.length})`, W/2, 46, 'bold 25px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+    drawOutlinedText(`STAGE SELECT · ${D.STAGES.length}座世界詩歌歷史戰場 (${stageCursor+1}/${D.STAGES.length})`, W/2, 46, 'bold 25px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
 
     drawPanel(24, 68, W-48, 144, 'rgba(10, 15, 32, 0.92)', stg.accent);
     ctx.textAlign = 'left';
@@ -3533,13 +3535,15 @@
     ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
     wrapText(stg.loreZh, 46, ly + 2, 1184, 17, 2);
 
-    // Pager Bar for Stages 1-12 vs 13-24
-    addBtn(24, 218, 250, 30, '◀ STAGES 1–12 · 初代戰場', '', '#5ce1e6', ()=>{
-      stagePage = 0; stageCursor = 0; sfx.move();
-    }, stagePage === 0);
-    addBtn(286, 218, 250, 30, 'STAGES 13–24 · 世界新章 ▶', '', '#ffd166', ()=>{
-      stagePage = 1; stageCursor = 12; sfx.move();
-    }, stagePage === 1);
+    // Pager Bar (12 arenas per page)
+    const stagePageCount = Math.max(1, Math.ceil(D.STAGES.length / 12));
+    for(let page=0; page<stagePageCount; page++){
+      const firstStage = page*12 + 1;
+      const lastStage = Math.min(D.STAGES.length, firstStage + 11);
+      addBtn(24 + page*174, 218, 166, 30, `STAGES ${firstStage}–${lastStage}`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
+        stagePage = page; stageCursor = page*12; sfx.move();
+      }, stagePage === page);
+    }
     ctx.textAlign = 'right'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 12px monospace';
     ctx.fillText(`SHOWING STAGES ${stagePage*12 + 1}–${Math.min(D.STAGES.length, stagePage*12 + 12)} OF ${D.STAGES.length}`, W - 28, 238);
 
@@ -3587,7 +3591,7 @@
     addBtn(24, 68, 280, 38, `📖 VERSE ANTHOLOGY (${verseList.length})`, '對戰收集的雙語詩集 [TAB]', '#5ce1e6', ()=>{
       vaultTab = 'verses'; vaultPage = 0; sfx.move();
     }, vaultTab === 'verses');
-    addBtn(316, 68, 290, 38, `⚒ MASTERY & UNLOCKS (48)`, '升階 Lv.1–5 與隱藏詩神解鎖', '#ffd166', ()=>{
+    addBtn(316, 68, 290, 38, `⚒ MASTERY & UNLOCKS (${D.CHARS.length})`, '升階 Lv.1–5 與隱藏詩神解鎖', '#ffd166', ()=>{
       vaultTab = 'upgrades'; vaultPage = 0; sfx.move();
     }, vaultTab === 'upgrades');
 

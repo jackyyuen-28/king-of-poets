@@ -6,7 +6,7 @@
 
 window.POET_SPRITES = (function(){
 
-  // Preload KOF XIII / Capcom-level Raster Portraits (all 48 poets!) & Transparent Sprite Sheets
+  // Preload available authored raster portraits and transparent sprite sheets
   const RASTER_PORTRAIT_IDS = [
     'neruda','angelou','darwish','szymborska','heaney','paz',
     'plath','ginsberg','thomas','celan','gluck','holub',
@@ -14,7 +14,7 @@ window.POET_SPRITES = (function(){
     'carson','vuong','harjo','limon','gorman','borges',
     'yeshi','transtromer','haizi','mandelstam','zagajewski','lofu','vallejo','liaowei',
     'adonis','pessoa','yugwongchung','zhengchouyu','rilke','eliot','akhmatova','lorca',
-    'dickinson','whitman','baudelaire','tagore','rimbaud','basho','sushi','libai'
+    'dickinson','whitman','baudelaire','tagore','rimbaud','basho','sushi','libai','dufu','baijuyi','wangwei','lishangyin','liqzhao','xinqiji','quyuan','taoyuanming'
   ];
   const portraitImages = {};
   RASTER_PORTRAIT_IDS.forEach(id => {
@@ -31,7 +31,7 @@ window.POET_SPRITES = (function(){
     'carson','vuong','harjo','limon','gorman','borges',
     'yeshi','transtromer','haizi','mandelstam','zagajewski','lofu','vallejo','liaowei',
     'adonis','pessoa','yugwongchung','zhengchouyu','rilke','eliot','akhmatova','lorca',
-    'dickinson','whitman','baudelaire','tagore','rimbaud','basho','sushi','libai'
+    'dickinson','whitman','baudelaire','tagore','rimbaud','basho','sushi','libai','dufu','baijuyi','wangwei','lishangyin','liqzhao','xinqiji','quyuan','taoyuanming'
   ];
   const POSE_MAP_STD = { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 };
   RASTER_SPRITE_IDS.forEach(id => {
