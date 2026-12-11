@@ -279,31 +279,44 @@
     }
   };
 
+  // Explicit poet -> soundtrack mapping for all 96 poets. One track may
+  // serve several poets (shared culture / region / mood); no poet falls
+  // through to a default. Fight BGM follows the 1P poet (activeThemeForScene).
+  const POET_BGM = {};
+  Object.entries({
+    latin: ['neruda', 'paz', 'limon', 'aime_cesaire'],
+    harlem_swing: ['angelou', 'gorman', 'claudia_rankine', 'kwame_dawes', 'leopold_sedar_senghor'],
+    levant: ['darwish', 'carson', 'adonis', 'fady_joudah', 'nazim_hikmet', 'nizar_qabbani', 'faiz_ahmed_faiz', 'forugh_farrokhzad', 'constantine_cavafy', 'george_seferis'],
+    chopin_salon: ['szymborska', 'holub', 'zagajewski', 'czeslaw_milosz'],
+    celtic: ['heaney', 'thomas', 'walcott', 'imtiaz_dharker', 'ted_hughes'],
+    london_chamber: ['plath', 'gluck', 'eliot', 'w_h_auden', 'carol_ann_duffy', 'simon_armitage', 'warsan_shire', 'philip_larkin'],
+    jazzbeat: ['ginsberg', 'harjo', 'linton_kwesi_johnson', 'niyi_osundare'],
+    vienna_elegy: ['celan', 'rilke'],
+    haizi_dawn: ['beidao', 'haizi'],
+    seoul_snow: ['hankang', 'kimhyesoon'],
+    edo_haiku: ['tanikawa', 'basho'],
+    hk_nocturne: ['xixi', 'yeshi', 'liaowei', 'yin_jiang', 'choi_yan_pui'],
+    americana: ['vuong', 'dickinson', 'whitman', 'tracy_k_smith', 'natasha_trethewey', 'gary_snyder', 'adrienne_rich'],
+    babel_boss: ['borges'],
+    taiwan_ink: ['lofu', 'yugwongchung', 'zhengchouyu'],
+    nordic: ['transtromer', 'edith_sodergran'],
+    slavic: ['mandelstam', 'akhmatova', 'marina_tsvetaeva'],
+    andes: ['vallejo', 'nicanor_parra', 'gabriela_mistral'],
+    fado: ['pessoa'],
+    granada: ['lorca'],
+    paris_waltz: ['baudelaire', 'rimbaud', 'guillaume_apollinaire', 'rene_char'],
+    india_lotus: ['tagore', 'tishani_doshi', 'rupi_kaur', 'kamala_das'],
+    tang_epic: ['sushi', 'libai'],
+    eastasia: ['dufu', 'baijuyi', 'wangwei', 'lishangyin', 'liqzhao', 'xinqiji', 'quyuan', 'taoyuanming', 'nalan_xingde'],
+    sinophone: ['yang_mu', 'xu_zhimo', 'li_jinfa'],
+  }).forEach(([theme, poetIds]) => poetIds.forEach(id => { POET_BGM[id] = theme; }));
+
   function themeForChar(id){
-    if(['yeshi','xixi','liaowei'].includes(id)) return 'hk_nocturne';
-    if(['lofu','yugwongchung','zhengchouyu'].includes(id)) return 'taiwan_ink';
-    if(['haizi','beidao'].includes(id)) return 'haizi_dawn';
-    if(['libai','sushi'].includes(id)) return 'tang_epic';
-    if(['basho','tanikawa'].includes(id)) return 'edo_haiku';
-    if(['hankang','kimhyesoon'].includes(id)) return 'seoul_snow';
-    if(id === 'tagore') return 'india_lotus';
-    if(['baudelaire','rimbaud'].includes(id)) return 'paris_waltz';
-    if(id === 'lorca') return 'granada';
-    if(id === 'pessoa') return 'fado';
-    if(id === 'transtromer') return 'nordic';
-    if(['rilke','celan'].includes(id)) return 'vienna_elegy';
-    if(['mandelstam','akhmatova'].includes(id)) return 'slavic';
-    if(['szymborska','zagajewski','holub'].includes(id)) return 'chopin_salon';
-    if(['eliot','plath','gluck'].includes(id)) return 'london_chamber';
-    if(['dickinson','whitman','vuong'].includes(id)) return 'americana';
-    if(['ginsberg','harjo'].includes(id)) return 'jazzbeat';
-    if(['angelou','gorman'].includes(id)) return 'harlem_swing';
-    if(['heaney','thomas','walcott'].includes(id)) return 'celtic';
-    if(['neruda','paz','limon'].includes(id)) return 'latin';
-    if(id === 'vallejo') return 'andes';
-    if(['darwish','adonis','carson'].includes(id)) return 'levant';
-    if(id === 'borges') return 'babel_boss';
-    return 'london_chamber';
+    return POET_BGM[id] || 'london_chamber';
+  }
+
+  function poetsForTheme(theme){
+    return D.CHARS.filter(c => POET_BGM[c.id] === theme);
   }
 
   // Real CC-BY 4.0 & Public Domain Classical Cultural Poet MP3 Tracks (Kevin MacLeod, incompetech.com)
@@ -804,10 +817,11 @@
       </div>`;
 
     [c1, c2].filter(Boolean).forEach((c, idx)=>{
-      const supFx = c.moves.super.effectDescZh ? `<div style="color:#5ce1e6;font-size:11.5px;margin-top:3px;">★ 大絕效果 Effect: ${c.moves.super.effectDesc} · ${c.moves.super.effectDescZh}</div>` : '';
+      const supFx = c.moves.super.effectDescZh ? `<div style="color:#5ce1e6;font-size:14px;margin-top:3px;">★ 大絕效果 Effect: ${c.moves.super.effectDesc} · ${c.moves.super.effectDescZh}</div>` : '';
       html += `
         <div class="guide-box" style="margin-bottom:10px; border-color:${c.accentCol}">
           <h3 style="color:${c.accentCol}">${idx===0?'1P':'2P'} MOVESET · 招式詩集: ${displayTitle(c)} (${c.style})</h3>
+          ${c.quote ? `<div class="move-row"><span class="move-key">❝ 原詩句</span><span><i>${c.quote.quoteEn}</i><br><b>${c.quote.quoteZh}</b><br><small>— ${c.quote.source}（${c.quote.langNote}）· ♫ ${BGM_THEMES[themeForChar(c.id)].label}</small></span></div>` : ''}
           <div class="move-row"><span class="move-key">[J] Light</span><span><b>${c.moves.light.nameZh}</b> (${c.moves.light.name}) — ${c.moves.light.poem} / ${c.moves.light.poemZh}</span></div>
           <div class="move-row"><span class="move-key">[K] Heavy</span><span><b>${c.moves.heavy.nameZh}</b> (${c.moves.heavy.name}) — ${c.moves.heavy.poem} / ${c.moves.heavy.poemZh}</span></div>
           <div class="move-row"><span class="move-key">[L] Special 1</span><span><b>${c.moves.special.nameZh}</b> (${c.moves.special.name}) — ${c.moves.special.poem} / ${c.moves.special.poemZh}</span></div>
@@ -844,15 +858,19 @@
     keys.forEach(k => {
       const th = BGM_THEMES[k];
       const active = SND.curTheme === k;
+      const assigned = poetsForTheme(k);
+      const poetLine = assigned.length
+        ? assigned.map(c => `${c.nameZh.split('·').pop()} ${c.name}`).join(' · ')
+        : th.poets;
       html += `
         <div class="guide-box" style="${active ? 'border-color:#ffd166;' : ''}">
-          <h3 style="font-size:13px;">${th.label}</h3>
-          <div style="font-size:11.5px; color:#c8d6f0; margin-bottom:8px;">${th.poets}</div>
+          <h3 style="font-size:15px;">${th.label}</h3>
+          <div style="font-size:15.5px; line-height:1.5; color:#c8d6f0; margin-bottom:8px;">${poetLine}</div>
           <button class="ui-btn ${active ? 'accent' : ''} jb-play" data-theme="${k}">${active ? '▶ PLAYING NOW' : '▶ PLAY THEME'}</button>
         </div>`;
     });
     html += `</div>
-      <div style="margin-top:12px; font-size:11px; color:#8ea0bf;">
+      <div style="margin-top:12px; font-size:15px; line-height:1.55; color:#8ea0bf;">
         BGM Credits (28 Copyright-Free Tracks): Kevin MacLeod (incompetech.com — <i>Heroic Age, Cool Vibes, Bossa Antigua, Ishikari Lore, Touching Moments Two, Eastern Thought, Water Lily, Gymnopédie No. 1, Desert City, Parisian, Laid Back Guitars, Sardana, Pippin the Hunchback, Suonatore di Liuto, Undaunted, Barroom Ballet, Moonlight Hall, Porch Swing Days, Hot Swing, Faster Does It, Celtic Impulse, No Frills Salsa, Tango de Manzana, Ibn Al-Noor, Danse Macabre, Shenyang, Eastminster, Sinfonia Number 5</i>) Licensed under CC-BY 4.0 · SFX &amp; Voiceovers: Independent.nu, artisticdude, &amp; Kenney (OpenGameArt.org, CC0 Public Domain).
       </div>`;
 
@@ -3341,11 +3359,11 @@
 
     ctx.textAlign = 'center';
     ctx.fillStyle = hovered || active ? '#ffd166' : '#ffffff';
-    ctx.font = (h <= 30 ? 'bold 12px ' : (h <= 42 ? 'bold 14.5px ' : 'bold 16.5px ')) + '"Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.font = (h <= 30 ? 'bold 14px ' : (h <= 42 ? 'bold 16px ' : 'bold 18px ')) + '"Segoe UI", "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(label, w - 14), x + w/2, y + (sub ? h*0.44 : h*0.62));
     if(sub){
       ctx.fillStyle = '#a8b8d0';
-      ctx.font = '11.5px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
       ctx.fillText(fitText(sub, w - 14), x + w/2, y + h*0.78);
     }
     ctx.restore();
@@ -3393,7 +3411,7 @@
     const verseCnt = Object.keys(SAVE.verses || {}).length;
     const unlCnt = D.CHARS.filter(c => c.unlockReq && isPoetUnlocked(c)).length;
     drawPanel(782, 16, 474, 40, 'rgba(8, 13, 28, 0.88)', '#ffd166');
-    ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12.5px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px "Segoe UI", "Noto Sans TC", sans-serif';
     ctx.fillText(`墨韻 INK: ${SAVE.ink}  |  詩句: ${verseCnt}  |  詩塔: ${SAVE.bestTower || 0}F  |  隱藏解鎖: ${unlCnt}/4`, 1019, 41);
 
     // Title Logo
@@ -3427,26 +3445,26 @@
 
     const lockTag = (feat.unlockReq && !isPoetUnlocked(feat)) ? ' 🔒 HIDDEN' : '';
     ctx.textAlign = 'left';
-    ctx.fillStyle = feat.accentCol; ctx.font = 'bold 12px monospace';
+    ctx.fillStyle = feat.accentCol; ctx.font = 'bold 14px monospace';
     ctx.fillText(fitText(`${feat.country} · ${feat.years} · ${feat.archetype}${lockTag}`, 455), 240, 316);
     ctx.fillStyle = '#ffffff'; ctx.font = 'bold 23px "Segoe UI", "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(displayTitle(feat), 455), 240, 346);
 
-    ctx.fillStyle = '#d9e4f5'; ctx.font = '13px Georgia, serif';
+    ctx.fillStyle = '#d9e4f5'; ctx.font = '15px Georgia, serif';
     let ny = wrapText(feat.bio, 240, 370, 455, 18, 3);
-    ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '15px "Segoe UI", "Noto Sans TC", sans-serif';
     ny = wrapText(feat.bioZh, 240, ny + 2, 455, 18, 3);
 
-    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
-    let ky = wrapText(`✦ ${feat.knowledge} · ${feat.knowledgeZh}`, 76, Math.max(496, ny + 6), 620, 16.5, 2);
-    ctx.fillStyle = '#ff8fa3'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'italic bold 14.5px Georgia, "Noto Sans TC", serif';
+    let ky = wrapText(feat.quote ? `❝ ${feat.quote.quoteEn} ${feat.quote.quoteZh} — ${feat.quote.source}` : `✦ ${feat.knowledgeZh}`, 76, Math.max(496, ny + 6), 620, 18, 2);
+    ctx.fillStyle = '#ff8fa3'; ctx.font = 'bold 14px "Segoe UI", "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(`★ Specials 特技: ${feat.moves.special.name} (${feat.moves.special.nameZh}) & ${feat.moves.special2.name} (${feat.moves.special2.nameZh})`, 620), 76, ky + 8);
     ctx.fillStyle = '#ffd166';
     ctx.fillText(fitText(`★ MAX Super 大絕: ${feat.moves.super.name} (${feat.moves.super.nameZh}) — ${feat.moves.super.effectDescZh || feat.moves.super.poemZh}`, 620), 76, ky + 28);
 
     addBtn(76, 630, 150, 30, '◀ PREV POET 上位', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+D.CHARS.length-1)%D.CHARS.length; coverTimer=0; sfx.move(); });
     addBtn(238, 630, 150, 30, 'NEXT POET 下位 ▶', '', feat.accentCol, ()=>{ coverIdx=(coverIdx+1)%D.CHARS.length; coverTimer=0; sfx.move(); });
-    ctx.fillStyle = '#9aa8c4'; ctx.font = '12px monospace'; ctx.textAlign = 'right';
+    ctx.fillStyle = '#9aa8c4'; ctx.font = '14px monospace'; ctx.textAlign = 'right';
     ctx.fillText(`FEATURED ${coverIdx+1} / ${D.CHARS.length}`, 696, 650);
   }
 
@@ -3496,13 +3514,13 @@
     ctx.fillStyle = 'rgba(3, 8, 24, 0.82)';
     ctx.fillRect(50, 88, 132, 22);
     ctx.fillStyle = '#ffd166';
-    ctx.font = 'bold 10px monospace';
+    ctx.font = 'bold 12px monospace';
     ctx.textAlign = 'left';
     ctx.fillText(`REGION · ${regionLabel(sel)}`, 58, 104);
     if(!selUnlocked){
       ctx.fillStyle = 'rgba(8, 6, 20, 0.62)'; ctx.fillRect(42, 78, 316, 384);
       drawOutlinedText('🔒 HIDDEN ARCHON', 200, 260, 'bold 22px Impact, sans-serif', '#ffd166', '#000', 'center');
-      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
       wrapText(sel.unlockReq.label, 200, 290, 280, 17, 2);
     }
     drawPanel(36, 474, 328, 44, '#140818', '#ffffff');
@@ -3516,19 +3534,19 @@
       drawPanel(sx, sy, 102, 104, '#1c0914', filled ? '#ffd166' : (s < slotCount ? '#c90016' : '#24293d'));
       if(filled){
         SPRITES.drawPortrait(ctx, filled, sx+4, sy+4, 94, 78, false, 'idle');
-        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 11px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(filled.nameZh.split('·').pop(), sx+51, sy+96);
       } else {
         drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#ff4d6d' : '#3a425c', '#000', 'center');
       }
     }
-    ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(`[L] ${sel.moves.special.nameZh} · [;] ${sel.moves.special2.nameZh}`, 328), 36, 648);
     ctx.fillStyle = '#ffd166';
     ctx.fillText(fitText(`[SPACE] ${sel.moves.super.nameZh}  |  Lv.${selRank.lv} ${selRank.zh}`, 328), 36, 667);
     if(selUnlocked){
       addBtn(36, 676, 196, 26, `TRAIN +120 EXP (100墨)`, '', '#80ed99', ()=>{ trainPoetWithInk(sel); });
-      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 13.5px monospace'; ctx.textAlign = 'right';
       ctx.fillText(`INK 墨韻: ${SAVE.ink}`, 364, 694);
     }
 
@@ -3545,12 +3563,12 @@
       drawPanel(sx, sy, 102, 104, '#09182e', s < slotCount ? '#00b4d8' : '#24293d');
       drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#5ce1e6' : '#3a425c', '#000', 'center');
     }
-    ctx.textAlign = 'right'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'right'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(D.getSynergy(p1Team).name, 328), W - 36, 650);
     const pas = MOV_PASSIVES[sel.movement];
     ctx.fillStyle = '#5ce1e6';
     ctx.fillText(fitText(pas ? `${pas.name}` : sel.archetype, 328), W - 36, 670);
-    ctx.fillStyle = '#ffe8a3'; ctx.font = '11px "Noto Sans TC", sans-serif';
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(`♫ ${BGM_THEMES[themeForChar(sel.id)].label}`, 328), W - 36, 688);
 
     // CENTRAL ICON GRID (6x4 per page)
@@ -3582,19 +3600,19 @@
 
       ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(x, y + ch - 16, cw, 16);
       ctx.fillStyle = isCur ? '#ffd166' : (unlocked ? '#ffffff' : '#d5b8ff');
-      ctx.font = 'bold 9.5px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
       ctx.fillText((unlocked ? '' : '🔒') + c.nameZh.split('·').pop(), x + cw/2, y + ch - 4);
       if(isCur){
         ctx.fillStyle = '#c90016'; ctx.fillRect(x, y, 26, 15);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px monospace'; ctx.fillText('P-1', x+13, y+11);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11.5px monospace'; ctx.fillText('P-1', x+13, y+11);
       }
       if(isNew){
         ctx.fillStyle = '#ffd166'; ctx.fillRect(x + cw - 30, y, 30, 15);
-        ctx.fillStyle = '#000'; ctx.font = 'bold 9px monospace'; ctx.fillText('NEW', x + cw - 15, y + 11);
+        ctx.fillStyle = '#000'; ctx.font = 'bold 11px monospace'; ctx.fillText('NEW', x + cw - 15, y + 11);
       }
       if(pickedIdx >= 0){
         ctx.fillStyle = '#80ed99'; ctx.fillRect(x + cw - 22, y, 22, 15);
-        ctx.fillStyle = '#000'; ctx.font = 'bold 9.5px monospace'; ctx.fillText(`#${pickedIdx+1}`, x+cw-11, y+11);
+        ctx.fillStyle = '#000'; ctx.font = 'bold 11.5px monospace'; ctx.fillText(`#${pickedIdx+1}`, x+cw-11, y+11);
       }
       ctx.restore();
     });
@@ -3623,7 +3641,7 @@
       ctx.fillStyle = filterRegion === region.id ? 'rgba(255,190,60,0.28)' : (hovered ? 'rgba(255,255,255,0.14)' : 'rgba(11,17,36,0.88)');
       ctx.beginPath(); ctx.roundRect(bx, by, bw, 26, 5); ctx.fill();
       ctx.strokeStyle = hovered || filterRegion === region.id ? '#ffd166' : region.color; ctx.lineWidth = 1.8; ctx.stroke();
-      ctx.textAlign = 'center'; ctx.fillStyle = filterRegion === region.id ? '#ffd166' : '#fff'; ctx.font = 'bold 10px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center'; ctx.fillStyle = filterRegion === region.id ? '#ffd166' : '#fff'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
       ctx.fillText(label, bx + bw/2, by + 17);
       ctx.restore();
     });
@@ -3640,12 +3658,12 @@
     }
 
     drawPanel(gx, 520, gridW, 176, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
-    ctx.textAlign = 'left'; ctx.fillStyle = '#d9e4f5'; ctx.font = '11.5px Georgia, serif';
-    let sy = wrapText(sel.bio, gx + 14, 540, gridW - 28, 15, 2);
-    ctx.fillStyle = '#ffe8a3'; ctx.font = '11.5px "Noto Sans TC", sans-serif';
-    sy = wrapText(sel.bioZh, gx + 14, sy + 2, gridW - 28, 16, 2);
-    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
-    wrapText(`✦ ${sel.knowledge} · ${sel.knowledgeZh}`, gx + 14, sy + 3, gridW - 28, 15.5, 3);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#d9e4f5'; ctx.font = '13.5px Georgia, serif';
+    let sy = wrapText(sel.bio, gx + 14, 542, gridW - 28, 17, 2);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+    sy = wrapText(sel.bioZh, gx + 14, sy + 2, gridW - 28, 18, 2);
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
+    wrapText(sel.quote ? `❝ ${sel.quote.quoteZh} — ${sel.quote.source}` : `✦ ${sel.knowledgeZh}`, gx + 14, sy + 4, gridW - 28, 18, 2);
   }
 
   function renderStageSelect(){
@@ -3657,27 +3675,28 @@
     drawOutlinedText(`STAGE SELECT · ${D.STAGES.length}座世界詩歌歷史戰場 (${stageCursor+1}/${D.STAGES.length})`, W/2, 46, 'bold 25px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
 
     drawPanel(24, 68, W-48, 144, 'rgba(10, 15, 32, 0.92)', stg.accent);
+    STAGES_API.drawStageThumbnail(ctx, stg, 936, 76, 296, 128, time);
     ctx.textAlign = 'left';
-    ctx.fillStyle = stg.accent; ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(`${stageCursor+1}. ${stg.name}  ·  ${stg.nameZh}`, 1184), 46, 96);
-    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12.5px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(`Poets 代表詩人: ${stg.poet}   |   Gimmick 舞台機關: ${stg.gimmick}`, 1184), 46, 120);
-    ctx.fillStyle = '#d9e4f5'; ctx.font = '13px Georgia, serif';
-    const ly = wrapText(stg.lore, 46, 144, 1184, 17, 2);
-    ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
-    wrapText(stg.loreZh, 46, ly + 2, 1184, 17, 2);
+    ctx.fillStyle = stg.accent; ctx.font = 'bold 21px "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(`${stageCursor+1}. ${stg.nameZh}`, 868), 46, 96);
+    ctx.fillStyle = '#d9e4f5'; ctx.font = 'bold 14px monospace';
+    ctx.fillText(fitText(stg.name, 868), 46, 118);
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
+    ctx.fillText(fitText(`代表詩人: ${stg.poet}   |   ⚙ ${stg.gimmick.split('(')[0]}`, 868), 46, 140);
+    ctx.fillStyle = '#ffe8a3'; ctx.font = '15px "Noto Sans TC", sans-serif';
+    const ly = wrapText(stg.loreZh, 46, 164, 868, 19, 2);
+    ctx.fillStyle = '#d9e4f5'; ctx.font = '14px Georgia, serif';
+    wrapText(stg.lore, 46, ly + 2, 868, 17, 1);
 
     // Pager Bar (12 arenas per page)
     const stagePageCount = Math.max(1, Math.ceil(D.STAGES.length / 12));
     for(let page=0; page<stagePageCount; page++){
       const firstStage = page*12 + 1;
       const lastStage = Math.min(D.STAGES.length, firstStage + 11);
-      addBtn(24 + page*174, 218, 166, 30, `STAGES ${firstStage}–${lastStage}`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
+      addBtn(24 + page*154, 218, 148, 30, `STAGES ${firstStage}–${lastStage}`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
         stagePage = page; stageCursor = page*12; sfx.move();
       }, stagePage === page);
     }
-    ctx.textAlign = 'right'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 12px monospace';
-    ctx.fillText(`SHOWING STAGES ${stagePage*12 + 1}–${Math.min(D.STAGES.length, stagePage*12 + 12)} OF ${D.STAGES.length}`, W - 28, 238);
 
     const cols = 4, gx = 24, gy = 256, cw = 302, ch = 122, gap = 8;
     const pageStages = D.STAGES.slice(stagePage * 12, stagePage * 12 + 12);
@@ -3691,15 +3710,14 @@
       hitBoxes.push({ x, y, w:cw, h:ch, onClick: ()=>{ stageCursor = i; sfx.select(); startMatch(p1Team, p2Team, stageCursor, gameMode); } });
 
       drawPanel(x, y, cw, ch, act ? '#243563' : 'rgba(10, 16, 36, 0.90)', act ? '#ffd166' : 'rgba(255,255,255,0.18)');
+      STAGES_API.drawStageThumbnail(ctx, s, x+8, y+8, 118, 106, time);
       ctx.textAlign = 'left';
-      ctx.fillStyle = act ? '#ffd166' : '#ffffff'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(`${i+1}. ${s.nameZh}`, cw - 28), x+14, y+25);
-      ctx.fillStyle = s.accent; ctx.font = 'bold 11px monospace';
-      ctx.fillText(fitText(s.name, cw - 28), x+14, y+44);
-      ctx.fillStyle = '#a8b8d0'; ctx.font = '11px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(s.poet, cw - 28), x+14, y+64);
-      ctx.fillStyle = '#80ed99'; ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
-      wrapText(s.gimmick.split('(')[0], x+14, y+86, cw - 28, 15, 2);
+      ctx.fillStyle = act ? '#ffd166' : '#ffffff'; ctx.font = 'bold 15.5px "Noto Sans TC", sans-serif';
+      wrapText(`${i+1}. ${s.nameZh}`, x+136, y+26, cw - 148, 19, 2);
+      ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(s.poet, cw - 148), x+136, y+72);
+      ctx.fillStyle = '#80ed99'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
+      wrapText(s.gimmick.split('(')[0], x+136, y+92, cw - 148, 16, 2);
     });
 
     addBtn(W/2 - 200, 654, 400, 48, 'FIGHT ON THIS STAGE · 開戰 [ENTER]', '', '#ffd166', ()=>{
@@ -3716,7 +3734,7 @@
 
     const verseList = Object.values(SAVE.verses || {});
     drawPanel(960, 16, 296, 40, 'rgba(12, 18, 42, 0.95)', '#5ce1e6');
-    ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12.5px monospace';
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px monospace';
     ctx.fillText(`INK 墨韻: ${SAVE.ink} | MAX COMBO: ${SAVE.maxCombo||0} | TOWER: ${SAVE.bestTower||0}F`, 1108, 41);
 
     // Tabs
@@ -3736,7 +3754,7 @@
 
       // Secret Archon Milestone Bar
       drawPanel(24, 114, W-48, 48, 'rgba(16, 22, 48, 0.92)', '#d5b8ff');
-      ctx.textAlign = 'left'; ctx.fillStyle = '#d5b8ff'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'left'; ctx.fillStyle = '#d5b8ff'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
       const unlStr = D.CHARS.filter(c=>c.unlockReq).map(c => `${c.nameZh.split('·').pop()}: ${isPoetUnlocked(c) ? '✓已解鎖' : c.unlockReq.label}`).join('   |   ');
       ctx.fillText(fitText(`★ 隱藏詩神解鎖條件: ${unlStr}`, W - 80), 40, 143);
 
@@ -3753,17 +3771,17 @@
           const x = 24 + col * 620, y = 174 + row * 170, w = 608, h = 158;
           drawPanel(x, y, w, h, 'rgba(10, 16, 36, 0.92)', 'rgba(255, 209, 102, 0.45)');
           ctx.textAlign = 'left';
-          ctx.fillStyle = '#ffd166'; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
+          ctx.fillStyle = '#ffd166'; ctx.font = 'bold 15.5px "Noto Sans TC", sans-serif';
           ctx.fillText(fitText(`✦ ${v.name} · ${v.nameZh}`, w - 28), x + 16, y + 26);
-          ctx.fillStyle = '#ffffff'; ctx.font = 'italic 13px Georgia, serif';
+          ctx.fillStyle = '#ffffff'; ctx.font = 'italic 15px Georgia, serif';
           const ey = wrapText(v.poem, x + 16, y + 50, w - 32, 18, 2);
-          ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+          ctx.fillStyle = '#ffe8a3'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
           wrapText(v.poemZh, x + 16, ey + 4, w - 32, 19, 2);
-          ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 11px monospace';
+          ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px monospace';
           ctx.fillText(fitText(`${v.quoteStatus === 'original-battle-caption' ? 'ORIGINAL BATTLE CAPTION · 原創戰鬥字幕' : 'SOURCE'} · ${v.src || ''}`, w - 28), x + 16, y + 142);
         });
       }
-      ctx.textAlign = 'center'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 12px monospace';
+      ctx.textAlign = 'center'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 14px monospace';
       ctx.fillText(`PAGE ${vaultPage + 1} / ${totalP}`, W/2, 704);
     } else {
       const perPage = 12;
@@ -3783,11 +3801,11 @@
         if(!unlocked){ ctx.fillStyle='rgba(8,6,22,0.58)'; ctx.fillRect(x+10,y+10,88,112); }
 
         ctx.textAlign = 'left';
-        ctx.fillStyle = c.accentCol; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
+        ctx.fillStyle = c.accentCol; ctx.font = 'bold 15.5px "Noto Sans TC", sans-serif';
         ctx.fillText(fitText(displayTitle(c), 282), x + 108, y + 26);
-        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px monospace';
+        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14px monospace';
         ctx.fillText(unlocked ? `Lv.${rank.lv} ${rank.zh} · ${rank.en} (${getPoetExp(c.id)} EXP)` : `🔒 SECRET ARCHON`, x + 108, y + 48);
-        ctx.fillStyle = '#a8b8d0'; ctx.font = '11px "Noto Sans TC", sans-serif';
+        ctx.fillStyle = '#a8b8d0'; ctx.font = '13px "Noto Sans TC", sans-serif';
         ctx.fillText(unlocked ? `+${rank.hpBonus} HP · ×${rank.dmgMult.toFixed(2)} DMG · Start ${rank.meterStart}% POW` : fitText(c.unlockReq.label, 282), x + 108, y + 68);
 
         if(unlocked){
@@ -3797,7 +3815,7 @@
           addBtn(x + 108, y + 84, 276, 36, `🔓 UNLOCK NOW (${cost} INK)`, '', '#d5b8ff', ()=>{ unlockWithInk(c); });
         }
       });
-      ctx.textAlign = 'center'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 12px monospace';
+      ctx.textAlign = 'center'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 14px monospace';
       ctx.fillText(`POETS PAGE ${vaultPage + 1} / ${totalP} (${D.CHARS.length} POETS)`, W/2, 706);
     }
   }
@@ -3832,7 +3850,7 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = c.accentCol; ctx.font = 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(displayTitle(c) + (unlocked ? '' : '  🔒 HIDDEN'), 700), 568, 152);
-    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13.5px monospace';
+    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 15.5px monospace';
     ctx.fillText(fitText(`${c.country} (${c.years}) · ${c.archetype} · Mastery Lv.${rank.lv} ${rank.zh}`, 650), 568, 176);
 
     SPRITES.drawPortrait(ctx, c, 48, 174, 220, 255, false, 'idle');
@@ -3840,14 +3858,30 @@
     SPRITES.drawFighter(ctx, demo, time, 660);
 
     if(codexTab === 'profile'){
-      ctx.fillStyle = '#ffffff'; ctx.font = '14px Georgia, serif';
-      let cy = wrapText(c.education, 568, 208, 654, 19, 5);
-      ctx.fillStyle = '#ffe8a3'; ctx.font = '14px "Noto Sans TC", sans-serif';
-      cy = wrapText(c.educationZh, 568, cy + 8, 654, 21, 6);
-      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
-      cy = wrapText(`✦ 文學重點 · ${c.knowledge} / ${c.knowledgeZh}`, 568, cy + 10, 654, 19, 4);
-      ctx.fillStyle = '#d9e4f5'; ctx.font = '12.5px "Segoe UI", "Noto Sans TC", sans-serif';
-      wrapText(`視覺設計：${c.style} · ${c.prop}意象 · ${c.visualTheme.label} unique combat aura`, 568, cy + 10, 654, 18, 3);
+      ctx.fillStyle = '#ffffff'; ctx.font = '15.5px Georgia, serif';
+      let cy = wrapText(c.bio, 568, 206, 654, 20, 4);
+      ctx.fillStyle = '#ffe8a3'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
+      cy = wrapText(c.bioZh, 568, cy + 6, 654, 21, 4);
+      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
+      cy = wrapText(`✦ ${c.knowledgeZh}`, 568, cy + 8, 654, 19, 3);
+      // Authentic quotation (original line / published translation) — kept
+      // distinct from the original battle captions used for moves.
+      if(c.quote){
+        const qy = Math.max(cy + 14, 470);
+        drawPanel(568, qy, 654, 150, 'rgba(255,209,102,0.08)', '#ffd166');
+        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
+        ctx.fillText(`❝ 原詩句 AUTHENTIC LINE · ${c.quote.langNote}`, 584, qy + 26);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'italic 17px Georgia, "Noto Sans TC", serif';
+        let qy2 = wrapText(c.quote.quoteEn, 584, qy + 54, 622, 21, 2);
+        ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif';
+        qy2 = wrapText(c.quote.quoteZh, 584, qy2 + 4, 622, 22, 2);
+        ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
+        ctx.fillText(fitText(`— ${c.quote.source}`, 622), 584, qy + 136);
+      }
+      ctx.fillStyle = '#d9e4f5'; ctx.font = '14px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(`♫ 主題音樂：${BGM_THEMES[themeForChar(c.id)].label}`, 654), 568, 652);
+      ctx.fillStyle = '#a8b8d0';
+      ctx.fillText(fitText(`主場舞台：${stage.nameZh} · ${c.style} · ${c.prop}意象`, 654), 568, 676);
     } else if(codexTab === 'moves'){
       const moves = [
         ['[J] LIGHT', c.moves.light],
@@ -3859,33 +3893,43 @@
         const col = index % 2, row = Math.floor(index / 2);
         const x = 568 + col*330, y = 202 + row*198, w = 312, h = 184;
         drawPanel(x, y, w, h, 'rgba(255,255,255,0.04)', index >= 2 ? '#ffd166' : c.accentCol);
-        ctx.fillStyle = index >= 2 ? '#ffd166' : c.accentCol; ctx.font = 'bold 13px "Segoe UI", "Noto Sans TC", sans-serif';
+        ctx.fillStyle = index >= 2 ? '#ffd166' : c.accentCol; ctx.font = 'bold 15px "Segoe UI", "Noto Sans TC", sans-serif';
         ctx.fillText(fitText(`${tag} · ${move.name} · ${move.nameZh}`, w-20), x+12, y+22);
-        ctx.fillStyle = '#d9e4f5'; ctx.font = 'italic 11.5px Georgia, serif';
-        let my = wrapText(move.explanation, x+12, y+46, w-24, 15, 4);
-        ctx.fillStyle = '#ffe8a3'; ctx.font = '11.5px "Noto Sans TC", sans-serif';
-        my = wrapText(move.explanationZh, x+12, my+4, w-24, 16, 4);
-        ctx.fillStyle = '#80ed99'; ctx.font = 'bold 10.5px monospace';
+        ctx.fillStyle = '#d9e4f5'; ctx.font = 'italic 13.5px Georgia, serif';
+        let my = wrapText(move.explanation, x+12, y+48, w-24, 17, 3);
+        ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+        my = wrapText(move.explanationZh, x+12, my+4, w-24, 18, 3);
+        ctx.fillStyle = '#80ed99'; ctx.font = 'bold 12.5px monospace';
         ctx.fillText(fitText(`${move.quoteStatusZh} · ${move.src}`, w-24), x+12, y+168);
       });
       const superMove = c.moves.super;
       drawPanel(568, 598, 654, 76, 'rgba(255,209,102,0.09)', '#ffd166');
-      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 13px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 15px "Segoe UI", "Noto Sans TC", sans-serif';
       ctx.fillText(fitText(`[SPACE] ${superMove.name} · ${superMove.nameZh}`, 630), 580, 620);
-      ctx.fillStyle = '#d9e4f5'; ctx.font = '11.5px "Segoe UI", "Noto Sans TC", sans-serif';
-      wrapText(`${superMove.explanation} ${superMove.explanationZh}`, 580, 642, 630, 15, 2);
+      ctx.fillStyle = '#d9e4f5'; ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
+      wrapText(`${superMove.explanationZh}`, 580, 644, 630, 18, 2);
     } else {
-      drawPanel(568, 202, 654, 412, 'rgba(255,255,255,0.04)', stage.accent);
-      ctx.fillStyle = stage.accent; ctx.font = 'bold 22px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(`${stage.name} · ${stage.nameZh}`, 630), 582, 236);
-      ctx.fillStyle = '#ffffff'; ctx.font = '13.5px Georgia, serif';
-      let sy = wrapText(stage.education, 582, 272, 626, 19, 6);
-      ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-      sy = wrapText(stage.educationZh, 582, sy+8, 626, 20, 7);
-      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
-      wrapText(`⚙ ${stage.gimmick}`, 582, sy+12, 626, 18, 3);
-      ctx.fillStyle = '#d9e4f5'; ctx.font = '11.5px monospace';
-      ctx.fillText(fitText(`Stage ${c.homeStage+1} / ${D.STAGES.length} · Representative poet: ${stage.poet}`, 626), 582, 592);
+      // Stage tour: scene thumbnail first, then the poet-linked lore.
+      drawPanel(568, 196, 654, 492, 'rgba(255,255,255,0.04)', stage.accent);
+      ctx.fillStyle = stage.accent; ctx.font = 'bold 21px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(`${stage.nameZh}`, 626), 582, 226);
+      ctx.fillStyle = '#d9e4f5'; ctx.font = 'bold 14px monospace';
+      ctx.fillText(fitText(stage.name, 626), 582, 248);
+      STAGES_API.drawStageThumbnail(ctx, stage, 582, 260, 626, 220, time);
+      if(!STAGES_API.hasPaintedStage(stage)){
+        ctx.fillStyle = 'rgba(6,9,20,0.72)'; ctx.fillRect(582, 452, 626, 28);
+        ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('場景縮圖（程式繪景預覽）· 正式背景圖生成後自動取代', 582 + 313, 471);
+        ctx.textAlign = 'left';
+      }
+      ctx.fillStyle = '#ffe8a3'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
+      let sy = wrapText(stage.loreZh, 582, 506, 626, 21, 3);
+      ctx.fillStyle = '#ffffff'; ctx.font = '14.5px Georgia, serif';
+      sy = wrapText(stage.lore, 582, sy + 4, 626, 19, 3);
+      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+      wrapText(`⚙ ${stage.gimmick}`, 582, sy + 6, 626, 18, 2);
+      ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px monospace';
+      ctx.fillText(fitText(`Stage ${c.homeStage+1} / ${D.STAGES.length} · ${stage.poet} · ♫ ${BGM_THEMES[themeForChar(c.id)].label}`, 626), 582, 674);
     }
   }
 
@@ -4101,7 +4145,7 @@
         ctx.drawImage(im, -38, -38, 76, 76);
         ctx.restore();
       }
-      drawOutlinedText(ob.tpl.label, 0, -40, 'bold 12px "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+      drawOutlinedText(ob.tpl.label, 0, -40, 'bold 14px "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
       ctx.restore();
     }
 
@@ -4413,13 +4457,13 @@
     });
 
     // Center Arcade TIME Counter, Gimmick & Cultural OST Pill
-    drawOutlinedText('TIME', W/2, 26, 'bold 14px "Impact", sans-serif', '#fff3b0', '#000', 'center');
+    drawOutlinedText('TIME', W/2, 26, 'bold 16px "Impact", sans-serif', '#fff3b0', '#000', 'center');
     drawOutlinedText(String(Math.ceil(roundTimer)).padStart(2,'0'), W/2, 72, '900 54px "Impact", sans-serif', gState.climaxTriggered ? '#ff4d6d' : '#ff9f1c', '#1a0600', 'center');
     drawPanel(W/2 - 195, 80, 390, 38, 'rgba(8,12,24,0.86)', currentStage.accent);
-    ctx.textAlign = 'center'; ctx.fillStyle = currentStage.accent; ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center'; ctx.fillStyle = currentStage.accent; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
     ctx.fillText(fitText('STAGE: ' + currentStage.gimmick.split('(')[0].trim(), 372), W/2, 95);
     const ostLabel = (BGM_THEMES[SND.curTheme] || BGM_THEMES.arcade).label;
-    ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 10.5px "Noto Sans TC", sans-serif';
+    ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 12.5px "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(`♫ ${ostLabel}${gState.climaxTriggered ? ' · CLIMAX!' : ''}`, 372), W/2, 111);
 
     // Classic Arcade Blue/Red Nameplates below HP Bar + Guard Gauge
@@ -4434,7 +4478,7 @@
       ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1; ctx.strokeRect(gx, 88, 92, 6);
       const vLen = (f.verseLog && f.verseLog.length) || 0;
       ctx.fillStyle = vLen >= 4 ? '#ffd166' : '#80ed99';
-      ctx.font = 'bold 11px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.font = 'bold 13px "Segoe UI", "Noto Sans TC", sans-serif';
       ctx.textAlign = isLeft ? 'left' : 'right';
       ctx.fillText(`✎ 詩行 STANZA: ${Math.min(4, vLen)}/4`, isLeft ? gx : gx + 92, 110);
     });
@@ -4457,7 +4501,7 @@
         ctx.fillRect(px, gy, 20, 18);
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(px, gy, 20, 18);
       }
-      drawOutlinedText(safeM >= 100 ? 'MAX READY!' : `${Math.floor(safeM)}%`, bx + 90, gy + 13, 'bold 11px monospace', '#ffffff', '#000', 'center');
+      drawOutlinedText(safeM >= 100 ? 'MAX READY!' : `${Math.floor(safeM)}%`, bx + 90, gy + 13, 'bold 13px monospace', '#ffffff', '#000', 'center');
     });
 
     // Stanza Combo Counters
@@ -4474,11 +4518,11 @@
     if(poemCard && !cine){
       drawPanel(W/2 - 282, H - 98, 564, 80, 'rgba(8, 12, 26, 0.92)', poemCard.color || '#ffae00');
       ctx.textAlign = 'left';
-      ctx.fillStyle = poemCard.color || '#ffd166'; ctx.font = 'bold 11.5px monospace';
+      ctx.fillStyle = poemCard.color || '#ffd166'; ctx.font = 'bold 13.5px monospace';
       ctx.fillText(fitText(`VERSE · ${poemCard.title} (${poemCard.titleZh}) — ${poemCard.src}`, 536), W/2 - 268, H - 77);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'italic 12.5px Georgia, serif';
+      ctx.fillStyle = '#ffffff'; ctx.font = 'italic 14.5px Georgia, serif';
       ctx.fillText(fitText(poemCard.line, 536), W/2 - 268, H - 56);
-      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 15px "Noto Sans TC", sans-serif';
       ctx.fillText(fitText(poemCard.lineZh, 536), W/2 - 268, H - 35);
     }
 
@@ -4526,7 +4570,7 @@
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Segoe UI", "Noto Sans TC", sans-serif';
       ctx.fillText(fitText(`${cine.name} · ${cine.nameZh}`, 820), 340, 248);
       if(cine.effectZh){
-        ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14px "Segoe UI", "Noto Sans TC", sans-serif';
+        ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 16px "Segoe UI", "Noto Sans TC", sans-serif';
         ctx.fillText(fitText(`★ ${cine.effect} · ${cine.effectZh}`, 820), 340, 274);
       }
       ctx.fillStyle = '#ffd166'; ctx.font = 'italic 18px Georgia, serif';
@@ -4548,13 +4592,18 @@
         : (matchWinner === p1 ? '1P VICTORY! · 詩壇桂冠誕生' : 'OPPONENT VICTORY! · 對手勝出');
       ctx.fillText(fitText(titleBanner, 770), 344, 120);
       const rewardTxt = towerClearedReward ? `  |  +${towerClearedReward.ink} INK 墨韻  +${towerClearedReward.exp} EXP` : '';
-      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14.5px monospace';
+      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 16.5px monospace';
       ctx.fillText(fitText(`WINNER: ${displayTitle(matchWinner.char)}  ·  SCORE: ${p1Score}${rewardTxt}`, 770), 344, 148);
 
-      ctx.fillStyle = '#ffffff'; ctx.font = 'italic 15px Georgia, serif';
-      const vy1 = wrapText(matchWinner.char.moves.super.poem, 344, 182, 770, 21, 2);
-      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 16px "Noto Sans TC", sans-serif';
-      wrapText(matchWinner.char.moves.super.poemZh, 344, vy1 + 2, 770, 22, 2);
+      const winQuote = matchWinner.char.quote;
+      ctx.fillStyle = '#ffffff'; ctx.font = 'italic 17px Georgia, "Noto Sans TC", serif';
+      const vy1 = wrapText(winQuote ? winQuote.quoteEn : matchWinner.char.moves.super.poem, 344, 182, 770, 21, 2);
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif';
+      const vy2 = wrapText(winQuote ? winQuote.quoteZh : matchWinner.char.moves.super.poemZh, 344, vy1 + 2, 770, 22, 2);
+      if(winQuote){
+        ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
+        ctx.fillText(fitText(`❝ 原詩句 — ${winQuote.source}（${winQuote.langNote}）`, 770), 344, vy2 + 4);
+      }
 
       if(gameMode === 'tower' && matchWinner === p1 && towerRelicChoices && towerRelicChoices.length){
         drawPanel(154, 292, W - 308, 290, 'rgba(255,255,255,0.04)', 'rgba(255, 209, 102, 0.55)');
@@ -4573,13 +4622,13 @@
           ctx.textAlign = 'center';
           ctx.fillStyle = '#ffd166'; ctx.font = 'bold 15px "Noto Sans TC", sans-serif';
           ctx.fillText(fitText(rel.nameZh, rw - 24), rx + rw/2, ry + 38);
-          ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 12px monospace';
+          ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14px monospace';
           ctx.fillText(fitText(rel.name, rw - 24), rx + rw/2, ry + 62);
-          ctx.fillStyle = '#d9e4f5'; ctx.font = '13px Georgia, serif';
+          ctx.fillStyle = '#d9e4f5'; ctx.font = '15px Georgia, serif';
           const ry2 = wrapText(rel.desc, rx + rw/2 - 125, ry + 96, 250, 18, 3);
-          ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
+          ctx.fillStyle = '#ffe8a3'; ctx.font = '15px "Noto Sans TC", sans-serif';
           wrapText(rel.descZh, rx + rw/2 - 125, ry2 + 4, 250, 19, 3);
-          ctx.fillStyle = '#80ed99'; ctx.font = 'bold 12px monospace';
+          ctx.fillStyle = '#80ed99'; ctx.font = 'bold 14px monospace';
           ctx.fillText('[ CLICK TO EQUIP · 點擊裝備 ]', rx + rw/2, ry + 206);
         });
         addBtn(W/2 - 150, 596, 300, 48, 'SAVE & EXIT · 暫退主選單', '', '#ff6b6b', ()=>{
@@ -4588,7 +4637,7 @@
       } else {
         // Composed Battle Stanza Box
         drawPanel(154, 294, W - 308, 286, 'rgba(255,255,255,0.04)', 'rgba(92,225,230,0.45)');
-        ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 14px "Segoe UI", "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 16px "Segoe UI", "Noto Sans TC", sans-serif';
         ctx.fillText('✎ COMPOSED BATTLE CAPTIONS · 本場原創戰鬥字幕 (Generated from Landed Moves)', 176, 322);
 
         const vLines = (matchWinner.verseLog && matchWinner.verseLog.length > 0)
@@ -4601,12 +4650,12 @@
         let ly = 352;
         vLines.forEach((vl, idx)=>{
           const tagTxt = `Line ${idx+1} [${vl.nameZh}]:`;
-          ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
+          ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14px "Segoe UI", "Noto Sans TC", sans-serif';
           ctx.fillText(tagTxt, 176, ly);
           const tagW = ctx.measureText(tagTxt).width;
-          ctx.fillStyle = '#d9e4f5'; ctx.font = 'italic 12.5px Georgia, serif';
+          ctx.fillStyle = '#d9e4f5'; ctx.font = 'italic 14.5px Georgia, serif';
           ctx.fillText(fitText(vl.poem, 916 - tagW), 176 + tagW + 10, ly);
-          ctx.fillStyle = '#ffe8a3'; ctx.font = '12.5px "Noto Sans TC", sans-serif';
+          ctx.fillStyle = '#ffe8a3'; ctx.font = '14.5px "Noto Sans TC", sans-serif';
           ctx.fillText(fitText(vl.poemZh, 920), 192, ly + 19);
           ly += 48;
         });

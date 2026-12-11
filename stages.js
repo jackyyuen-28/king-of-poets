@@ -55,6 +55,32 @@ window.POET_STAGES = (function(){
     'marina_tsvetaeva_stage',
     'leopold_sedar_senghor_stage',
     'aime_cesaire_stage',
+    'walcott_pitons',
+    'harjo_red_earth',
+    'eliot_london_bridge',
+    'gorman_capitol_dawn',
+    'carson_glass_volcano',
+    'holub_prague_lab',
+    'thomas_laugharne',
+    'limon_orange_pasture',
+    'xixi_floating_city',
+    'kimhyesoon_shaman_mirror',
+    'celan_seine_snow',
+    'tanikawa_cosmos_classroom',
+    'vuong_tobacco_farm',
+    'liaowei_rooftop_darkroom',
+    'zhengchouyu_lotus_lane',
+    'akhmatova_fontanka',
+    'rilke_duino_castle',
+    'yugwongchung_postage_sea',
+    'baudelaire_paris_arcades',
+    'rimbaud_drunken_boat',
+    'dickinson_amherst_garden',
+    'whitman_brooklyn_ferry',
+    'basho_narrow_road',
+    'sushi_red_cliff',
+    'baijuyi_xunyang_pipa',
+    'taoyuanming_five_willows'
   ];
   const stageImages = {};
   PAINTED_IDS.forEach(id => {
@@ -986,5 +1012,36 @@ window.POET_STAGES = (function(){
     ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
   }
 
-  return { drawStage, FLOOR };
+
+  // Thumbnail for Codex stage tour / stage select cards. Uses the painted
+  // image when present; otherwise renders the procedural stage scaled down,
+  // so new stages already show a true preview before their art is generated.
+  function drawStageThumbnail(ctx, stg, x, y, w, h, time){
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.clip();
+    const img = stageImages[stg.id];
+    if(img && img.complete && img.naturalWidth > 0){
+      // Cover-crop the 16:9 painting into the thumbnail box.
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    } else {
+      ctx.translate(x, y);
+      ctx.scale(w / W, h / H);
+      drawStage(ctx, stg, time || 0, null);
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = stg.accent || 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.stroke();
+    ctx.restore();
+  }
+
+  function hasPaintedStage(stg){
+    const img = stageImages[stg.id];
+    return !!(img && img.complete && img.naturalWidth > 0);
+  }
+
+  return { drawStage, drawStageThumbnail, hasPaintedStage, FLOOR };
 })();

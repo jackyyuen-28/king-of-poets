@@ -1,5 +1,5 @@
 /* ============================================================================
-   THE KING OF POETS — DATA ARCHIVE (96 POETS & 70 STAGES EXPANSION EDITION)
+   THE KING OF POETS — DATA ARCHIVE (96 POETS & 96 STAGES — ONE HOME STAGE PER POET)
    ============================================================================ */
 'use strict';
 
@@ -3593,6 +3593,38 @@ window.POET_DATA = (function(){
     entry.character.homeStage = STAGES.length;
     STAGES.push(entry.stage);
     CHARS.push(entry.character);
+  });
+
+  // 26 dedicated stages: every poet now has a home stage of their own
+  // (70 shared arenas + 26 new = 96 stages for 96 poets).
+  const dedicated26 = Array.isArray(window.POET_STAGES_26) ? window.POET_STAGES_26 : [];
+  dedicated26.forEach((entry, index) => {
+    if (!entry || !entry.poetId || !entry.stage) {
+      throw new Error(`Invalid dedicated stage entry at index ${index}.`);
+    }
+    const owner = CHARS.find(char => char.id === entry.poetId);
+    if (!owner) throw new Error(`Dedicated stage for unknown poet: ${entry.poetId}.`);
+    if (STAGES.some(stage => stage.id === entry.stage.id)) {
+      throw new Error(`Duplicate dedicated stage id: ${entry.stage.id}.`);
+    }
+    owner.homeStage = STAGES.length;
+    STAGES.push(entry.stage);
+  });
+  // Stage cards now name the single resident poet (no more shared billing).
+  STAGES.forEach(stage => {
+    const resident = CHARS.find(char => STAGES[char.homeStage] === stage);
+    if (resident) stage.poet = `${resident.fullName} ${resident.nameZh}`;
+    stage.poetId = resident ? resident.id : null;
+  });
+
+  // One authentic quotation per poet (data/quotes.js), kept separate from the
+  // original battle captions attached to moves below.
+  const quoteBook = window.POET_QUOTES || {};
+  CHARS.forEach(character => {
+    character.quote = quoteBook[character.id] || null;
+    if (!character.quote && typeof console !== 'undefined') {
+      console.warn(`Missing authentic quotation for poet: ${character.id}`);
+    }
   });
 
   const visualShapes = ['orbit', 'diamond', 'triangle', 'hexagon', 'cross', 'star', 'crescent', 'spiral', 'square', 'petal', 'rune', 'wave'];
