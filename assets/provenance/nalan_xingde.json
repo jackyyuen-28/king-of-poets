@@ -1,6 +1,6 @@
 {
   "poet": "NALAN XINGDE",
-  "preparedAt": "2026-12-11T14:57:30.351Z",
+  "preparedAt": "2026-12-11T15:47:39.495Z",
   "sourcePages": [
     {
       "title": "Nalan Xingde",
@@ -8,7 +8,7 @@
     }
   ],
   "imageReference": null,
-  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "imageGeneration": "Generated manually in Gemini web app from the approved 26-poet prompt batch; no source photographs were reused.",
   "generatedAssets": [
     "assets/portraits/nalan_xingde.jpg",
     "assets/sprites/nalan_xingde.png",

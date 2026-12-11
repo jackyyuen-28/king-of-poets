@@ -1,6 +1,6 @@
 {
   "poet": "LI JINFA",
-  "preparedAt": "2026-12-11T14:57:32.159Z",
+  "preparedAt": "2026-12-11T15:47:40.564Z",
   "sourcePages": [
     {
       "title": "Li Jinfa",
@@ -8,7 +8,7 @@
     }
   ],
   "imageReference": null,
-  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "imageGeneration": "Generated manually in Gemini web app from the approved 26-poet prompt batch; no source photographs were reused.",
   "generatedAssets": [
     "assets/portraits/li_jinfa.jpg",
     "assets/sprites/li_jinfa.png",

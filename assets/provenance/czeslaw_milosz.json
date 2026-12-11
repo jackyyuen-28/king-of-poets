@@ -1,6 +1,6 @@
 {
   "poet": "CZESŁAW MIŁOSZ",
-  "preparedAt": "2026-12-11T14:57:34.973Z",
+  "preparedAt": "2026-12-11T15:47:42.234Z",
   "sourcePages": [
     {
       "title": "Czesław Miłosz",
@@ -8,7 +8,7 @@
     }
   ],
   "imageReference": null,
-  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "imageGeneration": "Generated manually in Gemini web app from the approved 26-poet prompt batch; no source photographs were reused.",
   "generatedAssets": [
     "assets/portraits/czeslaw_milosz.jpg",
     "assets/sprites/czeslaw_milosz.png",

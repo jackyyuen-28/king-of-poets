@@ -1,6 +1,6 @@
 {
   "poet": "GARY SNYDER",
-  "preparedAt": "2026-12-11T14:57:36.726Z",
+  "preparedAt": "2026-12-11T15:47:43.271Z",
   "sourcePages": [
     {
       "title": "Gary Snyder",
@@ -8,7 +8,7 @@
     }
   ],
   "imageReference": null,
-  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "imageGeneration": "Generated manually in Gemini web app from the approved 26-poet prompt batch; no source photographs were reused.",
   "generatedAssets": [
     "assets/portraits/gary_snyder.jpg",
     "assets/sprites/gary_snyder.png",
