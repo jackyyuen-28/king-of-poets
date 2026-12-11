@@ -84,11 +84,20 @@ window.POET_STAGES = (function(){
     'taoyuanming_five_willows'
   ];
   const stageImages = {};
-  PAINTED_IDS.forEach(id => {
-    const img = new Image();
-    img.src = `assets/stages/${id}.jpg`;
-    stageImages[id] = img;
-  });
+  // Lazy-load stage art on first draw instead of preloading all ~98 images:
+  // preloading queued the newest stages last, so they stayed blank for ages.
+  function ensureStageImage(id){
+    if(!PAINTED_IDS.includes(id)) return null;
+    let img = stageImages[id];
+    if(!img){
+      img = new Image();
+      img.decoding = 'async';
+      if('fetchPriority' in img) img.fetchPriority = 'high';
+      img.src = `assets/stages/${id}.jpg`;
+      stageImages[id] = img;
+    }
+    return img;
+  }
 
   // Rich atmospheric overlays drawn OVER painted stages so every stage feels alive
   const OVERLAYS = {
@@ -990,7 +999,7 @@ window.POET_STAGES = (function(){
   }
 
   function drawStage(ctx, stg, time, gState, benchLeft, benchRight){
-    const img = stageImages[stg.id];
+    const img = ensureStageImage(stg.id);
     if(img && img.complete && img.naturalWidth > 0){
       ctx.drawImage(img, 0, 0, W, H);
     } else if(PROCEDURAL_PAINTERLY[stg.id]){
@@ -1040,7 +1049,7 @@ window.POET_STAGES = (function(){
   }
 
   function hasPaintedStage(stg){
-    const img = stageImages[stg.id];
+    const img = ensureStageImage(stg.id);
     return !!(img && img.complete && img.naturalWidth > 0);
   }
 
