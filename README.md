@@ -1,9 +1,9 @@
 # THE KING OF POETS · 當代詩皇爭霸戰
 
-A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **70 iconic poets**, **44 interactive literary battlefields**, **14 cultural BGM tracks**, and full RPG progression.
+A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **96 iconic poets**, **70 interactive literary battlefields**, **14 cultural BGM tracks**, and full RPG progression.
 
 ## Features
-- **70 Playable Poets** across 7 literary movements & unlockable Archons:
+- **96 Playable Poets** across 8 regional collections, 7 literary movements & unlockable Archons:
   - **Modern Laureates:** Pablo Neruda, Maya Angelou, Mahmoud Darwish, Wisława Szymborska, Seamus Heaney, Octavio Paz
   - **Beat, Confessional & Surrealist:** Sylvia Plath, Allen Ginsberg, Dylan Thomas, Paul Celan, Louise Glück, Miroslav Holub
   - **East Asian & Archipelago Vanguard:** Bei Dao 北島, Han Kang 韓江, Kim Hyesoon 金惠順, Shuntarō Tanikawa 谷川俊太郎, Xi Xi 西西, Derek Walcott
@@ -12,7 +12,7 @@ A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **7
   - **European, Nordic & World Giants · 歐陸北歐拉美諸家:** Tomas Tranströmer 特朗斯特羅默, Osip Mandelstam 曼德爾施塔姆, Adam Zagajewski 扎加耶夫斯基, César Vallejo 巴略霍, Adonis 阿多尼斯, Fernando Pessoa 佩索亞, Rainer Maria Rilke, T.S. Eliot, Anna Akhmatova, Federico García Lorca, Emily Dickinson, Walt Whitman, Charles Baudelaire, Rabindranath Tagore
   - **Classical Chinese Poets · 華夏古典詩宗:** Du Fu 杜甫, Bai Juyi 白居易, Wang Wei 王維, Li Shangyin 李商隱, Li Qingzhao 李清照, Xin Qiji 辛棄疾, Qu Yuan 屈原, Tao Yuanming 陶淵明
   - **4 Unlockable Timeless Archons · 隱藏詩神:** Arthur Rimbaud, Matsuo Bashō 松尾芭蕉, Su Shi 蘇軾, and Li Bai 李白
-- **44 Interactive Stages with Real Gameplay Gimmicks:** Includes the existing 24 arenas plus *Du Fu’s Thatched Cottage*, *Wangchuan Bamboo Retreat*, *Miluo River Dragon Boat*, *Jiangnan Rain Alley*, *Beigu Pavilion Beacon*, and *West Lake Broken Bridge Snow*, *CHRIST CHURCH CLOCK QUADRANGLE* (牛津基督堂・鐘聲方庭), *MANCHESTER LANTERN THEATRE* (曼徹斯特・紙燈劇場), *MARSDEN PENNINE MOOR* (馬斯登・奔寧高地), *GLASGOW RAIN-GLASS PASSAGE* (格拉斯哥・雨玻璃長廊), *BRIXTON DUB SOUND YARD* (布里克斯頓・Dub 音響庭), *CIVIC FORUM OF REFLECTIONS* (映照公民論壇), *DEEP-SKY OBSERVATORY* (深空星象台), *MISSISSIPPI MEMORY LEVEE* (密西西比・記憶堤岸), *IKERE-EKITI OPEN-AIR MARKET* (伊凱雷-埃基蒂・露天市集), *KINGSTON HARBOR POETRY YARD* (金斯頓港・詩歌庭院), *LONDON WINDOW-LIGHT READING ROOM* (倫敦窗燈朗讀室), *CHENNAI MONSOON SHORE* (清奈季風海岸), *PHILADELPHIA MAP ROOM* (費城・地圖閱覽室), *TORONTO ROOFTOP GARDEN* (多倫多・天台花園).
+- **70 Interactive Stages with Real Gameplay Gimmicks:** Includes the existing 44 arenas plus 26 new locations spanning Hong Kong, Taipei, Beijing, Cambridge, Paris, Provence, Vilnius, Helsinki, Sierra Nevada, Santiago, Istanbul, Damascus, Lahore, Kerala, Tehran, Alexandria, Athens, Hull, Yorkshire, New York, Moscow, Dakar, and Martinique.
 - **Replayability, Meta-Progression & Modes:**
   - **5 Game Modes:** `3v3 KOF Team Battle`, `1P Arcade Tournament`, `Endless Poetry Tower · 無盡詩塔` (persistent HP + Tower Relic builds + Milestone Bosses Su Shi 3F / Li Bai 5F / Borges 8F+), `Quick 1v1 Versus`, and `2P Local Keyboard Versus`
   - **Poetry Vault & Upgrades · 詩集典藏室:** Earn **Ink (墨韻)** and **Poet EXP** in battle to collect bilingual battle verses, upgrade every poet's Mastery Rank (`Lv.1` to `Lv.5`), and unlock all 4 Hidden Archons!
@@ -38,6 +38,32 @@ A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **7
 - **TISHANI DOSHI (蒂沙尼·多希)** — CHENNAI MONSOON SHORE / 清奈季風海岸
 - **FADY JOUDAH (法迪·朱達)** — PHILADELPHIA MAP ROOM / 費城・地圖閱覽室
 - **RUPI KAUR (魯皮·考爾)** — TORONTO ROOFTOP GARDEN / 多倫多・天台花園
+- **YIN JIANG (飲江)** — HONG KONG DOUBLE-DECKER NIGHT / 香港叮叮車・午夜字街
+- **CHOI YAN-PUI (蔡炎培)** — CENTRAL BI-LINGUAL ARCHIVE / 中環・雙語文字庫
+- **YANG MU (楊牧)** — TAIPEI SEA & CLASSIC GALLERY / 台北・海與古典畫廊
+- **NALAN XINGDE (納蘭性德)** — BEIJING AUTUMN WATER COURTYARD / 北京・秋水雪庭
+- **XU ZHIMO (徐志摩)** — CAMBRIDGE RIVER & WEEPING WILLOW / 康橋・河岸柳與雲影
+- **LI JINFA (李金髮)** — PARIS BLACK-GARDEN SYMBOLIST NIGHT / 巴黎・黑園象徵之夜
+- **GUILLAUME APOLLINAIRE (阿波利奈爾)** — PARIS CALLIGRAMME AIRSHIP NIGHT / 巴黎・圖形詩飛船夜
+- **RENÉ CHAR (勒內・夏爾)** — PROVENCE HIDDEN HAMMER VALLEY / 普羅旺斯・隱匠谷
+- **CZESŁAW MIŁOSZ (米沃什)** — VILNIUS MEMORY & LIGHT ARCHIVE / 維爾紐斯・記憶與光書庫
+- **EDITH SÖDERGRAN (索德格朗)** — FINLAND WHITE-NIGHT STARFIELD / 芬蘭・白夜星野
+- **GARY SNYDER (加利・史奈德)** — SIERRA HIGH-SUMMIT STREAM / 內華達山・高峰溪流
+- **NICANOR PARRA (尼卡諾爾・帕拉)** — SANTIAGO ANTIPOETRY BLACKBOARD / 聖地亞哥・反詩黑板
+- **GABRIELA MISTRAL (加夫列拉・米斯特拉爾)** — ELQUI VALLEY EARTH & FLOWER / 埃爾基谷・大地與花
+- **NÂZIM HIKMET (納齊姆・希克梅特)** — ISTANBUL BOSPORUS RHYTHM / 伊斯坦堡・博斯普魯斯節拍
+- **NIZAR QABBANI (尼扎爾・卡巴尼)** — DAMASCUS LOVE-LETTER COURTYARD / 大馬士革・情書庭院
+- **FAIZ AHMED FAIZ (費茲・艾哈邁德・費茲)** — LAHORE DAWN & PRISON COURTYARD / 拉合爾・黎明與監牢庭
+- **KAMALA DAS (卡馬拉・達斯)** — KERALA MONSOON HOUSE / 喀拉拉・季風家屋
+- **FORUGH FARROKHZAD (福魯格・法羅赫扎德)** — TEHRAN WINDOW & BIRDS / 德黑蘭・窗與飛鳥
+- **CONSTANTINE P. CAVAFY (康斯坦丁・卡瓦菲斯)** — ALEXANDRIA HISTORICAL WINDOW / 亞歷山卓・歷史之窗
+- **GEORGE SEFERIS (喬治・塞菲里斯)** — AEGEAN STONE-SHIP HARBOR / 愛琴・石船港灣
+- **PHILIP LARKIN (菲利普・拉金)** — HULL RAIN-STATION ARCHIVE / 赫爾・雨月台書庫
+- **TED HUGHES (泰德・休斯)** — YORKSHIRE CROW & MOOR / 約克郊野・烏鴉荒原
+- **ADRIENNE RICH (亞德里安・里奇)** — NEW YORK WRECK-DIVING ARCHIVE / 紐約・沉船潛水檔案
+- **MARINA TSVETAEVA (瑪麗娜・茨維塔耶娃)** — MOSCOW FIRE-LETTER ATTIC / 莫斯科・烈焰書信閣樓
+- **LÉOPOLD SÉDAR SENGHOR (利奧波德・塞達爾・桑戈爾)** — DAKAR ATLANTIC DRUM COURTYARD / 達喀爾・大西洋鼓庭
+- **AIMÉ CÉSAIRE (艾梅・塞澤爾)** — MARTINIQUE VOLCANIC RETURN / 馬丁尼克・火山返鄉
 <!-- POET_BUILDER_ADDITIONS_END -->
 
 ## Controls (1P)

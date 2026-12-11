@@ -1,0 +1,17 @@
+{
+  "poet": "NIZAR QABBANI",
+  "preparedAt": "2026-12-11T14:57:39.922Z",
+  "sourcePages": [
+    {
+      "title": "Nizar Qabbani",
+      "url": "https://en.wikipedia.org/wiki/Nizar_Qabbani"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/nizar_qabbani.jpg",
+    "assets/sprites/nizar_qabbani.png",
+    "assets/stages/nizar_qabbani_stage.jpg"
+  ]
+}

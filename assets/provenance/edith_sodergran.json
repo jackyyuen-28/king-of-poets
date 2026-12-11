@@ -1,0 +1,17 @@
+{
+  "poet": "EDITH SÖDERGRAN",
+  "preparedAt": "2026-12-11T14:57:35.834Z",
+  "sourcePages": [
+    {
+      "title": "Edith Södergran",
+      "url": "https://en.wikipedia.org/wiki/Edith_S%C3%B6dergran"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/edith_sodergran.jpg",
+    "assets/sprites/edith_sodergran.png",
+    "assets/stages/edith_sodergran_stage.jpg"
+  ]
+}

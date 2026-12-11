@@ -1,0 +1,17 @@
+{
+  "poet": "NÂZIM HIKMET",
+  "preparedAt": "2026-12-11T14:57:39.158Z",
+  "sourcePages": [
+    {
+      "title": "Nâzım Hikmet",
+      "url": "https://en.wikipedia.org/wiki/N%C3%A2z%C4%B1m_Hikmet"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/nazim_hikmet.jpg",
+    "assets/sprites/nazim_hikmet.png",
+    "assets/stages/nazim_hikmet_stage.jpg"
+  ]
+}

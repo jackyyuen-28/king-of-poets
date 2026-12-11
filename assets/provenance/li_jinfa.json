@@ -1,0 +1,17 @@
+{
+  "poet": "LI JINFA",
+  "preparedAt": "2026-12-11T14:57:32.159Z",
+  "sourcePages": [
+    {
+      "title": "Li Jinfa",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E9%87%91%E5%8F%91"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/li_jinfa.jpg",
+    "assets/sprites/li_jinfa.png",
+    "assets/stages/li_jinfa_stage.jpg"
+  ]
+}

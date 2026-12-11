@@ -1,0 +1,17 @@
+{
+  "poet": "AIMÉ CÉSAIRE",
+  "preparedAt": "2026-12-11T14:57:49.118Z",
+  "sourcePages": [
+    {
+      "title": "Aimé Césaire",
+      "url": "https://en.wikipedia.org/wiki/Aim%C3%A9_C%C3%A9saire"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/aime_cesaire.jpg",
+    "assets/sprites/aime_cesaire.png",
+    "assets/stages/aime_cesaire_stage.jpg"
+  ]
+}

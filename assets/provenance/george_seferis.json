@@ -1,0 +1,17 @@
+{
+  "poet": "GEORGE SEFERIS",
+  "preparedAt": "2026-12-11T14:57:43.988Z",
+  "sourcePages": [
+    {
+      "title": "George Seferis",
+      "url": "https://en.wikipedia.org/wiki/George_Seferis"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/george_seferis.jpg",
+    "assets/sprites/george_seferis.png",
+    "assets/stages/george_seferis_stage.jpg"
+  ]
+}

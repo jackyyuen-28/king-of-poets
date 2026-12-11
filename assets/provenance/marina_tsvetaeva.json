@@ -1,0 +1,17 @@
+{
+  "poet": "MARINA TSVETAEVA",
+  "preparedAt": "2026-12-11T14:57:47.356Z",
+  "sourcePages": [
+    {
+      "title": "Marina Tsvetaeva",
+      "url": "https://en.wikipedia.org/wiki/Marina_Tsvetaeva"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/marina_tsvetaeva.jpg",
+    "assets/sprites/marina_tsvetaeva.png",
+    "assets/stages/marina_tsvetaeva_stage.jpg"
+  ]
+}

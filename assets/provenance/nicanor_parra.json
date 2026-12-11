@@ -1,0 +1,17 @@
+{
+  "poet": "NICANOR PARRA",
+  "preparedAt": "2026-12-11T14:57:37.648Z",
+  "sourcePages": [
+    {
+      "title": "Nicanor Parra",
+      "url": "https://en.wikipedia.org/wiki/Nicanor_Parra"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/nicanor_parra.jpg",
+    "assets/sprites/nicanor_parra.png",
+    "assets/stages/nicanor_parra_stage.jpg"
+  ]
+}

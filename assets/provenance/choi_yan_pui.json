@@ -1,0 +1,17 @@
+{
+  "poet": "CHOI YAN-PUI",
+  "preparedAt": "2026-12-11T14:57:27.686Z",
+  "sourcePages": [
+    {
+      "title": "Choi Yan-pui",
+      "url": "https://zh.wikipedia.org/wiki/%E8%94%A1%E7%82%8E%E5%9F%B9"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/choi_yan_pui.jpg",
+    "assets/sprites/choi_yan_pui.png",
+    "assets/stages/choi_yan_pui_stage.jpg"
+  ]
+}

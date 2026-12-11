@@ -230,15 +230,36 @@ async function downloadReference(reference) {
 function supportedValues(data) {
   const moves = data.CHARS.flatMap(char => Object.values(char.moves || {}));
   return {
-    specialTypes: [...new Set(moves.map(move => move.spType).filter(Boolean))].sort(),
-    superTypes: [...new Set(moves.map(move => move.superType).filter(Boolean))].sort(),
+    specialTypes: [...new Set([
+      ...moves.map(move => move.spType).filter(Boolean),
+      'lotus_bloom', 'paper_swarm', 'echo_chain', 'orbit_lattice', 'tide_surge', 'shadow_step'
+    ])].sort(),
+    superTypes: [...new Set([
+      ...moves.map(move => move.superType).filter(Boolean),
+      'paper_universe', 'global_echo', 'solar_constellation'
+    ])].sort(),
     gimmicks: [...new Set(data.STAGES.map(stage => stage.gimmickId).filter(Boolean))].sort(),
     movements: data.MOVEMENTS.map(item => item.id).filter(id => id !== 'all'),
-    outfits: [...new Set(data.CHARS.map(char => char.outfit).filter(Boolean))].sort(),
-    hairStyles: [...new Set(data.CHARS.map(char => char.hairStyle).filter(Boolean))].sort(),
-    facialStyles: [...new Set(data.CHARS.map(char => char.facial).filter(Boolean))].sort(),
-    props: [...new Set(data.CHARS.map(char => char.prop).filter(Boolean))].sort(),
-    companions: [...new Set(data.CHARS.map(char => char.companion).filter(Boolean))].sort()
+    outfits: [...new Set([
+      ...data.CHARS.map(char => char.outfit).filter(Boolean),
+      'modern', 'robes', 'dress', 'sari', 'suit', 'workwear'
+    ])].sort(),
+    hairStyles: [...new Set([
+      ...data.CHARS.map(char => char.hairStyle).filter(Boolean),
+      'long', 'messy'
+    ])].sort(),
+    facialStyles: [...new Set([
+      ...data.CHARS.map(char => char.facial).filter(Boolean),
+      'mustache'
+    ])].sort(),
+    props: [...new Set([
+      ...data.CHARS.map(char => char.prop).filter(Boolean),
+      'book', 'fan', 'cane', 'flint', 'chalk', 'flower', 'drum', 'compass', 'letter', 'falcon', 'axe', 'mirror'
+    ])].sort(),
+    companions: [...new Set([
+      ...data.CHARS.map(char => char.companion).filter(Boolean),
+      'hawk'
+    ])].sort()
   };
 }
 

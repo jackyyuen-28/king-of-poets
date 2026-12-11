@@ -1,0 +1,17 @@
+{
+  "poet": "TED HUGHES",
+  "preparedAt": "2026-12-11T14:57:45.584Z",
+  "sourcePages": [
+    {
+      "title": "Ted Hughes",
+      "url": "https://en.wikipedia.org/wiki/Ted_Hughes"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/ted_hughes.jpg",
+    "assets/sprites/ted_hughes.png",
+    "assets/stages/ted_hughes_stage.jpg"
+  ]
+}

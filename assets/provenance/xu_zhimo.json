@@ -1,0 +1,17 @@
+{
+  "poet": "XU ZHIMO",
+  "preparedAt": "2026-12-11T14:57:31.333Z",
+  "sourcePages": [
+    {
+      "title": "Xu Zhimo",
+      "url": "https://en.wikipedia.org/wiki/Xu_Zhimo"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/xu_zhimo.jpg",
+    "assets/sprites/xu_zhimo.png",
+    "assets/stages/xu_zhimo_stage.jpg"
+  ]
+}

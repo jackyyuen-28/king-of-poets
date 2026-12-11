@@ -1,0 +1,17 @@
+{
+  "poet": "GARY SNYDER",
+  "preparedAt": "2026-12-11T14:57:36.726Z",
+  "sourcePages": [
+    {
+      "title": "Gary Snyder",
+      "url": "https://en.wikipedia.org/wiki/Gary_Snyder"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/gary_snyder.jpg",
+    "assets/sprites/gary_snyder.png",
+    "assets/stages/gary_snyder_stage.jpg"
+  ]
+}

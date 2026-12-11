@@ -600,19 +600,37 @@
   let p1 = null, p2 = null, striker = null;
 
   let cursor = 0, selectPage = 0, stagePage = 0;
+  const REGION_FILTERS = [
+    { id:'all', label:'ALL 96', labelZh:'全部 96', color:'#ffd166' },
+    { id:'eastasia', label:'EAST ASIA', labelZh:'東亞', color:'#80ed99' },
+    { id:'southasia', label:'SOUTH ASIA', labelZh:'南亞', color:'#fcbf49' },
+    { id:'europe', label:'EUROPE', labelZh:'歐洲', color:'#9bf6ff' },
+    { id:'americas', label:'AMERICAS', labelZh:'美洲', color:'#ff9f43' },
+    { id:'africa', label:'AFRICA', labelZh:'非洲', color:'#d9a441' },
+    { id:'middleeast', label:'MIDDLE EAST', labelZh:'中東', color:'#ff8fa3' },
+    { id:'classics', label:'CLASSICS', labelZh:'古典', color:'#d5b8ff' }
+  ];
+  const REGION_LABELS = Object.fromEntries(REGION_FILTERS.map(item => [item.id, item.labelZh]));
   const NEW_BATCH_IDS = new Set([
     'carol_ann_duffy', 'simon_armitage', 'imtiaz_dharker', 'linton_kwesi_johnson',
     'claudia_rankine', 'tracy_k_smith', 'natasha_trethewey', 'niyi_osundare',
-    'kwame_dawes', 'warsan_shire', 'tishani_doshi', 'fady_joudah', 'rupi_kaur'
+    'kwame_dawes', 'warsan_shire', 'tishani_doshi', 'fady_joudah', 'rupi_kaur',
+    'yin_jiang', 'choi_yan_pui', 'yang_mu', 'nalan_xingde', 'xu_zhimo', 'li_jinfa',
+    'guillaume_apollinaire', 'rene_char', 'czeslaw_milosz', 'edith_sodergran',
+    'gary_snyder', 'nicanor_parra', 'gabriela_mistral', 'nazim_hikmet',
+    'nizar_qabbani', 'faiz_ahmed_faiz', 'kamala_das', 'forugh_farrokhzad',
+    'constantine_cavafy', 'george_seferis', 'philip_larkin', 'ted_hughes',
+    'adrienne_rich', 'marina_tsvetaeva', 'leopold_sedar_senghor', 'aime_cesaire'
   ]);
 
   function enterCharacterSelect(){
     scene = 'select';
+    filterRegion = 'all';
     selectPage = Math.max(0, Math.ceil(D.CHARS.length / 24) - 1);
     cursor = selectPage * 24;
   }
 
-  let filterMov = 'all';
+  let filterRegion = 'all';
   let stageCursor = 0;
   let currentStage = D.STAGES[0];
   let codexIdx = 0, vaultTab = 'verses', vaultPage = 0;
@@ -715,9 +733,25 @@
     return yy;
   }
 
+  function regionForChar(c){
+    if(c.region) return c.region;
+    if(c.movement === 'timeless') return 'classics';
+    const text = `${c.country || ''} ${c.nameZh || ''}`.toUpperCase();
+    if(/CHINA|TAIWAN|HONG KONG|JAPAN|KOREA|BEIJING|SHANGHAI|TIBET/.test(text)) return 'eastasia';
+    if(/INDIA|PAKISTAN|BANGLADESH|NEPAL|SRI LANKA|BHUTAN/.test(text)) return 'southasia';
+    if(/TURKEY|IRAN|SYRIA|LEBANON|IRAQ|ISRAEL|PALESTINE|ARAB|PERSIA|EGYPT/.test(text)) return 'middleeast';
+    if(/SENEGAL|NIGERIA|GHANA|KENYA|SOUTH AFRICA|AFRICA|MALI|ETHIOPIA/.test(text)) return 'africa';
+    if(/UNITED STATES|CANADA|MEXICO|CHILE|ARGENTINA|BRAZIL|PERU|COLOMBIA|CUBA|JAMAICA|CARIBBEAN|MARTINIQUE|VENEZUELA/.test(text)) return 'americas';
+    return 'europe';
+  }
+
+  function regionLabel(c){
+    return REGION_LABELS[regionForChar(c)] || '世界';
+  }
+
   function filteredChars(){
-    if(filterMov === 'all') return D.CHARS;
-    return D.CHARS.filter(c => c.movement === filterMov);
+    if(filterRegion === 'all') return D.CHARS;
+    return D.CHARS.filter(c => regionForChar(c) === filterRegion);
   }
 
   // === TOP BAR & MODAL CONTROLS ===
@@ -1728,6 +1762,57 @@
         sfx.shoot();
       }});
     }
+    if(sp === 'lotus_bloom'){
+      return Object.assign(base, { startup:0.15, onFire(f){
+        f.hp = Math.min(f.maxHp, f.hp + 5);
+        for(let k=-1; k<=1; k++){
+          projectiles.push({ shape:'orb', x:f.x+f.facing*52, y:f.y-120+k*38, vx:(470+k*70)*f.facing, vy:k*88, dmg:Math.ceil(m.dmg*0.62), r:20, color:col, glyph:gl, owner:f, life:2.2, spin:8, moveObj:m });
+        }
+        spawnParticles(f.x, f.y-105, 22, col, 280, 0.65, gl);
+        sfx.orb();
+      }});
+    }
+    if(sp === 'paper_swarm'){
+      return Object.assign(base, { startup:0.14, onFire(f){
+        for(let k=-2; k<=2; k++){
+          projectiles.push({ shape:'swarm', x:f.x+f.facing*45, y:f.y-105+k*34, vx:(500+k*42)*f.facing, vy:k*46, dmg:Math.ceil(m.dmg*0.48), r:17, color:col, glyph:gl, owner:f, life:2.1, waveMove:true, moveObj:m });
+        }
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'echo_chain'){
+      return Object.assign(base, { startup:0.14, onFire(f){
+        for(let k=0; k<3; k++){
+          projectiles.push({ shape:'textwave', text:m.name.toUpperCase()+'!', x:f.x+f.facing*(56+k*48), y:f.y-112+(k%2)*34, vx:(450+k*95)*f.facing, vy:(k-1)*24, dmg:Math.ceil(m.dmg*0.54), r:26, color:col, glyph:gl, owner:f, life:2.0+k*0.12, grow:true, moveObj:m });
+        }
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'orbit_lattice'){
+      return Object.assign(base, { startup:0.15, onFire(f){
+        [0, Math.PI/2, Math.PI, Math.PI*1.5].forEach((phase, k)=>{
+          projectiles.push({ shape:'orb', x:f.x+f.facing*48, y:f.y-112, vx:(430+k*35)*f.facing, vy:0, spiral:true, spiralPhase:phase, dmg:Math.ceil(m.dmg*0.48), r:17, color:col, glyph:gl, owner:f, life:2.5, spin:12, moveObj:m });
+        });
+        sfx.orb();
+      }});
+    }
+    if(sp === 'tide_surge'){
+      return Object.assign(base, { startup:0.16, onFire(f, o){
+        projectiles.push({ shape:'wave', x:f.x+f.facing*44, y:FLOOR-24, vx:620*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.72), r:27, color:col, glyph:gl, owner:f, life:1.75, moveObj:m });
+        if(o) hazards.push({ type:'pillar', x:clamp(o.x, LEFT_WALL+45, RIGHT_WALL-45), y:FLOOR, t:-0.18, life:1.2, owner:f, dmg:Math.ceil(m.dmg*0.65), color:col, hit:false, moveObj:m });
+        sfx.heavy();
+      }});
+    }
+    if(sp === 'shadow_step'){
+      return Object.assign(base, { startup:0.12, recovery:0.24, dash:true, dashTime:0.19, dashSpeed:520, dashDmg:m.dmg, dashHit:false, onFire(f, o){
+        spawnParticles(f.x, f.y-100, 20, col, 260, 0.45, gl);
+        if(o) f.x = clamp(o.x - o.facing*92, LEFT_WALL+40, RIGHT_WALL-40);
+        f.facing = o && o.x < f.x ? -1 : 1;
+        f.vx = f.facing*280; f.invuln = 0.22;
+        spawnParticles(f.x, f.y-100, 24, col, 320, 0.5, gl);
+        sfx.roll();
+      }});
+    }
 
     // Default fast_proj
     return Object.assign(base, { startup:0.14, onFire(f){
@@ -1994,6 +2079,24 @@
       spawnPopup(f.x, f.y - 215, 'MILKY WAY SWORD IMMORTAL!', '飛流直下三千尺 · 銀河萬劍降臨', '#70d6ff', true);
       for(let k=0; k<9; k++) projectiles.push({ vfxKey:'ice', shape:'prism', x:clamp(140+k*125, 90, W-90), y:40+(k%3)*25, vx:220*dir, vy:520, dmg:5, r:19, color:col, owner:f, life:1.9, spin:18, moveObj:sm });
       closeHit(14, -430);
+    } else if(st === 'paper_universe'){
+      f.hp = Math.min(f.maxHp, f.hp + 10);
+      for(let k=0; k<8; k++){
+        projectiles.push({ vfxKey:'crane', shape:'swarm', x:f.x+dir*(35+k*28), y:FLOOR-75-(k%4)*70, vx:(520+k*48)*dir, vy:(k%2?1:-1)*80, dmg:6, r:19, color:col, owner:f, life:2.15, waveMove:true, moveObj:sm });
+      }
+      closeHit(14, -400);
+    } else if(st === 'global_echo'){
+      [0, 1, 2].forEach(k=>{
+        projectiles.push({ vfxKey:'saxwave', shape:'textwave', text:sm.name.toUpperCase()+'!', x:f.x+dir*(45+k*70), y:FLOOR-100-k*42, vx:(560+k*105)*dir, vy:k*24, dmg:9, r:34, grow:true, color:col, owner:f, life:2.25, moveObj:sm });
+      });
+      closeHit(15, -420);
+    } else if(st === 'solar_constellation'){
+      f.buffDmg = Math.max(f.buffDmg, 1.32); f.buffTime = 6.5; f.buffColor = col;
+      for(let k=0; k<7; k++){
+        const ang = k/7*Math.PI*2;
+        projectiles.push({ vfxKey:'sunstone', shape:'prism', x:f.x+Math.cos(ang)*80, y:FLOOR-145+Math.sin(ang)*65, vx:Math.cos(ang)*440, vy:Math.sin(ang)*360, dmg:6, r:20, color:col, owner:f, life:2.0, spin:15, moveObj:sm });
+      }
+      closeHit(15, -410);
     } else {
       // aleph_singularity (Borges Final Boss) + fallback
       const cx = (f.x + (o ? o.x : W/2)) / 2;
@@ -3386,6 +3489,12 @@
     // LEFT HUGE KOF XIII 1P PORTRAIT + MASTERY BADGE
     drawPanel(36, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', selUnlocked ? '#ff4d6d' : '#ffd166');
     SPRITES.drawPortrait(ctx, sel, 42, 78, 316, 384, false, 'attack');
+    ctx.fillStyle = 'rgba(3, 8, 24, 0.82)';
+    ctx.fillRect(50, 88, 132, 22);
+    ctx.fillStyle = '#ffd166';
+    ctx.font = 'bold 10px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`REGION · ${regionLabel(sel)}`, 58, 104);
     if(!selUnlocked){
       ctx.fillStyle = 'rgba(8, 6, 20, 0.62)'; ctx.fillRect(42, 78, 316, 384);
       drawOutlinedText('🔒 HIDDEN ARCHON', 200, 260, 'bold 22px Impact, sans-serif', '#ffd166', '#000', 'center');
@@ -3489,7 +3598,8 @@
     // Page Toggle Strip (y=376..402)
     for(let page=0; page<totalPages; page++){
       const count = Math.min(24, Math.max(0, list.length - page*24));
-      const pageLabel = page === totalPages - 1 ? `PAGE ${page+1} · NEW ${count}` : `PAGE ${page+1} (${count})`;
+      const newCount = list.slice(page*24, page*24+24).filter(c => NEW_BATCH_IDS.has(c.id)).length;
+      const pageLabel = newCount > 0 ? `PAGE ${page+1} · NEW ${newCount}` : `PAGE ${page+1} (${count})`;
       addBtn(gx + page*160, 376, 154, 26, pageLabel, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
         selectPage = page;
         cursor = Math.min(page*24, Math.max(0, list.length-1));
@@ -3497,20 +3607,20 @@
       }, selectPage === page);
     }
 
-    // 8 Movement Filters in 2 neat rows of 4 (y=408 & y=438)
-    const shortLabels = [`ALL ${D.CHARS.length} 全部`, 'LAUREATE 桂冠', 'BEAT 自白', 'E.ASIA 東亞', '21ST 新銳', 'SINOPHONE 華語', 'EURO 歐陸', 'TIMELESS 隱藏'];
-    D.MOVEMENTS.forEach((mv, idx)=>{
+    // 8 regional filters in 2 neat rows of 4 (y=408 & y=438)
+    REGION_FILTERS.forEach((region, idx)=>{
       const col = idx % 4, row = Math.floor(idx / 4);
       const bw = 114, bx = gx + col * 120, by = 408 + row * 30;
-      const lbl = shortLabels[idx] || mv.labelZh.slice(0, 5);
       const hovered = mouseX >= bx && mouseX <= bx + bw && mouseY >= by && mouseY <= by + 26;
-      hitBoxes.push({ x:bx, y:by, w:bw, h:26, onClick:()=>{ filterMov = mv.id; cursor = 0; selectPage = 0; sfx.move(); } });
+      const count = region.id === 'all' ? D.CHARS.length : D.CHARS.filter(c => regionForChar(c) === region.id).length;
+      const label = `${region.labelZh} ${count}`;
+      hitBoxes.push({ x:bx, y:by, w:bw, h:26, onClick:()=>{ filterRegion = region.id; cursor = 0; selectPage = 0; sfx.move(); } });
       ctx.save();
-      ctx.fillStyle = filterMov === mv.id ? 'rgba(255,190,60,0.28)' : (hovered ? 'rgba(255,255,255,0.14)' : 'rgba(11,17,36,0.88)');
+      ctx.fillStyle = filterRegion === region.id ? 'rgba(255,190,60,0.28)' : (hovered ? 'rgba(255,255,255,0.14)' : 'rgba(11,17,36,0.88)');
       ctx.beginPath(); ctx.roundRect(bx, by, bw, 26, 5); ctx.fill();
-      ctx.strokeStyle = hovered || filterMov === mv.id ? '#ffd166' : mv.color; ctx.lineWidth = 1.8; ctx.stroke();
-      ctx.textAlign = 'center'; ctx.fillStyle = filterMov === mv.id ? '#ffd166' : '#fff'; ctx.font = 'bold 10px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(lbl, bx + bw/2, by + 17);
+      ctx.strokeStyle = hovered || filterRegion === region.id ? '#ffd166' : region.color; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.fillStyle = filterRegion === region.id ? '#ffd166' : '#fff'; ctx.font = 'bold 10px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText(label, bx + bw/2, by + 17);
       ctx.restore();
     });
 

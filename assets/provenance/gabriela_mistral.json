@@ -1,0 +1,17 @@
+{
+  "poet": "GABRIELA MISTRAL",
+  "preparedAt": "2026-12-11T14:57:38.372Z",
+  "sourcePages": [
+    {
+      "title": "Gabriela Mistral",
+      "url": "https://en.wikipedia.org/wiki/Gabriela_Mistral"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/gabriela_mistral.jpg",
+    "assets/sprites/gabriela_mistral.png",
+    "assets/stages/gabriela_mistral_stage.jpg"
+  ]
+}

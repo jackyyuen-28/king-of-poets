@@ -1,0 +1,17 @@
+{
+  "poet": "ADRIENNE RICH",
+  "preparedAt": "2026-12-11T14:57:46.593Z",
+  "sourcePages": [
+    {
+      "title": "Adrienne Rich",
+      "url": "https://en.wikipedia.org/wiki/Adrienne_Rich"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/adrienne_rich.jpg",
+    "assets/sprites/adrienne_rich.png",
+    "assets/stages/adrienne_rich_stage.jpg"
+  ]
+}

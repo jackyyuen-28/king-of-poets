@@ -1,0 +1,17 @@
+{
+  "poet": "CZESŁAW MIŁOSZ",
+  "preparedAt": "2026-12-11T14:57:34.973Z",
+  "sourcePages": [
+    {
+      "title": "Czesław Miłosz",
+      "url": "https://en.wikipedia.org/wiki/Czes%C5%82aw_Mi%C5%82osz"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/czeslaw_milosz.jpg",
+    "assets/sprites/czeslaw_milosz.png",
+    "assets/stages/czeslaw_milosz_stage.jpg"
+  ]
+}

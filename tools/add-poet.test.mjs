@@ -16,6 +16,7 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataSource = fs.readFileSync(path.join(root, 'data.js'), 'utf8');
+const expansionSource = fs.readFileSync(path.join(root, 'data', 'poets-26.js'), 'utf8');
 const readmeSource = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
 const data = readData(dataSource);
 
@@ -112,5 +113,33 @@ test('converts a magenta 2-by-2 image into the game sprite strip', async () => {
     const index = (170 * info.width + cell * 340 + 170) * info.channels;
     assert.deepEqual([...pixels.subarray(index, index + 3)], colors[cell]);
     assert.equal(pixels[index + 3], 255);
+  }
+});
+
+test('loads the 26-poet expansion with integrated assets and new move types', async () => {
+  const context = { window: {} };
+  vm.runInNewContext(expansionSource, context);
+  vm.runInNewContext(dataSource, context);
+  const expanded = context.window.POET_DATA;
+  const pack = context.window.POET_EXPANSION_26;
+  assert.equal(pack.length, 26);
+  assert.equal(expanded.CHARS.length, 96);
+  assert.equal(expanded.STAGES.length, 70);
+  assert.equal(new Set(pack.map(entry => entry.character.id)).size, 26);
+  assert.equal(new Set(pack.map(entry => entry.stage.id)).size, 26);
+  const specialTypes = new Set(pack.flatMap(entry => [
+    entry.character.moves.special.spType,
+    entry.character.moves.special2.spType
+  ]));
+  for (const type of ['lotus_bloom', 'paper_swarm', 'echo_chain', 'orbit_lattice', 'tide_surge', 'shadow_step']) {
+    assert.ok(specialTypes.has(type));
+  }
+  for (const entry of pack) {
+    const portrait = await sharp(path.join(root, 'assets', 'portraits', `${entry.slug}.jpg`)).metadata();
+    const sprite = await sharp(path.join(root, 'assets', 'sprites', `${entry.slug}.png`)).metadata();
+    const stage = await sharp(path.join(root, 'assets', 'stages', `${entry.stage.id}.jpg`)).metadata();
+    assert.deepEqual([portrait.width, portrait.height], [512, 512]);
+    assert.deepEqual([sprite.width, sprite.height, sprite.channels], [1360, 340, 4]);
+    assert.deepEqual([stage.width, stage.height], [1280, 720]);
   }
 });

@@ -1,0 +1,17 @@
+{
+  "poet": "CONSTANTINE P. CAVAFY",
+  "preparedAt": "2026-12-11T14:57:43.238Z",
+  "sourcePages": [
+    {
+      "title": "Constantine P. Cavafy",
+      "url": "https://en.wikipedia.org/wiki/Constantine_P._Cavafy"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/constantine_cavafy.jpg",
+    "assets/sprites/constantine_cavafy.png",
+    "assets/stages/constantine_cavafy_stage.jpg"
+  ]
+}

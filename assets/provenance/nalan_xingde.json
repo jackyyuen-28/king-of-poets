@@ -1,0 +1,17 @@
+{
+  "poet": "NALAN XINGDE",
+  "preparedAt": "2026-12-11T14:57:30.351Z",
+  "sourcePages": [
+    {
+      "title": "Nalan Xingde",
+      "url": "https://en.wikipedia.org/wiki/Nalan_Xingde"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/nalan_xingde.jpg",
+    "assets/sprites/nalan_xingde.png",
+    "assets/stages/nalan_xingde_stage.jpg"
+  ]
+}

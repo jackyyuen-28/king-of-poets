@@ -1,0 +1,17 @@
+{
+  "poet": "RENÉ CHAR",
+  "preparedAt": "2026-12-11T14:57:34.156Z",
+  "sourcePages": [
+    {
+      "title": "René Char",
+      "url": "https://en.wikipedia.org/wiki/Ren%C3%A9_Char"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/rene_char.jpg",
+    "assets/sprites/rene_char.png",
+    "assets/stages/rene_char_stage.jpg"
+  ]
+}

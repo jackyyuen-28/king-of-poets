@@ -1,0 +1,17 @@
+{
+  "poet": "FORUGH FARROKHZAD",
+  "preparedAt": "2026-12-11T14:57:42.424Z",
+  "sourcePages": [
+    {
+      "title": "Forugh Farrokhzad",
+      "url": "https://en.wikipedia.org/wiki/Forough_Farrokhzad"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/forugh_farrokhzad.jpg",
+    "assets/sprites/forugh_farrokhzad.png",
+    "assets/stages/forugh_farrokhzad_stage.jpg"
+  ]
+}

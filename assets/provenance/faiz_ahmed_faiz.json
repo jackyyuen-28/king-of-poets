@@ -1,0 +1,17 @@
+{
+  "poet": "FAIZ AHMED FAIZ",
+  "preparedAt": "2026-12-11T14:57:40.614Z",
+  "sourcePages": [
+    {
+      "title": "Faiz Ahmed Faiz",
+      "url": "https://en.wikipedia.org/wiki/Faiz_Ahmad_Faiz"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/faiz_ahmed_faiz.jpg",
+    "assets/sprites/faiz_ahmed_faiz.png",
+    "assets/stages/faiz_ahmed_faiz_stage.jpg"
+  ]
+}

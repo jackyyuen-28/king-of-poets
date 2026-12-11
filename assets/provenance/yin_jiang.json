@@ -1,0 +1,17 @@
+{
+  "poet": "YIN JIANG",
+  "preparedAt": "2026-12-11T14:57:26.774Z",
+  "sourcePages": [
+    {
+      "title": "Yin Jiang",
+      "url": "https://zh.wikipedia.org/wiki/%E9%A3%B2%E6%B1%9F"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Original procedural vector artwork generated locally for the game; no third-party portraits or stage photographs were reused.",
+  "generatedAssets": [
+    "assets/portraits/yin_jiang.jpg",
+    "assets/sprites/yin_jiang.png",
+    "assets/stages/yin_jiang_stage.jpg"
+  ]
+}
