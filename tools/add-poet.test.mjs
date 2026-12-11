@@ -143,3 +143,29 @@ test('loads the 26-poet expansion with integrated assets and new move types', as
     assert.deepEqual([stage.width, stage.height], [1280, 720]);
   }
 });
+
+test('adds complete Codex education, move explanations, and unique visual themes to every poet', () => {
+  const context = { window: {} };
+  vm.runInNewContext(expansionSource, context);
+  vm.runInNewContext(dataSource, context);
+  const expanded = context.window.POET_DATA;
+  assert.equal(expanded.CHARS.length, 96);
+  assert.equal(expanded.STAGES.length, 70);
+  const themes = new Set();
+  for (const character of expanded.CHARS) {
+    assert.ok(character.education?.length > 100);
+    assert.ok(character.educationZh?.length > 100);
+    assert.ok(character.visualTheme?.label);
+    assert.equal(themes.has(character.visualTheme.label), false);
+    themes.add(character.visualTheme.label);
+    for (const move of Object.values(character.moves)) {
+      assert.equal(move.quoteStatus, 'original-battle-caption');
+      assert.ok(move.explanation?.length > 80);
+      assert.ok(move.explanationZh?.length > 40);
+    }
+  }
+  for (const stage of expanded.STAGES) {
+    assert.ok(stage.education?.length > 80);
+    assert.ok(stage.educationZh?.length > 80);
+  }
+});

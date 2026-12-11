@@ -3595,6 +3595,34 @@ window.POET_DATA = (function(){
     CHARS.push(entry.character);
   });
 
+  const visualShapes = ['orbit', 'diamond', 'triangle', 'hexagon', 'cross', 'star', 'crescent', 'spiral', 'square', 'petal', 'rune', 'wave'];
+  const visualTrails = ['ember', 'mist', 'echo', 'spark', 'ink', 'prism', 'leaf', 'pulse'];
+  CHARS.forEach((character, index) => {
+    const shape = visualShapes[index % visualShapes.length];
+    const trail = visualTrails[Math.floor(index / visualShapes.length) % visualTrails.length];
+    character.visualTheme = {
+      id: index + 1,
+      shape,
+      trail,
+      label: `${shape}-${trail}`
+    };
+    character.education = `${character.bio} ${character.knowledge} In combat, ${character.style.toLowerCase()} becomes a visual language: ${character.archetype.toLowerCase()} is expressed through ${character.prop} imagery, ${character.accentCol} light, and a ${shape}/${trail} effect signature.`;
+    character.educationZh = `${character.bioZh} ${character.knowledgeZh} 在對戰中，${character.style} 被轉化為可辨識的視覺語言：以${character.prop}意象、${character.accentCol}光效，以及「${shape}/${trail}」動態特徵呈現「${character.archetype}」。`;
+    Object.entries(character.moves).forEach(([key, move]) => {
+      const keyLabel = key === 'light' ? 'light attack' : key === 'heavy' ? 'heavy attack' : key === 'special' ? 'first special' : key === 'special2' ? 'second special' : 'MAX Super';
+      const keyLabelZh = key === 'light' ? '輕擊' : key === 'heavy' ? '重擊' : key === 'special' ? '特技一' : key === 'special2' ? '特技二' : 'MAX 超必殺';
+      move.quoteStatus = 'original-battle-caption';
+      move.quoteStatusZh = '原創戰鬥字幕，非原詩引用';
+      move.explanation = `${move.name} is the ${keyLabel} of ${character.fullName}. Its ${move.dmg} damage and named effect translate the poet's ${character.style.toLowerCase()} into play; the caption is an original battle line inspired by ${move.src}, not a quotation from the work.`;
+      move.explanationZh = `${move.nameZh}是${character.nameZh}的${keyLabelZh}。其傷害值 ${move.dmg} 與動作效果，將「${character.style}」轉化為可操作的詩學意象；此字幕是受 ${move.src} 啟發的原創戰鬥文字，並非原詩引用。`;
+    });
+  });
+
+  STAGES.forEach(stage => {
+    stage.education = `${stage.lore} The arena mechanic (${stage.gimmick}) is a play-focused interpretation of the location's atmosphere and literary associations; it does not claim to be a historical reconstruction.`;
+    stage.educationZh = `${stage.loreZh} 舞台機關（${stage.gimmick}）以場景氣氛與文學聯想為基礎設計，並非歷史重現或史實考證。`;
+  });
+
   return {
     MOVEMENTS,
     STAGES,
