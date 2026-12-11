@@ -6,7 +6,7 @@
 window.POET_DATA = (function(){
 
   const MOVEMENTS = [
-    { id: 'all',       label: 'ALL 96 POETS',         labelZh: '全部 96 位詩人', color: '#ffd166' },
+    { id: 'all',       label: 'ALL 120 POETS',         labelZh: '全部 120 位詩人', color: '#ffd166' },
     { id: 'giants',    label: 'MODERN LAUREATES',     labelZh: '世界桂冠巨匠',   color: '#5ce1e6' },
     { id: 'beat',      label: 'BEAT & CONFESSIONAL',  labelZh: '垮掉與自白派',   color: '#ff6b6b' },
     { id: 'eastasia',  label: 'EAST ASIAN VANGUARD',  labelZh: '東亞當代先鋒',   color: '#80ed99' },
@@ -3589,6 +3589,17 @@ window.POET_DATA = (function(){
     if (CHARS.some(char => char.id === entry.character.id) ||
         STAGES.some(stage => stage.id === entry.stage.id)) {
       throw new Error(`Duplicate expansion id at index ${index}: ${entry.character.id}.`);
+    }
+    entry.character.homeStage = STAGES.length;
+    STAGES.push(entry.stage);
+    CHARS.push(entry.character);
+  });
+
+  const expansion24 = Array.isArray(window.POET_EXPANSION_24) ? window.POET_EXPANSION_24 : [];
+  expansion24.forEach((entry, index) => {
+    if (!entry || !entry.character || !entry.stage) throw new Error(`Invalid poet expansion 24 entry at index ${index}.`);
+    if (CHARS.some(char => char.id === entry.character.id) || STAGES.some(stage => stage.id === entry.stage.id)) {
+      throw new Error(`Duplicate expansion 24 id at index ${index}: ${entry.character.id}.`);
     }
     entry.character.homeStage = STAGES.length;
     STAGES.push(entry.stage);

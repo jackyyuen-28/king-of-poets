@@ -81,7 +81,8 @@ window.POET_STAGES = (function(){
     'basho_narrow_road',
     'sushi_red_cliff',
     'baijuyi_xunyang_pipa',
-    'taoyuanming_five_willows'
+    'taoyuanming_five_willows',
+    'gu_cheng_stage', 'shu_ting_stage', 'zhai_yongming_stage', 'yu_jian_stage', 'zheng_xiaoqiong_stage', 'yu_xiuhua_stage', 'huang_canran_stage', 'xia_yu_stage', 'bishop_stage', 'ohara_stage', 'lorde_stage', 'boland_stage', 'herbert_stage', 'christensen_stage', 'amichai_stage', 'adnan_stage', 'pizarnik_stage', 'dalton_stage', 'brathwaite_stage', 'okigbo_stage', 'krog_stage', 'murray_stage', 'terayama_stage', 'yun_dongju_stage'
   ];
   const stageImages = {};
   // Lazy-load stage art on first draw instead of preloading all ~98 images:

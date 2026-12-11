@@ -284,31 +284,31 @@
   // through to a default. Fight BGM follows the 1P poet (activeThemeForScene).
   const POET_BGM = {};
   Object.entries({
-    latin: ['neruda', 'paz', 'limon', 'aime_cesaire'],
-    harlem_swing: ['angelou', 'gorman', 'claudia_rankine', 'kwame_dawes', 'leopold_sedar_senghor'],
-    levant: ['darwish', 'carson', 'adonis', 'fady_joudah', 'nazim_hikmet', 'nizar_qabbani', 'faiz_ahmed_faiz', 'forugh_farrokhzad', 'constantine_cavafy', 'george_seferis'],
-    chopin_salon: ['szymborska', 'holub', 'zagajewski', 'czeslaw_milosz'],
-    celtic: ['heaney', 'thomas', 'walcott', 'imtiaz_dharker', 'ted_hughes'],
-    london_chamber: ['plath', 'gluck', 'eliot', 'w_h_auden', 'carol_ann_duffy', 'simon_armitage', 'warsan_shire', 'philip_larkin'],
-    jazzbeat: ['ginsberg', 'harjo', 'linton_kwesi_johnson', 'niyi_osundare'],
+    latin: ['neruda', 'paz', 'limon', 'aime_cesaire', 'pizarnik', 'dalton'],
+    harlem_swing: ['angelou', 'gorman', 'claudia_rankine', 'kwame_dawes', 'leopold_sedar_senghor', 'lorde', 'brathwaite'],
+    levant: ['darwish', 'carson', 'adonis', 'fady_joudah', 'nazim_hikmet', 'nizar_qabbani', 'faiz_ahmed_faiz', 'forugh_farrokhzad', 'constantine_cavafy', 'george_seferis', 'amichai', 'adnan'],
+    chopin_salon: ['szymborska', 'holub', 'zagajewski', 'czeslaw_milosz', 'herbert'],
+    celtic: ['heaney', 'thomas', 'walcott', 'imtiaz_dharker', 'ted_hughes', 'boland'],
+    london_chamber: ['plath', 'gluck', 'eliot', 'w_h_auden', 'carol_ann_duffy', 'simon_armitage', 'warsan_shire', 'philip_larkin', 'murray'],
+    jazzbeat: ['ginsberg', 'harjo', 'linton_kwesi_johnson', 'niyi_osundare', 'ohara'],
     vienna_elegy: ['celan', 'rilke'],
-    haizi_dawn: ['beidao', 'haizi'],
-    seoul_snow: ['hankang', 'kimhyesoon'],
-    edo_haiku: ['tanikawa', 'basho'],
-    hk_nocturne: ['xixi', 'yeshi', 'liaowei', 'yin_jiang', 'choi_yan_pui'],
-    americana: ['vuong', 'dickinson', 'whitman', 'tracy_k_smith', 'natasha_trethewey', 'gary_snyder', 'adrienne_rich'],
+    haizi_dawn: ['beidao', 'haizi', 'gu_cheng', 'shu_ting'],
+    seoul_snow: ['hankang', 'kimhyesoon', 'yun_dongju'],
+    edo_haiku: ['tanikawa', 'basho', 'terayama'],
+    hk_nocturne: ['xixi', 'yeshi', 'liaowei', 'yin_jiang', 'choi_yan_pui', 'huang_canran'],
+    americana: ['vuong', 'dickinson', 'whitman', 'tracy_k_smith', 'natasha_trethewey', 'gary_snyder', 'adrienne_rich', 'bishop'],
     babel_boss: ['borges'],
-    taiwan_ink: ['lofu', 'yugwongchung', 'zhengchouyu'],
-    nordic: ['transtromer', 'edith_sodergran'],
+    taiwan_ink: ['lofu', 'yugwongchung', 'zhengchouyu', 'xia_yu'],
+    nordic: ['transtromer', 'edith_sodergran', 'christensen'],
     slavic: ['mandelstam', 'akhmatova', 'marina_tsvetaeva'],
     andes: ['vallejo', 'nicanor_parra', 'gabriela_mistral'],
     fado: ['pessoa'],
     granada: ['lorca'],
     paris_waltz: ['baudelaire', 'rimbaud', 'guillaume_apollinaire', 'rene_char'],
-    india_lotus: ['tagore', 'tishani_doshi', 'rupi_kaur', 'kamala_das'],
+    india_lotus: ['tagore', 'tishani_doshi', 'rupi_kaur', 'kamala_das', 'okigbo', 'krog'],
     tang_epic: ['sushi', 'libai'],
     eastasia: ['dufu', 'baijuyi', 'wangwei', 'lishangyin', 'liqzhao', 'xinqiji', 'quyuan', 'taoyuanming', 'nalan_xingde'],
-    sinophone: ['yang_mu', 'xu_zhimo', 'li_jinfa'],
+    sinophone: ['yang_mu', 'xu_zhimo', 'li_jinfa', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua'],
   }).forEach(([theme, poetIds]) => poetIds.forEach(id => { POET_BGM[id] = theme; }));
 
   function themeForChar(id){
@@ -3431,7 +3431,7 @@
 
     // Title Logo
     drawOutlinedText('THE KING OF POETS', 56, 86, 'italic 900 54px "Impact", "Segoe UI", sans-serif', '#ffd166', '#050710');
-    drawOutlinedText(`當代詩皇爭霸戰 · ${D.CHARS.length} POETS & 96 STAGES + 2 HIDDEN`, 58, 120, 'bold 17.5px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
+    drawOutlinedText(`當代詩皇爭霸戰 · ${D.CHARS.length} POETS & ${D.CHARS.length} STAGES + 2 HIDDEN`, 58, 120, 'bold 17.5px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
 
     // Mode Buttons (2 Rows x 3 Columns, crisp & spacious!)
     addBtn(56, 142, 208, 58, '3v3 KOF TEAM', '三人接力 · 隊友援護 [ENTER]', '#ffd166', ()=>{
@@ -3681,7 +3681,7 @@
     ctx.fillStyle = 'rgba(6, 9, 20, 0.65)'; ctx.fillRect(0, 0, W, H);
 
     addBtn(24, 16, 110, 40, '◀ BACK', '', '#ff6b6b', ()=>{ scene='select'; p1Team.pop(); sfx.select(); });
-    drawOutlinedText(`STAGE SELECT · 96座世界詩歌歷史戰場 + 2隱藏 (${stageCursor+1}/${D.STAGES.length})`, W/2, 46, 'bold 25px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+    drawOutlinedText(`STAGE SELECT · ${D.CHARS.length}座世界詩歌歷史戰場 + 2隱藏 (${stageCursor+1}/${D.STAGES.length})`, W/2, 46, 'bold 25px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
 
     const masked = stageMasked(stg);
     drawPanel(24, 68, W-48, 152, 'rgba(10, 15, 32, 0.92)', stg.accent);

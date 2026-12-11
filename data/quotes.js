@@ -683,4 +683,173 @@ window.POET_QUOTES = {
     "langNote": "英譯／中譯",
     "confidence": "medium"
   }
+,
+  "gu_cheng": {
+      "quoteEn": "The night gave me black eyes, yet I use them to seek the light.",
+      "quoteZh": "黑夜給了我黑色的眼睛，我卻用它尋找光明。",
+      "source": "〈一代人〉 (1979)",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
+  "shu_ting": {
+      "quoteEn": "If I love you, I will never be a clinging trumpet creeper.",
+      "quoteZh": "我如果愛你——絕不像攀援的凌霄花。",
+      "source": "〈致橡樹〉 (1977)",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
+  "zhai_yongming": {
+      "quoteEn": "I walk alone into the black night.",
+      "quoteZh": "我一個人走進黑夜。",
+      "source": "《女人》組詩 (1984)",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "yu_jian": {
+      "quoteEn": "Number Six Shangyi Street was the old French consulate.",
+      "quoteZh": "尚義街六號是法國領事館的舊址。",
+      "source": "〈尚義街六號〉 (1985)",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
+  "zheng_xiaoqiong": {
+      "quoteEn": "I love this silent iron.",
+      "quoteZh": "我愛這沉默的鐵。",
+      "source": "《鐵》",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "yu_xiuhua": {
+      "quoteEn": "Crossing half of China to sleep with you.",
+      "quoteZh": "穿越大半個中國去睡你。",
+      "source": "〈穿越大半個中國去睡你〉 (2014)",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
+  "huang_canran": {
+      "quoteEn": "Meditation by the swimming pool.",
+      "quoteZh": "游泳池畔的冥想。",
+      "source": "〈游泳池畔的冥想〉",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "xia_yu": {
+      "quoteEn": "Add a little salt to your shadow.",
+      "quoteZh": "把你的影子加點鹽。",
+      "source": "〈腹語術〉",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "bishop": {
+      "quoteEn": "The art of losing isn't hard to master.",
+      "quoteZh": "失去的藝術並不難掌握。",
+      "source": "〈One Art〉 (1976)",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
+  "ohara": {
+      "quoteEn": "I do this, I do that.",
+      "quoteZh": "我做這，我做那。",
+      "source": "〈The Day Lady Died〉 (1959)",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "lorde": {
+      "quoteEn": "Your silence will not protect you.",
+      "quoteZh": "你的沉默不會保護你。",
+      "source": "〈The Transformation of Silence into Language and Action〉 (1977)",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
+  "boland": {
+      "quoteEn": "History is a woman.",
+      "quoteZh": "歷史是一個女人。",
+      "source": "Boland poetry",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "herbert": {
+      "quoteEn": "Be faithful. Go.",
+      "quoteZh": "要忠誠。去吧。",
+      "source": "〈The Envoy of Mr Cogito〉 (1974)",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "christensen": {
+      "quoteEn": "The apricot trees exist, the apricot trees exist.",
+      "quoteZh": "杏樹存在，杏樹存在。",
+      "source": "《Alphabet》 (1981)",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
+  "amichai": {
+      "quoteEn": "From the place where we are right, flowers will never grow.",
+      "quoteZh": "在我們自以為正確之處，花朵永不生長。",
+      "source": "〈The Place Where We Are Right〉",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "adnan": {
+      "quoteEn": "I am writing the mountain.",
+      "quoteZh": "我正在書寫這座山。",
+      "source": "Adnan writings",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "pizarnik": {
+      "quoteEn": "Death is a word.",
+      "quoteZh": "死亡是一個詞。",
+      "source": "Pizarnik poetry",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "dalton": {
+      "quoteEn": "Poetry, forgive me for having helped you understand you are not made of words alone.",
+      "quoteZh": "詩啊，原諒我讓你明白你不只是由詞語構成。",
+      "source": "Dalton poetry",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "brathwaite": {
+      "quoteEn": "The hurricane does not roar in pentameters.",
+      "quoteZh": "颶風不會以五步抑揚格咆哮。",
+      "source": "Brathwaite, History of the Voice",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
+  "okigbo": {
+      "quoteEn": "Before you, mother Idoto, naked I stand.",
+      "quoteZh": "在你面前，伊多托母親，我赤裸站立。",
+      "source": "〈Heavensgate〉 (1962)",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
+  "krog": {
+      "quoteEn": "I write the bone country.",
+      "quoteZh": "我書寫骨之國。",
+      "source": "Krog writings",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "murray": {
+      "quoteEn": "The quality of sprawl.",
+      "quoteZh": "漫衍的品質。",
+      "source": "〈The Quality of Sprawl〉 (1983)",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  },
+  "terayama": {
+      "quoteEn": "Throw away your books, rally in the streets.",
+      "quoteZh": "捨棄書本，到街上去吧。",
+      "source": "《書を捨てよ、町へ出よう》 (1967)",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
+  "yun_dongju": {
+      "quoteEn": "Until the day I die, let me have no shame before the sky.",
+      "quoteZh": "直到死去那天，讓我在天空下無愧。",
+      "source": "〈서시〉序詩 (1941)",
+      "langNote": "原文／譯文",
+      "confidence": "medium"
+  }
 };
