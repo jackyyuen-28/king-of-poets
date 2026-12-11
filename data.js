@@ -1,12 +1,12 @@
 /* ============================================================================
-   THE KING OF POETS — DATA ARCHIVE (57 POETS & 31 STAGES EXPANSION EDITION)
+   THE KING OF POETS — DATA ARCHIVE (70 POETS & 44 STAGES EXPANSION EDITION)
    ============================================================================ */
 'use strict';
 
 window.POET_DATA = (function(){
 
   const MOVEMENTS = [
-    { id: 'all',       label: 'ALL 57 POETS',         labelZh: '全部 57 位詩人', color: '#ffd166' },
+    { id: 'all',       label: 'ALL 70 POETS',         labelZh: '全部 70 位詩人', color: '#ffd166' },
     { id: 'giants',    label: 'MODERN LAUREATES',     labelZh: '世界桂冠巨匠',   color: '#5ce1e6' },
     { id: 'beat',      label: 'BEAT & CONFESSIONAL',  labelZh: '垮掉與自白派',   color: '#ff6b6b' },
     { id: 'eastasia',  label: 'EAST ASIAN VANGUARD',  labelZh: '東亞當代先鋒',   color: '#80ed99' },
@@ -1940,6 +1940,1644 @@ window.POET_DATA = (function(){
       },
       "id": "w_h_auden",
       "homeStage": 30
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "MANCHESTER LANTERN THEATRE",
+      "nameZh": "曼徹斯特・紙燈劇場",
+      "sky": [
+        "#21172C",
+        "#613C53",
+        "#D38D5A"
+      ],
+      "accent": "#E8B85A",
+      "floorCol": "#55404A",
+      "gimmickId": "spotlight",
+      "gimmick": "POET'S SPOTLIGHT · 詩人追光 (A roaming spotlight restores a little power and health while fighters stand within it.)",
+      "lore": "A theatrical Manchester reading room with velvet curtains, warm lanterns, and an open central stage.",
+      "loreZh": "以曼徹斯特文學舞台為靈感的夜間朗讀劇場，天鵝絨幕布、暖色紙燈與中央空曠擂台相映。",
+      "id": "carol_ann_duffy_stage",
+      "poet": "CAROL ANN DUFFY"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "DUFFY",
+      "fullName": "CAROL ANN DUFFY",
+      "nameZh": "卡蘿·安·達菲",
+      "country": "SCOTLAND / UNITED KINGDOM",
+      "flag": "🇬🇧",
+      "years": "1955–",
+      "movement": "european",
+      "archetype": "MASKED TRICKSTER · 面具幻詩",
+      "style": "THEATRE & MIRRORS",
+      "topCol": "#472D4B",
+      "accentCol": "#E8B85A",
+      "pantsCol": "#292734",
+      "skin": "#D6A882",
+      "hair": "#342C2B",
+      "eyeCol": "#352C36",
+      "outfit": "academic",
+      "hairStyle": "bob",
+      "glasses": false,
+      "facial": "none",
+      "prop": "pen",
+      "companion": "cat",
+      "pitch": 0.86,
+      "stats": [
+        3,
+        4,
+        4,
+        5
+      ],
+      "words": [
+        "MASK! 面具",
+        "VOICE! 聲線",
+        "MIRROR! 鏡像",
+        "RAPTURE! 熾愛"
+      ],
+      "bio": "Scottish poet and playwright who served as UK Poet Laureate from 2009 to 2019. Her collections include Standing Female Nude, The World's Wife, and Rapture.",
+      "bioZh": "蘇格蘭詩人與劇作家，2009至2019年出任英國桂冠詩人。作品包括《裸女立像》、《妻子的世界》與《熱戀》，常以戲劇聲線轉換觀看日常與身分。",
+      "knowledge": "The World's Wife reimagines stories through the voices of women; Rapture won the T. S. Eliot Prize.",
+      "knowledgeZh": "《妻子的世界》以女性聲音重新想像經典故事；《熱戀》獲得 T. S. Eliot 詩歌獎。",
+      "moves": {
+        "light": {
+          "name": "Quick Mask Feint",
+          "nameZh": "面具快刺",
+          "dmg": 6,
+          "range": 102,
+          "startup": 0.06,
+          "active": 0.08,
+          "recovery": 0.12,
+          "kb": 72,
+          "poem": "A borrowed voice turns the angle of attack.",
+          "poemZh": "借來的聲線，扭轉出手的方向。",
+          "src": "The World's Wife (1999)"
+        },
+        "heavy": {
+          "name": "Backstage Reversal",
+          "nameZh": "幕後翻面重擊",
+          "dmg": 14,
+          "range": 120,
+          "startup": 0.15,
+          "active": 0.11,
+          "recovery": 0.23,
+          "kb": 208,
+          "poem": "The stage door swings and every role changes.",
+          "poemZh": "側幕門一開，所有角色瞬間互換。",
+          "src": "Standing Female Nude (1985)"
+        },
+        "special": {
+          "name": "Mirror Mask Shard",
+          "nameZh": "鏡面面具碎光",
+          "spType": "mirror_snipe",
+          "dmg": 11,
+          "color": "#E8B85A",
+          "glyph": "鏡",
+          "poem": "A bright reflection finds the opening.",
+          "poemZh": "一道明亮倒影，準確照見破綻。",
+          "src": "The World's Wife (1999)"
+        },
+        "special2": {
+          "name": "Rose Curtain Snare",
+          "nameZh": "玫瑰幕布纏縛",
+          "spType": "heal_vine",
+          "dmg": 10,
+          "color": "#C96A82",
+          "glyph": "玫",
+          "poem": "Red threads bind the space between two breaths.",
+          "poemZh": "紅色絲線，纏住兩次呼吸之間。",
+          "src": "Rapture (2005)"
+        },
+        "super": {
+          "name": "Theatre of Many Voices",
+          "nameZh": "百聲劇場終幕",
+          "superType": "iris_bloom",
+          "dmg": 22,
+          "color": "#E8B85A",
+          "effectDesc": "A ring of luminous theatrical petals blooms around the opponent.",
+          "effectDescZh": "環形劇場花瓣綻放，從四方包圍對手。",
+          "poem": "Every silenced role steps into the light.",
+          "poemZh": "每個被噤聲的角色，都走進光裡。",
+          "src": "The World's Wife (1999)"
+        }
+      },
+      "id": "carol_ann_duffy",
+      "homeStage": 31
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "MARSDEN PENNINE MOOR",
+      "nameZh": "馬斯登・奔寧高地",
+      "sky": [
+        "#263846",
+        "#667D83",
+        "#C6A982"
+      ],
+      "accent": "#D9A15B",
+      "floorCol": "#51483F",
+      "gimmickId": "whitesnow",
+      "gimmick": "PENNINE SQUALL · 奔寧風雪 (A brief cold squall periodically crosses the floor; jumping avoids its slow.)",
+      "lore": "Open Pennine moorland above Marsden, with dry-stone walls, a distant village, and fast-moving cloud.",
+      "loreZh": "馬斯登上方的奔寧荒原，乾石牆、遠方村落與疾行雲層構成開闊的對戰場。",
+      "id": "simon_armitage_stage",
+      "poet": "SIMON ARMITAGE"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "ARMITAGE",
+      "fullName": "SIMON ARMITAGE",
+      "nameZh": "西蒙·阿米蒂奇",
+      "country": "ENGLAND",
+      "flag": "🇬🇧",
+      "years": "1963–",
+      "movement": "european",
+      "archetype": "MOORLAND STRIKER · 荒原行者",
+      "style": "PENNINE WIND & BALLAD",
+      "topCol": "#3B5360",
+      "accentCol": "#D9A15B",
+      "pantsCol": "#30363A",
+      "skin": "#D6AA8A",
+      "hair": "#3A3430",
+      "eyeCol": "#302C27",
+      "outfit": "longcoat",
+      "hairStyle": "parted",
+      "glasses": false,
+      "facial": "none",
+      "prop": "spade",
+      "companion": "none",
+      "pitch": 0.92,
+      "stats": [
+        4,
+        3,
+        4,
+        4
+      ],
+      "words": [
+        "MOOR! 荒原",
+        "BALLAD! 歌謠",
+        "PATH! 山徑",
+        "WIND! 長風"
+      ],
+      "bio": "English poet, playwright, musician, and novelist from West Yorkshire. Appointed UK Poet Laureate in 2019, he has written more than twenty poetry collections.",
+      "bioZh": "英格蘭西約克郡詩人、劇作家、音樂人與小說家，2019年出任英國桂冠詩人，出版逾二十部詩集。",
+      "knowledge": "Many poems draw on Marsden and West Yorkshire; he has also translated Sir Gawain and the Green Knight.",
+      "knowledgeZh": "不少作品取材於家鄉馬斯登與西約克郡，也曾翻譯《高文爵士與綠騎士》等中古英語作品。",
+      "moves": {
+        "light": {
+          "name": "Pennine Step",
+          "nameZh": "奔寧踏步刺",
+          "dmg": 6,
+          "range": 104,
+          "startup": 0.06,
+          "active": 0.08,
+          "recovery": 0.12,
+          "kb": 76,
+          "poem": "A footpath narrows to a precise line.",
+          "poemZh": "山徑收窄，成為一道俐落直線。",
+          "src": "Zoom! (1989)"
+        },
+        "heavy": {
+          "name": "Dry-Stone Breaker",
+          "nameZh": "石牆破勢",
+          "dmg": 15,
+          "range": 126,
+          "startup": 0.17,
+          "active": 0.11,
+          "recovery": 0.25,
+          "kb": 226,
+          "poem": "A wall of weather gives way at the seam.",
+          "poemZh": "風化石牆，沿著接縫轟然崩開。",
+          "src": "The Dead Sea Poems (1995)"
+        },
+        "special": {
+          "name": "Moorstone Lob",
+          "nameZh": "荒原巨石拋擊",
+          "spType": "boulder_arc",
+          "dmg": 13,
+          "color": "#D9A15B",
+          "glyph": "石",
+          "poem": "A dark stone follows the curve of the hill.",
+          "poemZh": "一塊深色巨石，沿山勢劃弧飛來。",
+          "src": "The Unaccompanied (2017)"
+        },
+        "special2": {
+          "name": "Rainline Barrage",
+          "nameZh": "山雨連射",
+          "spType": "rain_barrage",
+          "dmg": 11,
+          "color": "#79B9C9",
+          "glyph": "雨",
+          "poem": "Thin weather gathers into a sudden volley.",
+          "poemZh": "細密天候，凝成驟然落下的連擊。",
+          "src": "The Dead Sea Poems (1995)"
+        },
+        "super": {
+          "name": "Pennine Whiteout",
+          "nameZh": "奔寧白霧暴雪",
+          "superType": "worldtree_snow",
+          "dmg": 23,
+          "color": "#DDEEFF",
+          "effectDesc": "A sweeping whiteout surges across the arena in a rising snow arc.",
+          "effectDescZh": "雪霧橫掃擂台，化作向上翻湧的白色弧浪。",
+          "poem": "The high moor turns distance into force.",
+          "poemZh": "高地荒原，將遙遠化為力量。",
+          "src": "Walking Home (2012)"
+        }
+      },
+      "id": "simon_armitage",
+      "homeStage": 32
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "GLASGOW RAIN-GLASS PASSAGE",
+      "nameZh": "格拉斯哥・雨玻璃長廊",
+      "sky": [
+        "#172C46",
+        "#536C83",
+        "#C5A678"
+      ],
+      "accent": "#E9C46A",
+      "floorCol": "#484C58",
+      "gimmickId": "mirrors",
+      "gimmick": "RAIN-GLASS REFLECTIONS · 雨玻璃倒影 (Brief mirror flashes create a momentary deceptive opening.)",
+      "lore": "A fictional Glasgow passage of rain-streaked glass, open archways, paper birds, and warm windows.",
+      "loreZh": "以格拉斯哥雨夜為靈感的玻璃長廊，水痕倒影、敞開拱門、紙鳥與暖色窗光交錯。",
+      "id": "imtiaz_dharker_stage",
+      "poet": "IMTIAZ DHARKER"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "DHARKER",
+      "fullName": "IMTIAZ DHARKER",
+      "nameZh": "伊姆蒂亞茲·達克爾",
+      "country": "PAKISTAN / UNITED KINGDOM",
+      "flag": "🇵🇰🇬🇧",
+      "years": "1954–",
+      "movement": "european",
+      "archetype": "WINDOW DANCER · 窗影舞者",
+      "style": "BORDERS & PAPER LIGHT",
+      "topCol": "#344B63",
+      "accentCol": "#E9C46A",
+      "pantsCol": "#30323A",
+      "skin": "#B97D5B",
+      "hair": "#252329",
+      "eyeCol": "#241F24",
+      "outfit": "shawl",
+      "hairStyle": "flowing",
+      "glasses": false,
+      "facial": "none",
+      "prop": "crane",
+      "companion": "crane",
+      "pitch": 0.96,
+      "stats": [
+        3,
+        4,
+        4,
+        4
+      ],
+      "words": [
+        "WINDOW! 窗",
+        "BORDER! 邊界",
+        "WATER! 水",
+        "HOME! 家園"
+      ],
+      "bio": "Pakistani-British poet, artist, and filmmaker. Her work crosses poetry and visual art, and she received the Queen's Gold Medal for English Poetry.",
+      "bioZh": "巴基斯坦裔英國詩人、藝術家與影像創作者，作品往返於詩與視覺藝術之間，曾獲英國女王英語詩歌金獎。",
+      "knowledge": "Her books include Purdah and Other Poems and The Terrorist at My Table; she has also served as Chancellor of Newcastle University.",
+      "knowledgeZh": "作品包括《帷幕及其他詩作》與《坐在我餐桌旁的恐怖分子》，亦曾出任紐卡素大學校監。",
+      "moves": {
+        "light": {
+          "name": "Paper Window Flick",
+          "nameZh": "紙窗飛點",
+          "dmg": 6,
+          "range": 101,
+          "startup": 0.05,
+          "active": 0.08,
+          "recovery": 0.12,
+          "kb": 70,
+          "poem": "A pane of light opens where the wall was.",
+          "poemZh": "牆上原本封閉之處，忽然開出一道光。",
+          "src": "Purdah and Other Poems (1989)"
+        },
+        "heavy": {
+          "name": "Threshold Break",
+          "nameZh": "門檻穿越重擊",
+          "dmg": 14,
+          "range": 122,
+          "startup": 0.16,
+          "active": 0.11,
+          "recovery": 0.24,
+          "kb": 215,
+          "poem": "The crossing becomes a bridge underfoot.",
+          "poemZh": "腳下的越界之處，轉瞬化成橋梁。",
+          "src": "The Terrorist at My Table (2006)"
+        },
+        "special": {
+          "name": "Folded Crane Volley",
+          "nameZh": "摺紙鶴散射",
+          "spType": "split_shot",
+          "dmg": 11,
+          "color": "#E9C46A",
+          "glyph": "鶴",
+          "poem": "One folded thought opens into several paths.",
+          "poemZh": "一個摺起的念頭，展開成數條路徑。",
+          "src": "Over the Moon (2014)"
+        },
+        "special2": {
+          "name": "Paper Wall",
+          "nameZh": "紙牆封界",
+          "spType": "wall_trap",
+          "dmg": 9,
+          "color": "#B7D7E8",
+          "glyph": "窗",
+          "poem": "A fragile wall can still change the room.",
+          "poemZh": "薄薄一面牆，也足以改變整個房間。",
+          "src": "Purdah and Other Poems (1989)"
+        },
+        "super": {
+          "name": "Crane-Shadow Passage",
+          "nameZh": "紙鶴影界大迴旋",
+          "superType": "crane_origami",
+          "dmg": 22,
+          "color": "#E9C46A",
+          "effectDesc": "Paper cranes sweep across the screen in a branching spiral.",
+          "effectDescZh": "紙鶴分岔成旋，從多重方向橫掃全場。",
+          "poem": "Every border folds into a door.",
+          "poemZh": "每一道邊界，都能摺成一扇門。",
+          "src": "The Terrorist at My Table (2006)"
+        }
+      },
+      "id": "imtiaz_dharker",
+      "homeStage": 33
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "BRIXTON DUB SOUND YARD",
+      "nameZh": "布里克斯頓・Dub 音響庭",
+      "sky": [
+        "#171421",
+        "#4B2930",
+        "#BB6D32"
+      ],
+      "accent": "#E5AF45",
+      "floorCol": "#43343A",
+      "gimmickId": "jazzbeat",
+      "gimmick": "SOUND-SYSTEM BEAT · 音響節拍 (Time attacks to the pulse for a brief damage and meter bonus.)",
+      "lore": "A fictional Brixton open-air sound yard with towering speaker stacks, warm bulbs, and a clear dance-floor arena.",
+      "loreZh": "虛構的布里克斯頓露天音響庭，巨型喇叭、暖色燈泡與空曠舞池構成節奏擂台。",
+      "id": "linton_kwesi_johnson_stage",
+      "poet": "LINTON KWESI JOHNSON"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "LKJ",
+      "fullName": "LINTON KWESI JOHNSON",
+      "nameZh": "林頓·奎西·約翰遜",
+      "country": "JAMAICA / UNITED KINGDOM",
+      "flag": "🇯🇲🇬🇧",
+      "years": "1952–",
+      "movement": "giants",
+      "archetype": "DUB RHYTHM STRIKER · Dub 節奏拳",
+      "style": "BASSLINE & SPOKEN WORD",
+      "topCol": "#333943",
+      "accentCol": "#E5AF45",
+      "pantsCol": "#262A32",
+      "skin": "#7D4A32",
+      "hair": "#171519",
+      "eyeCol": "#211714",
+      "outfit": "blazer",
+      "hairStyle": "short",
+      "glasses": false,
+      "facial": "none",
+      "prop": "mic",
+      "companion": "none",
+      "pitch": 0.84,
+      "stats": [
+        4,
+        4,
+        3,
+        4
+      ],
+      "words": [
+        "BASS! 低音",
+        "DUB! 回聲",
+        "VOICE! 聲音",
+        "RESIST! 抵抗"
+      ],
+      "bio": "Jamaican-born, British-based dub poet and activist. His performance poetry places his own verse over dub-reggae rhythms and uses Jamaican patois.",
+      "bioZh": "牙買加出生、定居英國的 dub 詩人與社會運動者，常以牙買加克里奧語在 dub-reggae 節奏上演出自己的詩作。",
+      "knowledge": "Dread Beat an' Blood appeared in 1975; he became the second living poet published in Penguin Modern Classics in 2002.",
+      "knowledgeZh": "《Dread Beat an' Blood》於1975年出版；2002年，他成為第二位生前即收入 Penguin Modern Classics 的詩人。",
+      "moves": {
+        "light": {
+          "name": "Offbeat Mic Jab",
+          "nameZh": "反拍麥克風刺",
+          "dmg": 6,
+          "range": 104,
+          "startup": 0.05,
+          "active": 0.08,
+          "recovery": 0.12,
+          "kb": 76,
+          "poem": "A sharp consonant lands between the beats.",
+          "poemZh": "一枚清脆子音，落在節拍縫隙。",
+          "src": "Dread Beat an' Blood (1975)"
+        },
+        "heavy": {
+          "name": "Sound-System Drop",
+          "nameZh": "音響低頻重落",
+          "dmg": 15,
+          "range": 126,
+          "startup": 0.17,
+          "active": 0.12,
+          "recovery": 0.25,
+          "kb": 230,
+          "poem": "The low end shakes the ground into rhythm.",
+          "poemZh": "低音震動大地，逼出新的韻律。",
+          "src": "Inglan Is a Bitch (1980)"
+        },
+        "special": {
+          "name": "Dub Echo Wave",
+          "nameZh": "Dub 回聲波",
+          "spType": "text_wave",
+          "dmg": 12,
+          "color": "#E5AF45",
+          "glyph": "Dub",
+          "poem": "A voice returns with a stronger pulse.",
+          "poemZh": "聲音折返，帶著更強的脈搏。",
+          "src": "Tings an' Times (1991)"
+        },
+        "special2": {
+          "name": "Bassline Rush",
+          "nameZh": "低音疾衝",
+          "spType": "rage_dash",
+          "dmg": 13,
+          "color": "#C74435",
+          "glyph": "音",
+          "poem": "The rhythm advances in a red-gold rush.",
+          "poemZh": "紅金節奏，向前疾行不止。",
+          "src": "Dread Beat an' Blood (1975)"
+        },
+        "super": {
+          "name": "Dub-Rhythm Soundclash",
+          "nameZh": "Dub 節奏聲音對決",
+          "superType": "sonic_howl",
+          "dmg": 23,
+          "color": "#E5AF45",
+          "effectDesc": "A huge concentric sound blast surges through the arena.",
+          "effectDescZh": "巨型同心聲浪層層推進，席捲整座擂台。",
+          "poem": "The whole street answers back in rhythm.",
+          "poemZh": "整條街道，都以節拍回應。",
+          "src": "Tings an' Times (1991)"
+        }
+      },
+      "id": "linton_kwesi_johnson",
+      "homeStage": 34
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "CIVIC FORUM OF REFLECTIONS",
+      "nameZh": "映照公民論壇",
+      "sky": [
+        "#182235",
+        "#48556A",
+        "#B87564"
+      ],
+      "accent": "#E65C4F",
+      "floorCol": "#4E5057",
+      "gimmickId": "echo",
+      "gimmick": "ECHOING TESTIMONY · 回聲見證 (A periodic echo pulse briefly rewards attentive timing.)",
+      "lore": "A fictional civic forum with reflective glass, open seating, and shifting bands of light across the floor.",
+      "loreZh": "虛構的公共論壇以反光玻璃、開放座席與移動光帶構成，讓觀者與發言者彼此映照。",
+      "id": "claudia_rankine_stage",
+      "poet": "CLAUDIA RANKINE"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "RANKINE",
+      "fullName": "CLAUDIA RANKINE",
+      "nameZh": "克勞蒂亞·蘭金",
+      "country": "JAMAICA / USA",
+      "flag": "🇯🇲🇺🇸",
+      "years": "1963–",
+      "movement": "vanguard",
+      "archetype": "CIVIC COUNTER · 公民反制",
+      "style": "LYRIC & PUBLIC SPACE",
+      "topCol": "#35445B",
+      "accentCol": "#E65C4F",
+      "pantsCol": "#292D37",
+      "skin": "#87573F",
+      "hair": "#17161A",
+      "eyeCol": "#211A17",
+      "outfit": "academic",
+      "hairStyle": "short",
+      "glasses": false,
+      "facial": "none",
+      "prop": "typewriter",
+      "companion": "none",
+      "pitch": 0.94,
+      "stats": [
+        3,
+        4,
+        5,
+        4
+      ],
+      "words": [
+        "CITIZEN! 公民",
+        "NOTICE! 察覺",
+        "BREATH! 呼吸",
+        "WITNESS! 見證"
+      ],
+      "bio": "Jamaican-American poet, essayist, and playwright. Her hybrid works examine race, language, and everyday civic experience; Citizen: An American Lyric was widely recognized.",
+      "bioZh": "牙買加裔美國詩人、散文家與劇作家，跨文類作品探問種族、語言與日常公民經驗；《公民：一首美國抒情詩》獲廣泛肯定。",
+      "knowledge": "Citizen: An American Lyric received multiple major poetry and criticism awards, including the National Book Critics Circle Award in Poetry.",
+      "knowledgeZh": "《公民：一首美國抒情詩》獲多項詩歌與評論大獎，包括美國國家書評人協會詩歌獎。",
+      "moves": {
+        "light": {
+          "name": "Margin Tap",
+          "nameZh": "頁邊輕點",
+          "dmg": 5,
+          "range": 101,
+          "startup": 0.05,
+          "active": 0.08,
+          "recovery": 0.11,
+          "kb": 62,
+          "poem": "A small mark changes the meaning of the page.",
+          "poemZh": "一枚細小記號，改變整頁的意義。",
+          "src": "Citizen: An American Lyric (2014)"
+        },
+        "heavy": {
+          "name": "Public Record Slam",
+          "nameZh": "公共紀錄重擊",
+          "dmg": 15,
+          "range": 124,
+          "startup": 0.16,
+          "active": 0.11,
+          "recovery": 0.24,
+          "kb": 222,
+          "poem": "The record opens, and silence loses ground.",
+          "poemZh": "紀錄攤開，沉默無處退讓。",
+          "src": "Don't Let Me Be Lonely (2004)"
+        },
+        "special": {
+          "name": "Interrupted Line",
+          "nameZh": "斷句穿透波",
+          "spType": "mirror_snipe",
+          "dmg": 11,
+          "color": "#E65C4F",
+          "glyph": "線",
+          "poem": "A broken sentence finds its target.",
+          "poemZh": "一句斷裂的話，仍然找到目標。",
+          "src": "Citizen: An American Lyric (2014)"
+        },
+        "special2": {
+          "name": "Witness Text Wave",
+          "nameZh": "見證文字衝擊",
+          "spType": "fast_proj",
+          "dmg": 12,
+          "color": "#F1D2B0",
+          "glyph": "證",
+          "poem": "Attention moves faster than denial.",
+          "poemZh": "凝視，比否認更快抵達。",
+          "src": "Just Us (2020)"
+        },
+        "super": {
+          "name": "Citizen's Open Forum",
+          "nameZh": "公民開放論壇",
+          "superType": "stele_fortress",
+          "dmg": 22,
+          "color": "#E65C4F",
+          "effectDesc": "Four bright columns of public testimony close in from both sides.",
+          "effectDescZh": "四道公共見證之柱由兩側合圍，封鎖退路。",
+          "poem": "To be seen is to alter the room.",
+          "poemZh": "被看見，本身就改變了整個空間。",
+          "src": "Citizen: An American Lyric (2014)"
+        }
+      },
+      "id": "claudia_rankine",
+      "homeStage": 35
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "DEEP-SKY OBSERVATORY",
+      "nameZh": "深空星象台",
+      "sky": [
+        "#080F2B",
+        "#26395C",
+        "#7B7182"
+      ],
+      "accent": "#D8B66A",
+      "floorCol": "#343A4D",
+      "gimmickId": "sunstone",
+      "gimmick": "ORBITAL ALIGNMENT · 星軌對位 (A repeating celestial phase briefly strengthens special attacks.)",
+      "lore": "A fictional mountain observatory beneath a deep star field, with a large telescope and a clean, open platform.",
+      "loreZh": "虛構的高山深空觀測站，巨型望遠鏡直指星野，中央平台保持清晰開闊。",
+      "id": "tracy_k_smith_stage",
+      "poet": "TRACY K. SMITH"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "TRACY K. SMITH",
+      "fullName": "TRACY K. SMITH",
+      "nameZh": "崔西·K·史密斯",
+      "country": "USA",
+      "flag": "🇺🇸",
+      "years": "1972–",
+      "movement": "vanguard",
+      "archetype": "COSMIC ZONER · 星際控場",
+      "style": "DEEP SPACE & MEMORY",
+      "topCol": "#2C3B63",
+      "accentCol": "#D8B66A",
+      "pantsCol": "#252D46",
+      "skin": "#9A684E",
+      "hair": "#17151A",
+      "eyeCol": "#201917",
+      "outfit": "academic",
+      "hairStyle": "bun",
+      "glasses": false,
+      "facial": "none",
+      "prop": "planet",
+      "companion": "butterfly",
+      "pitch": 0.91,
+      "stats": [
+        3,
+        3,
+        5,
+        5
+      ],
+      "words": [
+        "ORBIT! 軌道",
+        "LIGHT! 星光",
+        "MEMORY! 記憶",
+        "MARS! 火星"
+      ],
+      "bio": "American poet and educator who served as the 22nd US Poet Laureate from 2017 to 2019. Her collection Life on Mars won the 2011 Pulitzer Prize for Poetry.",
+      "bioZh": "美國詩人與教育者，2017至2019年出任第22任美國桂冠詩人。詩集《火星上的生命》獲2011年普立茲詩歌獎。",
+      "knowledge": "Life on Mars combines cosmic imagery with family memory; Ordinary Light is her memoir.",
+      "knowledgeZh": "《火星上的生命》把宇宙意象與家庭記憶交疊；《平凡之光》則為其回憶錄。",
+      "moves": {
+        "light": {
+          "name": "Orbiting Quill",
+          "nameZh": "軌道羽筆",
+          "dmg": 6,
+          "range": 103,
+          "startup": 0.06,
+          "active": 0.08,
+          "recovery": 0.12,
+          "kb": 72,
+          "poem": "A small bright body crosses the page.",
+          "poemZh": "一顆微亮星體，越過無垠頁面。",
+          "src": "Life on Mars (2011)"
+        },
+        "heavy": {
+          "name": "Red Planet Impact",
+          "nameZh": "紅星墜擊",
+          "dmg": 15,
+          "range": 126,
+          "startup": 0.17,
+          "active": 0.11,
+          "recovery": 0.25,
+          "kb": 228,
+          "poem": "The distant world arrives with sudden weight.",
+          "poemZh": "遙遠世界，帶著驟然重量降臨。",
+          "src": "Life on Mars (2011)"
+        },
+        "special": {
+          "name": "Orbit Spiral",
+          "nameZh": "星軌螺旋",
+          "spType": "spiral_orbit",
+          "dmg": 12,
+          "color": "#D8B66A",
+          "glyph": "星",
+          "poem": "Memory circles back in a widening orbit.",
+          "poemZh": "記憶折返，繞成逐漸擴大的星軌。",
+          "src": "Wade in the Water (2018)"
+        },
+        "special2": {
+          "name": "Meteor Split",
+          "nameZh": "隕星分光",
+          "spType": "split_shot",
+          "dmg": 11,
+          "color": "#9BC9E8",
+          "glyph": "隕",
+          "poem": "One streak divides into a field of sparks.",
+          "poemZh": "一道流光，分裂成滿場火花。",
+          "src": "Life on Mars (2011)"
+        },
+        "super": {
+          "name": "Europa Meteor Chorus",
+          "nameZh": "木衛二流星合唱",
+          "superType": "europa_meteor",
+          "dmg": 23,
+          "color": "#D8B66A",
+          "effectDesc": "A constellation of bright meteors falls in a sweeping cosmic arc.",
+          "effectDescZh": "一簇流星排成宇宙弧線，橫越整座擂台。",
+          "poem": "The night expands to hold what we remember.",
+          "poemZh": "夜空擴張，容納我們仍記得的一切。",
+          "src": "Life on Mars (2011)"
+        }
+      },
+      "id": "tracy_k_smith",
+      "homeStage": 36
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "MISSISSIPPI MEMORY LEVEE",
+      "nameZh": "密西西比・記憶堤岸",
+      "sky": [
+        "#1C2938",
+        "#5C6472",
+        "#B4775D"
+      ],
+      "accent": "#D5B27A",
+      "floorCol": "#55473F",
+      "gimmickId": "tide",
+      "gimmick": "RIVER MEMORY SURGE · 河潮記憶 (A periodic river surge sweeps across the ground; jump to evade.)",
+      "lore": "A fictional Mississippi levee at dusk, with a wide river, layered clouds, and small lights along the far bank.",
+      "loreZh": "黃昏密西西比河堤的想像場景，寬闊河面、層疊雲影與遠岸微燈映照歷史記憶。",
+      "id": "natasha_trethewey_stage",
+      "poet": "NATASHA TRETHEWEY"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "TRETHEWEY",
+      "fullName": "NATASHA TRETHEWEY",
+      "nameZh": "娜塔莎·特雷瑟韋",
+      "country": "USA",
+      "flag": "🇺🇸",
+      "years": "1966–",
+      "movement": "giants",
+      "archetype": "MEMORY COUNTER · 記憶反擊",
+      "style": "RIVER & ARCHIVE",
+      "topCol": "#5B3545",
+      "accentCol": "#D5B27A",
+      "pantsCol": "#34313B",
+      "skin": "#A36D51",
+      "hair": "#201B1C",
+      "eyeCol": "#231A17",
+      "outfit": "longcoat",
+      "hairStyle": "bun",
+      "glasses": false,
+      "facial": "none",
+      "prop": "stele",
+      "companion": "none",
+      "pitch": 0.93,
+      "stats": [
+        4,
+        3,
+        4,
+        5
+      ],
+      "words": [
+        "ARCHIVE! 檔案",
+        "RIVER! 河流",
+        "NATIVE! 故土",
+        "GUARD! 守望"
+      ],
+      "bio": "American poet who served as US Poet Laureate from 2012 to 2014. Her collection Native Guard won the 2007 Pulitzer Prize in Poetry.",
+      "bioZh": "美國詩人，2012至2014年出任美國桂冠詩人。詩集《故土守衛》獲2007年普立茲詩歌獎。",
+      "knowledge": "Native Guard explores memory and history, including the story of Black Union soldiers who guarded Confederate prisoners at Ship Island.",
+      "knowledgeZh": "《故土守衛》以記憶與歷史為核心，其中書寫曾在希普島看守南方邦聯戰俘的黑人聯邦士兵。",
+      "moves": {
+        "light": {
+          "name": "Archive Note",
+          "nameZh": "檔案短箋",
+          "dmg": 6,
+          "range": 102,
+          "startup": 0.06,
+          "active": 0.08,
+          "recovery": 0.12,
+          "kb": 72,
+          "poem": "A careful note outlasts the passing current.",
+          "poemZh": "一筆謹慎記錄，留過匆匆水流。",
+          "src": "Native Guard (2006)"
+        },
+        "heavy": {
+          "name": "Riverbank Guard",
+          "nameZh": "河岸守衛重擊",
+          "dmg": 15,
+          "range": 125,
+          "startup": 0.17,
+          "active": 0.12,
+          "recovery": 0.25,
+          "kb": 226,
+          "poem": "The bank holds firm against a rising tide.",
+          "poemZh": "河岸站穩，迎住不斷上漲的潮水。",
+          "src": "Native Guard (2006)"
+        },
+        "special": {
+          "name": "Delta Ground Rise",
+          "nameZh": "三角洲地脈升起",
+          "spType": "ground_eruption",
+          "dmg": 12,
+          "color": "#C78C5A",
+          "glyph": "土",
+          "poem": "Buried names rise through the river clay.",
+          "poemZh": "埋藏的名字，穿過河泥重新升起。",
+          "src": "Bellocq's Ophelia (2002)"
+        },
+        "special2": {
+          "name": "Layered Map Shot",
+          "nameZh": "疊層地圖飛箋",
+          "spType": "fast_proj",
+          "dmg": 11,
+          "color": "#D5B27A",
+          "glyph": "圖",
+          "poem": "A folded map releases its hidden route.",
+          "poemZh": "摺疊地圖，放出藏起來的路線。",
+          "src": "Monument (2018)"
+        },
+        "super": {
+          "name": "Native Guard Riverwall",
+          "nameZh": "故土守衛・河潮石碑陣",
+          "superType": "stele_fortress",
+          "dmg": 23,
+          "color": "#D5B27A",
+          "effectDesc": "A formation of memorial stones closes around a rushing river surge.",
+          "effectDescZh": "紀念石碑列陣合圍，河潮隨後奔湧而至。",
+          "poem": "The past stands watch beside the living.",
+          "poemZh": "往昔守在身旁，與此刻一同前行。",
+          "src": "Native Guard (2006)"
+        }
+      },
+      "id": "natasha_trethewey",
+      "homeStage": 37
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "IKERE-EKITI OPEN-AIR MARKET",
+      "nameZh": "伊凱雷-埃基蒂・露天市集",
+      "sky": [
+        "#293D2A",
+        "#65804A",
+        "#D5A74D"
+      ],
+      "accent": "#E1B75A",
+      "floorCol": "#62503A",
+      "gimmickId": "roots",
+      "gimmick": "MARKET ROOTS · 市集根脈 (Well-timed guards send a small counter-shock through the ground.)",
+      "lore": "A respectful fictional open-air market theatre with woven canopies, produce baskets, and a broad central floor.",
+      "loreZh": "以尼日利亞露天市集為靈感的想像舞台，編織遮棚、果籃與寬闊中央場地相映。",
+      "id": "niyi_osundare_stage",
+      "poet": "NIYI OSUNDARE"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "OSUNDARE",
+      "fullName": "NIYI OSUNDARE",
+      "nameZh": "尼伊·奧松達雷",
+      "country": "NIGERIA",
+      "flag": "🇳🇬",
+      "years": "1947–",
+      "movement": "giants",
+      "archetype": "EARTH RHYTHM BRAWLER · 大地節拍",
+      "style": "YORUBA ORALITY & ECOLOGY",
+      "topCol": "#46603B",
+      "accentCol": "#E1B75A",
+      "pantsCol": "#3B3A32",
+      "skin": "#81543B",
+      "hair": "#1D1917",
+      "eyeCol": "#251B15",
+      "outfit": "longcoat",
+      "hairStyle": "short",
+      "glasses": false,
+      "facial": "none",
+      "prop": "wheat",
+      "companion": "bees",
+      "pitch": 0.88,
+      "stats": [
+        5,
+        3,
+        4,
+        4
+      ],
+      "words": [
+        "EARTH! 大地",
+        "MARKET! 市集",
+        "VOICE! 歌聲",
+        "SEED! 種子"
+      ],
+      "bio": "Nigerian poet, dramatist, linguist, and literary critic born in Ikere-Ekiti. His poetry draws on Yoruba oral tradition and engages with world literary traditions.",
+      "bioZh": "尼日利亞詩人、劇作家、語言學家與文學評論家，生於伊凱雷-埃基蒂。其詩作吸收約魯巴口述傳統，並與世界多種文學交會。",
+      "knowledge": "His books include Songs of the Marketplace and The Eye of the Earth; his work has also addressed environmental concerns.",
+      "knowledgeZh": "作品包括《市集之歌》與《大地之眼》，亦長期關注環境與社會議題。",
+      "moves": {
+        "light": {
+          "name": "Market Drum Tap",
+          "nameZh": "市集鼓點",
+          "dmg": 6,
+          "range": 103,
+          "startup": 0.06,
+          "active": 0.08,
+          "recovery": 0.12,
+          "kb": 74,
+          "poem": "A seed of sound travels from hand to hand.",
+          "poemZh": "一粒聲音種子，在人群之間傳遞。",
+          "src": "Songs of the Marketplace (1983)"
+        },
+        "heavy": {
+          "name": "Earth-Song Stomp",
+          "nameZh": "大地之歌踏擊",
+          "dmg": 15,
+          "range": 126,
+          "startup": 0.17,
+          "active": 0.12,
+          "recovery": 0.25,
+          "kb": 230,
+          "poem": "The ground answers with a deep, steady pulse.",
+          "poemZh": "大地回以深沉而穩定的脈搏。",
+          "src": "The Eye of the Earth (1986)"
+        },
+        "special": {
+          "name": "Rainmarket Chorus",
+          "nameZh": "雨市合唱",
+          "spType": "rain_barrage",
+          "dmg": 12,
+          "color": "#7BBE84",
+          "glyph": "雨",
+          "poem": "Green notes fall in a quick communal rhythm.",
+          "poemZh": "翠綠音符落下，加入眾人的急拍。",
+          "src": "The Eye of the Earth (1986)"
+        },
+        "special2": {
+          "name": "Rootbreak Column",
+          "nameZh": "破土根柱",
+          "spType": "ground_eruption",
+          "dmg": 12,
+          "color": "#A16F45",
+          "glyph": "根",
+          "poem": "A buried root lifts the weight of the road.",
+          "poemZh": "深埋的根，托起整條道路的重量。",
+          "src": "City without People (2011)"
+        },
+        "super": {
+          "name": "Feathered Earth Dawn",
+          "nameZh": "羽翼大地黎明",
+          "superType": "feathered_hope_barrage",
+          "dmg": 22,
+          "color": "#E1B75A",
+          "effectDesc": "A flock of luminous wing-shaped projectiles rises through a golden dawn.",
+          "effectDescZh": "羽翼形光彈穿過金色黎明，連續升空追擊。",
+          "poem": "The morning belongs to every living voice.",
+          "poemZh": "清晨屬於每一個仍在歌唱的生命。",
+          "src": "The Eye of the Earth (1986)"
+        }
+      },
+      "id": "niyi_osundare",
+      "homeStage": 38
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "KINGSTON HARBOR POETRY YARD",
+      "nameZh": "金斯頓港・詩歌庭院",
+      "sky": [
+        "#14243A",
+        "#385C68",
+        "#D18B47"
+      ],
+      "accent": "#E6AE4B",
+      "floorCol": "#51453F",
+      "gimmickId": "jazzbeat",
+      "gimmick": "HARBOR RHYTHM · 港灣節拍 (Timed attacks on the beat briefly gain damage and meter.)",
+      "lore": "A fictional Kingston harbor poetry yard at sunset, with moored boats, speaker stacks, and open water beyond.",
+      "loreZh": "夕陽下的金斯頓港詩歌庭院，繫泊小船、音響塔與遠方海面構成開放舞台。",
+      "id": "kwame_dawes_stage",
+      "poet": "KWAME DAWES"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "DAWES",
+      "fullName": "KWAME DAWES",
+      "nameZh": "克瓦米·道斯",
+      "country": "GHANA / JAMAICA",
+      "flag": "🇬🇭🇯🇲",
+      "years": "1962–",
+      "movement": "giants",
+      "archetype": "CARIBBEAN RHYTHM · 加勒比節奏",
+      "style": "MUSIC, MEMORY & MIGRATION",
+      "topCol": "#293D5A",
+      "accentCol": "#E6AE4B",
+      "pantsCol": "#26303C",
+      "skin": "#81543B",
+      "hair": "#191719",
+      "eyeCol": "#221A16",
+      "outfit": "blazer",
+      "hairStyle": "short",
+      "glasses": false,
+      "facial": "none",
+      "prop": "sax",
+      "companion": "bird",
+      "pitch": 0.89,
+      "stats": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "words": [
+        "RHYTHM! 節奏",
+        "ISLAND! 島嶼",
+        "MEMORY! 記憶",
+        "HOPE! 希望"
+      ],
+      "bio": "Ghanaian poet, academic, critic, actor, and musician. He directs the African Poetry Book Fund and was announced as Jamaica's Poet Laureate in 2024.",
+      "bioZh": "迦納詩人、學者、評論家、演員與音樂人，主持非洲詩歌基金，並於2024年獲任牙買加桂冠詩人。",
+      "knowledge": "Dawes has published more than thirty poetry books and works across poetry, fiction, essays, and criticism.",
+      "knowledgeZh": "道斯出版逾三十部詩集，創作亦涵蓋小說、散文與文學評論。",
+      "moves": {
+        "light": {
+          "name": "Island Syncopation",
+          "nameZh": "島嶼切分拍",
+          "dmg": 6,
+          "range": 103,
+          "startup": 0.05,
+          "active": 0.08,
+          "recovery": 0.12,
+          "kb": 74,
+          "poem": "A quick offbeat turns the current sideways.",
+          "poemZh": "一記切分拍，讓潮流突然轉向。",
+          "src": "Womb (2005)"
+        },
+        "heavy": {
+          "name": "Harbor Drum Slam",
+          "nameZh": "港灣鼓震",
+          "dmg": 15,
+          "range": 124,
+          "startup": 0.16,
+          "active": 0.12,
+          "recovery": 0.25,
+          "kb": 228,
+          "poem": "The harbor answers with a low red thunder.",
+          "poemZh": "港灣回響，低沉如赤色雷聲。",
+          "src": "Hope's Hospice (2005)"
+        },
+        "special": {
+          "name": "Homing Bird Verse",
+          "nameZh": "歸航鳥句",
+          "spType": "homing_flock",
+          "dmg": 12,
+          "color": "#E6AE4B",
+          "glyph": "鳥",
+          "poem": "A bright-winged thought finds its way home.",
+          "poemZh": "一念生出明亮羽翼，循路歸返。",
+          "src": "African Poetry Book Series"
+        },
+        "special2": {
+          "name": "Dubbed Refrain",
+          "nameZh": "回聲副歌",
+          "spType": "boomerang",
+          "dmg": 11,
+          "color": "#67C2BD",
+          "glyph": "潮",
+          "poem": "The refrain returns carrying another voice.",
+          "poemZh": "副歌折返，帶回另一個人的聲音。",
+          "src": "Womb (2005)"
+        },
+        "super": {
+          "name": "Caribbean Maelstrom",
+          "nameZh": "加勒比記憶渦流",
+          "superType": "caribbean_maelstrom",
+          "dmg": 23,
+          "color": "#67C2BD",
+          "effectDesc": "A spiraling island current pulls the opponent into a rising wave.",
+          "effectDescZh": "島嶼渦潮旋轉牽引，將對手捲入上升浪頭。",
+          "poem": "Across the water, many histories beat as one.",
+          "poemZh": "越過海水，無數歷史同時搏動。",
+          "src": "Womb (2005)"
+        }
+      },
+      "id": "kwame_dawes",
+      "homeStage": 39
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "LONDON WINDOW-LIGHT READING ROOM",
+      "nameZh": "倫敦窗燈朗讀室",
+      "sky": [
+        "#161C32",
+        "#3B4762",
+        "#B78362"
+      ],
+      "accent": "#E8B875",
+      "floorCol": "#44414D",
+      "gimmickId": "echo",
+      "gimmick": "WINDOW-LIGHT ECHO · 窗燈回聲 (A soft pulse periodically rewards well-timed movement.)",
+      "lore": "A fictional London reading room with glowing windows, quiet bookshelves, lantern light, and a wide central floor.",
+      "loreZh": "虛構的倫敦夜間朗讀室，窗格燈火、書架與紙燈營造安靜而開闊的對戰空間。",
+      "id": "warsan_shire_stage",
+      "poet": "WARSAN SHIRE"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "SHIRE",
+      "fullName": "WARSAN SHIRE",
+      "nameZh": "瓦桑·希爾",
+      "country": "SOMALI HERITAGE / UNITED KINGDOM",
+      "flag": "🇸🇴🇬🇧",
+      "years": "1988–",
+      "movement": "vanguard",
+      "archetype": "LANTERN PHANTOM · 燈影行者",
+      "style": "HOME, LANGUAGE & BELONGING",
+      "topCol": "#394C64",
+      "accentCol": "#E8B875",
+      "pantsCol": "#2F3440",
+      "skin": "#85583F",
+      "hair": "#20191A",
+      "eyeCol": "#251C18",
+      "outfit": "shawl",
+      "hairStyle": "flowing",
+      "glasses": false,
+      "facial": "none",
+      "prop": "lantern",
+      "companion": "none",
+      "pitch": 0.92,
+      "stats": [
+        3,
+        4,
+        4,
+        5
+      ],
+      "words": [
+        "HOME! 家",
+        "LANTERN! 燈",
+        "VOICE! 聲音",
+        "BELONG! 歸屬"
+      ],
+      "bio": "British writer, poet, editor, and teacher born to Somali parents in Kenya. She received the inaugural Brunel University African Poetry Prize in 2013.",
+      "bioZh": "英國作家、詩人、編輯與教師，父母為索馬里人，出生於肯亞。2013年獲首屆布魯內爾大學非洲詩歌獎。",
+      "knowledge": "Her collections include Teaching My Mother How to Give Birth and Bless the Daughter Raised by a Voice in Her Head.",
+      "knowledgeZh": "作品包括《教母親如何生產》與《祝福由腦中聲音養大的女兒》。",
+      "moves": {
+        "light": {
+          "name": "Lantern Glint",
+          "nameZh": "燈芯微閃",
+          "dmg": 5,
+          "range": 101,
+          "startup": 0.05,
+          "active": 0.08,
+          "recovery": 0.11,
+          "kb": 64,
+          "poem": "A small light crosses the longest distance.",
+          "poemZh": "一點微光，越過最漫長的距離。",
+          "src": "Teaching My Mother How to Give Birth (2011)"
+        },
+        "heavy": {
+          "name": "Threshold Passage",
+          "nameZh": "歸家門檻重擊",
+          "dmg": 14,
+          "range": 122,
+          "startup": 0.15,
+          "active": 0.11,
+          "recovery": 0.23,
+          "kb": 214,
+          "poem": "A doorway holds its ground against the storm.",
+          "poemZh": "一道門，在風暴面前依然站穩。",
+          "src": "Bless the Daughter Raised by a Voice in Her Head (2022)"
+        },
+        "special": {
+          "name": "Lantern Text Wave",
+          "nameZh": "燈語回聲波",
+          "spType": "text_wave",
+          "dmg": 11,
+          "color": "#E8B875",
+          "glyph": "燈",
+          "poem": "A carried voice travels farther than the flame.",
+          "poemZh": "被攜帶的聲音，走得比火光更遠。",
+          "src": "Teaching My Mother How to Give Birth (2011)"
+        },
+        "special2": {
+          "name": "Memory-Step Feint",
+          "nameZh": "記憶瞬步",
+          "spType": "teleport_strike",
+          "dmg": 12,
+          "color": "#92B9D2",
+          "glyph": "步",
+          "poem": "The remembered path appears beneath the feet.",
+          "poemZh": "記憶中的路，忽然出現在腳下。",
+          "src": "Bless the Daughter Raised by a Voice in Her Head (2022)"
+        },
+        "super": {
+          "name": "Twin Lantern Suns",
+          "nameZh": "雙燈日輪",
+          "superType": "twin_suns",
+          "dmg": 22,
+          "color": "#E8B875",
+          "effectDesc": "Two radiant lantern-suns cross the arena and converge in a bright pulse.",
+          "effectDescZh": "兩輪燈日交錯越過擂台，於中央匯成強光脈衝。",
+          "poem": "A home can be carried in more than one light.",
+          "poemZh": "家園，可以由不止一道光攜帶。",
+          "src": "Bless the Daughter Raised by a Voice in Her Head (2022)"
+        }
+      },
+      "id": "warsan_shire",
+      "homeStage": 40
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "CHENNAI MONSOON SHORE",
+      "nameZh": "清奈季風海岸",
+      "sky": [
+        "#183148",
+        "#4F7C8A",
+        "#D49B5C"
+      ],
+      "accent": "#E3B858",
+      "floorCol": "#55504A",
+      "gimmickId": "lotusmonsoon",
+      "gimmick": "MONSOON RHYTHM · 季風節拍 (A rotating rain pulse briefly changes the pace of the arena.)",
+      "lore": "A fictional Chennai shoreline in monsoon light, with wet stone, distant palms, and an unobstructed fighting floor.",
+      "loreZh": "季風光線下的清奈海岸想像場景，濕潤石岸、遠方棕櫚與清晰擂台相映。",
+      "id": "tishani_doshi_stage",
+      "poet": "TISHANI DOSHI"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "DOSHI",
+      "fullName": "TISHANI DOSHI",
+      "nameZh": "蒂沙尼·多希",
+      "country": "INDIA",
+      "flag": "🇮🇳",
+      "years": "1975–",
+      "movement": "vanguard",
+      "archetype": "COASTAL DANCER · 海岸舞者",
+      "style": "DANCE, BODY & SHORELINE",
+      "topCol": "#35506A",
+      "accentCol": "#E3B858",
+      "pantsCol": "#2D3441",
+      "skin": "#B77D5B",
+      "hair": "#20191A",
+      "eyeCol": "#251C18",
+      "outfit": "shawl",
+      "hairStyle": "bun",
+      "glasses": false,
+      "facial": "none",
+      "prop": "origami",
+      "companion": "crane",
+      "pitch": 1.02,
+      "stats": [
+        3,
+        5,
+        4,
+        4
+      ],
+      "words": [
+        "DANCE! 舞步",
+        "BODY! 身體",
+        "SHORE! 海岸",
+        "TIDE! 潮汐"
+      ],
+      "bio": "Indian poet, journalist, and dancer based in Chennai. Her first collection, Countries of the Body, won the Forward Prize for Best First Collection in 2006.",
+      "bioZh": "定居清奈的印度詩人、記者與舞者。首部詩集《身體的國度》於2006年獲 Forward 最佳首作詩集獎。",
+      "knowledge": "A God at the Door was shortlisted for the 2021 Forward Prize for Best Collection; Doshi is also a Fellow of the Royal Society of Literature.",
+      "knowledgeZh": "《門口有一位神》入圍2021年 Forward 最佳詩集獎；多希亦為英國皇家文學學會院士。",
+      "moves": {
+        "light": {
+          "name": "Tidal Dance Step",
+          "nameZh": "潮汐舞步",
+          "dmg": 5,
+          "range": 104,
+          "startup": 0.05,
+          "active": 0.08,
+          "recovery": 0.11,
+          "kb": 62,
+          "poem": "A turning heel leaves a bright line on the sand.",
+          "poemZh": "旋身足跟，在沙上留下明亮弧線。",
+          "src": "Countries of the Body (2006)"
+        },
+        "heavy": {
+          "name": "Monsoon Arc Kick",
+          "nameZh": "季風弧踢",
+          "dmg": 14,
+          "range": 125,
+          "startup": 0.14,
+          "active": 0.11,
+          "recovery": 0.22,
+          "kb": 208,
+          "poem": "The shoreline bends beneath a sweeping step.",
+          "poemZh": "一記橫掃舞步，令海岸線隨之彎曲。",
+          "src": "A God at the Door (2021)"
+        },
+        "special": {
+          "name": "Saffron Dance Step",
+          "nameZh": "藏紅花瞬步",
+          "spType": "teleport_strike",
+          "dmg": 13,
+          "color": "#E3B858",
+          "glyph": "舞",
+          "poem": "Three quick turns gather the force of the tide.",
+          "poemZh": "三次迅速旋身，聚起潮汐的力量。",
+          "src": "Countries of the Body (2006)"
+        },
+        "special2": {
+          "name": "Paper Crane Drift",
+          "nameZh": "紙鶴逐風",
+          "spType": "homing_flock",
+          "dmg": 11,
+          "color": "#8FC5D1",
+          "glyph": "鶴",
+          "poem": "A flock of folded wings follows the wind.",
+          "poemZh": "一群摺起的羽翼，追隨海風而來。",
+          "src": "A God at the Door (2021)"
+        },
+        "super": {
+          "name": "Phoenix Coastline Dive",
+          "nameZh": "鳳鳥海岸俯衝",
+          "superType": "phoenix_dive",
+          "dmg": 23,
+          "color": "#E3B858",
+          "effectDesc": "A radiant aerial dive sweeps down in a broad arc of gold and sea-blue.",
+          "effectDescZh": "金與海藍交織成寬闊弧線，自空中俯衝席捲。",
+          "poem": "The body becomes a compass for the moving shore.",
+          "poemZh": "身體化作羅盤，指向移動的海岸。",
+          "src": "A God at the Door (2021)"
+        }
+      },
+      "id": "tishani_doshi",
+      "homeStage": 41
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "PHILADELPHIA MAP ROOM",
+      "nameZh": "費城・地圖閱覽室",
+      "sky": [
+        "#18252D",
+        "#52655B",
+        "#B59360"
+      ],
+      "accent": "#D4B777",
+      "floorCol": "#4B4A42",
+      "gimmickId": "mirrors",
+      "gimmick": "TRANSLATOR'S REFLECTION · 譯者映照 (A brief mirror flash reveals an opening in the exchange.)",
+      "lore": "A fictional map room with layered atlases, olive-green lamps, and a broad central floor for a duel.",
+      "loreZh": "虛構的地圖閱覽室裡，層疊圖冊與橄欖綠燈光環繞中央擂台。",
+      "id": "fady_joudah_stage",
+      "poet": "FADY JOUDAH"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "JOUDAH",
+      "fullName": "FADY JOUDAH",
+      "nameZh": "法迪·朱達",
+      "country": "PALESTINE / USA",
+      "flag": "🇵🇸🇺🇸",
+      "years": "1971–",
+      "movement": "vanguard",
+      "archetype": "TRANSLATOR'S GUARD · 譯者守勢",
+      "style": "MIGRATION & MEDICINE",
+      "topCol": "#3D5547",
+      "accentCol": "#D4B777",
+      "pantsCol": "#303833",
+      "skin": "#B98261",
+      "hair": "#2A2725",
+      "eyeCol": "#281F19",
+      "outfit": "longcoat",
+      "hairStyle": "short",
+      "glasses": false,
+      "facial": "none",
+      "prop": "olive",
+      "companion": "none",
+      "pitch": 0.87,
+      "stats": [
+        3,
+        3,
+        5,
+        5
+      ],
+      "words": [
+        "TRANSLATE! 翻譯",
+        "OLIVE! 橄欖",
+        "CARE! 守護",
+        "EARTH! 大地"
+      ],
+      "bio": "Palestinian-American poet, translator, and physician. His debut collection The Earth in the Attic won the Yale Series of Younger Poets award.",
+      "bioZh": "巴勒斯坦裔美國詩人、翻譯家與醫師。首部詩集《閣樓裡的大地》獲耶魯青年詩人系列獎。",
+      "knowledge": "Joudah has translated poetry by Mahmoud Darwish and Ghassan Zaqtan; one of his translations won the International Griffin Poetry Prize.",
+      "knowledgeZh": "朱達曾翻譯馬哈茂德·達爾維什與加桑·扎克坦的詩作，其譯作曾獲國際格里芬詩歌獎。",
+      "moves": {
+        "light": {
+          "name": "Olive-Leaf Check",
+          "nameZh": "橄欖葉格擋刺",
+          "dmg": 6,
+          "range": 102,
+          "startup": 0.06,
+          "active": 0.08,
+          "recovery": 0.12,
+          "kb": 70,
+          "poem": "A careful hand keeps the small green leaf intact.",
+          "poemZh": "謹慎的手，護住那片細小綠葉。",
+          "src": "The Earth in the Attic (2008)"
+        },
+        "heavy": {
+          "name": "Attic Earthfall",
+          "nameZh": "閣樓大地落擊",
+          "dmg": 15,
+          "range": 125,
+          "startup": 0.17,
+          "active": 0.11,
+          "recovery": 0.25,
+          "kb": 224,
+          "poem": "The stored earth returns with the weight of years.",
+          "poemZh": "被收藏的大地，帶著歲月重量歸來。",
+          "src": "The Earth in the Attic (2008)"
+        },
+        "special": {
+          "name": "Quiet Stasis Wave",
+          "nameZh": "靜默停滯波",
+          "spType": "piano_stasis_wave",
+          "dmg": 11,
+          "color": "#A6C4A0",
+          "glyph": "靜",
+          "poem": "Silence creates room for another breath.",
+          "poemZh": "沉默騰出空間，讓下一次呼吸抵達。",
+          "src": "Textu (2013)"
+        },
+        "special2": {
+          "name": "Healing Translation",
+          "nameZh": "譯筆回春",
+          "spType": "heal_vine",
+          "dmg": 10,
+          "color": "#8DBA77",
+          "glyph": "譯",
+          "poem": "A word crosses over carrying a little care.",
+          "poemZh": "一個詞越過邊界，帶來些微照料。",
+          "src": "Footnotes in the Order of Disappearance (2018)"
+        },
+        "super": {
+          "name": "Phoenix Mirror of Return",
+          "nameZh": "歸途鳳鏡",
+          "superType": "mihyar_phoenix_mirror",
+          "dmg": 22,
+          "color": "#D4B777",
+          "effectDesc": "A mirrored phoenix arc sweeps forward and rebounds in a second luminous pass.",
+          "effectDescZh": "鏡中鳳影向前橫掃，再以第二道光弧折返。",
+          "poem": "A translated path can still lead toward home.",
+          "poemZh": "經翻譯的道路，仍能通往家園。",
+          "src": "The Earth in the Attic (2008)"
+        }
+      },
+      "id": "fady_joudah",
+      "homeStage": 42
+    }
+  );
+
+  STAGES.push(
+    {
+      "name": "TORONTO ROOFTOP GARDEN",
+      "nameZh": "多倫多・天台花園",
+      "sky": [
+        "#29233B",
+        "#74536C",
+        "#D9955E"
+      ],
+      "accent": "#E5B765",
+      "floorCol": "#51444A",
+      "gimmickId": "spotlight",
+      "gimmick": "ROOFTOP GOLDEN HOUR · 天台黃金時刻 (A moving patch of light briefly restores a little health and power.)",
+      "lore": "A fictional Toronto rooftop garden at sunset, with marigolds, potted plants, and a clear skyline beyond.",
+      "loreZh": "日落時分的多倫多天台花園，金盞花、盆栽與城市天際線形成明亮擂台。",
+      "id": "rupi_kaur_stage",
+      "poet": "RUPI KAUR"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "KAUR",
+      "fullName": "RUPI KAUR",
+      "nameZh": "魯皮·考爾",
+      "country": "INDIA / CANADA",
+      "flag": "🇮🇳🇨🇦",
+      "years": "1992–",
+      "movement": "vanguard",
+      "archetype": "PETAL RUSHER · 花瓣疾行",
+      "style": "IDENTITY & BLOOM",
+      "topCol": "#6A3C53",
+      "accentCol": "#E5B765",
+      "pantsCol": "#34303C",
+      "skin": "#B77D5B",
+      "hair": "#20191A",
+      "eyeCol": "#251C18",
+      "outfit": "longcoat",
+      "hairStyle": "flowing",
+      "glasses": false,
+      "facial": "none",
+      "prop": "butterfly",
+      "companion": "butterfly",
+      "pitch": 1.04,
+      "stats": [
+        3,
+        5,
+        3,
+        4
+      ],
+      "words": [
+        "BLOOM! 綻放",
+        "ROOT! 根系",
+        "BODY! 身體",
+        "HOME! 歸家"
+      ],
+      "bio": "Indian-Canadian poet, illustrator, photographer, and author born in Punjab, India, and raised in Canada. Her work often addresses identity, migration, and femininity.",
+      "bioZh": "印度裔加拿大詩人、插畫家、攝影師與作家，生於印度旁遮普、後移居加拿大；作品常觸及身分、遷移與女性經驗。",
+      "knowledge": "Her collections include milk and honey, The Sun and Her Flowers, and Home Body. This game's artwork uses a distinct arcade design rather than her personal illustration style.",
+      "knowledgeZh": "作品包括《milk and honey》、《The Sun and Her Flowers》與《Home Body》。本遊戲角色美術採獨立街機設計，不仿效其個人插畫風格。",
+      "moves": {
+        "light": {
+          "name": "Petal Flick",
+          "nameZh": "花瓣輕彈",
+          "dmg": 5,
+          "range": 100,
+          "startup": 0.05,
+          "active": 0.08,
+          "recovery": 0.11,
+          "kb": 62,
+          "poem": "A single petal changes the air around it.",
+          "poemZh": "一片花瓣，改變周遭的氣息。",
+          "src": "The Sun and Her Flowers (2017)"
+        },
+        "heavy": {
+          "name": "Rooted Bloom Strike",
+          "nameZh": "扎根花擊",
+          "dmg": 14,
+          "range": 120,
+          "startup": 0.15,
+          "active": 0.11,
+          "recovery": 0.23,
+          "kb": 210,
+          "poem": "A rooted bloom stands firm against the wind.",
+          "poemZh": "扎根的花朵，迎風依然挺立。",
+          "src": "Home Body (2020)"
+        },
+        "special": {
+          "name": "Quick Marigold Shot",
+          "nameZh": "金盞花飛射",
+          "spType": "fast_proj",
+          "dmg": 11,
+          "color": "#E5B765",
+          "glyph": "花",
+          "poem": "Warm color crosses the distance in a flash.",
+          "poemZh": "暖色一閃，迅速越過遠方。",
+          "src": "The Sun and Her Flowers (2017)"
+        },
+        "special2": {
+          "name": "Restorative Vine",
+          "nameZh": "復原藤蔓",
+          "spType": "heal_vine",
+          "dmg": 10,
+          "color": "#86B875",
+          "glyph": "芽",
+          "poem": "A green thread gathers strength from the ground.",
+          "poemZh": "一縷綠意，從大地重新聚力。",
+          "src": "Home Body (2020)"
+        },
+        "super": {
+          "name": "Garden of Many Suns",
+          "nameZh": "百日花園光雨",
+          "superType": "gitanjali_lotus_rain",
+          "dmg": 22,
+          "color": "#E5B765",
+          "effectDesc": "A radiant shower of flower-like lights blooms across the arena.",
+          "effectDescZh": "花形光雨綻放全場，形成連續追擊。",
+          "poem": "A hundred small lights rise from the same soil.",
+          "poemZh": "百道微光，從同一片土壤升起。",
+          "src": "The Sun and Her Flowers (2017)"
+        }
+      },
+      "id": "rupi_kaur",
+      "homeStage": 43
     }
   );
 

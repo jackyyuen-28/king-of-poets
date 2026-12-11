@@ -16,6 +16,19 @@ window.POET_STAGES = (function(){
     'wangchuan_bamboo', 'miluo_dragon_boat', 'jiangnan_rain_alley', 'beigu_pavilion',
     'westlake_snow_bridge',
     'w_h_auden_stage',
+    'carol_ann_duffy_stage',
+    'simon_armitage_stage',
+    'imtiaz_dharker_stage',
+    'linton_kwesi_johnson_stage',
+    'claudia_rankine_stage',
+    'tracy_k_smith_stage',
+    'natasha_trethewey_stage',
+    'niyi_osundare_stage',
+    'kwame_dawes_stage',
+    'warsan_shire_stage',
+    'tishani_doshi_stage',
+    'fady_joudah_stage',
+    'rupi_kaur_stage',
   ];
   const stageImages = {};
   PAINTED_IDS.forEach(id => {

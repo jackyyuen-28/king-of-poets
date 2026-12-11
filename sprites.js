@@ -16,6 +16,19 @@ window.POET_SPRITES = (function(){
     'adonis','pessoa','yugwongchung','zhengchouyu','rilke','eliot','akhmatova','lorca',
     'dickinson','whitman','baudelaire','tagore','rimbaud','basho','sushi','libai','dufu','baijuyi','wangwei','lishangyin','liqzhao','xinqiji','quyuan','taoyuanming',
     'w_h_auden',
+    'carol_ann_duffy',
+    'simon_armitage',
+    'imtiaz_dharker',
+    'linton_kwesi_johnson',
+    'claudia_rankine',
+    'tracy_k_smith',
+    'natasha_trethewey',
+    'niyi_osundare',
+    'kwame_dawes',
+    'warsan_shire',
+    'tishani_doshi',
+    'fady_joudah',
+    'rupi_kaur',
   ];
   const portraitImages = {};
   RASTER_PORTRAIT_IDS.forEach(id => {
@@ -34,6 +47,19 @@ window.POET_SPRITES = (function(){
     'adonis','pessoa','yugwongchung','zhengchouyu','rilke','eliot','akhmatova','lorca',
     'dickinson','whitman','baudelaire','tagore','rimbaud','basho','sushi','libai','dufu','baijuyi','wangwei','lishangyin','liqzhao','xinqiji','quyuan','taoyuanming',
     'w_h_auden',
+    'carol_ann_duffy',
+    'simon_armitage',
+    'imtiaz_dharker',
+    'linton_kwesi_johnson',
+    'claudia_rankine',
+    'tracy_k_smith',
+    'natasha_trethewey',
+    'niyi_osundare',
+    'kwame_dawes',
+    'warsan_shire',
+    'tishani_doshi',
+    'fady_joudah',
+    'rupi_kaur',
   ];
   const POSE_MAP_STD = { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 };
   RASTER_SPRITE_IDS.forEach(id => {

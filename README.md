@@ -1,9 +1,9 @@
 # THE KING OF POETS · 當代詩皇爭霸戰
 
-A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **57 iconic poets**, **31 interactive literary battlefields**, **14 cultural BGM tracks**, and full RPG progression.
+A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **70 iconic poets**, **44 interactive literary battlefields**, **14 cultural BGM tracks**, and full RPG progression.
 
 ## Features
-- **57 Playable Poets** across 7 literary movements & unlockable Archons:
+- **70 Playable Poets** across 7 literary movements & unlockable Archons:
   - **Modern Laureates:** Pablo Neruda, Maya Angelou, Mahmoud Darwish, Wisława Szymborska, Seamus Heaney, Octavio Paz
   - **Beat, Confessional & Surrealist:** Sylvia Plath, Allen Ginsberg, Dylan Thomas, Paul Celan, Louise Glück, Miroslav Holub
   - **East Asian & Archipelago Vanguard:** Bei Dao 北島, Han Kang 韓江, Kim Hyesoon 金惠順, Shuntarō Tanikawa 谷川俊太郎, Xi Xi 西西, Derek Walcott
@@ -12,7 +12,7 @@ A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **5
   - **European, Nordic & World Giants · 歐陸北歐拉美諸家:** Tomas Tranströmer 特朗斯特羅默, Osip Mandelstam 曼德爾施塔姆, Adam Zagajewski 扎加耶夫斯基, César Vallejo 巴略霍, Adonis 阿多尼斯, Fernando Pessoa 佩索亞, Rainer Maria Rilke, T.S. Eliot, Anna Akhmatova, Federico García Lorca, Emily Dickinson, Walt Whitman, Charles Baudelaire, Rabindranath Tagore
   - **Classical Chinese Poets · 華夏古典詩宗:** Du Fu 杜甫, Bai Juyi 白居易, Wang Wei 王維, Li Shangyin 李商隱, Li Qingzhao 李清照, Xin Qiji 辛棄疾, Qu Yuan 屈原, Tao Yuanming 陶淵明
   - **4 Unlockable Timeless Archons · 隱藏詩神:** Arthur Rimbaud, Matsuo Bashō 松尾芭蕉, Su Shi 蘇軾, and Li Bai 李白
-- **31 Interactive Stages with Real Gameplay Gimmicks:** Includes the existing 24 arenas plus *Du Fu’s Thatched Cottage*, *Wangchuan Bamboo Retreat*, *Miluo River Dragon Boat*, *Jiangnan Rain Alley*, *Beigu Pavilion Beacon*, and *West Lake Broken Bridge Snow*, *CHRIST CHURCH CLOCK QUADRANGLE* (牛津基督堂・鐘聲方庭).
+- **44 Interactive Stages with Real Gameplay Gimmicks:** Includes the existing 24 arenas plus *Du Fu’s Thatched Cottage*, *Wangchuan Bamboo Retreat*, *Miluo River Dragon Boat*, *Jiangnan Rain Alley*, *Beigu Pavilion Beacon*, and *West Lake Broken Bridge Snow*, *CHRIST CHURCH CLOCK QUADRANGLE* (牛津基督堂・鐘聲方庭), *MANCHESTER LANTERN THEATRE* (曼徹斯特・紙燈劇場), *MARSDEN PENNINE MOOR* (馬斯登・奔寧高地), *GLASGOW RAIN-GLASS PASSAGE* (格拉斯哥・雨玻璃長廊), *BRIXTON DUB SOUND YARD* (布里克斯頓・Dub 音響庭), *CIVIC FORUM OF REFLECTIONS* (映照公民論壇), *DEEP-SKY OBSERVATORY* (深空星象台), *MISSISSIPPI MEMORY LEVEE* (密西西比・記憶堤岸), *IKERE-EKITI OPEN-AIR MARKET* (伊凱雷-埃基蒂・露天市集), *KINGSTON HARBOR POETRY YARD* (金斯頓港・詩歌庭院), *LONDON WINDOW-LIGHT READING ROOM* (倫敦窗燈朗讀室), *CHENNAI MONSOON SHORE* (清奈季風海岸), *PHILADELPHIA MAP ROOM* (費城・地圖閱覽室), *TORONTO ROOFTOP GARDEN* (多倫多・天台花園).
 - **Replayability, Meta-Progression & Modes:**
   - **5 Game Modes:** `3v3 KOF Team Battle`, `1P Arcade Tournament`, `Endless Poetry Tower · 無盡詩塔` (persistent HP + Tower Relic builds + Milestone Bosses Su Shi 3F / Li Bai 5F / Borges 8F+), `Quick 1v1 Versus`, and `2P Local Keyboard Versus`
   - **Poetry Vault & Upgrades · 詩集典藏室:** Earn **Ink (墨韻)** and **Poet EXP** in battle to collect bilingual battle verses, upgrade every poet's Mastery Rank (`Lv.1` to `Lv.5`), and unlock all 4 Hidden Archons!
@@ -25,6 +25,19 @@ A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **5
 ### Poet Builder Additions
 <!-- POET_BUILDER_ADDITIONS_START -->
 - **W\. H\. AUDEN (W\. H\. 奧登)** — CHRIST CHURCH CLOCK QUADRANGLE / 牛津基督堂・鐘聲方庭
+- **CAROL ANN DUFFY (卡蘿·安·達菲)** — MANCHESTER LANTERN THEATRE / 曼徹斯特・紙燈劇場
+- **SIMON ARMITAGE (西蒙·阿米蒂奇)** — MARSDEN PENNINE MOOR / 馬斯登・奔寧高地
+- **IMTIAZ DHARKER (伊姆蒂亞茲·達克爾)** — GLASGOW RAIN-GLASS PASSAGE / 格拉斯哥・雨玻璃長廊
+- **LINTON KWESI JOHNSON (林頓·奎西·約翰遜)** — BRIXTON DUB SOUND YARD / 布里克斯頓・Dub 音響庭
+- **CLAUDIA RANKINE (克勞蒂亞·蘭金)** — CIVIC FORUM OF REFLECTIONS / 映照公民論壇
+- **TRACY K\. SMITH (崔西·K·史密斯)** — DEEP-SKY OBSERVATORY / 深空星象台
+- **NATASHA TRETHEWEY (娜塔莎·特雷瑟韋)** — MISSISSIPPI MEMORY LEVEE / 密西西比・記憶堤岸
+- **NIYI OSUNDARE (尼伊·奧松達雷)** — IKERE-EKITI OPEN-AIR MARKET / 伊凱雷-埃基蒂・露天市集
+- **KWAME DAWES (克瓦米·道斯)** — KINGSTON HARBOR POETRY YARD / 金斯頓港・詩歌庭院
+- **WARSAN SHIRE (瓦桑·希爾)** — LONDON WINDOW-LIGHT READING ROOM / 倫敦窗燈朗讀室
+- **TISHANI DOSHI (蒂沙尼·多希)** — CHENNAI MONSOON SHORE / 清奈季風海岸
+- **FADY JOUDAH (法迪·朱達)** — PHILADELPHIA MAP ROOM / 費城・地圖閱覽室
+- **RUPI KAUR (魯皮·考爾)** — TORONTO ROOFTOP GARDEN / 多倫多・天台花園
 <!-- POET_BUILDER_ADDITIONS_END -->
 
 ## Controls (1P)
