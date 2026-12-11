@@ -22,6 +22,11 @@ A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **5
   - **Muse Word Orbs:** Contest floating *Rhythm*, *Metaphor*, *Enjamb*, and *Elegy* orbs mid-match
   - **Full Mouse, Keyboard & Optional Touch Pad Support**
 
+### Poet Builder Additions
+<!-- POET_BUILDER_ADDITIONS_START -->
+No automated additions yet.
+<!-- POET_BUILDER_ADDITIONS_END -->
+
 ## Controls (1P)
 - **Move / Jump / Crouch & Block:** `A` / `D` · `W` · `S` (or hold Back)
 - **Light / Heavy / Low Sweep:** `J` · `K` · `S + K`
@@ -33,3 +38,14 @@ A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **5
 ## Music & Sound Credits
 - **Cultural BGM Soundtrack (CC-BY 4.0, 14 Tracks):** *8bit Dungeon Boss*, *No Frills Salsa*, *Hot Swing*, *Shenyang*, *Celtic Impulse*, *Ibn Al-Noor*, *Eastminster*, *Pippin the Hunchback*, *Undaunted*, *Tango de Manzana*, *Sardana*, *Senbazuru*, *Sinfonia Number 5*, and *Volatile Reaction* by Kevin MacLeod ([incompetech.com](https://incompetech.com)) — Licensed under [Creative Commons: By Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Combat SFX & Arcade Voiceovers (CC0 Public Domain):** Punch & impact samples (Independent.nu), Swishes Sound Pack (artisticdude), and Fighter Voiceover Announcer Pack (Kenney) via [OpenGameArt.org](https://opengameart.org).
+
+## Adding a Poet
+
+The local builder automates research, bilingual game data, move/stage design, image processing, validation, GitHub publishing, and Pages verification. To avoid paid image-generation API calls, artwork is the one manual step:
+
+1. Install Node.js 20.9+ and run `npm.cmd install` in PowerShell. Copy `.env.example` to `.env` and set `GEMINI_API_KEY`; authenticate `gh` once with access to this repository.
+2. Run `npm.cmd run add:poet -- "Poet name"`. The first run researches the name and writes three ready-to-use prompts under `work/poet-builder/<slug>/prompts.md`. It may also download a Public Domain/CC0 reference image; other images are never reused.
+3. Generate a portrait, a 2×2 four-pose sprite sheet, and a 16:9 stage image in Gemini's web app. Save them as `portrait.png`, `sprite-sheet.png`, and `stage.png` in that draft's `incoming` folder.
+4. Run the same command again. It converts the images to the game's exact formats, checks the generated data against engine-supported move/stage types, commits through the authenticated GitHub CLI, and waits for Pages to deploy.
+
+The text model uses Gemini API's free tier subject to Google's quotas and terms. Image generation stays in Gemini's web app; it is not automated or billed through the image API. See `tools/add-poet.mjs --help` for command details.
