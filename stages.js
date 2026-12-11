@@ -14,7 +14,8 @@ window.POET_STAGES = (function(){
     'yatou', 'qinghai', 'stockholm', 'petersburg', 'lvov', 'taipei_deathroom',
     'lima_rain', 'damascus', 'lisbon', 'granada', 'shantiniketan', 'changan', 'dufu_cottage',
     'wangchuan_bamboo', 'miluo_dragon_boat', 'jiangnan_rain_alley', 'beigu_pavilion',
-    'westlake_snow_bridge'
+    'westlake_snow_bridge',
+    'w_h_auden_stage',
   ];
   const stageImages = {};
   PAINTED_IDS.forEach(id => {

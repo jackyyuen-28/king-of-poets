@@ -1,12 +1,12 @@
 /* ============================================================================
-   THE KING OF POETS — DATA ARCHIVE (56 POETS & 30 STAGES EXPANSION EDITION)
+   THE KING OF POETS — DATA ARCHIVE (57 POETS & 31 STAGES EXPANSION EDITION)
    ============================================================================ */
 'use strict';
 
 window.POET_DATA = (function(){
 
   const MOVEMENTS = [
-    { id: 'all',       label: 'ALL 56 POETS',         labelZh: '全部 56 位詩人', color: '#ffd166' },
+    { id: 'all',       label: 'ALL 57 POETS',         labelZh: '全部 57 位詩人', color: '#ffd166' },
     { id: 'giants',    label: 'MODERN LAUREATES',     labelZh: '世界桂冠巨匠',   color: '#5ce1e6' },
     { id: 'beat',      label: 'BEAT & CONFESSIONAL',  labelZh: '垮掉與自白派',   color: '#ff6b6b' },
     { id: 'eastasia',  label: 'EAST ASIAN VANGUARD',  labelZh: '東亞當代先鋒',   color: '#80ed99' },
@@ -1816,6 +1816,132 @@ window.POET_DATA = (function(){
     { id:'speed',    label:'ENJAMB 跨行',   col:'#ffd166', desc:'1.25x SWIFT FLOW (6s)' },
     { id:'heal',     label:'ELEGY 撫慰',    col:'#80ed99', desc:'+14 HP RESTORED' }
   ];
+
+  STAGES.push(
+    {
+      "name": "CHRIST CHURCH CLOCK QUADRANGLE",
+      "nameZh": "牛津基督堂・鐘聲方庭",
+      "sky": [
+        "#101A31",
+        "#35465C",
+        "#B7834A"
+      ],
+      "accent": "#E8B85A",
+      "floorCol": "#5B514B",
+      "gimmickId": "clockwork",
+      "gimmick": "OXFORD CLOCK PULSE · 牛津鐘聲共振 (Every 11s the clock spawns 2 Muse Orbs and triggers 3.5s low gravity; make aerial combos count! 每11秒鐘聲召喚雙倍靈感球並觸發3.5秒低重力)",
+      "lore": "A stylized Christ Church, Oxford quadrangle at blue hour: old stone, glowing windows, a distant clock face, and a quiet academic atmosphere.",
+      "loreZh": "藍調時刻的牛津基督堂方庭：古老石牆、暖光窗格與遠處鐘面交織，營造靜謐而帶有辯論張力的學院擂台。",
+      "id": "w_h_auden_stage",
+      "poet": "W. H. AUDEN"
+    }
+  );
+  CHARS.push(
+    {
+      "name": "AUDEN",
+      "fullName": "W. H. AUDEN",
+      "nameZh": "W. H. 奧登",
+      "country": "BRITAIN / USA",
+      "flag": "🇬🇧🇺🇸",
+      "years": "1907–1973",
+      "movement": "european",
+      "archetype": "METER ZONER · 格律控場",
+      "style": "CLOCKWORK & CONSCIENCE",
+      "topCol": "#26334A",
+      "accentCol": "#E8B85A",
+      "pantsCol": "#34343D",
+      "skin": "#D6A882",
+      "hair": "#292522",
+      "eyeCol": "#352C28",
+      "outfit": "longcoat",
+      "hairStyle": "parted",
+      "glasses": true,
+      "facial": "none",
+      "prop": "typewriter",
+      "companion": "none",
+      "pitch": 0.88,
+      "stats": [
+        3,
+        3,
+        4,
+        5
+      ],
+      "words": [
+        "METER! 格律",
+        "CONSCIENCE! 良知",
+        "ANXIETY! 焦慮",
+        "CHORUS! 合唱"
+      ],
+      "bio": "British-American poet whose technically varied work engaged with politics, morals, love, and religion. Born in York, he studied at Christ Church, Oxford, moved to the United States in 1939, and became an American citizen in 1946 while retaining British citizenship.",
+      "bioZh": "英美詩人，作品形式與語調多變，關注政治、道德、愛與宗教。生於英格蘭約克，曾於牛津大學基督堂修讀英文，1939年移居美國，並於1946年入籍美國、保留英國國籍。",
+      "knowledge": "Auden's major works include Poems (1930), The Orators (1932), The Age of Anxiety (1947), and The Shield of Achilles (1955). His writing moves across sharply different poetic forms and subjects.",
+      "knowledgeZh": "重要作品包括《詩集》（1930）、《演說者》（1932）、《焦慮的年代》（1947）與《阿基里斯之盾》（1955）；詩作形式多變，題材橫跨個人情感與公共議題。",
+      "moves": {
+        "light": {
+          "name": "Scansion Jab",
+          "nameZh": "格律點刺",
+          "dmg": 6,
+          "range": 102,
+          "startup": 0.06,
+          "active": 0.08,
+          "recovery": 0.12,
+          "kb": 72,
+          "poem": "A measured beat cuts cleanly through the noise.",
+          "poemZh": "沉着一拍，劃破紛亂的回聲。",
+          "src": "Poems (1930)"
+        },
+        "heavy": {
+          "name": "Clocktower Bell",
+          "nameZh": "鐘樓重音",
+          "dmg": 15,
+          "range": 126,
+          "startup": 0.16,
+          "active": 0.11,
+          "recovery": 0.24,
+          "kb": 228,
+          "poem": "One bronze stroke sends the hour ringing outward.",
+          "poemZh": "一記青銅重音，將整點震向遠方。",
+          "src": "The Orators (1932)"
+        },
+        "special": {
+          "name": "Measured Stasis Wave",
+          "nameZh": "均衡靜止波",
+          "spType": "piano_stasis_wave",
+          "dmg": 11,
+          "color": "#9BF6FF",
+          "glyph": "律",
+          "poem": "The clock holds its breath before the next argument.",
+          "poemZh": "下一場辯論開始前，時鐘屏息靜候。",
+          "src": "The Age of Anxiety (1947)"
+        },
+        "special2": {
+          "name": "Civic Chorus",
+          "nameZh": "公民合唱波",
+          "spType": "text_wave",
+          "dmg": 12,
+          "color": "#E8B85A",
+          "glyph": "眾",
+          "poem": "Many separate voices gather into one bright impact.",
+          "poemZh": "萬千不同聲音，匯成一道明亮衝擊。",
+          "src": "The Shield of Achilles (1955)"
+        },
+        "super": {
+          "name": "Age of Anxiety: Frozen Hour",
+          "nameZh": "焦慮年代・凝時終章",
+          "superType": "chronos_freeze",
+          "dmg": 22,
+          "color": "#E8B85A",
+          "effectDesc": "A clockwork pulse arrests the foe as four radiant stanzas converge.",
+          "effectDescZh": "鐘齒脈衝凝住對手，四道發光詩節交錯合擊。",
+          "poem": "Even the loudest hour must answer to a quiet mind.",
+          "poemZh": "最喧鬧的時刻，也須回應沉靜的心。",
+          "src": "The Age of Anxiety (1947)"
+        }
+      },
+      "id": "w_h_auden",
+      "homeStage": 30
+    }
+  );
 
   return {
     MOVEMENTS,

@@ -1,9 +1,9 @@
 # THE KING OF POETS · 當代詩皇爭霸戰
 
-A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **56 iconic poets**, **30 interactive literary battlefields**, **14 cultural BGM tracks**, and full RPG progression.
+A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **57 iconic poets**, **31 interactive literary battlefields**, **14 cultural BGM tracks**, and full RPG progression.
 
 ## Features
-- **56 Playable Poets** across 7 literary movements & unlockable Archons:
+- **57 Playable Poets** across 7 literary movements & unlockable Archons:
   - **Modern Laureates:** Pablo Neruda, Maya Angelou, Mahmoud Darwish, Wisława Szymborska, Seamus Heaney, Octavio Paz
   - **Beat, Confessional & Surrealist:** Sylvia Plath, Allen Ginsberg, Dylan Thomas, Paul Celan, Louise Glück, Miroslav Holub
   - **East Asian & Archipelago Vanguard:** Bei Dao 北島, Han Kang 韓江, Kim Hyesoon 金惠順, Shuntarō Tanikawa 谷川俊太郎, Xi Xi 西西, Derek Walcott
@@ -12,7 +12,7 @@ A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **5
   - **European, Nordic & World Giants · 歐陸北歐拉美諸家:** Tomas Tranströmer 特朗斯特羅默, Osip Mandelstam 曼德爾施塔姆, Adam Zagajewski 扎加耶夫斯基, César Vallejo 巴略霍, Adonis 阿多尼斯, Fernando Pessoa 佩索亞, Rainer Maria Rilke, T.S. Eliot, Anna Akhmatova, Federico García Lorca, Emily Dickinson, Walt Whitman, Charles Baudelaire, Rabindranath Tagore
   - **Classical Chinese Poets · 華夏古典詩宗:** Du Fu 杜甫, Bai Juyi 白居易, Wang Wei 王維, Li Shangyin 李商隱, Li Qingzhao 李清照, Xin Qiji 辛棄疾, Qu Yuan 屈原, Tao Yuanming 陶淵明
   - **4 Unlockable Timeless Archons · 隱藏詩神:** Arthur Rimbaud, Matsuo Bashō 松尾芭蕉, Su Shi 蘇軾, and Li Bai 李白
-- **30 Interactive Stages with Real Gameplay Gimmicks:** Includes the existing 24 arenas plus *Du Fu’s Thatched Cottage*, *Wangchuan Bamboo Retreat*, *Miluo River Dragon Boat*, *Jiangnan Rain Alley*, *Beigu Pavilion Beacon*, and *West Lake Broken Bridge Snow*.
+- **31 Interactive Stages with Real Gameplay Gimmicks:** Includes the existing 24 arenas plus *Du Fu’s Thatched Cottage*, *Wangchuan Bamboo Retreat*, *Miluo River Dragon Boat*, *Jiangnan Rain Alley*, *Beigu Pavilion Beacon*, and *West Lake Broken Bridge Snow*, *CHRIST CHURCH CLOCK QUADRANGLE* (牛津基督堂・鐘聲方庭).
 - **Replayability, Meta-Progression & Modes:**
   - **5 Game Modes:** `3v3 KOF Team Battle`, `1P Arcade Tournament`, `Endless Poetry Tower · 無盡詩塔` (persistent HP + Tower Relic builds + Milestone Bosses Su Shi 3F / Li Bai 5F / Borges 8F+), `Quick 1v1 Versus`, and `2P Local Keyboard Versus`
   - **Poetry Vault & Upgrades · 詩集典藏室:** Earn **Ink (墨韻)** and **Poet EXP** in battle to collect bilingual battle verses, upgrade every poet's Mastery Rank (`Lv.1` to `Lv.5`), and unlock all 4 Hidden Archons!
@@ -24,7 +24,7 @@ A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **5
 
 ### Poet Builder Additions
 <!-- POET_BUILDER_ADDITIONS_START -->
-No automated additions yet.
+- **W\. H\. AUDEN (W\. H\. 奧登)** — CHRIST CHURCH CLOCK QUADRANGLE / 牛津基督堂・鐘聲方庭
 <!-- POET_BUILDER_ADDITIONS_END -->
 
 ## Controls (1P)

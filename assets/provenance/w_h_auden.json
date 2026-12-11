@@ -1,0 +1,28 @@
+{
+  "poet": "W. H. AUDEN",
+  "preparedAt": "2026-12-11T18:23:06.2705157+08:00",
+  "sourcePages": [
+    {
+      "title": "W. H. Auden",
+      "language": "en",
+      "url": "https://en.wikipedia.org/wiki/W._H._Auden"
+    },
+    {
+      "title": "W·H·奧登",
+      "language": "zh",
+      "url": "https://zh.wikipedia.org/wiki/W%C2%B7H%C2%B7%E5%A5%A7%E7%99%BB"
+    }
+  ],
+  "imageReference": null,
+  "imageGeneration": "Generated manually in Gemini web app; source photos were not included in the repository.",
+  "imagePrompts": {
+    "portrait": "Create one square 1:1 bust portrait for a 2D arcade fighting game. Original 1990s arcade fighting game cel-shaded illustration, bold clean dark ink outlines, vivid controlled palette, dramatic rim light, consistent character design, no existing game or franchise logos. Create an original interpretation from the factual description; do not imitate any specific photograph. Subject: W. H. AUDEN, Original, non-photorealistic arcade interpretation of a mid-century British-American poet: round spectacles, broad thoughtful face, high forehead, short dark side-parted hair, charcoal long coat, white shirt and dark tie. A brass clock and measured lines of light suggest time, civic conscience, and formal verse; this is not a reconstruction of a specific photograph.. Outfit palette #26334A, #E8B85A, #34343D. Expressive face, centered composition, simple atmospheric background, no letters, no text, no borders, no UI.",
+    "sprite": "Create a square 1:1 sprite sheet for a 2D fighting game. Original 1990s arcade fighting game cel-shaded illustration, bold clean dark ink outlines, vivid controlled palette, dramatic rim light, consistent character design, no existing game or franchise logos. Create an original interpretation from the factual description; do not imitate any specific photograph. Character must match the supplied portrait exactly in face, hair, clothing and palette: W. H. AUDEN, Original, non-photorealistic arcade interpretation of a mid-century British-American poet: round spectacles, broad thoughtful face, high forehead, short dark side-parted hair, charcoal long coat, white shirt and dark tie. A brass clock and measured lines of light suggest time, civic conscience, and formal verse; this is not a reconstruction of a specific photograph.. Background must be perfectly flat pure magenta #FF00FF. Layout: exactly four equal square panels in a 2-by-2 grid, one complete full-body pose centered in each panel with generous margins, all facing right: 1 idle, 2 forward hand attack, 3 mid kick, 4 special move cast. No overlap between panels, no shadows, no text, no borders, no UI.",
+    "stage": "Create a widescreen 16:9 2D arcade fighting stage background. Original 1990s arcade fighting game cel-shaded illustration, bold clean dark ink outlines, vivid controlled palette, dramatic rim light, consistent character design, no existing game or franchise logos. Scene: CHRIST CHURCH CLOCK QUADRANGLE — 牛津基督堂・鐘聲方庭. A stylized Christ Church, Oxford quadrangle at blue hour: old stone, glowing windows, a distant clock face, and a quiet academic atmosphere. Use palette #101A31, #35465C, #B7834A with accent #E8B85A. Leave a flat, unobstructed fighting floor across the bottom 22 percent; no people, no fighters, no text, no logos, no UI."
+  },
+  "generatedAssets": [
+    "assets/portraits/w_h_auden.jpg",
+    "assets/sprites/w_h_auden.png",
+    "assets/stages/w_h_auden_stage.jpg"
+  ]
+}
