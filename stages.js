@@ -55,6 +55,7 @@ window.POET_STAGES = (function(){
     'marina_tsvetaeva_stage',
     'leopold_sedar_senghor_stage',
     'aime_cesaire_stage',
+    'hongkong_1950', 'hongkong_1980',
     'walcott_pitons',
     'harjo_red_earth',
     'eliot_london_bridge',

@@ -3610,6 +3610,14 @@ window.POET_DATA = (function(){
     owner.homeStage = STAGES.length;
     STAGES.push(entry.stage);
   });
+  // 2 hidden stages (Hong Kong 1950 / 1980): no resident poet, masked in
+  // Stage Select until first played. Total arenas = 96 home + 2 hidden.
+  const hiddenStages = Array.isArray(window.POET_STAGES_HIDDEN) ? window.POET_STAGES_HIDDEN : [];
+  hiddenStages.forEach(stage => {
+    if (STAGES.some(s => s.id === stage.id)) throw new Error(`Duplicate hidden stage id: ${stage.id}.`);
+    STAGES.push(stage);
+  });
+
   // Stage cards now name the single resident poet (no more shared billing).
   STAGES.forEach(stage => {
     const resident = CHARS.find(char => STAGES[char.homeStage] === stage);

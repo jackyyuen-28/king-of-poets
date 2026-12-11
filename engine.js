@@ -645,6 +645,15 @@
 
   let filterRegion = 'all';
   let stageCursor = 0;
+  // Hidden stages stay masked as ??? in Stage Select until first played.
+  const revealedHidden = (()=>{ try{ return new Set(JSON.parse(localStorage.getItem('kop_hidden_revealed')||'[]')); }catch(e){ return new Set(); } })();
+  const stageMasked = s => !!(s && s.hidden && !revealedHidden.has(s.id));
+  function revealStage(s){
+    if(s && s.hidden && !revealedHidden.has(s.id)){
+      revealedHidden.add(s.id);
+      try{ localStorage.setItem('kop_hidden_revealed', JSON.stringify([...revealedHidden])); }catch(e){}
+    }
+  }
   let currentStage = D.STAGES[0];
   let codexIdx = 0, codexTab = 'profile', vaultTab = 'verses', vaultPage = 0;
   let coverIdx = 0, coverTimer = 0;
@@ -3118,7 +3127,7 @@
       if(pressed['ArrowUp']    || pressed['KeyW']){ stageCursor = (stageCursor + D.STAGES.length - COLS) % D.STAGES.length; sfx.move(); }
       stagePage = Math.floor(stageCursor / 12);
       if(pressed['Enter'] || pressed['Space'] || pressed['KeyJ']){
-        sfx.select();
+        sfx.select(); revealStage(D.STAGES[stageCursor]);
         startMatch(p1Team, p2Team, stageCursor, gameMode);
       }
       if(pressed['Escape']){ scene = 'select'; p1Team.pop(); sfx.select(); }
@@ -3416,7 +3425,7 @@
 
     // Title Logo
     drawOutlinedText('THE KING OF POETS', 56, 86, 'italic 900 54px "Impact", "Segoe UI", sans-serif', '#ffd166', '#050710');
-    drawOutlinedText(`當代詩皇爭霸戰 · ${D.CHARS.length} POETS & ${D.STAGES.length} STAGES WORLD EXPANSION`, 58, 120, 'bold 17.5px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
+    drawOutlinedText(`當代詩皇爭霸戰 · ${D.CHARS.length} POETS & 96 STAGES + 2 HIDDEN`, 58, 120, 'bold 17.5px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
 
     // Mode Buttons (2 Rows x 3 Columns, crisp & spacious!)
     addBtn(56, 142, 208, 58, '3v3 KOF TEAM', '三人接力 · 隊友援護 [ENTER]', '#ffd166', ()=>{
@@ -3672,28 +3681,37 @@
     ctx.fillStyle = 'rgba(6, 9, 20, 0.65)'; ctx.fillRect(0, 0, W, H);
 
     addBtn(24, 16, 110, 40, '◀ BACK', '', '#ff6b6b', ()=>{ scene='select'; p1Team.pop(); sfx.select(); });
-    drawOutlinedText(`STAGE SELECT · ${D.STAGES.length}座世界詩歌歷史戰場 (${stageCursor+1}/${D.STAGES.length})`, W/2, 46, 'bold 25px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+    drawOutlinedText(`STAGE SELECT · 96座世界詩歌歷史戰場 + 2隱藏 (${stageCursor+1}/${D.STAGES.length})`, W/2, 46, 'bold 25px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
 
+    const masked = stageMasked(stg);
     drawPanel(24, 68, W-48, 144, 'rgba(10, 15, 32, 0.92)', stg.accent);
-    STAGES_API.drawStageThumbnail(ctx, stg, 936, 76, 296, 128, time);
+    if(masked){
+      ctx.fillStyle = '#0a0f20'; ctx.fillRect(936, 76, 296, 128);
+      ctx.strokeStyle = stg.accent; ctx.strokeRect(936, 76, 296, 128);
+      ctx.fillStyle = stg.accent; ctx.font = 'bold 44px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('???', 1084, 152); ctx.textAlign = 'left';
+    } else {
+      STAGES_API.drawStageThumbnail(ctx, stg, 936, 76, 296, 128, time);
+    }
     ctx.textAlign = 'left';
     ctx.fillStyle = stg.accent; ctx.font = 'bold 21px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(`${stageCursor+1}. ${stg.nameZh}`, 868), 46, 96);
+    ctx.fillText(fitText(masked ? `${stageCursor+1}. ??? 隱藏地圖 HIDDEN STAGE` : `${stageCursor+1}. ${stg.nameZh}`, 868), 46, 96);
     ctx.fillStyle = '#d9e4f5'; ctx.font = 'bold 14px monospace';
-    ctx.fillText(fitText(stg.name, 868), 46, 118);
+    ctx.fillText(fitText(masked ? '??? · 開戰即解鎖 PLAY TO REVEAL' : stg.name, 868), 46, 118);
     ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(`代表詩人: ${stg.poet}   |   ⚙ ${stg.gimmick.split('(')[0]}`, 868), 46, 140);
+    ctx.fillText(fitText(masked ? '代表詩人: ???   |   ⚙ ???' : `代表詩人: ${stg.poet}   |   ⚙ ${stg.gimmick.split('(')[0]}`, 868), 46, 140);
     ctx.fillStyle = '#ffe8a3'; ctx.font = '15px "Noto Sans TC", sans-serif';
-    const ly = wrapText(stg.loreZh, 46, 164, 868, 19, 2);
+    const ly = wrapText(masked ? '一座被時間封存的城市。踏上擂台，謎底自會揭曉。' : stg.loreZh, 46, 164, 868, 19, 2);
     ctx.fillStyle = '#d9e4f5'; ctx.font = '14px Georgia, serif';
-    wrapText(stg.lore, 46, ly + 2, 868, 17, 1);
+    wrapText(masked ? 'A city sealed in time. Step onto the stage and the secret reveals itself.' : stg.lore, 46, ly + 2, 868, 17, 1);
 
     // Pager Bar (12 arenas per page)
     const stagePageCount = Math.max(1, Math.ceil(D.STAGES.length / 12));
     for(let page=0; page<stagePageCount; page++){
       const firstStage = page*12 + 1;
       const lastStage = Math.min(D.STAGES.length, firstStage + 11);
-      addBtn(24 + page*154, 218, 148, 30, `STAGES ${firstStage}–${lastStage}`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
+      const pagerW = Math.floor((W - 48 - (stagePageCount - 1) * 6) / stagePageCount);
+      addBtn(24 + page*(pagerW+6), 218, pagerW, 30, page === stagePageCount - 1 && D.STAGES[page*12].hidden ? `??? ${firstStage}–${lastStage}` : `STAGES ${firstStage}–${lastStage}`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
         stagePage = page; stageCursor = page*12; sfx.move();
       }, stagePage === page);
     }
@@ -3707,21 +3725,29 @@
       const act = (i === stageCursor);
       const hovered = mouseX >= x && mouseX <= x + cw && mouseY >= y && mouseY <= y + ch;
       if(hovered && stageCursor !== i) stageCursor = i;
-      hitBoxes.push({ x, y, w:cw, h:ch, onClick: ()=>{ stageCursor = i; sfx.select(); startMatch(p1Team, p2Team, stageCursor, gameMode); } });
+      hitBoxes.push({ x, y, w:cw, h:ch, onClick: ()=>{ stageCursor = i; sfx.select(); revealStage(s); startMatch(p1Team, p2Team, stageCursor, gameMode); } });
 
       drawPanel(x, y, cw, ch, act ? '#243563' : 'rgba(10, 16, 36, 0.90)', act ? '#ffd166' : 'rgba(255,255,255,0.18)');
-      STAGES_API.drawStageThumbnail(ctx, s, x+8, y+8, 118, 106, time);
+      const cardMasked = stageMasked(s);
+      if(cardMasked){
+        ctx.fillStyle = '#0a0f20'; ctx.fillRect(x+8, y+8, 118, 106);
+        ctx.strokeStyle = s.accent; ctx.strokeRect(x+8, y+8, 118, 106);
+        ctx.fillStyle = s.accent; ctx.font = 'bold 34px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('???', x+67, y+72); ctx.textAlign = 'left';
+      } else {
+        STAGES_API.drawStageThumbnail(ctx, s, x+8, y+8, 118, 106, time);
+      }
       ctx.textAlign = 'left';
       ctx.fillStyle = act ? '#ffd166' : '#ffffff'; ctx.font = 'bold 15.5px "Noto Sans TC", sans-serif';
-      wrapText(`${i+1}. ${s.nameZh}`, x+136, y+26, cw - 148, 19, 2);
+      wrapText(cardMasked ? `${i+1}. ??? 隱藏地圖` : `${i+1}. ${s.nameZh}`, x+136, y+26, cw - 148, 19, 2);
       ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(s.poet, cw - 148), x+136, y+72);
+      ctx.fillText(fitText(cardMasked ? 'HIDDEN STAGE' : s.poet, cw - 148), x+136, y+72);
       ctx.fillStyle = '#80ed99'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
-      wrapText(s.gimmick.split('(')[0], x+136, y+92, cw - 148, 16, 2);
+      wrapText(cardMasked ? '開戰即解鎖 · PLAY TO REVEAL' : s.gimmick.split('(')[0], x+136, y+92, cw - 148, 16, 2);
     });
 
     addBtn(W/2 - 200, 654, 400, 48, 'FIGHT ON THIS STAGE · 開戰 [ENTER]', '', '#ffd166', ()=>{
-      sfx.select(); startMatch(p1Team, p2Team, stageCursor, gameMode);
+      sfx.select(); revealStage(stg); startMatch(p1Team, p2Team, stageCursor, gameMode);
     }, true);
   }
 
