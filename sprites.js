@@ -55,13 +55,20 @@ window.POET_SPRITES = (function(){
     'marina_tsvetaeva',
     'leopold_sedar_senghor',
     'aime_cesaire',
+    'gu_cheng', 'shu_ting', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'huang_canran', 'xia_yu', 'bishop', 'ohara', 'lorde', 'boland', 'herbert', 'christensen', 'amichai', 'adnan', 'pizarnik', 'dalton', 'brathwaite', 'okigbo', 'krog', 'murray', 'terayama', 'yun_dongju',
   ];
   const portraitImages = {};
-  RASTER_PORTRAIT_IDS.forEach(id => {
-    const img = new Image();
-    img.src = `assets/portraits/${id}.jpg`;
-    portraitImages[id] = img;
-  });
+  function ensurePortraitImage(id){
+    if(!RASTER_PORTRAIT_IDS.includes(id)) return null;
+    let img = portraitImages[id];
+    if(!img){
+      img = new Image();
+      img.decoding = 'async';
+      img.src = `assets/portraits/${id}.jpg?v=20261220`;
+      portraitImages[id] = img;
+    }
+    return img;
+  }
 
   const RASTER_SPRITES = {};
   const RASTER_SPRITE_IDS = [
@@ -305,7 +312,7 @@ window.POET_SPRITES = (function(){
 
   // === 2000s BENGUS / ALPHA 3 HEROIC PORTRAIT RENDERER ===
   function drawPortrait(ctx, c, x, y, w, h, flip, expr){
-    const rImg = portraitImages[c.id];
+    const rImg = ensurePortraitImage(c.id);
     if(rImg && rImg.complete && rImg.naturalWidth > 0){
       ctx.save();
       ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
