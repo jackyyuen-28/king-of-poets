@@ -94,7 +94,7 @@ window.POET_STAGES = (function(){
       img = new Image();
       img.decoding = 'async';
       if('fetchPriority' in img) img.fetchPriority = 'high';
-      img.src = `assets/stages/${id}.jpg`;
+      img.src = `assets/stages/${id}.jpg?v=20261219`;
       stageImages[id] = img;
     }
     return img;

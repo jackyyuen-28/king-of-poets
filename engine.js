@@ -614,7 +614,7 @@
 
   let cursor = 0, selectPage = 0, stagePage = 0;
   const REGION_FILTERS = [
-    { id:'all', label:'ALL 96', labelZh:'全部 96', color:'#ffd166' },
+    { id:'all', label:'ALL 120', labelZh:'全部', color:'#ffd166' },
     { id:'eastasia', label:'EAST ASIA', labelZh:'東亞', color:'#80ed99' },
     { id:'southasia', label:'SOUTH ASIA', labelZh:'南亞', color:'#fcbf49' },
     { id:'europe', label:'EUROPE', labelZh:'歐洲', color:'#9bf6ff' },
