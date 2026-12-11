@@ -600,6 +600,18 @@
   let p1 = null, p2 = null, striker = null;
 
   let cursor = 0, selectPage = 0, stagePage = 0;
+  const NEW_BATCH_IDS = new Set([
+    'carol_ann_duffy', 'simon_armitage', 'imtiaz_dharker', 'linton_kwesi_johnson',
+    'claudia_rankine', 'tracy_k_smith', 'natasha_trethewey', 'niyi_osundare',
+    'kwame_dawes', 'warsan_shire', 'tishani_doshi', 'fady_joudah', 'rupi_kaur'
+  ]);
+
+  function enterCharacterSelect(){
+    scene = 'select';
+    selectPage = Math.max(0, Math.ceil(D.CHARS.length / 24) - 1);
+    cursor = selectPage * 24;
+  }
+
   let filterMov = 'all';
   let stageCursor = 0;
   let currentStage = D.STAGES[0];
@@ -2927,7 +2939,7 @@
       if(pressed['ArrowRight'] || pressed['KeyD']){ coverIdx = (coverIdx+1)%D.CHARS.length; coverTimer=0; sfx.move(); }
       if(pressed['ArrowLeft']  || pressed['KeyA']){ coverIdx = (coverIdx+D.CHARS.length-1)%D.CHARS.length; coverTimer=0; sfx.move(); }
       if(pressed['Enter'] || pressed['Space']){
-        sfx.select(); gameMode = 'team3v3'; scene = 'select'; p1Team = []; p2Team = []; cursor = 0; selectPage = 0;
+        sfx.select(); gameMode = 'team3v3'; p1Team = []; p2Team = []; enterCharacterSelect();
       }
       if(pressed['KeyC']){ sfx.select(); scene = 'codex'; codexIdx = coverIdx; }
       if(pressed['KeyV']){ sfx.select(); scene = 'vault'; vaultPage = 0; }
@@ -3283,17 +3295,17 @@
 
     // Mode Buttons (2 Rows x 3 Columns, crisp & spacious!)
     addBtn(56, 142, 208, 58, '3v3 KOF TEAM', '三人接力 · 隊友援護 [ENTER]', '#ffd166', ()=>{
-      sfx.select(); gameMode='team3v3'; scene='select'; p1Team=[]; p2Team=[]; cursor=0; selectPage=0;
+      sfx.select(); gameMode='team3v3'; p1Team=[]; p2Team=[]; enterCharacterSelect();
     }, true);
     addBtn(276, 142, 208, 58, '1P ARCADE', '單人街機四戰 · 挑戰詩皇', '#ff9f43', ()=>{
-      sfx.select(); gameMode='arcade1v1'; vsHuman=false; syncTopBar(); scene='select'; p1Team=[]; p2Team=[]; cursor=0; selectPage=0;
+      sfx.select(); gameMode='arcade1v1'; vsHuman=false; syncTopBar(); p1Team=[]; p2Team=[]; enterCharacterSelect();
     });
     addBtn(496, 142, 218, 58, 'ENDLESS TOWER · 詩塔', '無盡爬塔 · 詩魔聖物加成', '#ff6b9d', ()=>{
-      sfx.select(); gameMode='tower'; vsHuman=false; syncTopBar(); scene='select'; p1Team=[]; p2Team=[]; cursor=0; selectPage=0;
+      sfx.select(); gameMode='tower'; vsHuman=false; syncTopBar(); p1Team=[]; p2Team=[]; enterCharacterSelect();
     });
 
     addBtn(56, 210, 208, 54, 'QUICK 1v1 VERSUS', vsHuman ? '1P vs 2P 雙人同機對決' : '1P vs CPU 自由單挑選關', '#5ce1e6', ()=>{
-      sfx.select(); gameMode='quick1v1'; scene='select'; p1Team=[]; p2Team=[]; cursor=0; selectPage=0;
+      sfx.select(); gameMode='quick1v1'; p1Team=[]; p2Team=[]; enterCharacterSelect();
     });
     addBtn(276, 210, 208, 54, 'POETRY CODEX · 圖鑑', `${D.CHARS.length}位世界詩人檔案 [C]`, '#d5b8ff', ()=>{
       sfx.select(); scene='codex'; codexIdx=coverIdx;
@@ -3438,6 +3450,7 @@
       const x = gx + col*(cw + gap), y = gy + row*(ch + gap);
       const isCur = (absIdx === cursor);
       const unlocked = isPoetUnlocked(c);
+      const isNew = NEW_BATCH_IDS.has(c.id);
       const pickedIdx = p1Team.indexOf(c.id);
       const hovered = mouseX >= x && mouseX <= x + cw && mouseY >= y && mouseY <= y + ch;
       hitBoxes.push({ x, y, w:cw, h:ch, onClick: ()=>{ cursor = absIdx; if(unlocked) pickPoetFromSelect(c); else unlockWithInk(c); } });
@@ -3462,6 +3475,10 @@
         ctx.fillStyle = '#c90016'; ctx.fillRect(x, y, 26, 15);
         ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px monospace'; ctx.fillText('P-1', x+13, y+11);
       }
+      if(isNew){
+        ctx.fillStyle = '#ffd166'; ctx.fillRect(x + cw - 30, y, 30, 15);
+        ctx.fillStyle = '#000'; ctx.font = 'bold 9px monospace'; ctx.fillText('NEW', x + cw - 15, y + 11);
+      }
       if(pickedIdx >= 0){
         ctx.fillStyle = '#80ed99'; ctx.fillRect(x + cw - 22, y, 22, 15);
         ctx.fillStyle = '#000'; ctx.font = 'bold 9.5px monospace'; ctx.fillText(`#${pickedIdx+1}`, x+cw-11, y+11);
@@ -3472,7 +3489,8 @@
     // Page Toggle Strip (y=376..402)
     for(let page=0; page<totalPages; page++){
       const count = Math.min(24, Math.max(0, list.length - page*24));
-      addBtn(gx + page*160, 376, 154, 26, `PAGE ${page+1} (${count})`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
+      const pageLabel = page === totalPages - 1 ? `PAGE ${page+1} · NEW ${count}` : `PAGE ${page+1} (${count})`;
+      addBtn(gx + page*160, 376, 154, 26, pageLabel, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
         selectPage = page;
         cursor = Math.min(page*24, Math.max(0, list.length-1));
         sfx.move();
