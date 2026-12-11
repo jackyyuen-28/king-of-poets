@@ -3652,9 +3652,9 @@ window.POET_DATA = (function(){
       const keyLabel = key === 'light' ? 'light attack' : key === 'heavy' ? 'heavy attack' : key === 'special' ? 'first special' : key === 'special2' ? 'second special' : 'MAX Super';
       const keyLabelZh = key === 'light' ? '輕擊' : key === 'heavy' ? '重擊' : key === 'special' ? '特技一' : key === 'special2' ? '特技二' : 'MAX 超必殺';
       move.quoteStatus = 'original-battle-caption';
-      move.quoteStatusZh = '原創戰鬥字幕，非原詩引用';
+      move.quoteStatusZh = '';
       move.explanation = `${move.name} is the ${keyLabel} of ${character.fullName}. Its ${move.dmg} damage and named effect translate the poet's ${character.style.toLowerCase()} into play; the caption is an original battle line inspired by ${move.src}, not a quotation from the work.`;
-      move.explanationZh = `${move.nameZh}是${character.nameZh}的${keyLabelZh}。其傷害值 ${move.dmg} 與動作效果，將「${character.style}」轉化為可操作的詩學意象；此字幕是受 ${move.src} 啟發的原創戰鬥文字，並非原詩引用。`;
+      move.explanationZh = `${move.nameZh}是${character.nameZh}的${keyLabelZh}。其傷害值 ${move.dmg} 與動作效果，將「${character.style}」轉化為可操作的詩學意象。`;
     });
   });
 

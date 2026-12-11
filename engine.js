@@ -3764,7 +3764,7 @@
     ctx.fillText(`INK 墨韻: ${SAVE.ink} | MAX COMBO: ${SAVE.maxCombo||0} | TOWER: ${SAVE.bestTower||0}F`, 1108, 41);
 
     // Tabs
-    addBtn(24, 68, 280, 38, `📖 BATTLE CAPTIONS (${verseList.length})`, '對戰收集的原創雙語字幕 [TAB]', '#5ce1e6', ()=>{
+    addBtn(24, 68, 280, 38, `📖 VERSES 詩句 (${verseList.length})`, '對戰收集的雙語詩句 [TAB]', '#5ce1e6', ()=>{
       vaultTab = 'verses'; vaultPage = 0; sfx.move();
     }, vaultTab === 'verses');
     addBtn(316, 68, 290, 38, `⚒ MASTERY & UNLOCKS (${D.CHARS.length})`, '升階 Lv.1–5 與隱藏詩神解鎖', '#ffd166', ()=>{
@@ -3787,9 +3787,9 @@
       if(verseList.length === 0){
         drawPanel(24, 174, W-48, 510, 'rgba(10, 16, 36, 0.90)', '#5ce1e6');
         ctx.textAlign = 'center'; ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
-        ctx.fillText('尚無已收集戰鬥字幕 — 在對戰中命中重擊、必殺技或大絕招即可自動收錄！', W/2, 390);
+        ctx.fillText('尚無已收集詩句 — 在對戰中命中重擊、必殺技或大絕招即可自動收錄！', W/2, 390);
         ctx.fillStyle = '#a8b8d0'; ctx.font = '15px Georgia, serif';
-        ctx.fillText('No original battle captions collected yet — Land Heavy, Special, or Super moves to earn +10 Ink!', W/2, 428);
+        ctx.fillText('No verses collected yet — Land Heavy, Special, or Super moves to earn +10 Ink!', W/2, 428);
       } else {
         const slice = verseList.slice(vaultPage * perPage, vaultPage * perPage + perPage);
         slice.forEach((v, idx)=>{
@@ -3804,7 +3804,7 @@
           ctx.fillStyle = '#ffe8a3'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
           wrapText(v.poemZh, x + 16, ey + 3, w - 32, 17, 3);
           ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px monospace';
-          ctx.fillText(fitText(`${v.quoteStatus === 'original-battle-caption' ? 'ORIGINAL BATTLE CAPTION · 原創戰鬥字幕' : 'SOURCE'} · ${v.src || ''}`, w - 28), x + 16, y + 142);
+          ctx.fillText(fitText(`${v.src || ''}`, w - 28), x + 16, y + 142);
         });
       }
       ctx.textAlign = 'center'; ctx.fillStyle = '#a8b8d0'; ctx.font = 'bold 14px monospace';
@@ -3926,7 +3926,7 @@
         ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
         my = wrapText(move.explanationZh, x+12, my+4, w-24, 17, 4);
         ctx.fillStyle = '#80ed99'; ctx.font = 'bold 12.5px monospace';
-        ctx.fillText(fitText(`${move.quoteStatusZh} · ${move.src}`, w-24), x+12, y+180);
+        ctx.fillText(fitText(`${move.src}`, w-24), x+12, y+180);
       });
       const superMove = c.moves.super;
       drawPanel(568, 598, 654, 76, 'rgba(255,209,102,0.09)', '#ffd166');
@@ -4664,7 +4664,7 @@
         // Composed Battle Stanza Box
         drawPanel(154, 294, W - 308, 286, 'rgba(255,255,255,0.04)', 'rgba(92,225,230,0.45)');
         ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 16px "Segoe UI", "Noto Sans TC", sans-serif';
-        ctx.fillText('✎ COMPOSED BATTLE CAPTIONS · 本場原創戰鬥字幕 (Generated from Landed Moves)', 176, 322);
+        ctx.fillText('✎ COMPOSED VERSES · 本場詩句', 176, 322);
 
         const vLines = (matchWinner.verseLog && matchWinner.verseLog.length > 0)
           ? matchWinner.verseLog.slice(-4)
