@@ -700,7 +700,7 @@ export async function makeSpriteSheet(input) {
   let removed = 0;
   for (let i = 0; i < data.length; i += info.channels) {
     const red = data[i], green = data[i + 1], blue = data[i + 2];
-    if (red >= 238 && green <= 28 && blue >= 238) {
+    if (red >= 220 && green <= 50 && blue >= 220) {
       data[i + 3] = 0;
       removed++;
     }
