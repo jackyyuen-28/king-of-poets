@@ -624,17 +624,6 @@
     { id:'classics', label:'CLASSICS', labelZh:'古典', color:'#d5b8ff' }
   ];
   const REGION_LABELS = Object.fromEntries(REGION_FILTERS.map(item => [item.id, item.labelZh]));
-  const NEW_BATCH_IDS = new Set([
-    'carol_ann_duffy', 'simon_armitage', 'imtiaz_dharker', 'linton_kwesi_johnson',
-    'claudia_rankine', 'tracy_k_smith', 'natasha_trethewey', 'niyi_osundare',
-    'kwame_dawes', 'warsan_shire', 'tishani_doshi', 'fady_joudah', 'rupi_kaur',
-    'yin_jiang', 'choi_yan_pui', 'yang_mu', 'nalan_xingde', 'xu_zhimo', 'li_jinfa',
-    'guillaume_apollinaire', 'rene_char', 'czeslaw_milosz', 'edith_sodergran',
-    'gary_snyder', 'nicanor_parra', 'gabriela_mistral', 'nazim_hikmet',
-    'nizar_qabbani', 'faiz_ahmed_faiz', 'kamala_das', 'forugh_farrokhzad',
-    'constantine_cavafy', 'george_seferis', 'philip_larkin', 'ted_hughes',
-    'adrienne_rich', 'marina_tsvetaeva', 'leopold_sedar_senghor', 'aime_cesaire'
-  ]);
 
   function enterCharacterSelect(){
     scene = 'select';
@@ -727,21 +716,37 @@
       }
     }
     if(buf) chunks.push(buf);
-
-    const lines = [];
-    let line = '';
-    for(let i = 0; i < chunks.length; i++){
-      const tok = chunks[i];
-      const test = line + tok;
-      if(ctx.measureText(test.trimEnd()).width > maxW && line !== ''){
-        lines.push(line.trimEnd());
-        line = tok;
-      } else {
-        line = test;
+    const layout = () => {
+      const lines = [];
+      let line = '';
+      for(let i = 0; i < chunks.length; i++){
+        const tok = chunks[i];
+        const test = line + tok;
+        if(ctx.measureText(test.trimEnd()).width > maxW && line !== ''){
+          lines.push(line.trimEnd());
+          line = tok;
+        } else {
+          line = test;
+        }
+      }
+      if(line.trim()) lines.push(line.trimEnd());
+      return lines;
+    };
+    // If the text needs more lines than the box allows, shrink the font a
+    // little (down to 11px) so the whole text stays readable instead of
+    // being cut off with an ellipsis.
+    const baseFont = ctx.font;
+    const sizeMatch = baseFont.match(/(\d+(?:\.\d+)?)px/);
+    let lines = layout();
+    let useLh = lh;
+    if(maxLines && lines.length > maxLines && sizeMatch){
+      const baseSize = parseFloat(sizeMatch[1]);
+      for(let size = baseSize - 0.5; size >= 11; size -= 0.5){
+        ctx.font = baseFont.replace(sizeMatch[0], size + 'px');
+        lines = layout();
+        if(lines.length <= maxLines){ useLh = Math.max(13, lh * size / baseSize); break; }
       }
     }
-    if(line.trim()) lines.push(line.trimEnd());
-
     const limit = maxLines && lines.length > maxLines ? maxLines : lines.length;
     let yy = y;
     for(let i = 0; i < limit; i++){
@@ -750,9 +755,10 @@
         out = fitText(out, maxW - 10);
       }
       ctx.fillText(out, x, yy);
-      yy += lh;
+      yy += useLh;
     }
-    return yy;
+    ctx.font = baseFont;
+    return y + limit * lh;
   }
 
   function regionForChar(c){
@@ -3460,12 +3466,12 @@
     ctx.fillText(fitText(displayTitle(feat), 455), 240, 346);
 
     ctx.fillStyle = '#d9e4f5'; ctx.font = '15px Georgia, serif';
-    let ny = wrapText(feat.bio, 240, 370, 455, 18, 3);
+    let ny = wrapText(feat.bio, 240, 368, 455, 18, 4);
     ctx.fillStyle = '#ffe8a3'; ctx.font = '15px "Segoe UI", "Noto Sans TC", sans-serif';
-    ny = wrapText(feat.bioZh, 240, ny + 2, 455, 18, 3);
+    ny = wrapText(feat.bioZh, 240, ny + 2, 455, 18, 4);
 
     ctx.fillStyle = '#5ce1e6'; ctx.font = 'italic bold 14.5px Georgia, "Noto Sans TC", serif';
-    let ky = wrapText(feat.quote ? `❝ ${feat.quote.quoteEn} ${feat.quote.quoteZh} — ${feat.quote.source}` : `✦ ${feat.knowledgeZh}`, 76, Math.max(496, ny + 6), 620, 18, 2);
+    let ky = wrapText(feat.quote ? `❝ ${feat.quote.quoteEn} ${feat.quote.quoteZh} — ${feat.quote.source}` : `✦ ${feat.knowledgeZh}`, 76, Math.max(496, ny + 6), 620, 18, 3);
     ctx.fillStyle = '#ff8fa3'; ctx.font = 'bold 14px "Segoe UI", "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(`★ Specials 特技: ${feat.moves.special.name} (${feat.moves.special.nameZh}) & ${feat.moves.special2.name} (${feat.moves.special2.nameZh})`, 620), 76, ky + 8);
     ctx.fillStyle = '#ffd166';
@@ -3590,7 +3596,6 @@
       const x = gx + col*(cw + gap), y = gy + row*(ch + gap);
       const isCur = (absIdx === cursor);
       const unlocked = isPoetUnlocked(c);
-      const isNew = NEW_BATCH_IDS.has(c.id);
       const pickedIdx = p1Team.indexOf(c.id);
       const hovered = mouseX >= x && mouseX <= x + cw && mouseY >= y && mouseY <= y + ch;
       hitBoxes.push({ x, y, w:cw, h:ch, onClick: ()=>{ cursor = absIdx; if(unlocked) pickPoetFromSelect(c); else unlockWithInk(c); } });
@@ -3615,10 +3620,6 @@
         ctx.fillStyle = '#c90016'; ctx.fillRect(x, y, 26, 15);
         ctx.fillStyle = '#fff'; ctx.font = 'bold 11.5px monospace'; ctx.fillText('P-1', x+13, y+11);
       }
-      if(isNew){
-        ctx.fillStyle = '#ffd166'; ctx.fillRect(x + cw - 30, y, 30, 15);
-        ctx.fillStyle = '#000'; ctx.font = 'bold 11px monospace'; ctx.fillText('NEW', x + cw - 15, y + 11);
-      }
       if(pickedIdx >= 0){
         ctx.fillStyle = '#80ed99'; ctx.fillRect(x + cw - 22, y, 22, 15);
         ctx.fillStyle = '#000'; ctx.font = 'bold 11.5px monospace'; ctx.fillText(`#${pickedIdx+1}`, x+cw-11, y+11);
@@ -3629,8 +3630,7 @@
     // Page Toggle Strip (y=376..402)
     for(let page=0; page<totalPages; page++){
       const count = Math.min(24, Math.max(0, list.length - page*24));
-      const newCount = list.slice(page*24, page*24+24).filter(c => NEW_BATCH_IDS.has(c.id)).length;
-      const pageLabel = newCount > 0 ? `PAGE ${page+1} · NEW ${newCount}` : `PAGE ${page+1} (${count})`;
+      const pageLabel = `PAGE ${page+1} (${count})`;
       addBtn(gx + page*160, 376, 154, 26, pageLabel, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
         selectPage = page;
         cursor = Math.min(page*24, Math.max(0, list.length-1));
@@ -3668,11 +3668,11 @@
 
     drawPanel(gx, 520, gridW, 176, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
     ctx.textAlign = 'left'; ctx.fillStyle = '#d9e4f5'; ctx.font = '13.5px Georgia, serif';
-    let sy = wrapText(sel.bio, gx + 14, 542, gridW - 28, 17, 2);
+    let sy = wrapText(sel.bio, gx + 14, 540, gridW - 28, 17, 3);
     ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-    sy = wrapText(sel.bioZh, gx + 14, sy + 2, gridW - 28, 18, 2);
+    sy = wrapText(sel.bioZh, gx + 14, sy + 2, gridW - 28, 17, 3);
     ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
-    wrapText(sel.quote ? `❝ ${sel.quote.quoteZh} — ${sel.quote.source}` : `✦ ${sel.knowledgeZh}`, gx + 14, sy + 4, gridW - 28, 18, 2);
+    wrapText(sel.quote ? `❝ ${sel.quote.quoteZh} — ${sel.quote.source}` : `✦ ${sel.knowledgeZh}`, gx + 14, sy + 4, gridW - 28, 17, 3);
   }
 
   function renderStageSelect(){
@@ -3684,7 +3684,7 @@
     drawOutlinedText(`STAGE SELECT · 96座世界詩歌歷史戰場 + 2隱藏 (${stageCursor+1}/${D.STAGES.length})`, W/2, 46, 'bold 25px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
 
     const masked = stageMasked(stg);
-    drawPanel(24, 68, W-48, 144, 'rgba(10, 15, 32, 0.92)', stg.accent);
+    drawPanel(24, 68, W-48, 152, 'rgba(10, 15, 32, 0.92)', stg.accent);
     if(masked){
       ctx.fillStyle = '#0a0f20'; ctx.fillRect(936, 76, 296, 128);
       ctx.strokeStyle = stg.accent; ctx.strokeRect(936, 76, 296, 128);
@@ -3701,9 +3701,9 @@
     ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
     ctx.fillText(fitText(masked ? '代表詩人: ???   |   ⚙ ???' : `代表詩人: ${stg.poet}   |   ⚙ ${stg.gimmick.split('(')[0]}`, 868), 46, 140);
     ctx.fillStyle = '#ffe8a3'; ctx.font = '15px "Noto Sans TC", sans-serif';
-    const ly = wrapText(masked ? '一座被時間封存的城市。踏上擂台，謎底自會揭曉。' : stg.loreZh, 46, 164, 868, 19, 2);
+    const ly = wrapText(masked ? '一座被時間封存的城市。踏上擂台，謎底自會揭曉。' : stg.loreZh, 46, 162, 868, 18, 2);
     ctx.fillStyle = '#d9e4f5'; ctx.font = '14px Georgia, serif';
-    wrapText(masked ? 'A city sealed in time. Step onto the stage and the secret reveals itself.' : stg.lore, 46, ly + 2, 868, 17, 1);
+    wrapText(masked ? 'A city sealed in time. Step onto the stage and the secret reveals itself.' : stg.lore, 46, ly + 1, 868, 16, 2);
 
     // Pager Bar (12 arenas per page)
     const stagePageCount = Math.max(1, Math.ceil(D.STAGES.length / 12));
@@ -3711,12 +3711,12 @@
       const firstStage = page*12 + 1;
       const lastStage = Math.min(D.STAGES.length, firstStage + 11);
       const pagerW = Math.floor((W - 48 - (stagePageCount - 1) * 6) / stagePageCount);
-      addBtn(24 + page*(pagerW+6), 218, pagerW, 30, page === stagePageCount - 1 && D.STAGES[page*12].hidden ? `??? ${firstStage}–${lastStage}` : `STAGES ${firstStage}–${lastStage}`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
+      addBtn(24 + page*(pagerW+6), 224, pagerW, 28, page === stagePageCount - 1 && D.STAGES[page*12].hidden ? `??? ${firstStage}–${lastStage}` : `STAGES ${firstStage}–${lastStage}`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
         stagePage = page; stageCursor = page*12; sfx.move();
       }, stagePage === page);
     }
 
-    const cols = 4, gx = 24, gy = 256, cw = 302, ch = 122, gap = 8;
+    const cols = 4, gx = 24, gy = 258, cw = 302, ch = 120, gap = 8;
     const pageStages = D.STAGES.slice(stagePage * 12, stagePage * 12 + 12);
     pageStages.forEach((s, localIdx)=>{
       const i = stagePage * 12 + localIdx;
@@ -3800,9 +3800,9 @@
           ctx.fillStyle = '#ffd166'; ctx.font = 'bold 15.5px "Noto Sans TC", sans-serif';
           ctx.fillText(fitText(`✦ ${v.name} · ${v.nameZh}`, w - 28), x + 16, y + 26);
           ctx.fillStyle = '#ffffff'; ctx.font = 'italic 15px Georgia, serif';
-          const ey = wrapText(v.poem, x + 16, y + 50, w - 32, 18, 2);
+          const ey = wrapText(v.poem, x + 16, y + 48, w - 32, 17, 3);
           ctx.fillStyle = '#ffe8a3'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
-          wrapText(v.poemZh, x + 16, ey + 4, w - 32, 19, 2);
+          wrapText(v.poemZh, x + 16, ey + 3, w - 32, 17, 3);
           ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px monospace';
           ctx.fillText(fitText(`${v.quoteStatus === 'original-battle-caption' ? 'ORIGINAL BATTLE CAPTION · 原創戰鬥字幕' : 'SOURCE'} · ${v.src || ''}`, w - 28), x + 16, y + 142);
         });
@@ -3917,16 +3917,16 @@
       ];
       moves.forEach(([tag, move], index)=>{
         const col = index % 2, row = Math.floor(index / 2);
-        const x = 568 + col*330, y = 202 + row*198, w = 312, h = 184;
+        const x = 568 + col*330, y = 202 + row*198, w = 312, h = 190;
         drawPanel(x, y, w, h, 'rgba(255,255,255,0.04)', index >= 2 ? '#ffd166' : c.accentCol);
         ctx.fillStyle = index >= 2 ? '#ffd166' : c.accentCol; ctx.font = 'bold 15px "Segoe UI", "Noto Sans TC", sans-serif';
         ctx.fillText(fitText(`${tag} · ${move.name} · ${move.nameZh}`, w-20), x+12, y+22);
         ctx.fillStyle = '#d9e4f5'; ctx.font = 'italic 13.5px Georgia, serif';
-        let my = wrapText(move.explanation, x+12, y+48, w-24, 17, 3);
+        let my = wrapText(move.explanation, x+12, y+46, w-24, 17, 4);
         ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-        my = wrapText(move.explanationZh, x+12, my+4, w-24, 18, 3);
+        my = wrapText(move.explanationZh, x+12, my+4, w-24, 17, 4);
         ctx.fillStyle = '#80ed99'; ctx.font = 'bold 12.5px monospace';
-        ctx.fillText(fitText(`${move.quoteStatusZh} · ${move.src}`, w-24), x+12, y+168);
+        ctx.fillText(fitText(`${move.quoteStatusZh} · ${move.src}`, w-24), x+12, y+180);
       });
       const superMove = c.moves.super;
       drawPanel(568, 598, 654, 76, 'rgba(255,209,102,0.09)', '#ffd166');
