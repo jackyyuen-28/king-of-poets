@@ -31,7 +31,7 @@
     if(!id || !window.POET_EFFECTS || !window.POET_EFFECTS[id]) return null;
     if(!EFFECT_IMGS[id]){
       const im = new Image();
-      im.src = `assets/effects/${id}.png?v=20270106`;
+      im.src = `assets/effects/${id}.png?v=20270107`;
       EFFECT_IMGS[id] = im;
     }
     const im = EFFECT_IMGS[id];
@@ -49,6 +49,64 @@
       rot: (Math.random() - 0.5) * 0.35, flip: f.facing < 0
     });
     if(moveEffects.length > 6) moveEffects.shift();
+  }
+
+  // === MBTI + Zodiac affinity （相生相剋）===
+  // Data: data/personality.js (window.POET_PERSONALITY). Zodiac from documented
+  // birth dates (不詳 when unknown -> no element bonus). MBTI is a reasoned,
+  // interpretive attribution. Bonuses are deliberately small (total <= ~8%).
+  const ZODIAC_ELEMENT = {
+    '白羊座':'火','獅子座':'火','射手座':'火',
+    '金牛座':'土','處女座':'土','摩羯座':'土',
+    '雙子座':'風','天秤座':'風','水瓶座':'風',
+    '巨蟹座':'水','天蠍座':'水','雙魚座':'水'
+  };
+  // 相剋 cycle: 火剋風、風剋土、土剋水、水剋火
+  const ELEMENT_BEATS = { '火':'風', '風':'土', '土':'水', '水':'火' };
+  function personalityOf(id){
+    return (window.POET_PERSONALITY && window.POET_PERSONALITY[id]) || null;
+  }
+  function personalityLabel(id){
+    const p = personalityOf(id);
+    if(!p) return '';
+    const el = ZODIAC_ELEMENT[p.zodiac];
+    return `${p.mbti} · ${p.zodiac}${el ? '（' + el + '）' : ''}`;
+  }
+  // Returns { dmgMult, atkMeterMult, defMeterMult, notes:[zh strings] }
+  function affinityFor(atkId, defId, opts){
+    opts = opts || {};
+    const a = personalityOf(atkId), d = personalityOf(defId);
+    const out = { dmgMult: 1, atkMeterMult: 1, defMeterMult: 1, notes: [] };
+    if(!a || !d) return out;
+    const ea = ZODIAC_ELEMENT[a.zodiac], ed = ZODIAC_ELEMENT[d.zodiac];
+    if(ea && ed){
+      if(ELEMENT_BEATS[ea] === ed){ out.dmgMult += 0.04; out.notes.push(`相剋 ${ea}剋${ed} 傷害+4%`); }
+      else if(ea === ed){ out.atkMeterMult += 0.02; out.notes.push(`相生 同屬${ea} 儲氣+2%`); }
+    }
+    const A = a.mbti, Dm = d.mbti;
+    if(A[1] === 'N' && Dm[1] === 'S' && (opts.isSpecial || opts.isSuper)){
+      out.dmgMult += 0.03; out.notes.push('直覺 N 剋實感 S 必殺+3%');
+    }
+    if(A[2] === 'T' && Dm[2] === 'F'){
+      out.dmgMult += 0.02; out.defMeterMult += 0.03;
+      out.notes.push('理性 T 攻情感 F 傷害+2%／對方受擊儲氣+3%');
+    }
+    if(A[0] === 'E' && Dm[0] === 'I'){
+      out.atkMeterMult += 0.02; out.notes.push('外向 E 壓內向 I 儲氣+2%');
+    }
+    if(A[3] === 'P' && Dm[3] === 'J' && opts.isSpecial){
+      out.dmgMult += 0.01; out.notes.push('感知 P 破判斷 J 必殺+1%');
+    }
+    out.dmgMult = Math.min(out.dmgMult, 1.08);
+    return out;
+  }
+  function affinitySummary(id1, id2){
+    const fwd = affinityFor(id1, id2, { isSpecial: true });
+    const rev = affinityFor(id2, id1, { isSpecial: true });
+    const parts = [];
+    if(fwd.notes.length) parts.push(`1P ${fwd.notes.join('；')}`);
+    if(rev.notes.length) parts.push(`2P ${rev.notes.join('；')}`);
+    return parts.join('　|　');
   }
 
   function pickProjectileVfx(p){
@@ -626,7 +684,9 @@
   }
 
   // === GLOBAL GAME STATE ===
-  let scene = 'title'; // title | select | stageSelect | codex | vault | fight
+  let scene = 'title'; // title | select | stageSelect | codex | vault | loading | fight
+  let loadingGate = null; // { imgs, t, args } preload gate before a fight
+  let loadingBypass = false; // true when re-entering startMatch after gate/timeout
   let gameMode = 'team3v3'; // arcade1v1 | tower | team3v3 | quick1v1
   let vsHuman = false;
   let aiDiff = 'NORMAL'; // EASY | NORMAL | HARD
@@ -725,6 +785,41 @@
       out = out.slice(0, -1);
     }
     return out.trimEnd() + '…';
+  }
+  // Split text into <= maxLines lines fitting maxW at current ctx.font.
+  // Chinese: break at punctuation first, then greedy per character.
+  // English: greedy per word. Returns null if it cannot fit.
+  function wrapLinesFit(text, maxW, maxLines){
+    if(!text) return [''];
+    if(ctx.measureText(text).width <= maxW) return [text];
+    const isCJK = /[\u2E80-\u9FFF]/.test(text);
+    let tokens;
+    if(isCJK){
+      tokens = text.split(/(?<=[，。；：！？、,.!?;:])/).filter(Boolean);
+      if(tokens.length < 2) tokens = [...text];
+    } else {
+      tokens = text.split(/\s+/).filter(Boolean).map((w,i,a)=> i < a.length-1 ? w + ' ' : w);
+    }
+    const lines = [];
+    let line = '';
+    for(const tok of tokens){
+      const test = line + tok;
+      if(ctx.measureText(test.trimEnd()).width > maxW && line){
+        lines.push(line.trimEnd());
+        line = tok;
+        if(lines.length >= maxLines) return null;
+      } else line = test;
+      // Single token still too wide (long CJK segment): hard-split it
+      while(ctx.measureText(line.trimEnd()).width > maxW){
+        let cut = line.length - 1;
+        while(cut > 1 && ctx.measureText(line.slice(0, cut)).width > maxW) cut--;
+        lines.push(line.slice(0, cut));
+        line = line.slice(cut);
+        if(lines.length >= maxLines) return null;
+      }
+    }
+    if(line.trim()) lines.push(line.trimEnd());
+    return lines.length <= maxLines ? lines : null;
   }
   function wrapText(text, x, y, maxW, lh, maxLines){
     if(!text) return y;
@@ -1197,6 +1292,8 @@
     if(rv){
       poemCard = { title:'POETIC RIVALRY · 詩壇交鋒', titleZh:rv[1], line:rv[1], lineZh:rv[0], src:currentStage.nameZh || currentStage.name, t:3.6, color:'#ffd166' };
     }
+    const affSum = affinitySummary(id1, id2);
+    if(affSum) spawnPopup(W/2, 150, 'MBTI × 星座 相生相剋', affSum, '#ffd166', true);
     if(round === 1) sfx.annVoice('round_1');
     else if(round === 2) sfx.annVoice('round_2');
     else if(round >= 3) sfx.annVoice('final_round');
@@ -1205,11 +1302,31 @@
   }
 
   function startMatch(team1, team2, stgIdx, mode){
+    // Preload gate: portraits + sprites + stage + effect images for the
+    // selected fighters must be ready before the fight, so no placeholder
+    // art ever shows in combat. Brief elegant loading screen; 4s timeout
+    // falls back to silhouette placeholders rather than hanging.
+    const stage = D.STAGES[stgIdx % D.STAGES.length];
+    const ids = [...team1, ...team2].filter(Boolean);
+    const imgs = SPRITES.preloadImages ? SPRITES.preloadImages(ids) : [];
+    const stgImg = STAGES_API.preloadStage ? STAGES_API.preloadStage(stage.id) : null;
+    if(stgImg) imgs.push(stgImg);
+    for(const id of ids){
+      const eid = window.POET_EFFECT && window.POET_EFFECT[id];
+      if(eid){ effectImg(eid); if(EFFECT_IMGS[eid]) imgs.push(EFFECT_IMGS[eid]); }
+    }
+    const pending = imgs.filter(im => !(im.complete && im.naturalWidth > 0));
+    if(pending.length && !loadingBypass){
+      loadingGate = { imgs, t: 0, args: [team1, team2, stgIdx, mode] };
+      scene = 'loading';
+      return;
+    }
+    loadingGate = null; loadingBypass = false;
     gameMode = mode;
     p1Team = team1.slice(); p2Team = team2.slice();
     p1Idx = 0; p2Idx = 0; p1Wins = 0; p2Wins = 0;
     round = 1;
-    currentStage = D.STAGES[stgIdx % D.STAGES.length];
+    currentStage = stage;
     p1 = null; p2 = null; paused = false;
     scene = 'fight';
     spawnActiveFighters();
@@ -1376,7 +1493,8 @@
       const comboScale = Math.max(0.55, 1 - atkCombo * 0.05);
       const laureateMult = (atk.laureateReady && (opts.isSpecial || opts.isSuper)) ? 1.20 : 1;
       if(laureateMult > 1) atk.laureateReady = false;
-      actual = (Number(dmg) || 0) * (atk.buffDmg || 1) * stageMult * comboScale * laureateMult;
+      const aff = affinityFor(atk.char.id, def.char.id, opts);
+      actual = (Number(dmg) || 0) * (atk.buffDmg || 1) * stageMult * comboScale * laureateMult * aff.dmgMult;
       if(!Number.isFinite(actual)) actual = 0;
 
       // Couplet Link: Alternating Special 1 -> Special 2 within 3.0s grants Bonus DMG!
@@ -1487,8 +1605,9 @@
     const beatMult = (currentStage.gimmickId === 'jazzbeat' && gState.jazzPulse) ? 1.5 : 1;
     const climaxMult = gState.climaxTriggered ? 1.3 : 1;
     const rageMeterMult = (atk.char.movement === 'beat' && atk.hp <= 45) ? 1.25 : 1;
-    if(Number.isFinite(atk.meter)) atk.meter = clamp(atk.meter + (actual*0.65 + (blocked ? 3 : 5)) * beatMult * climaxMult * rageMeterMult, 0, 100);
-    if(Number.isFinite(def.meter)) def.meter = clamp(def.meter + actual*0.48 * climaxMult, 0, 100);
+    const affM = affinityFor(atk.char.id, def.char.id, opts);
+    if(Number.isFinite(atk.meter)) atk.meter = clamp(atk.meter + (actual*0.65 + (blocked ? 3 : 5)) * beatMult * climaxMult * rageMeterMult * affM.atkMeterMult, 0, 100);
+    if(Number.isFinite(def.meter)) def.meter = clamp(def.meter + actual*0.48 * climaxMult * affM.defMeterMult, 0, 100);
 
     if(!blocked && (opts.showPoem || dmg >= 12)){
       const m = opts.moveObj || (atk.attack ? atk.attack.m : atk.char.moves.heavy);
@@ -3121,6 +3240,21 @@
       return;
     }
 
+    if(scene === 'loading'){
+      if(loadingGate){
+        loadingGate.t += dt;
+        const ready = loadingGate.imgs.every(im => im.complete && im.naturalWidth > 0);
+        if(ready || loadingGate.t > 4){
+          const args = loadingGate.args;
+          loadingGate = null;
+          loadingBypass = true; // proceed even if some art timed out (silhouette fallback)
+          startMatch(args[0], args[1], args[2], args[3]);
+        }
+      } else scene = 'title';
+      for(const k in pressed) delete pressed[k];
+      return;
+    }
+
     if(scene === 'title'){
       if(pressed['ArrowRight'] || pressed['KeyD']){ coverIdx = (coverIdx+1)%D.CHARS.length; coverTimer=0; sfx.move(); }
       if(pressed['ArrowLeft']  || pressed['KeyA']){ coverIdx = (coverIdx+D.CHARS.length-1)%D.CHARS.length; coverTimer=0; sfx.move(); }
@@ -3447,7 +3581,9 @@
   function drawOutlinedText(txt, x, y, font, fill, stroke, align){
     ctx.save();
     ctx.font = font; ctx.textAlign = align || 'left';
-    ctx.strokeStyle = stroke || '#000'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+    ctx.strokeStyle = stroke || '#000';
+    const fsMatch = /([0-9.]+)px/.exec(font || '');
+    ctx.lineWidth = Math.max(5, (fsMatch ? parseFloat(fsMatch[1]) : 20) * 0.11); ctx.lineJoin = 'round';
     ctx.strokeText(txt, x, y);
     ctx.fillStyle = fill || '#fff';
     ctx.fillText(txt, x, y);
@@ -3582,6 +3718,11 @@
     ctx.font = 'bold 12px monospace';
     ctx.textAlign = 'left';
     ctx.fillText(`REGION · ${regionLabel(sel)}`, 58, 104);
+    ctx.fillStyle = 'rgba(3, 8, 24, 0.82)';
+    ctx.fillRect(206, 88, 152, 22);
+    ctx.fillStyle = '#d5b8ff'; ctx.font = 'bold 12.5px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(fitText(`✦ ${personalityLabel(sel.id)}`, 146), 282, 104);
+    ctx.textAlign = 'left';
     if(!selUnlocked){
       ctx.fillStyle = 'rgba(8, 6, 20, 0.62)'; ctx.fillRect(42, 78, 316, 384);
       drawOutlinedText('🔒 HIDDEN ARCHON', 200, 260, 'bold 22px Impact, sans-serif', '#ffd166', '#000', 'center');
@@ -3928,6 +4069,9 @@
     ctx.fillText(fitText(displayTitle(c) + (unlocked ? '' : '  🔒 HIDDEN'), 700), 568, 152);
     ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 15.5px monospace';
     ctx.fillText(fitText(`${c.country} (${c.years}) · ${c.archetype} · Mastery Lv.${rank.lv} ${rank.zh}`, 650), 568, 176);
+    const pers = personalityOf(c.id);
+    if(pers){ ctx.fillStyle = '#d5b8ff'; ctx.font = 'bold 15.5px "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(`✦ ${personalityLabel(c.id)} · ${pers.zodiacBasis}`, 654), 568, 196); }
 
     SPRITES.drawPortrait(ctx, c, 48, 174, 220, 255, false, 'idle');
     const demo = { char: c, x: 158, y: 660, facing:1, state:'idle', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:true };
@@ -3953,6 +4097,10 @@
         qy2 = wrapText(c.quote.quoteZh, 584, qy2 + 4, 622, 22, 2);
         ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
         ctx.fillText(fitText(`— ${c.quote.source}`, 622), 584, qy + 136);
+      }
+      if(pers){
+        ctx.fillStyle = '#d5b8ff'; ctx.font = '14px "Noto Sans TC", sans-serif';
+        wrapText(`MBTI ${pers.mbti}（詮釋性歸屬）：${pers.mbtiNoteZh}`, 568, 628, 654, 18, 1);
       }
       ctx.fillStyle = '#d9e4f5'; ctx.font = '14px "Segoe UI", "Noto Sans TC", sans-serif';
       ctx.fillText(fitText(`♫ 主題音樂：${BGM_THEMES[themeForChar(c.id)].label}`, 654), 568, 652);
@@ -4688,33 +4836,54 @@
         else { ctx.fillStyle = b.col; ctx.fillRect(-b.sz/2, -b.sz/2, b.sz, b.sz*0.55); }
         ctx.restore();
       }
-      // Portrait medallion left, poet + super name top
+      // Portrait medallion, small in the corner so the quote owns the screen
       const pop = 1 + Math.max(0, 0.35 - age) * 1.1;
-      ctx.save(); ctx.translate(150, H/2-30); ctx.scale(pop, pop);
-      drawPanel(-92, -150, 184, 300, 'rgba(8,12,28,0.94)', accent);
-      SPRITES.drawPortrait(ctx, cine.f.char, -84, -142, 168, 284, false, 'super');
+      ctx.save(); ctx.translate(96, 196); ctx.scale(pop, pop);
+      drawPanel(-62, -96, 124, 192, 'rgba(8,12,28,0.94)', accent);
+      SPRITES.drawPortrait(ctx, cine.f.char, -56, -90, 112, 180, false, 'super');
       ctx.restore();
       ctx.textAlign = 'center';
-      drawOutlinedText('MAX SUPER · 超必殺詩篇', W/2 + 70, 138, 'italic 900 30px "Impact", "Noto Sans TC", sans-serif', accent, '#000', 'center');
-      drawOutlinedText(fitText(`${displayTitle(cine.f.char)} — ${cine.name} · ${cine.nameZh}`, 900), W/2 + 70, 176, 'bold 24px "Segoe UI", "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
-      // THE famous line, huge, slam-in scale, auto-fit (longest zh quote = 24 chars)
-      const slam = age < 0.22 ? 1.55 - (age/0.22)*0.55 : 1 + Math.sin(age*7)*0.012;
-      ctx.save(); ctx.translate(W/2 + 70, 318); ctx.scale(slam, slam);
-      let qSize = 64;
-      ctx.font = `900 ${qSize}px "Noto Sans TC", sans-serif`;
-      while(qSize > 30 && ctx.measureText(cine.quoteZh).width > 880){ qSize -= 4; ctx.font = `900 ${qSize}px "Noto Sans TC", sans-serif`; }
-      ctx.shadowColor = accent; ctx.shadowBlur = 34;
-      drawOutlinedText(cine.quoteZh, 0, 0, `900 ${qSize}px "Noto Sans TC", sans-serif`, '#ffffff', '#1a0533', 'center');
+      drawOutlinedText('MAX SUPER · 超必殺詩篇', W/2, 128, 'italic 900 34px "Impact", "Noto Sans TC", sans-serif', accent, '#000', 'center');
+      drawOutlinedText(fitText(`${displayTitle(cine.f.char)} — ${cine.name} · ${cine.nameZh}`, 1080), W/2, 168, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+      // THE famous line, FULL-SCREEN huge: zh 118px down to 64px floor,
+      // wrapping to 2 lines before ever shrinking small. Width up to 1180.
+      const slam = age < 0.22 ? 1.6 - (age/0.22)*0.6 : 1 + Math.sin(age*7)*0.012;
+      let qSize = 118, qLines = null;
+      while(qSize >= 64){
+        ctx.font = `900 ${qSize}px "Noto Sans TC", sans-serif`;
+        qLines = wrapLinesFit(cine.quoteZh, 1180, 2);
+        if(qLines) break;
+        qSize -= 6;
+      }
+      if(!qLines){ qSize = 64; ctx.font = `900 ${qSize}px "Noto Sans TC", sans-serif`; qLines = wrapLinesFit(cine.quoteZh, 1180, 3) || [cine.quoteZh]; }
+      const qLineH = qSize * 1.18;
+      const qTopY = qLines.length > 1 ? 268 : 330;
+      ctx.save(); ctx.translate(W/2, qTopY + (qLines.length-1)*qLineH/2); ctx.scale(slam, slam);
+      ctx.shadowColor = accent; ctx.shadowBlur = 46;
+      qLines.forEach((ln, i)=>{
+        drawOutlinedText(ln, 0, (i - (qLines.length-1)/2) * qLineH + qSize*0.36,
+          `900 ${qSize}px "Noto Sans TC", sans-serif`, '#ffffff', '#1a0533', 'center');
+      });
       ctx.shadowBlur = 0;
       ctx.restore();
-      // English line + source below
-      ctx.textAlign = 'center';
-      let eSize = 27;
-      ctx.font = `italic bold ${eSize}px Georgia, serif`;
-      while(eSize > 16 && ctx.measureText(cine.quoteEn).width > 900){ eSize -= 2; ctx.font = `italic bold ${eSize}px Georgia, serif`; }
-      drawOutlinedText(cine.quoteEn, W/2 + 70, 392, `italic bold ${eSize}px Georgia, serif`, '#ffe8a3', '#000', 'center');
-      if(cine.quoteSrc) drawOutlinedText(fitText(`❝ ${cine.quoteSrc}`, 900), W/2 + 70, 432, 'bold 19px "Segoe UI", "Noto Sans TC", sans-serif', '#a8e6ff', '#000', 'center');
-      if(cine.effectZh) drawOutlinedText(fitText(`★ ${cine.effect} · ${cine.effectZh}`, 900), W/2 + 70, 466, 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#000', 'center');
+      // English line, also large: 44px down to 34px floor, wrapped to 2 lines
+      const enY = qTopY + qLines.length * qLineH + 34;
+      let eSize = 44, eLines = null;
+      while(eSize >= 34){
+        ctx.font = `italic bold ${eSize}px Georgia, serif`;
+        eLines = wrapLinesFit(cine.quoteEn, 1140, 2);
+        if(eLines) break;
+        eSize -= 2;
+      }
+      if(!eLines){ eSize = 34; ctx.font = `italic bold ${eSize}px Georgia, serif`; eLines = wrapLinesFit(cine.quoteEn, 1140, 3) || [cine.quoteEn]; }
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 16;
+      eLines.forEach((ln, i)=>{
+        drawOutlinedText(ln, W/2, enY + i * eSize * 1.22, `italic bold ${eSize}px Georgia, serif`, '#ffe8a3', '#000', 'center');
+      });
+      ctx.restore();
+      const srcY = enY + eLines.length * eSize * 1.22 + 16;
+      if(cine.quoteSrc) drawOutlinedText(fitText(`❝ ${cine.quoteSrc}`, 1100), W/2, srcY, 'bold 22px "Segoe UI", "Noto Sans TC", sans-serif', '#a8e6ff', '#000', 'center');
+      if(cine.effectZh) drawOutlinedText(fitText(`★ ${cine.effect} · ${cine.effectZh}`, 1100), W/2, srcY + 34, 'bold 20px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#000', 'center');
       ctx.globalAlpha = alpha * 0.75;
       ctx.fillStyle = '#cdd8ee'; ctx.font = '14px "Segoe UI", "Noto Sans TC", sans-serif';
       ctx.fillText('按 J / K / L 跳過 · press to skip', W/2, H - 34);
@@ -4825,6 +4994,32 @@
     ctx.restore();
   }
 
+
+  function renderLoading(){
+    const bg = ctx.createRadialGradient(W/2, H/2, 40, W/2, H/2, 760);
+    bg.addColorStop(0, '#0a1a44'); bg.addColorStop(0.6, '#040c29'); bg.addColorStop(1, '#020412');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const total = loadingGate ? loadingGate.imgs.length : 1;
+    const done = loadingGate ? loadingGate.imgs.filter(im => im.complete && im.naturalWidth > 0).length : total;
+    const prog = total ? done / total : 1;
+    // Silhouette portraits of the two lead poets (or their art once ready)
+    const args = loadingGate ? loadingGate.args : [[], []];
+    const c1 = D.charById(args[0][0]), c2 = D.charById(args[1][0]);
+    if(c1) SPRITES.drawPortrait(ctx, c1, W/2 - 330, 190, 240, 300, false, 'idle');
+    if(c2) SPRITES.drawPortrait(ctx, c2, W/2 + 90, 190, 240, 300, true, 'idle');
+    drawOutlinedText('VS', W/2, 355, 'italic 900 54px Georgia, serif', '#ffd166', '#000', 'center');
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px "Noto Sans TC", sans-serif';
+    ctx.fillText('載入中 LOADING…', W/2, 545);
+    // Progress bar
+    const bw = 520, bx = W/2 - bw/2, by = 565;
+    ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fillRect(bx, by, bw, 12);
+    ctx.fillStyle = '#ffd166'; ctx.fillRect(bx, by, bw * prog, 12);
+    ctx.strokeStyle = 'rgba(255,209,102,0.7)'; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, bw, 12);
+    ctx.fillStyle = '#a8b8d0'; ctx.font = '15px "Noto Sans TC", sans-serif';
+    ctx.fillText(`${done} / ${total} · 詩人與舞台準備中`, W/2, 605);
+  }
+
   function render(){
     hitBoxes = [];
     ctx.clearRect(0, 0, W, H);
@@ -4837,6 +5032,7 @@
     else if(scene === 'stageSelect') renderStageSelect();
     else if(scene === 'codex') renderCodex();
     else if(scene === 'vault') renderVault();
+    else if(scene === 'loading') renderLoading();
     else if(scene === 'fight') renderFight();
     ctx.restore();
   }

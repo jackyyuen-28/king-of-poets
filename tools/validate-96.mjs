@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 globalThis.window = globalThis;
-for (const f of ['data/poets-26.js', 'data/poets-24.js', 'data/poets-24b.js', 'data/quotes.js', 'data/stages-26.js', 'data/stages-hidden.js', 'data.js', 'data/effects.js']) {
+for (const f of ['data/poets-26.js', 'data/poets-24.js', 'data/poets-24b.js', 'data/quotes.js', 'data/stages-26.js', 'data/stages-hidden.js', 'data.js', 'data/effects.js', 'data/personality.js']) {
   eval(readFileSync(join(root, f), 'utf8'));
 }
 const D = globalThis.POET_DATA;
@@ -47,8 +47,23 @@ for (const eid of effectIds) {
   if (!usedEffects.has(eid)) errors.push(`effect ${eid}: not assigned to any poet`);
   if (!EFFECTS[eid].name || !EFFECTS[eid].nameZh) errors.push(`effect ${eid}: missing bilingual name`);
 }
+// MBTI + zodiac for every poet (zodiac may be 不詳 with stated basis).
+const PERSONALITY = globalThis.POET_PERSONALITY || {};
+const ZODIACS = new Set(['白羊座','金牛座','雙子座','巨蟹座','獅子座','處女座','天秤座','天蠍座','射手座','摩羯座','水瓶座','雙魚座','不詳']);
+let unknownZodiac = 0;
+for (const c of D.CHARS) {
+  const p = PERSONALITY[c.id];
+  if (!p) { errors.push(`${c.id}: missing personality entry`); continue; }
+  if (!/^[EI][NS][TF][JP]$/.test(p.mbti || '')) errors.push(`${c.id}: invalid MBTI ${p.mbti}`);
+  if (!ZODIACS.has(p.zodiac)) errors.push(`${c.id}: invalid zodiac ${p.zodiac}`);
+  if (p.zodiac === '不詳') unknownZodiac++;
+  if (!p.zodiacBasis) errors.push(`${c.id}: missing zodiacBasis`);
+  if (!p.mbtiNoteZh) errors.push(`${c.id}: missing mbtiNoteZh`);
+}
+if (Object.keys(PERSONALITY).length !== D.CHARS.length)
+  errors.push(`personality entries ${Object.keys(PERSONALITY).length} != poets ${D.CHARS.length}`);
 if (errors.length) {
   console.error('VALIDATION FAILED\n' + errors.join('\n'));
   process.exit(1);
 }
-console.log(`OK: ${D.CHARS.length} poets, ${D.STAGES.length} stages (144 home + 2 hidden), unique home stage + quote + BGM for every poet, 60 move effects assigned to all poets and all used.`);
+console.log(`OK: ${D.CHARS.length} poets, ${D.STAGES.length} stages (144 home + 2 hidden), unique home stage + quote + BGM for every poet, 60 move effects assigned to all poets and all used, MBTI+zodiac for all poets (${unknownZodiac} zodiac 不詳).`);

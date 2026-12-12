@@ -1055,5 +1055,6 @@ window.POET_STAGES = (function(){
     return !!(img && img.complete && img.naturalWidth > 0);
   }
 
-  return { drawStage, drawStageThumbnail, hasPaintedStage, FLOOR };
+  function preloadStage(id){ return ensureStageImage(id); }
+  return { drawStage, drawStageThumbnail, hasPaintedStage, preloadStage, FLOOR };
 })();

@@ -65,7 +65,7 @@ window.POET_SPRITES = (function(){
     if(!img){
       img = new Image();
       img.decoding = 'async';
-      img.src = `assets/portraits/${id}.jpg?v=20270106`;
+      img.src = `assets/portraits/${id}.jpg?v=20270107`;
       portraitImages[id] = img;
     }
     return img;
@@ -131,7 +131,7 @@ window.POET_SPRITES = (function(){
       const img = new Image();
       img.decoding = 'async';
       img.fetchPriority = 'high';
-      img.src = `assets/sprites/${id}.png?v=20270106`;
+      img.src = `assets/sprites/${id}.png?v=20270107`;
       rs = { img, cellW: 340, cellH: 340, map: POSE_MAP_STD };
       RASTER_SPRITES[id] = rs;
     }
@@ -322,6 +322,54 @@ window.POET_SPRITES = (function(){
   }
 
   // === 2000s BENGUS / ALPHA 3 HEROIC PORTRAIT RENDERER ===
+  // Elegant loading placeholder: dark silhouette + accent glow + shimmer.
+  // (Replaces the old flat procedural cartoon faces while raster art loads.)
+  function drawSilhouettePortrait(ctx, c, x, y, w, h){
+    const t = performance.now() / 1000;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    const bg = ctx.createLinearGradient(x, y, x, y + h);
+    bg.addColorStop(0, '#0b1128'); bg.addColorStop(0.6, '#101a3d'); bg.addColorStop(1, '#05070f');
+    ctx.fillStyle = bg; ctx.fillRect(x, y, w, h);
+    // Accent halo behind the silhouette
+    const cx = x + w/2, cy = y + h*0.44, R = Math.min(w, h);
+    const halo = ctx.createRadialGradient(cx, cy, R*0.05, cx, cy, R*0.62);
+    halo.addColorStop(0, (c.accentCol || '#ffd166') + '55');
+    halo.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = halo; ctx.fillRect(x, y, w, h);
+    // Head + shoulders silhouette
+    ctx.fillStyle = 'rgba(4,6,16,0.92)';
+    ctx.strokeStyle = c.accentCol || '#ffd166';
+    ctx.lineWidth = Math.max(1.5, R*0.008);
+    ctx.shadowColor = c.accentCol || '#ffd166';
+    ctx.shadowBlur = 14 + 8*Math.sin(t*3.2);
+    ctx.beginPath(); ctx.arc(cx, y + h*0.40, R*0.20, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - R*0.42, y + h);
+    ctx.quadraticCurveTo(cx - R*0.40, y + h*0.66, cx - R*0.16, y + h*0.60);
+    ctx.lineTo(cx + R*0.16, y + h*0.60);
+    ctx.quadraticCurveTo(cx + R*0.40, y + h*0.66, cx + R*0.42, y + h);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    // Shimmer sweep
+    const sx = x + ((t*0.55) % 1.6 - 0.3) * w;
+    const shim = ctx.createLinearGradient(sx - w*0.22, y, sx + w*0.22, y);
+    shim.addColorStop(0, 'rgba(255,255,255,0)');
+    shim.addColorStop(0.5, 'rgba(255,255,255,0.13)');
+    shim.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = shim; ctx.fillRect(x, y, w, h);
+    if(h >= 110){
+      ctx.fillStyle = 'rgba(220,230,250,0.92)';
+      ctx.font = `bold ${Math.max(13, Math.min(19, w*0.075))}px "Noto Sans TC", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(c.nameZh || c.name || '', cx, y + h - 30);
+      ctx.fillStyle = 'rgba(160,180,220,0.85)';
+      ctx.font = '12px "Noto Sans TC", sans-serif';
+      ctx.fillText('載入中 LOADING…', cx, y + h - 12);
+    }
+    ctx.restore();
+  }
+
   function drawPortrait(ctx, c, x, y, w, h, flip, expr){
     const rImg = ensurePortraitImage(c.id);
     if(rImg && rImg.complete && rImg.naturalWidth > 0){
@@ -329,7 +377,6 @@ window.POET_SPRITES = (function(){
       ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
       ctx.translate(x + w/2, y + h/2);
       if(flip) ctx.scale(-1, 1);
-      // Cover fit so square portraits fill both square icons and tall KOF XIII panels cleanly
       const scale = Math.max(w / rImg.naturalWidth, h / rImg.naturalHeight);
       const dw = rImg.naturalWidth * scale, dh = rImg.naturalHeight * scale;
       ctx.drawImage(rImg, -dw/2, -dh/2, dw, dh);
@@ -341,153 +388,9 @@ window.POET_SPRITES = (function(){
       ctx.restore();
       return;
     }
-    ctx.save();
-    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-
-    // Dynamic energy burst background
-    const bg = ctx.createLinearGradient(x, y, x + w, y + h);
-    bg.addColorStop(0, '#0a0f24');
-    bg.addColorStop(0.55, shadeHex(c.topCol, 0.85));
-    bg.addColorStop(1, '#070914');
-    ctx.fillStyle = bg; ctx.fillRect(x, y, w, h);
-
-    // Radiating Capcom speedlines
-    ctx.save();
-    ctx.translate(x + w*0.5, y + h*0.42);
-    ctx.strokeStyle = c.accentCol;
-    ctx.globalAlpha = 0.26;
-    ctx.lineWidth = 2.5;
-    for(let a=0; a<16; a++){
-      const ang = (a / 16) * Math.PI * 2;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(ang)*w*0.18, Math.sin(ang)*w*0.18);
-      ctx.lineTo(Math.cos(ang)*w*0.75, Math.sin(ang)*w*0.75);
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    ctx.translate(x + w*0.5, y + h*0.55);
-    if(flip) ctx.scale(-1, 1);
-    const s = Math.min(w, h) / 112;
-    ctx.scale(s, s);
-
-    // Iconic Shoulders & Outfit Silhouettes in Portrait
-    const coatCol = c.id === 'gorman' ? '#f4b41a' : (c.id === 'holub' ? '#eef4fa' : c.topCol);
-    ctx.fillStyle = coatCol;
-    ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(-54, 58); ctx.lineTo(-40, 14); ctx.quadraticCurveTo(0, 0, 40, 14); ctx.lineTo(54, 58);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-
-    // Outfit-specific portrait details!
-    if(c.id === 'neruda'){
-      // Colorful striped Andean poncho over green coat
-      ctx.fillStyle = '#1b4965';
-      ctx.beginPath(); ctx.moveTo(-44, 58); ctx.lineTo(-26, 12); ctx.lineTo(26, 12); ctx.lineTo(44, 58); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#c1121f'; ctx.fillRect(-32, 34, 64, 8);
-      ctx.fillStyle = '#fcbf49'; ctx.fillRect(-36, 46, 72, 5);
-    } else if(c.id === 'szymborska'){
-      // Pearl necklace on teal blazer
-      ctx.fillStyle = '#ffffff';
-      for(let p=-3; p<=3; p++){
-        ctx.beginPath(); ctx.arc(p*6.5, 22 + (3-Math.abs(p))*2.5, 3, 0, Math.PI*2); ctx.fill();
-      }
-    } else if(c.id === 'darwish'){
-      // Keffiyeh scarf over charcoal suit shoulders
-      ctx.fillStyle = '#f2efe6';
-      ctx.beginPath(); ctx.moveTo(-28, 12); ctx.lineTo(-10, 58); ctx.lineTo(-28, 58); ctx.lineTo(-38, 18); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(28, 12); ctx.lineTo(10, 58); ctx.lineTo(28, 58); ctx.lineTo(38, 18); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if(c.id === 'angelou'){
-      // Large sculptural golden earrings!
-      ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3.2;
-      ctx.beginPath(); ctx.arc(-26, 6, 7, 0, Math.PI*2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(26, 6, 7, 0, Math.PI*2); ctx.stroke();
-    } else if(c.id === 'hankang'){
-      // White Hanbok collar & ribbon
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.moveTo(-20, 12); ctx.lineTo(0, 38); ctx.lineTo(20, 12); ctx.lineTo(14, 12); ctx.lineTo(0, 30); ctx.lineTo(-14, 12); ctx.closePath(); ctx.fill();
-    } else if(c.id === 'harjo'){
-      // Turquoise collar accent
-      ctx.fillStyle = '#2ec4b6';
-      ctx.beginPath(); ctx.moveTo(-18, 14); ctx.lineTo(0, 36); ctx.lineTo(18, 14); ctx.closePath(); ctx.fill();
-    } else {
-      // Crisp shirt/collar V
-      ctx.fillStyle = c.accentCol;
-      ctx.beginPath(); ctx.moveTo(-16, 12); ctx.lineTo(0, 34); ctx.lineTo(16, 12); ctx.closePath(); ctx.fill();
-    }
-
-    // Neck & Clavicle Shadow
-    ctx.fillStyle = shadeHex(c.skin, 0.85);
-    ctx.fillRect(-10, -4, 20, 22);
-
-    // Chiseled Head & Jawline
-    ctx.beginPath();
-    ctx.moveTo(-23, -34); ctx.lineTo(-22, -5); ctx.lineTo(-12, 10); ctx.lineTo(0, 15);
-    ctx.lineTo(13, 10); ctx.lineTo(22, -5); ctx.lineTo(23, -34);
-    ctx.quadraticCurveTo(0, -44, -23, -34);
-    ctx.closePath();
-    ctx.fillStyle = c.skin; ctx.fill();
-
-    // Dramatic Bengus diagonal cel-shading shadow on left face plane
-    ctx.save(); ctx.clip();
-    ctx.fillStyle = 'rgba(70, 22, 12, 0.24)';
-    ctx.beginPath(); ctx.moveTo(-24, -38); ctx.lineTo(-3, -38); ctx.lineTo(-7, 16); ctx.lineTo(-24, 16); ctx.closePath(); ctx.fill();
-    ctx.restore();
-    ctx.strokeStyle = '#0c0814'; ctx.lineWidth = 2.8; ctx.stroke();
-
-    // Sculpted Nose & Brow Bridge Shadow
-    ctx.strokeStyle = shadeHex(c.skin, 0.62); ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.moveTo(0, -17); ctx.lineTo(3, -5); ctx.lineTo(-2, -3); ctx.stroke();
-
-    // Fierce Anime/Arcade Eyes
-    const fierce = expr === 'attack' || expr === 'super';
-    [-9, 10].forEach((ex, i)=>{
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.moveTo(ex - 7, -15);
-      ctx.quadraticCurveTo(ex, fierce ? -19 : -20, ex + 7, -15);
-      ctx.quadraticCurveTo(ex, -11, ex - 7, -15);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = c.id === 'borges' ? '#90a4b8' : (c.eyeCol || '#1a151c');
-      ctx.beginPath(); ctx.arc(ex + (i===0?1:0), -15, 3.6, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(ex - 1, -17, 2.2, 2.2);
-    });
-
-    // Dynamic Eyebrows
-    ctx.strokeStyle = c.hair; ctx.lineWidth = 3.2;
-    ctx.beginPath();
-    ctx.moveTo(-17, fierce ? -23 : -21); ctx.lineTo(-2, fierce ? -19 : -22);
-    ctx.moveTo(3, fierce ? -19 : -22); ctx.lineTo(18, fierce ? -23 : -21);
-    ctx.stroke();
-
-    // Facial hair
-    if(c.facial === 'beard'){
-      ctx.fillStyle = c.hair;
-      ctx.beginPath(); ctx.moveTo(-20, -2); ctx.quadraticCurveTo(0, 26, 20, -2); ctx.lineTo(14, 18); ctx.lineTo(-14, 18); ctx.closePath(); ctx.fill();
-    } else if(c.facial === 'stache'){
-      ctx.fillStyle = c.hair;
-      ctx.beginPath(); ctx.ellipse(1, -1, 11, 3.6, 0, 0, Math.PI*2); ctx.fill();
-    }
-
-    // Expressive Mouth
-    ctx.fillStyle = '#6b2024';
-    if(fierce){
-      ctx.beginPath(); ctx.roundRect(-6, 3, 13, 6, 2); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.fillRect(-4, 3.5, 9, 2.2);
-    } else {
-      ctx.beginPath(); ctx.moveTo(-5, 5); ctx.quadraticCurveTo(1, 7, 7, 4); ctx.strokeStyle='#6b2024'; ctx.lineWidth=2.5; ctx.stroke();
-    }
-
-    drawHairAndHeadgear(ctx, c, 0, -14, 24, true);
-
-    // Bright Rim Highlight
-    ctx.strokeStyle = c.accentCol; ctx.lineWidth = 2.5; ctx.globalAlpha = 0.75;
-    ctx.beginPath(); ctx.arc(0, -14, 25, -0.55, 0.75); ctx.stroke();
-    ctx.restore();
+    drawSilhouettePortrait(ctx, c, x, y, w, h);
   }
 
-  // === SIGNATURE LITERARY WEAPON / RELIC PROPS ===
   function drawWeaponProp(ctx, c, hx, hy, time, rotBonus){
     ctx.save();
     ctx.translate(hx, hy);
@@ -749,6 +652,45 @@ window.POET_SPRITES = (function(){
     const airRatio = Math.max(0.35, 1 - (floorY - y) / 420);
     ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
     ctx.beginPath(); ctx.ellipse(x, floorY + 6, 52 * airRatio, 14 * airRatio, 0, 0, Math.PI*2); ctx.fill();
+
+    // Raster sprite still loading: elegant dark silhouette + accent glow,
+    // never the old flat procedural cartoon body.
+    const rsCheck = ensureSprite(c.id);
+    if(!rsCheck || !rsCheck.img.complete || rsCheck.img.naturalWidth === 0){
+      const bob = Math.sin(time*5.5)*3;
+      ctx.save();
+      ctx.translate(x, y + bob);
+      ctx.scale(f.facing || 1, 1);
+      ctx.fillStyle = 'rgba(4,6,16,0.90)';
+      ctx.strokeStyle = c.accentCol || '#ffd166';
+      ctx.lineWidth = 2.5;
+      ctx.shadowColor = c.accentCol || '#ffd166';
+      ctx.shadowBlur = 18 + 10*Math.sin(time*3.4);
+      // Head
+      ctx.beginPath(); ctx.arc(6, -252, 30, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      // Torso + coat
+      ctx.beginPath();
+      ctx.moveTo(-34, -218); ctx.quadraticCurveTo(4, -232, 42, -216);
+      ctx.lineTo(52, -96); ctx.quadraticCurveTo(8, -78, -40, -96);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Legs in fighting stance
+      ctx.beginPath();
+      ctx.moveTo(-30, -100); ctx.lineTo(2, -100); ctx.lineTo(-16, -4); ctx.lineTo(-44, -4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(8, -100); ctx.lineTo(40, -100); ctx.lineTo(62, -4); ctx.lineTo(34, -4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Guard arms
+      ctx.beginPath();
+      ctx.moveTo(30, -205); ctx.quadraticCurveTo(76, -196, 84, -158); ctx.lineTo(58, -148);
+      ctx.quadraticCurveTo(48, -178, 18, -186); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(220,230,250,0.9)';
+      ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.scale(f.facing || 1, 1);
+      ctx.fillText('載入中…', 0, -296);
+      ctx.restore();
+      return;
+    }
 
     // If character has a real KOF/SF raster sprite sheet, render it!
     const rs = ensureSprite(c.id);
@@ -1070,5 +1012,13 @@ window.POET_SPRITES = (function(){
     ctx.restore();
   }
 
-  return { drawPortrait, drawFighter };
+  function preloadImages(ids){
+    const imgs = [];
+    for(const id of ids || []){
+      const p = ensurePortraitImage(id); if(p) imgs.push(p);
+      const rs = ensureSprite(id); if(rs) imgs.push(rs.img);
+    }
+    return imgs;
+  }
+  return { drawPortrait, drawFighter, preloadImages };
 })();
