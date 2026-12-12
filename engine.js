@@ -31,7 +31,7 @@
     if(!id || !window.POET_EFFECTS || !window.POET_EFFECTS[id]) return null;
     if(!EFFECT_IMGS[id]){
       const im = new Image();
-      im.src = `assets/effects/${id}.png?v=20270107`;
+      im.src = `assets/effects/${id}.png?v=20270108`;
       EFFECT_IMGS[id] = im;
     }
     const im = EFFECT_IMGS[id];
@@ -71,6 +71,13 @@
     if(!p) return '';
     const el = ZODIAC_ELEMENT[p.zodiac];
     return `${p.mbti} · ${p.zodiac}${el ? '（' + el + '）' : ''}`;
+  }
+  const ELEMENT_ICON = { '火':'🔥', '土':'⛰', '風':'🌪', '水':'💧' };
+  const ELEMENT_COLOR = { '火':'#ff7b54', '土':'#e0b36a', '風':'#7be0c3', '水':'#5cb8ff' };
+  function personalityBigLabel(id){
+    const p = personalityOf(id); if(!p) return '';
+    const el = ZODIAC_ELEMENT[p.zodiac];
+    return el ? `${p.mbti} · ${p.zodiac}（${el}）${ELEMENT_ICON[el]}` : `${p.mbti} · 星座不詳`;
   }
   // Returns { dmgMult, atkMeterMult, defMeterMult, notes:[zh strings] }
   function affinityFor(atkId, defId, opts){
@@ -1293,7 +1300,8 @@
       poemCard = { title:'POETIC RIVALRY · 詩壇交鋒', titleZh:rv[1], line:rv[1], lineZh:rv[0], src:currentStage.nameZh || currentStage.name, t:3.6, color:'#ffd166' };
     }
     const affSum = affinitySummary(id1, id2);
-    if(affSum) spawnPopup(W/2, 150, 'MBTI × 星座 相生相剋', affSum, '#ffd166', true);
+    spawnPopup(W/2, 118, `${p1.char.nameZh} ${personalityBigLabel(id1)}  VS  ${p2.char.nameZh} ${personalityBigLabel(id2)}`, 'MBTI × 星座', '#d5b8ff', true);
+    if(affSum) spawnPopup(W/2, 156, '相生相剋', affSum, '#ffd166', true);
     if(round === 1) sfx.annVoice('round_1');
     else if(round === 2) sfx.annVoice('round_2');
     else if(round >= 3) sfx.annVoice('final_round');
@@ -3718,11 +3726,15 @@
     ctx.font = 'bold 12px monospace';
     ctx.textAlign = 'left';
     ctx.fillText(`REGION · ${regionLabel(sel)}`, 58, 104);
-    ctx.fillStyle = 'rgba(3, 8, 24, 0.82)';
-    ctx.fillRect(206, 88, 152, 22);
-    ctx.fillStyle = '#d5b8ff'; ctx.font = 'bold 12.5px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(fitText(`✦ ${personalityLabel(sel.id)}`, 146), 282, 104);
     ctx.textAlign = 'left';
+    // Prominent MBTI/zodiac banner across portrait bottom
+    const selPers = personalityOf(sel.id);
+    if(selPers){
+      const el = ZODIAC_ELEMENT[selPers.zodiac];
+      ctx.fillStyle = 'rgba(10, 6, 28, 0.88)'; ctx.fillRect(42, 424, 316, 38);
+      ctx.strokeStyle = el ? ELEMENT_COLOR[el] : '#d5b8ff'; ctx.lineWidth = 2; ctx.strokeRect(42, 424, 316, 38);
+      drawOutlinedText(personalityBigLabel(sel.id), 200, 450, '900 21px "Noto Sans TC", sans-serif', el ? ELEMENT_COLOR[el] : '#d5b8ff', '#000', 'center');
+    }
     if(!selUnlocked){
       ctx.fillStyle = 'rgba(8, 6, 20, 0.62)'; ctx.fillRect(42, 78, 316, 384);
       drawOutlinedText('🔒 HIDDEN ARCHON', 200, 260, 'bold 22px Impact, sans-serif', '#ffd166', '#000', 'center');
@@ -3858,12 +3870,19 @@
     }
 
     drawPanel(gx, 520, gridW, 176, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
-    ctx.textAlign = 'left'; ctx.fillStyle = '#d9e4f5'; ctx.font = '13.5px Georgia, serif';
-    let sy = wrapText(sel.bio, gx + 14, 540, gridW - 28, 17, 3);
+    ctx.textAlign = 'left';
+    let sy = 542;
+    if(selPers){
+      const el2 = ZODIAC_ELEMENT[selPers.zodiac];
+      ctx.fillStyle = el2 ? ELEMENT_COLOR[el2] : '#d5b8ff'; ctx.font = '900 19px "Noto Sans TC", sans-serif';
+      ctx.fillText(personalityBigLabel(sel.id), gx + 14, sy); sy += 6;
+      ctx.fillStyle = '#f2e9ff'; ctx.font = '15px "Noto Sans TC", sans-serif';
+      sy = wrapText(selPers.relationZh || selPers.mbtiNoteZh, gx + 14, sy + 18, gridW - 28, 19, 3);
+    }
     ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-    sy = wrapText(sel.bioZh, gx + 14, sy + 2, gridW - 28, 17, 3);
+    sy = wrapText(sel.bioZh, gx + 14, sy + 4, gridW - 28, 17, 2);
     ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
-    wrapText(sel.quote ? `❝ ${sel.quote.quoteZh} — ${sel.quote.source}` : `✦ ${sel.knowledgeZh}`, gx + 14, sy + 4, gridW - 28, 17, 3);
+    wrapText(sel.quote ? `❝ ${sel.quote.quoteZh} — ${sel.quote.source}` : `✦ ${sel.knowledgeZh}`, gx + 14, sy + 4, gridW - 28, 17, 2);
   }
 
   function renderStageSelect(){
@@ -4070,16 +4089,26 @@
     ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 15.5px monospace';
     ctx.fillText(fitText(`${c.country} (${c.years}) · ${c.archetype} · Mastery Lv.${rank.lv} ${rank.zh}`, 650), 568, 176);
     const pers = personalityOf(c.id);
-    if(pers){ ctx.fillStyle = '#d5b8ff'; ctx.font = 'bold 15.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(`✦ ${personalityLabel(c.id)} · ${pers.zodiacBasis}`, 654), 568, 196); }
+    if(pers){
+      const el = ZODIAC_ELEMENT[pers.zodiac];
+      ctx.fillStyle = el ? ELEMENT_COLOR[el] : '#d5b8ff'; ctx.font = '900 22px "Noto Sans TC", sans-serif';
+      ctx.fillText(personalityBigLabel(c.id), 568, 202);
+      ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+      ctx.fillText(fitText(pers.zodiacBasis, 380), 880, 202);
+    }
 
     SPRITES.drawPortrait(ctx, c, 48, 174, 220, 255, false, 'idle');
     const demo = { char: c, x: 158, y: 660, facing:1, state:'idle', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:true };
     SPRITES.drawFighter(ctx, demo, time, 660);
 
     if(codexTab === 'profile'){
+      let cy = 216;
+      if(pers){
+        ctx.fillStyle = '#f2e9ff'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
+        cy = wrapText(pers.relationZh || pers.mbtiNoteZh, 568, cy + 12, 654, 20, 3);
+      }
       ctx.fillStyle = '#ffffff'; ctx.font = '15.5px Georgia, serif';
-      let cy = wrapText(c.bio, 568, 206, 654, 20, 4);
+      cy = wrapText(c.bio, 568, cy + 10, 654, 20, 3);
       ctx.fillStyle = '#ffe8a3'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
       cy = wrapText(c.bioZh, 568, cy + 6, 654, 21, 4);
       ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
@@ -4087,8 +4116,8 @@
       // Authentic quotation (original line / published translation) — kept
       // distinct from the original battle captions used for moves.
       if(c.quote){
-        const qy = Math.max(cy + 14, 470);
-        drawPanel(568, qy, 654, 150, 'rgba(255,209,102,0.08)', '#ffd166');
+        const qy = Math.max(cy + 12, 486);
+        drawPanel(568, qy, 654, 132, 'rgba(255,209,102,0.08)', '#ffd166');
         ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
         ctx.fillText(`❝ 原詩句 AUTHENTIC LINE · ${c.quote.langNote}`, 584, qy + 26);
         ctx.fillStyle = '#ffffff'; ctx.font = 'italic 17px Georgia, "Noto Sans TC", serif';
@@ -4096,11 +4125,11 @@
         ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif';
         qy2 = wrapText(c.quote.quoteZh, 584, qy2 + 4, 622, 22, 2);
         ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
-        ctx.fillText(fitText(`— ${c.quote.source}`, 622), 584, qy + 136);
+        ctx.fillText(fitText(`— ${c.quote.source}`, 622), 584, qy + 120);
       }
       if(pers){
-        ctx.fillStyle = '#d5b8ff'; ctx.font = '14px "Noto Sans TC", sans-serif';
-        wrapText(`MBTI ${pers.mbti}（詮釋性歸屬）：${pers.mbtiNoteZh}`, 568, 628, 654, 18, 1);
+        ctx.fillStyle = '#d5b8ff'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+        ctx.fillText(fitText(`MBTI ${pers.mbti}（詮釋性歸屬）：${pers.mbtiNoteZh}`, 654), 568, 634);
       }
       ctx.fillStyle = '#d9e4f5'; ctx.font = '14px "Segoe UI", "Noto Sans TC", sans-serif';
       ctx.fillText(fitText(`♫ 主題音樂：${BGM_THEMES[themeForChar(c.id)].label}`, 654), 568, 652);

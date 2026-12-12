@@ -59,6 +59,7 @@ for (const c of D.CHARS) {
   if (p.zodiac === '不詳') unknownZodiac++;
   if (!p.zodiacBasis) errors.push(`${c.id}: missing zodiacBasis`);
   if (!p.mbtiNoteZh) errors.push(`${c.id}: missing mbtiNoteZh`);
+  if (!p.relationZh || p.relationZh.length < 30) errors.push(`${c.id}: missing/short relationZh`);
 }
 if (Object.keys(PERSONALITY).length !== D.CHARS.length)
   errors.push(`personality entries ${Object.keys(PERSONALITY).length} != poets ${D.CHARS.length}`);
@@ -66,4 +67,4 @@ if (errors.length) {
   console.error('VALIDATION FAILED\n' + errors.join('\n'));
   process.exit(1);
 }
-console.log(`OK: ${D.CHARS.length} poets, ${D.STAGES.length} stages (144 home + 2 hidden), unique home stage + quote + BGM for every poet, 60 move effects assigned to all poets and all used, MBTI+zodiac for all poets (${unknownZodiac} zodiac 不詳).`);
+console.log(`OK: ${D.CHARS.length} poets, ${D.STAGES.length} stages (144 home + 2 hidden), unique home stage + quote + BGM for every poet, 60 move effects assigned to all poets and all used, MBTI+zodiac+relationZh for all poets (${unknownZodiac} zodiac 不詳).`);
