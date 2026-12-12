@@ -125,7 +125,7 @@ for (const entry of (globalThis.POET_EXPANSION_IPNHK || [])) {
 const indexHtml = readFileSync(join(root, 'index.html'), 'utf8');
 if (indexHtml.includes('20270110')) errors.push('index.html: stale cache-bust ?v=20270110 remains');
 for (const f of ['data/poets-24c.js','data/quotes-24c.js','data/personality-24c.js','data/detail-24c.js','data/factions.js','data/factions-24c.js','data/geo-24c.js']) {
-  if (!indexHtml.includes(`${f}?v=20270115`)) errors.push(`index.html: ${f} not loaded with ?v=20270115`);
+  if (!indexHtml.includes(`${f}?v=20270116`)) errors.push(`index.html: ${f} not loaded with ?v=20270116`);
 }
 if (errors.length) {
   console.error('VALIDATION FAILED\n' + errors.join('\n'));
