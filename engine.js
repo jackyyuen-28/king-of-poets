@@ -284,14 +284,14 @@
   // through to a default. Fight BGM follows the 1P poet (activeThemeForScene).
   const POET_BGM = {};
   Object.entries({
-    latin: ['neruda', 'paz', 'limon', 'aime_cesaire', 'pizarnik', 'dalton'],
-    harlem_swing: ['angelou', 'gorman', 'claudia_rankine', 'kwame_dawes', 'leopold_sedar_senghor', 'lorde', 'brathwaite'],
-    levant: ['darwish', 'carson', 'adonis', 'fady_joudah', 'nazim_hikmet', 'nizar_qabbani', 'faiz_ahmed_faiz', 'forugh_farrokhzad', 'constantine_cavafy', 'george_seferis', 'amichai', 'adnan'],
+    latin: ['neruda', 'paz', 'limon', 'aime_cesaire', 'pizarnik', 'dalton', 'huidobro'],
+    harlem_swing: ['angelou', 'gorman', 'claudia_rankine', 'kwame_dawes', 'leopold_sedar_senghor', 'lorde', 'brathwaite', 'soyinka'],
+    levant: ['darwish', 'carson', 'adonis', 'fady_joudah', 'nazim_hikmet', 'nizar_qabbani', 'faiz_ahmed_faiz', 'forugh_farrokhzad', 'constantine_cavafy', 'george_seferis', 'amichai', 'adnan', 'sappho', 'rumi', 'hafiz'],
     chopin_salon: ['szymborska', 'holub', 'zagajewski', 'czeslaw_milosz', 'herbert'],
     celtic: ['heaney', 'thomas', 'walcott', 'imtiaz_dharker', 'ted_hughes', 'boland'],
-    london_chamber: ['plath', 'gluck', 'eliot', 'w_h_auden', 'carol_ann_duffy', 'simon_armitage', 'warsan_shire', 'philip_larkin', 'murray'],
+    london_chamber: ['plath', 'gluck', 'eliot', 'w_h_auden', 'carol_ann_duffy', 'simon_armitage', 'warsan_shire', 'philip_larkin', 'murray', 'shakespeare', 'keats', 'blake', 'shelley'],
     jazzbeat: ['ginsberg', 'harjo', 'linton_kwesi_johnson', 'niyi_osundare', 'ohara'],
-    vienna_elegy: ['celan', 'rilke'],
+    vienna_elegy: ['celan', 'rilke', 'dante', 'goethe'],
     haizi_dawn: ['beidao', 'haizi', 'gu_cheng', 'shu_ting'],
     seoul_snow: ['hankang', 'kimhyesoon', 'yun_dongju'],
     edo_haiku: ['tanikawa', 'basho', 'terayama'],
@@ -300,15 +300,15 @@
     babel_boss: ['borges'],
     taiwan_ink: ['lofu', 'yugwongchung', 'zhengchouyu', 'xia_yu'],
     nordic: ['transtromer', 'edith_sodergran', 'christensen'],
-    slavic: ['mandelstam', 'akhmatova', 'marina_tsvetaeva'],
+    slavic: ['mandelstam', 'akhmatova', 'marina_tsvetaeva', 'pushkin', 'mayakovsky', 'brodsky'],
     andes: ['vallejo', 'nicanor_parra', 'gabriela_mistral'],
-    fado: ['pessoa'],
-    granada: ['lorca'],
-    paris_waltz: ['baudelaire', 'rimbaud', 'guillaume_apollinaire', 'rene_char'],
+    fado: ['pessoa', 'montale'],
+    granada: ['lorca', 'machado'],
+    paris_waltz: ['baudelaire', 'rimbaud', 'guillaume_apollinaire', 'rene_char', 'eluard', 'bonnefoy', 'hugo', 'verlaine'],
     india_lotus: ['tagore', 'tishani_doshi', 'rupi_kaur', 'kamala_das', 'okigbo', 'krog'],
     tang_epic: ['sushi', 'libai'],
     eastasia: ['dufu', 'baijuyi', 'wangwei', 'lishangyin', 'liqzhao', 'xinqiji', 'quyuan', 'taoyuanming', 'nalan_xingde'],
-    sinophone: ['yang_mu', 'xu_zhimo', 'li_jinfa', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua'],
+    sinophone: ['yang_mu', 'xu_zhimo', 'li_jinfa', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'dai_wangshu', 'ai_qing', 'bian_zhilin', 'feng_zhi'],
   }).forEach(([theme, poetIds]) => poetIds.forEach(id => { POET_BGM[id] = theme; }));
 
   function themeForChar(id){
@@ -614,7 +614,7 @@
 
   let cursor = 0, selectPage = 0, stagePage = 0;
   const REGION_FILTERS = [
-    { id:'all', label:'ALL 120', labelZh:'全部', color:'#ffd166' },
+    { id:'all', label:'ALL 144', labelZh:'全部', color:'#ffd166' },
     { id:'eastasia', label:'EAST ASIA', labelZh:'東亞', color:'#80ed99' },
     { id:'southasia', label:'SOUTH ASIA', labelZh:'南亞', color:'#fcbf49' },
     { id:'europe', label:'EUROPE', labelZh:'歐洲', color:'#9bf6ff' },

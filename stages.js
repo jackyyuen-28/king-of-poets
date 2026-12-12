@@ -82,7 +82,8 @@ window.POET_STAGES = (function(){
     'sushi_red_cliff',
     'baijuyi_xunyang_pipa',
     'taoyuanming_five_willows',
-    'gu_cheng_stage', 'shu_ting_stage', 'zhai_yongming_stage', 'yu_jian_stage', 'zheng_xiaoqiong_stage', 'yu_xiuhua_stage', 'huang_canran_stage', 'xia_yu_stage', 'bishop_stage', 'ohara_stage', 'lorde_stage', 'boland_stage', 'herbert_stage', 'christensen_stage', 'amichai_stage', 'adnan_stage', 'pizarnik_stage', 'dalton_stage', 'brathwaite_stage', 'okigbo_stage', 'krog_stage', 'murray_stage', 'terayama_stage', 'yun_dongju_stage'
+    'gu_cheng_stage', 'shu_ting_stage', 'zhai_yongming_stage', 'yu_jian_stage', 'zheng_xiaoqiong_stage', 'yu_xiuhua_stage', 'huang_canran_stage', 'xia_yu_stage', 'bishop_stage', 'ohara_stage', 'lorde_stage', 'boland_stage', 'herbert_stage', 'christensen_stage', 'amichai_stage', 'adnan_stage', 'pizarnik_stage', 'dalton_stage', 'brathwaite_stage', 'okigbo_stage', 'krog_stage', 'murray_stage', 'terayama_stage', 'yun_dongju_stage',
+    'shakespeare_stage', 'sappho_stage', 'keats_stage', 'eluard_stage', 'bonnefoy_stage', 'dante_stage', 'rumi_stage', 'hafiz_stage', 'goethe_stage', 'blake_stage', 'shelley_stage', 'hugo_stage', 'verlaine_stage', 'pushkin_stage', 'mayakovsky_stage', 'machado_stage', 'huidobro_stage', 'brodsky_stage', 'montale_stage', 'soyinka_stage', 'dai_wangshu_stage', 'ai_qing_stage', 'bian_zhilin_stage', 'feng_zhi_stage'
   ];
   const stageImages = {};
   // Lazy-load stage art on first draw instead of preloading all ~98 images:

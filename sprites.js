@@ -56,6 +56,7 @@ window.POET_SPRITES = (function(){
     'leopold_sedar_senghor',
     'aime_cesaire',
     'gu_cheng', 'shu_ting', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'huang_canran', 'xia_yu', 'bishop', 'ohara', 'lorde', 'boland', 'herbert', 'christensen', 'amichai', 'adnan', 'pizarnik', 'dalton', 'brathwaite', 'okigbo', 'krog', 'murray', 'terayama', 'yun_dongju',
+    'shakespeare', 'sappho', 'keats', 'eluard', 'bonnefoy', 'dante', 'rumi', 'hafiz', 'goethe', 'blake', 'shelley', 'hugo', 'verlaine', 'pushkin', 'mayakovsky', 'machado', 'huidobro', 'brodsky', 'montale', 'soyinka', 'dai_wangshu', 'ai_qing', 'bian_zhilin', 'feng_zhi',
   ];
   const portraitImages = {};
   function ensurePortraitImage(id){
@@ -64,7 +65,7 @@ window.POET_SPRITES = (function(){
     if(!img){
       img = new Image();
       img.decoding = 'async';
-      img.src = `assets/portraits/${id}.jpg?v=20270102`;
+      img.src = `assets/portraits/${id}.jpg?v=20270103`;
       portraitImages[id] = img;
     }
     return img;
@@ -120,6 +121,7 @@ window.POET_SPRITES = (function(){
     'leopold_sedar_senghor',
     'aime_cesaire',
     'gu_cheng', 'shu_ting', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'huang_canran', 'xia_yu', 'bishop', 'ohara', 'lorde', 'boland', 'herbert', 'christensen', 'amichai', 'adnan', 'pizarnik', 'dalton', 'brathwaite', 'okigbo', 'krog', 'murray', 'terayama', 'yun_dongju',
+    'shakespeare', 'sappho', 'keats', 'eluard', 'bonnefoy', 'dante', 'rumi', 'hafiz', 'goethe', 'blake', 'shelley', 'hugo', 'verlaine', 'pushkin', 'mayakovsky', 'machado', 'huidobro', 'brodsky', 'montale', 'soyinka', 'dai_wangshu', 'ai_qing', 'bian_zhilin', 'feng_zhi',
   ];
   const POSE_MAP_STD = { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 };
   function ensureSprite(id){
@@ -129,7 +131,7 @@ window.POET_SPRITES = (function(){
       const img = new Image();
       img.decoding = 'async';
       img.fetchPriority = 'high';
-      img.src = `assets/sprites/${id}.png?v=20270102`;
+      img.src = `assets/sprites/${id}.png?v=20270103`;
       rs = { img, cellW: 340, cellH: 340, map: POSE_MAP_STD };
       RASTER_SPRITES[id] = rs;
     }

@@ -1,5 +1,5 @@
 /* ============================================================================
-   THE KING OF POETS — AUTHENTIC POET QUOTATIONS (96 POETS)
+   THE KING OF POETS — AUTHENTIC POET QUOTATIONS (144 POETS)
    One verified short line per poet: original line or a well-known published
    English translation, with a Traditional Chinese counterpart and the source
    work. Shown in the Codex profile, the Command List and the victory screen.
@@ -851,5 +851,173 @@ window.POET_QUOTES = {
       "source": "〈서시〉序詩 (1941)",
       "langNote": "原文／譯文",
       "confidence": "medium"
+  },
+  "shakespeare": {
+    "quoteEn": "Shall I compare thee to a summer's day?",
+    "quoteZh": "我可否將你比作夏日？",
+    "source": "Sonnet 18 (1609)",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "sappho": {
+    "quoteEn": "Someone, I tell you, will remember us.",
+    "quoteZh": "我告訴你，將來有人會記得我們。",
+    "source": "Fragment 147",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "keats": {
+    "quoteEn": "A thing of beauty is a joy for ever.",
+    "quoteZh": "美的事物是永恆的喜悅。",
+    "source": "《Endymion》(1818)",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "eluard": {
+    "quoteEn": "I write your name: Liberty.",
+    "quoteZh": "我寫下你的名字：自由。",
+    "source": "〈Liberté〉(1942)",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "bonnefoy": {
+    "quoteEn": "Poetry seeks to restore presence.",
+    "quoteZh": "詩尋求恢復在場。",
+    "source": "Bonnefoy, essays on poetry",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "dante": {
+    "quoteEn": "In the middle of the journey of our life I found myself in a dark wood.",
+    "quoteZh": "在人生旅途的中途，我迷失在一片幽暗的森林。",
+    "source": "《神曲·地獄篇》第一歌",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "rumi": {
+    "quoteEn": "The wound is the place where the Light enters you.",
+    "quoteZh": "傷口是光進入你的地方。",
+    "source": "Rumi verses (trans. Coleman Barks)",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "hafiz": {
+    "quoteEn": "I wish I could show you, when you are lonely or in darkness, the astonishing light of your own being.",
+    "quoteZh": "我願在你孤獨或黑暗時，向你展示你自身那驚人的光。",
+    "source": "Hafiz verses (trans. Daniel Ladinsky)",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "goethe": {
+    "quoteEn": "Who strives on and lives to strive can earn redemption still.",
+    "quoteZh": "凡自強不息者，終能得救。",
+    "source": "《浮士德》第二部",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "blake": {
+    "quoteEn": "To see a World in a Grain of Sand.",
+    "quoteZh": "一粒沙中見世界。",
+    "source": "〈Auguries of Innocence〉",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "shelley": {
+    "quoteEn": "O wild West Wind, thou breath of Autumn's being.",
+    "quoteZh": "哦，狂野的西風，你是秋天生命的氣息。",
+    "source": "〈Ode to the West Wind〉(1819)",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "hugo": {
+    "quoteEn": "Tomorrow, at dawn, I shall leave.",
+    "quoteZh": "明日拂曉，我將啟程。",
+    "source": "〈Demain dès l'aube〉(1847)",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "verlaine": {
+    "quoteEn": "The long sobs of the violins of autumn.",
+    "quoteZh": "秋日小提琴的長長啜泣。",
+    "source": "〈Chanson d'automne〉(1866)",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "pushkin": {
+    "quoteEn": "I remember the wonderful moment: you appeared before me.",
+    "quoteZh": "我記得那美妙的一瞬，你出現在我面前。",
+    "source": "〈K***〉(1825)",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "mayakovsky": {
+    "quoteEn": "Listen! If stars are lit, it means there is someone who needs it.",
+    "quoteZh": "聽！如果星星被點亮，意味著有人需要它。",
+    "source": "〈Poslushayte!〉(1914)",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "machado": {
+    "quoteEn": "Traveller, there is no road; the road is made by walking.",
+    "quoteZh": "行者啊，世上本沒有路，路是走出來的。",
+    "source": "〈Proverbios y cantares〉XXIX",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "huidobro": {
+    "quoteEn": "Poet, do not sing of the rose; make it bloom in the poem.",
+    "quoteZh": "詩人啊，不要歌唱玫瑰，讓它在詩中綻放。",
+    "source": "〈Arte poética〉(1916)",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "brodsky": {
+    "quoteEn": "Do not leave the room.",
+    "quoteZh": "不要離開房間。",
+    "source": "〈Ne vykhodi iz komnaty〉(1970)",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "montale": {
+    "quoteEn": "Often I have met the evil of living.",
+    "quoteZh": "我常常遇見生存之惡。",
+    "source": "〈Spesso il male di vivere〉(1925)",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
+  },
+  "soyinka": {
+    "quoteEn": "The man dies in all who keep silent in the face of tyranny.",
+    "quoteZh": "在暴政面前保持沉默的人，內心的人便死去。",
+    "source": "《The Man Died》(1972)",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "dai_wangshu": {
+    "quoteEn": "Holding an oil-paper umbrella, alone I wander the long, lonely rain alley.",
+    "quoteZh": "撐著油紙傘，獨自彳亍在悠長、悠長又寂寥的雨巷。",
+    "source": "〈雨巷〉(1927)",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "ai_qing": {
+    "quoteEn": "Why are my eyes always brimming with tears? Because I love this land so deeply.",
+    "quoteZh": "為什麼我的眼裡常含淚水？因為我對這土地愛得深沉。",
+    "source": "〈我愛這土地〉(1938)",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "bian_zhilin": {
+    "quoteEn": "You stand on the bridge watching the scenery; the one watching the scenery watches you from upstairs.",
+    "quoteZh": "你站在橋上看風景，看風景的人在樓上看你。",
+    "source": "〈斷章〉(1935)",
+    "langNote": "原文／譯文",
+    "confidence": "high"
+  },
+  "feng_zhi": {
+    "quoteEn": "We are ready to receive deeply those unexpected miracles.",
+    "quoteZh": "我們準備著深深地領受那些意想不到的奇蹟。",
+    "source": "《十四行集》",
+    "langNote": "原文／譯文",
+    "confidence": "medium"
   }
 };
