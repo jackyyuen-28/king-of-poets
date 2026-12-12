@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 globalThis.window = globalThis;
-for (const f of ['data/poets-26.js', 'data/poets-24.js', 'data/poets-24b.js', 'data/quotes.js', 'data/stages-26.js', 'data/stages-hidden.js', 'data.js']) {
+for (const f of ['data/poets-26.js', 'data/poets-24.js', 'data/poets-24b.js', 'data/quotes.js', 'data/stages-26.js', 'data/stages-hidden.js', 'data.js', 'data/effects.js']) {
   eval(readFileSync(join(root, f), 'utf8'));
 }
 const D = globalThis.POET_DATA;
@@ -31,8 +31,24 @@ const bgmBlock = engine.slice(engine.indexOf('const POET_BGM'), engine.indexOf('
 for (const c of D.CHARS) {
   if (!bgmBlock.includes(`'${c.id}'`)) errors.push(`${c.id}: no explicit BGM assignment`);
 }
+// 60 move effects: every poet assigned, every effect used.
+const EFFECTS = globalThis.POET_EFFECTS || {};
+const POET_EFFECT = globalThis.POET_EFFECT || {};
+const effectIds = Object.keys(EFFECTS);
+if (effectIds.length !== 60) errors.push(`expected 60 move effects, got ${effectIds.length}`);
+const usedEffects = new Set();
+for (const c of D.CHARS) {
+  const eid = POET_EFFECT[c.id];
+  if (!eid) errors.push(`${c.id}: no move-effect assignment`);
+  else if (!EFFECTS[eid]) errors.push(`${c.id}: unknown move effect ${eid}`);
+  else usedEffects.add(eid);
+}
+for (const eid of effectIds) {
+  if (!usedEffects.has(eid)) errors.push(`effect ${eid}: not assigned to any poet`);
+  if (!EFFECTS[eid].name || !EFFECTS[eid].nameZh) errors.push(`effect ${eid}: missing bilingual name`);
+}
 if (errors.length) {
   console.error('VALIDATION FAILED\n' + errors.join('\n'));
   process.exit(1);
 }
-console.log(`OK: ${D.CHARS.length} poets, ${D.STAGES.length} stages (144 home + 2 hidden), unique home stage + quote + BGM for every poet.`);
+console.log(`OK: ${D.CHARS.length} poets, ${D.STAGES.length} stages (144 home + 2 hidden), unique home stage + quote + BGM for every poet, 60 move effects assigned to all poets and all used.`);

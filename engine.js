@@ -25,6 +25,32 @@
     VFX_IMGS[n] = im;
   });
 
+  // 60 move-effect images (data/effects.js), lazy-loaded on first use.
+  const EFFECT_IMGS = {};
+  function effectImg(id){
+    if(!id || !window.POET_EFFECTS || !window.POET_EFFECTS[id]) return null;
+    if(!EFFECT_IMGS[id]){
+      const im = new Image();
+      im.src = `assets/effects/${id}.png?v=20270104`;
+      EFFECT_IMGS[id] = im;
+    }
+    const im = EFFECT_IMGS[id];
+    return (im.complete && im.naturalWidth > 0) ? im : null;
+  }
+  let moveEffects = [];
+  function spawnMoveEffect(f, o, big){
+    const id = window.POET_EFFECT && f && f.char ? window.POET_EFFECT[f.char.id] : null;
+    if(!id) return;
+    effectImg(id); // kick off lazy load
+    const tx = big && o ? o.x : f.x + f.facing * 70;
+    moveEffects.push({
+      id, x: tx, y: (big && o ? o.y : f.y) - 120,
+      t: 0, dur: big ? 1.0 : 0.55, big: !!big,
+      rot: (Math.random() - 0.5) * 0.35, flip: f.facing < 0
+    });
+    if(moveEffects.length > 6) moveEffects.shift();
+  }
+
   function pickProjectileVfx(p){
     if(p.vfxKey) return p.vfxKey;
     const id = p.owner && p.owner.char ? p.owner.char.id : '';
@@ -1160,7 +1186,7 @@
         (a === 'borges' || b === 'borges' ? ['「我從阿萊夫之中凝視無限宇宙與巴別圖書館！」', 'Final Archon: Jorge Luis Borges'] : null));
     }
 
-    projectiles = []; particles = []; hazards = []; popups = []; museOrbs = []; hitSparks = [];
+    projectiles = []; particles = []; hazards = []; popups = []; museOrbs = []; hitSparks = []; moveEffects = [];
     striker = null; superFX = null; cine = null; poemCard = null;
     roundTimer = 99;
     fightPhase = 'intro'; phaseTimer = 1.9;
@@ -2175,11 +2201,15 @@
     } else if(kind === 'special'){
       const m = f.char.moves.special;
       f.attack = buildSpecialAction(f, o, m);
-      spawnPopup(f.x, f.y - 188, m.name, m.nameZh, m.color || f.char.accentCol, true);
+      spawnMoveEffect(f, o, false);
+      const ef1 = window.POET_EFFECTS && window.POET_EFFECT ? window.POET_EFFECTS[window.POET_EFFECT[f.char.id]] : null;
+      spawnPopup(f.x, f.y - 188, m.name, ef1 ? `${m.nameZh} · ${ef1.nameZh}` : m.nameZh, m.color || f.char.accentCol, true);
     } else if(kind === 'special2'){
       const m = f.char.moves.special2;
       f.attack = buildSpecialAction(f, o, m);
-      spawnPopup(f.x, f.y - 188, m.name, m.nameZh, m.color || f.char.accentCol, true);
+      spawnMoveEffect(f, o, false);
+      const ef2 = window.POET_EFFECTS && window.POET_EFFECT ? window.POET_EFFECTS[window.POET_EFFECT[f.char.id]] : null;
+      spawnPopup(f.x, f.y - 188, m.name, ef2 ? `${m.nameZh} · ${ef2.nameZh}` : m.nameZh, m.color || f.char.accentCol, true);
     } else if(kind === 'super'){
       if(f.meter < 100){ sfx.deny(); return; }
       f.meter = 0;
@@ -2188,6 +2218,7 @@
         kind:'super', t:0, startup:0.24, active:0.14, recovery:0.46, fired:false, hit:false, m: sm,
         onFire(f, o){ fireUniqueSuper(f, o, sm); }
       };
+      spawnMoveEffect(f, o, true);
       cine = { t:1.25, max:1.25, f, line:sm.poem, lineZh:sm.poemZh, name:sm.name, nameZh:sm.nameZh, effect:sm.effectDesc||'', effectZh:sm.effectDescZh||'' };
       superFX = { id:f.char.id, superType:sm.superType||'onion_tsunami', f, o, t:0, dur:2.3, color: sm.color || f.char.accentCol };
       sfx.super(); shake(16, 0.7); say(sm.poem.replace(/"/g,''));
@@ -3038,6 +3069,10 @@
     for(let i=hitSparks.length-1; i>=0; i--){
       hitSparks[i].t += dt;
       if(hitSparks[i].t >= hitSparks[i].dur) hitSparks.splice(i, 1);
+    }
+    for(let i=moveEffects.length-1; i>=0; i--){
+      moveEffects[i].t += dt;
+      if(moveEffects[i].t >= moveEffects[i].dur) moveEffects.splice(i, 1);
     }
     if(superFX){ superFX.t += dt; if(superFX.t >= superFX.dur) superFX = null; }
   }
@@ -4242,6 +4277,22 @@
       if(im && im.complete && im.naturalWidth > 0){
         ctx.drawImage(im, -sz*0.5, -sz*0.5, sz, sz);
       }
+      ctx.restore();
+    }
+
+    // 60 per-poet move-effect images (special / super bursts)
+    for(const ef of moveEffects){
+      const im = effectImg(ef.id);
+      if(!im) continue;
+      const prog = ef.t / ef.dur;
+      const sz = (ef.big ? 460 : 300) * (0.55 + prog * 0.75);
+      ctx.save();
+      ctx.translate(ef.x, ef.y);
+      ctx.rotate(ef.rot + prog * 0.25);
+      if(ef.flip) ctx.scale(-1, 1);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = Math.max(0, (1 - prog)) * 0.95;
+      ctx.drawImage(im, -sz * 0.5, -sz * 0.5, sz, sz);
       ctx.restore();
     }
 
