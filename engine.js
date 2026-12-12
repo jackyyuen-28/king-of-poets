@@ -31,7 +31,7 @@
     if(!id || !window.POET_EFFECTS || !window.POET_EFFECTS[id]) return null;
     if(!EFFECT_IMGS[id]){
       const im = new Image();
-      im.src = `assets/effects/${id}.png?v=20270104`;
+      im.src = `assets/effects/${id}.png?v=20270105`;
       EFFECT_IMGS[id] = im;
     }
     const im = EFFECT_IMGS[id];
@@ -2219,9 +2219,19 @@
         onFire(f, o){ fireUniqueSuper(f, o, sm); }
       };
       spawnMoveEffect(f, o, true);
-      cine = { t:1.25, max:1.25, f, line:sm.poem, lineZh:sm.poemZh, name:sm.name, nameZh:sm.nameZh, effect:sm.effectDesc||'', effectZh:sm.effectDescZh||'' };
+      const fq = f.char.quote || null;
+      cine = { t:2.2, max:2.2, age:0, f, line:sm.poem, lineZh:sm.poemZh, name:sm.name, nameZh:sm.nameZh, effect:sm.effectDesc||'', effectZh:sm.effectDescZh||'',
+        quoteZh: fq ? fq.quoteZh : sm.poemZh, quoteEn: fq ? fq.quoteEn : sm.poem,
+        quoteSrc: fq ? fq.source : (sm.src || ''), burst: [] };
+      for(let i=0;i<150;i++){
+        const a=Math.random()*Math.PI*2, sp=140+Math.random()*760;
+        cine.burst.push({ x:W/2, y:H/2-30, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp*0.72-60,
+          life:0.7+Math.random()*1.3, max:2.0, sz:3+Math.random()*9,
+          col:[f.char.accentCol,'#ffd166','#ffffff','#ff8fa3','#5ce1e6'][i%5],
+          glyph: Math.random()<0.22 ? (sm.glyph||'詩') : null, rot:Math.random()*Math.PI });
+      }
       superFX = { id:f.char.id, superType:sm.superType||'onion_tsunami', f, o, t:0, dur:2.3, color: sm.color || f.char.accentCol };
-      sfx.super(); shake(16, 0.7); say(sm.poem.replace(/"/g,''));
+      sfx.super(); shake(26, 1.0); say(sm.poem.replace(/"/g,''));
       poemCard = { title:sm.name.toUpperCase(), titleZh:sm.nameZh, line:sm.poem, lineZh:sm.poemZh, src:sm.src, t:4.4, color: sm.color || f.char.accentCol };
     }
   }
@@ -3099,7 +3109,12 @@
     if(shakeT > 0){ shakeT -= dt; if(shakeT <= 0) shakeMag = 0; }
     if(announce.t > 0) announce.t -= dt;
     if(poemCard){ poemCard.t -= dt; if(poemCard.t <= 0) poemCard = null; }
-    if(cine){ cine.t -= dt; if(cine.t <= 0) cine = null; }
+    if(cine){
+      cine.t -= dt; cine.age = (cine.age||0) + dt;
+      for(const b of cine.burst||[]){ b.x+=b.vx*dt; b.y+=b.vy*dt; b.vy+=340*dt; b.vx*=0.985; b.life-=dt; b.rot+=dt*4; }
+      if(cine.age > 0.45 && (pressed['KeyJ']||pressed['KeyK']||pressed['KeyL']||pressed['Space']||pressed['Enter'])) cine.t = Math.min(cine.t, 0.18);
+      if(cine.t <= 0) cine = null;
+    }
 
     if(!modalOverlay.classList.contains('hidden')){
       for(const k in pressed) delete pressed[k];
@@ -4613,47 +4628,94 @@
       }
     }
 
-    // Super Move Cut-In (2000s Street Fighter Alpha 3 / SF3 Speedline Super Flash!)
+    // MAX Super full-screen famous-line explosion (全版詩句大爆炸)
     if(cine){
-      ctx.fillStyle = 'rgba(4, 8, 24, 0.88)'; ctx.fillRect(0, 0, W, H);
-      // Radiating Speedlines centered on Fighter!
-      ctx.save();
-      ctx.translate(cine.f.x, cine.f.y - 135);
-      for(let s=0; s<36; s++){
-        const ang = (s/36)*Math.PI*2 + time*4;
-        ctx.strokeStyle = s%2===0 ? '#ffffff' : cine.f.char.accentCol;
-        ctx.lineWidth = s%3===0 ? 4 : 2;
-        ctx.globalAlpha = 0.65;
+      const age = cine.age || 0;
+      const prog = clamp(age / cine.max, 0, 1);
+      const fadeIn = clamp(age / 0.16, 0, 1);
+      const fadeOut = clamp(cine.t / 0.28, 0, 1);
+      const alpha = Math.min(fadeIn, fadeOut);
+      const accent = cine.f.char.accentCol || '#ffd166';
+      // Darkened backdrop + letterbox bars sliding in
+      ctx.save(); ctx.globalAlpha = alpha;
+      ctx.fillStyle = 'rgba(3,5,18,0.90)'; ctx.fillRect(0, 0, W, H);
+      const barH = 86 * clamp(age/0.25, 0, 1);
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, barH); ctx.fillRect(0, H-barH, W, barH);
+      ctx.fillStyle = accent; ctx.fillRect(0, barH, W, 4); ctx.fillRect(0, H-barH-4, W, 4);
+      // Opening white flash
+      if(age < 0.35){ ctx.globalAlpha = alpha * (1 - age/0.35) * 0.9; ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,W,H); ctx.globalAlpha = alpha; }
+      // Radiating speed lines from centre
+      ctx.save(); ctx.translate(W/2, H/2 - 30);
+      for(let i=0;i<64;i++){
+        const ang=(i/64)*Math.PI*2 + age*1.6;
+        ctx.strokeStyle = i%3===0 ? accent : '#ffffff';
+        ctx.lineWidth = i%4===0 ? 5 : 2;
+        ctx.globalAlpha = alpha * (0.55 - prog*0.3);
         ctx.beginPath();
-        ctx.moveTo(Math.cos(ang)*80, Math.sin(ang)*80);
-        ctx.lineTo(Math.cos(ang)*1400, Math.sin(ang)*1400);
+        ctx.moveTo(Math.cos(ang)*170, Math.sin(ang)*130);
+        ctx.lineTo(Math.cos(ang)*1500, Math.sin(ang)*1100);
         ctx.stroke();
       }
       ctx.restore();
-
-      // Slanted dramatic Capcom Cut-In Band
-      ctx.save();
-      ctx.fillStyle = 'rgba(8, 12, 28, 0.94)';
-      ctx.strokeStyle = cine.f.char.accentCol; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(0, 175); ctx.lineTo(W, 135); ctx.lineTo(W, 430); ctx.lineTo(0, 470); ctx.closePath();
-      ctx.fill(); ctx.stroke();
-      ctx.restore();
-
-      drawPanel(110, 185, 200, 240, '#0a1228', cine.f.char.accentCol);
-      SPRITES.drawPortrait(ctx, cine.f.char, 118, 193, 184, 224, false, 'super');
-      ctx.textAlign = 'left';
-      ctx.fillStyle = cine.f.char.accentCol; ctx.font = 'italic 900 20px "Impact", sans-serif';
-      ctx.fillText('MAX DESPERATION SUPER · 超必殺詩篇', 340, 212);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(`${cine.name} · ${cine.nameZh}`, 820), 340, 248);
-      if(cine.effectZh){
-        ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 16px "Segoe UI", "Noto Sans TC", sans-serif';
-        ctx.fillText(fitText(`★ ${cine.effect} · ${cine.effectZh}`, 820), 340, 274);
+      // Shockwave rings
+      for(let r=0;r<3;r++){
+        const rp = clamp((age - r*0.18) / 1.15, 0, 1);
+        if(rp<=0 || rp>=1) continue;
+        ctx.save(); ctx.globalAlpha = alpha * (1-rp) * 0.9;
+        ctx.strokeStyle = r===1 ? '#ffd166' : accent; ctx.lineWidth = 10 - rp*7;
+        ctx.beginPath(); ctx.ellipse(W/2, H/2-30, 120+rp*760, 80+rp*470, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.restore();
       }
-      ctx.fillStyle = '#ffd166'; ctx.font = 'italic 18px Georgia, serif';
-      const ny = wrapText(cine.line, 340, 308, 820, 23, 2);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 19px "Noto Sans TC", sans-serif';
-      wrapText(cine.lineZh, 340, ny + 4, 820, 24, 2);
+      // Poet effect image, huge, rotating, additive
+      const efId = window.POET_EFFECT ? window.POET_EFFECT[cine.f.char.id] : null;
+      const efIm = efId ? effectImg(efId) : null;
+      if(efIm){
+        const sz = 560 + prog*320;
+        ctx.save(); ctx.translate(W/2, H/2-30); ctx.rotate(age*0.35);
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = alpha * 0.75;
+        ctx.drawImage(efIm, -sz/2, -sz/2, sz, sz);
+        ctx.restore();
+      }
+      // Explosion burst particles / confetti / glyphs
+      for(const b of cine.burst || []){
+        if(b.life <= 0) continue;
+        ctx.save(); ctx.globalAlpha = alpha * clamp(b.life/0.8, 0, 1);
+        ctx.translate(b.x, b.y); ctx.rotate(b.rot);
+        if(b.glyph){ drawOutlinedText(b.glyph, 0, 8, 'bold 26px "Noto Sans TC", sans-serif', b.col, '#000', 'center'); }
+        else { ctx.fillStyle = b.col; ctx.fillRect(-b.sz/2, -b.sz/2, b.sz, b.sz*0.55); }
+        ctx.restore();
+      }
+      // Portrait medallion left, poet + super name top
+      const pop = 1 + Math.max(0, 0.35 - age) * 1.1;
+      ctx.save(); ctx.translate(150, H/2-30); ctx.scale(pop, pop);
+      drawPanel(-92, -150, 184, 300, 'rgba(8,12,28,0.94)', accent);
+      SPRITES.drawPortrait(ctx, cine.f.char, -84, -142, 168, 284, false, 'super');
+      ctx.restore();
+      ctx.textAlign = 'center';
+      drawOutlinedText('MAX SUPER · 超必殺詩篇', W/2 + 70, 138, 'italic 900 30px "Impact", "Noto Sans TC", sans-serif', accent, '#000', 'center');
+      drawOutlinedText(fitText(`${displayTitle(cine.f.char)} — ${cine.name} · ${cine.nameZh}`, 900), W/2 + 70, 176, 'bold 24px "Segoe UI", "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+      // THE famous line, huge, slam-in scale, auto-fit (longest zh quote = 24 chars)
+      const slam = age < 0.22 ? 1.55 - (age/0.22)*0.55 : 1 + Math.sin(age*7)*0.012;
+      ctx.save(); ctx.translate(W/2 + 70, 318); ctx.scale(slam, slam);
+      let qSize = 64;
+      ctx.font = `900 ${qSize}px "Noto Sans TC", sans-serif`;
+      while(qSize > 30 && ctx.measureText(cine.quoteZh).width > 880){ qSize -= 4; ctx.font = `900 ${qSize}px "Noto Sans TC", sans-serif`; }
+      ctx.shadowColor = accent; ctx.shadowBlur = 34;
+      drawOutlinedText(cine.quoteZh, 0, 0, `900 ${qSize}px "Noto Sans TC", sans-serif`, '#ffffff', '#1a0533', 'center');
+      ctx.shadowBlur = 0;
+      ctx.restore();
+      // English line + source below
+      ctx.textAlign = 'center';
+      let eSize = 27;
+      ctx.font = `italic bold ${eSize}px Georgia, serif`;
+      while(eSize > 16 && ctx.measureText(cine.quoteEn).width > 900){ eSize -= 2; ctx.font = `italic bold ${eSize}px Georgia, serif`; }
+      drawOutlinedText(cine.quoteEn, W/2 + 70, 392, `italic bold ${eSize}px Georgia, serif`, '#ffe8a3', '#000', 'center');
+      if(cine.quoteSrc) drawOutlinedText(fitText(`❝ ${cine.quoteSrc}`, 900), W/2 + 70, 432, 'bold 19px "Segoe UI", "Noto Sans TC", sans-serif', '#a8e6ff', '#000', 'center');
+      if(cine.effectZh) drawOutlinedText(fitText(`★ ${cine.effect} · ${cine.effectZh}`, 900), W/2 + 70, 466, 'bold 17px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#000', 'center');
+      ctx.globalAlpha = alpha * 0.75;
+      ctx.fillStyle = '#cdd8ee'; ctx.font = '14px "Segoe UI", "Noto Sans TC", sans-serif';
+      ctx.fillText('按 J / K / L 跳過 · press to skip', W/2, H - 34);
+      ctx.restore();
     }
 
     // Victory Screen with Battle-Composed Bilingual Poem Anthology!
