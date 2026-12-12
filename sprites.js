@@ -122,11 +122,19 @@ window.POET_SPRITES = (function(){
     'gu_cheng', 'shu_ting', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'huang_canran', 'xia_yu', 'bishop', 'ohara', 'lorde', 'boland', 'herbert', 'christensen', 'amichai', 'adnan', 'pizarnik', 'dalton', 'brathwaite', 'okigbo', 'krog', 'murray', 'terayama', 'yun_dongju',
   ];
   const POSE_MAP_STD = { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 };
-  RASTER_SPRITE_IDS.forEach(id => {
-    const img = new Image();
-    img.src = `assets/sprites/${id}.png?v=20261222`;
-    RASTER_SPRITES[id] = { img, cellW: 340, cellH: 340, map: POSE_MAP_STD };
-  });
+  function ensureSprite(id){
+    if(!RASTER_SPRITE_IDS.includes(id)) return null;
+    let rs = RASTER_SPRITES[id];
+    if(!rs){
+      const img = new Image();
+      img.decoding = 'async';
+      img.fetchPriority = 'high';
+      img.src = `assets/sprites/${id}.png?v=20261223`;
+      rs = { img, cellW: 340, cellH: 340, map: POSE_MAP_STD };
+      RASTER_SPRITES[id] = rs;
+    }
+    return rs;
+  }
 
   // Color helpers for authentic 2-tone & 3-tone cel-shading
   function hexToRgb(hex){
@@ -741,7 +749,7 @@ window.POET_SPRITES = (function(){
     ctx.beginPath(); ctx.ellipse(x, floorY + 6, 52 * airRatio, 14 * airRatio, 0, 0, Math.PI*2); ctx.fill();
 
     // If character has a real KOF/SF raster sprite sheet, render it!
-    const rs = RASTER_SPRITES[c.id];
+    const rs = ensureSprite(c.id);
     if(rs && rs.img.complete && rs.img.naturalWidth > 0){
       let frameIdx = rs.map.idle;
       if(f.attack){
