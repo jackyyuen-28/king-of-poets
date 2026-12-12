@@ -30,10 +30,10 @@ window.POET_PERSONALITY_IPNHK = {
  },
  "tsang_wingchung": {
   "mbti": "ENFP",
-  "zodiac": "不詳",
-  "zodiacBasis": "1990年10月生於香港，日期未公開，天秤／天蠍交界未定",
+  "zodiac": "天秤座",
+  "zodiacBasis": "用戶提供：天秤座（1990年10月生於香港）",
   "mbtiNoteZh": "ENFP：以拒絕守護他人、以同修代替獨善，教師與評審身分都指向外向而熱情的引導。",
-  "relationZh": "曾詠聰與香港本土同陣時，白噪音課室與海面互相掩護；對上冷漠的對手，他的拒絕會先封住其退路。生於10月而日期未公開，天秤與天蠍未定，星座作不詳。"
+  "relationZh": "曾詠聰與香港本土同陣時，白噪音課室與海面互相掩護；對上冷漠的對手，他的拒絕會先封住其退路。為天秤座。"
  },
  "yim_honyam": {
   "mbti": "INTJ",
@@ -44,8 +44,8 @@ window.POET_PERSONALITY_IPNHK = {
  },
  "lo_chunyu": {
   "mbti": "INTP",
-  "zodiac": "不詳",
-  "zodiacBasis": "九十後香港寫作者，出生年月日未公開",
+  "zodiac": "雙魚座",
+  "zodiacBasis": "用戶提供：雙魚座",
   "mbtiNoteZh": "INTP：以叩問與皈依面對死亡與家族史，先拆解概念與結構，表達保持內斂。",
   "relationZh": "盧真瑜與香港本土同陣時，無光之海與無夜之森互為屏障；對上躁進的對手，她的不退地會令其攻勢無處落腳。出生年月日未公開，星座作不詳。"
  },
