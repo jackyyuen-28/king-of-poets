@@ -31,7 +31,7 @@
     if(!id || !window.POET_EFFECTS || !window.POET_EFFECTS[id]) return null;
     if(!EFFECT_IMGS[id]){
       const im = new Image();
-      im.src = `assets/effects/${id}.png?v=20270105`;
+      im.src = `assets/effects/${id}.png?v=20270106`;
       EFFECT_IMGS[id] = im;
     }
     const im = EFFECT_IMGS[id];
@@ -4305,8 +4305,10 @@
       ctx.translate(ef.x, ef.y);
       ctx.rotate(ef.rot + prog * 0.25);
       if(ef.flip) ctx.scale(-1, 1);
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = Math.max(0, (1 - prog)) * 0.95;
+      ctx.globalAlpha = Math.max(0, (1 - prog * 0.85));
+      ctx.shadowColor = 'rgba(255,220,120,0.95)'; ctx.shadowBlur = 34;
+      ctx.drawImage(im, -sz * 0.5, -sz * 0.5, sz, sz);
+      ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= 0.55;
       ctx.drawImage(im, -sz * 0.5, -sz * 0.5, sz, sz);
       ctx.restore();
     }
@@ -4672,7 +4674,8 @@
       if(efIm){
         const sz = 560 + prog*320;
         ctx.save(); ctx.translate(W/2, H/2-30); ctx.rotate(age*0.35);
-        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = alpha * 0.75;
+        ctx.globalAlpha = alpha * 0.92;
+        ctx.shadowColor = 'rgba(255,220,120,0.95)'; ctx.shadowBlur = 44;
         ctx.drawImage(efIm, -sz/2, -sz/2, sz, sz);
         ctx.restore();
       }

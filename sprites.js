@@ -65,7 +65,7 @@ window.POET_SPRITES = (function(){
     if(!img){
       img = new Image();
       img.decoding = 'async';
-      img.src = `assets/portraits/${id}.jpg?v=20270105`;
+      img.src = `assets/portraits/${id}.jpg?v=20270106`;
       portraitImages[id] = img;
     }
     return img;
@@ -131,7 +131,7 @@ window.POET_SPRITES = (function(){
       const img = new Image();
       img.decoding = 'async';
       img.fetchPriority = 'high';
-      img.src = `assets/sprites/${id}.png?v=20270105`;
+      img.src = `assets/sprites/${id}.png?v=20270106`;
       rs = { img, cellW: 340, cellH: 340, map: POSE_MAP_STD };
       RASTER_SPRITES[id] = rs;
     }
