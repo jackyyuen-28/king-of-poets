@@ -119,11 +119,12 @@ window.POET_SPRITES = (function(){
     'marina_tsvetaeva',
     'leopold_sedar_senghor',
     'aime_cesaire',
+    'gu_cheng', 'shu_ting', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'huang_canran', 'xia_yu', 'bishop', 'ohara', 'lorde', 'boland', 'herbert', 'christensen', 'amichai', 'adnan', 'pizarnik', 'dalton', 'brathwaite', 'okigbo', 'krog', 'murray', 'terayama', 'yun_dongju',
   ];
   const POSE_MAP_STD = { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 };
   RASTER_SPRITE_IDS.forEach(id => {
     const img = new Image();
-    img.src = `assets/sprites/${id}.png`;
+    img.src = `assets/sprites/${id}.png?v=20261222`;
     RASTER_SPRITES[id] = { img, cellW: 340, cellH: 340, map: POSE_MAP_STD };
   });
 
