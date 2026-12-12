@@ -3631,7 +3631,7 @@
     for(let page=0; page<totalPages; page++){
       const count = Math.min(24, Math.max(0, list.length - page*24));
       const pageLabel = `PAGE ${page+1} (${count})`;
-      addBtn(gx + page*160, 376, 154, 26, pageLabel, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
+      addBtn(gx + page*96, 376, 90, 26, pageLabel, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
         selectPage = page;
         cursor = Math.min(page*24, Math.max(0, list.length-1));
         sfx.move();
