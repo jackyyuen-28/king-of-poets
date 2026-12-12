@@ -70,6 +70,10 @@ A 2D arcade fighting game celebrating **World & Contemporary Poetry** across **1
 
 ## Controls (1P)
 - **Move / Jump / Crouch & Block:** `A` / `D` · `W` · `S` (or hold Back)
+- **World Map Timeline （世界詩人地圖）:** Title-screen button or `G` opens an era world map （古代/中世紀/文藝復興/浪漫主義/現代主義/當代， map style shifts parchment→modern); poets appear at their geographic location only in eras they lived through — click a name to select them. Stage Select also offers map picking plus filters by region / era / both fighters' home stages.
+- **Zodiac / MBTI / Element Filters:** Character select cycles 星座 (12 + 不詳）, MBTI (16 types) and 元素 （火土風水） filters, combinable with region filters.
+- **Detailed Bios & Move Lines:** `data/poet-detail.js` carries a fuller bilingual biography, geo/era data and poet-specific move captions for all 144 poets; move names/sources reference real poems/collections.
+
 - **Light / Heavy / Low Sweep:** `J` · `K` · `S + K`
 - **Signature Special 1 & Special 2:** `L` · `;` (or `S + L`)
 - **Throw / Roll & Enjambment Cancel / Striker or EX Burst:** `U` · `I` · `O`
