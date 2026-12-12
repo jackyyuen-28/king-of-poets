@@ -129,7 +129,7 @@ window.POET_SPRITES = (function(){
       const img = new Image();
       img.decoding = 'async';
       img.fetchPriority = 'high';
-      img.src = `assets/sprites/${id}.png?v=20261223`;
+      img.src = `assets/sprites/${id}.png?v=20261224`;
       rs = { img, cellW: 340, cellH: 340, map: POSE_MAP_STD };
       RASTER_SPRITES[id] = rs;
     }
