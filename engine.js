@@ -31,7 +31,7 @@
     if(!id || !window.POET_EFFECTS || !window.POET_EFFECTS[id]) return null;
     if(!EFFECT_IMGS[id]){
       const im = new Image();
-      im.src = `assets/effects/${id}.png?v=20270112`;
+      im.src = `assets/effects/${id}.png?v=20270113`;
       EFFECT_IMGS[id] = im;
     }
     const im = EFFECT_IMGS[id];
@@ -455,6 +455,7 @@
     eastasia: ['dufu', 'baijuyi', 'wangwei', 'lishangyin', 'liqzhao', 'xinqiji', 'quyuan', 'taoyuanming', 'nalan_xingde'],
     sinophone: ['yang_mu', 'xu_zhimo', 'li_jinfa', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'dai_wangshu', 'ai_qing', 'bian_zhilin', 'feng_zhi'],
   }).forEach(([theme, poetIds]) => poetIds.forEach(id => { POET_BGM[id] = theme; }));
+  Object.entries(window.POET_BGM_EXTRA || {}).forEach(([id, theme]) => { POET_BGM[id] = theme; });
 
   function themeForChar(id){
     return POET_BGM[id] || 'london_chamber';
@@ -762,7 +763,7 @@
 
   let cursor = 0, selectPage = 0, stagePage = 0;
   const REGION_FILTERS = [
-    { id:'all', label:'ALL 168', labelZh:'全部', color:'#ffd166' },
+    { id:'all', label:'ALL '+D.CHARS.length, labelZh:'全部', color:'#ffd166' },
     { id:'eastasia', label:'EAST ASIA', labelZh:'東亞', color:'#80ed99' },
     { id:'southasia', label:'SOUTH ASIA', labelZh:'南亞', color:'#fcbf49' },
     { id:'europe', label:'EUROPE', labelZh:'歐洲', color:'#9bf6ff' },
@@ -3908,7 +3909,7 @@
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
       wrapText('無符合篩選的詩人', 200, 240, 280, 22, 2);
       ctx.fillStyle = '#a8b8d0'; ctx.font = '14px "Noto Sans TC", sans-serif';
-      wrapText('點按「全部 168」重設所有篩選', 200, 286, 280, 19, 2);
+      wrapText('點按「全部」重設所有篩選', 200, 286, 280, 19, 2);
       ctx.textAlign = 'left';
     }
     ctx.font = 'bold 12px monospace';
@@ -4079,7 +4080,7 @@
     }
     // Select OR Unlock Button (y=502)
     if(!hasSel){
-      addBtn(gx + 24, 502, gridW - 48, 32, '重設所有篩選 · 全部 168', 'RESET ALL FILTERS', '#ffd166', ()=>{
+      addBtn(gx + 24, 502, gridW - 48, 32, '重設所有篩選 · 全部', 'RESET ALL FILTERS', '#ffd166', ()=>{
         filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all';
         cursor = 0; selectPage = 0; sfx.move();
       }, true);
@@ -4254,7 +4255,7 @@
     if(!im){
       im = new Image();
       im.decoding = 'async';
-      im.src = `assets/maps/${name}.jpg?v=20270112`;
+      im.src = `assets/maps/${name}.jpg?v=20270113`;
       MAP_IMGS[name] = im;
     }
     return (im.complete && im.naturalWidth > 0) ? im : null;

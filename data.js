@@ -3628,6 +3628,17 @@ window.POET_DATA = (function(){
     CHARS.push(entry.character);
   });
 
+  const expansionIpnhk = Array.isArray(window.POET_EXPANSION_IPNHK) ? window.POET_EXPANSION_IPNHK : [];
+  expansionIpnhk.forEach((entry, index) => {
+    if (!entry || !entry.character || !entry.stage) throw new Error(`Invalid IPNHK expansion entry at index ${index}.`);
+    if (CHARS.some(char => char.id === entry.character.id) || STAGES.some(stage => stage.id === entry.stage.id)) {
+      throw new Error(`Duplicate IPNHK expansion id at index ${index}: ${entry.character.id}.`);
+    }
+    entry.character.homeStage = STAGES.length;
+    STAGES.push(entry.stage);
+    CHARS.push(entry.character);
+  });
+
   // 26 dedicated stages: every poet now has a home stage of their own
   // (70 shared arenas + 26 new = 96 stages for 96 poets).
   const dedicated26 = Array.isArray(window.POET_STAGES_26) ? window.POET_STAGES_26 : [];
@@ -3660,7 +3671,7 @@ window.POET_DATA = (function(){
 
   // One authentic quotation per poet (data/quotes.js), kept separate from the
   // original battle captions attached to moves below.
-  const quoteBook = Object.assign({}, window.POET_QUOTES || {}, window.POET_QUOTES_24C || {});
+  const quoteBook = Object.assign({}, window.POET_QUOTES || {}, window.POET_QUOTES_24C || {}, window.POET_QUOTES_IPNHK || {});
   CHARS.forEach(character => {
     character.quote = quoteBook[character.id] || null;
     if (!character.quote && typeof console !== 'undefined') {
@@ -3669,7 +3680,7 @@ window.POET_DATA = (function(){
   });
 
   // Detailed bios / geo-era / poet-specific move lines (data/poet-detail.js)
-  const detailBook = Object.assign({}, window.POET_DETAIL || {}, window.POET_DETAIL_24C || {});
+  const detailBook = Object.assign({}, window.POET_DETAIL || {}, window.POET_DETAIL_24C || {}, window.POET_DETAIL_IPNHK || {});
   const geoBook24c = window.POET_GEO_24C || {};
   CHARS.forEach(character => {
     const d = detailBook[character.id];
@@ -3699,13 +3710,15 @@ window.POET_DATA = (function(){
   // and move-effect id). Personality and effect books are merged the same
   // way so engine/validator see one complete book per system.
   const factionBook = Object.assign({}, window.POET_FACTIONS || {});
-  Object.entries(window.POET_FACTIONS_24C || {}).forEach(([id, f]) => {
+  window.POET_BGM_EXTRA = {};
+  Object.entries({...(window.POET_FACTIONS_24C || {}), ...(window.POET_FACTIONS_IPNHK || {})}).forEach(([id, f]) => {
+    if(f.bgm) window.POET_BGM_EXTRA[id] = f.bgm;
     factionBook[id] = { primary: f.primary, secondary: f.secondary };
     if(f.effect && window.POET_EFFECT && !window.POET_EFFECT[id]) window.POET_EFFECT[id] = f.effect;
   });
   window.POET_FACTIONS = factionBook;
-  if(window.POET_PERSONALITY && window.POET_PERSONALITY_24C){
-    Object.assign(window.POET_PERSONALITY, window.POET_PERSONALITY_24C);
+  if(window.POET_PERSONALITY){
+    Object.assign(window.POET_PERSONALITY, window.POET_PERSONALITY_24C || {}, window.POET_PERSONALITY_IPNHK || {});
   }
   CHARS.forEach(character => {
     character.faction = factionBook[character.id] || null;

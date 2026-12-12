@@ -8,13 +8,13 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 globalThis.window = globalThis;
-for (const f of ['data/poets-26.js', 'data/poets-24.js', 'data/poets-24b.js', 'data/poets-24c.js', 'data/quotes.js', 'data/quotes-24c.js', 'data/stages-26.js', 'data/stages-hidden.js', 'data/poet-detail.js', 'data/detail-24c.js', 'data/geo-24c.js', 'data/factions.js', 'data/factions-24c.js', 'data/effects.js', 'data/personality.js', 'data/personality-24c.js', 'data.js']) {
+for (const f of ['data/poets-26.js', 'data/poets-24.js', 'data/poets-24b.js', 'data/poets-24c.js', 'data/quotes.js', 'data/quotes-24c.js', 'data/stages-26.js', 'data/stages-hidden.js', 'data/poet-detail.js', 'data/detail-24c.js', 'data/geo-24c.js', 'data/factions.js', 'data/factions-24c.js', 'data/effects.js', 'data/personality.js', 'data/personality-24c.js', 'data/poets-ipnhk.js','data/quotes-ipnhk.js','data/personality-ipnhk.js','data/factions-ipnhk.js','data/detail-ipnhk.js', 'data.js']) {
   eval(readFileSync(join(root, f), 'utf8'));
 }
 const D = globalThis.POET_DATA;
 const errors = [];
-if (D.CHARS.length !== 168) errors.push(`expected 168 poets, got ${D.CHARS.length}`);
-if (D.STAGES.length !== 170) errors.push(`expected 170 stages (168 home + 2 hidden), got ${D.STAGES.length}`);
+
+if (D.STAGES.length !== D.CHARS.length+2) errors.push(`expected poets+2 stages, got ${D.STAGES.length}`);
 if (D.STAGES.filter(s => s.hidden).length !== 2) errors.push('expected exactly 2 hidden stages');
 const homes = new Set(D.CHARS.map(c => c.homeStage));
 if (homes.size !== D.CHARS.length) errors.push(`home stages not unique: ${homes.size}/${D.CHARS.length}`);
@@ -30,7 +30,7 @@ for (const s of D.STAGES) {
 const engine = readFileSync(join(root, 'engine.js'), 'utf8');
 const bgmBlock = engine.slice(engine.indexOf('const POET_BGM'), engine.indexOf('function themeForChar'));
 for (const c of D.CHARS) {
-  if (!bgmBlock.includes(`'${c.id}'`)) errors.push(`${c.id}: no explicit BGM assignment`);
+  if (!bgmBlock.includes(`'${c.id}'`) && !(globalThis.POET_BGM_EXTRA||{})[c.id]) errors.push(`${c.id}: no explicit BGM assignment`);
 }
 // 60 move effects: every poet assigned, every effect used.
 const EFFECTS = globalThis.POET_EFFECTS || {};
@@ -65,7 +65,7 @@ for (const c of D.CHARS) {
 if (Object.keys(PERSONALITY).length !== D.CHARS.length)
   errors.push(`personality entries ${Object.keys(PERSONALITY).length} != poets ${D.CHARS.length}`);
 // Detailed bios, geo/era, no canned move text
-const DETAIL = { ...(globalThis.POET_DETAIL || {}), ...(globalThis.POET_DETAIL_24C || {}) };
+const DETAIL = { ...(globalThis.POET_DETAIL || {}), ...(globalThis.POET_DETAIL_24C || {}), ...(globalThis.POET_DETAIL_IPNHK || {}) };
 const BANNED = /crosses the arena in a line of light|化作一道光|fills the arena|充滿整個擂台/;
 for (const c of D.CHARS) {
   const d = DETAIL[c.id];
@@ -106,6 +106,10 @@ for (const entry of (globalThis.POET_EXPANSION_24C || [])) {
   if (!spritesSrc.includes(`'${entry.character.id}'`)) errors.push(`${entry.character.id}: portrait/sprite id not registered in sprites.js`);
   if (!stagesSrc.includes(`'${entry.stage.id}'`)) errors.push(`${entry.stage.id}: painted stage id not registered in stages.js`);
 }
+for (const entry of (globalThis.POET_EXPANSION_IPNHK || [])) {
+  if (!spritesSrc.includes(`'${entry.character.id}'`)) errors.push(`${entry.character.id}: art id not registered`);
+  if (!stagesSrc.includes(`'${entry.stage.id}'`)) errors.push(`${entry.stage.id}: stage id not registered`);
+}
 // Stage 同年代 logic spot-check: Goethe (1749–1832) must exclude Borges/Eliot/Lorca.
 {
   const birth = c => (typeof c.geo.birth === 'number' ? c.geo.birth : 1960);
@@ -121,10 +125,10 @@ for (const entry of (globalThis.POET_EXPANSION_24C || [])) {
 const indexHtml = readFileSync(join(root, 'index.html'), 'utf8');
 if (indexHtml.includes('20270110')) errors.push('index.html: stale cache-bust ?v=20270110 remains');
 for (const f of ['data/poets-24c.js','data/quotes-24c.js','data/personality-24c.js','data/detail-24c.js','data/factions.js','data/factions-24c.js','data/geo-24c.js']) {
-  if (!indexHtml.includes(`${f}?v=20270112`)) errors.push(`index.html: ${f} not loaded with ?v=20270112`);
+  if (!indexHtml.includes(`${f}?v=20270113`)) errors.push(`index.html: ${f} not loaded with ?v=20270113`);
 }
 if (errors.length) {
   console.error('VALIDATION FAILED\n' + errors.join('\n'));
   process.exit(1);
 }
-console.log(`OK: ${D.CHARS.length} poets, ${D.STAGES.length} stages (168 home + 2 hidden), unique home stage + quote + faction + BGM for every poet, 60 move effects assigned to all poets and all used, MBTI+zodiac+relationZh, detailed bios, geo/era, 12 painted map backgrounds, 24C art ids registered and no canned move text for all poets (${unknownZodiac} zodiac 不詳).`);
+console.log(`OK: ${D.CHARS.length} poets, ${D.STAGES.length} stages (${D.CHARS.length} home + 2 hidden), unique home stage + quote + faction + BGM for every poet, 60 move effects assigned to all poets and all used, MBTI+zodiac+relationZh, detailed bios, geo/era, 12 painted map backgrounds, 24C art ids registered and no canned move text for all poets (${unknownZodiac} zodiac 不詳).`);
