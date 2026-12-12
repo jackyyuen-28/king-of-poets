@@ -1,4 +1,4 @@
-/* 60 move effects + per-poet primary effect assignment (144 poets). */
+/* 60 move effects + per-poet primary effect assignment (base 144 poets; 24C assignments merge in from data/factions-24c.js via data.js, 168 total). */
 window.POET_EFFECTS = {
   phoenix_fire: { name: 'Phoenix Fire', nameZh: '鳳凰烈焰' },
   dragon_wave: { name: 'Dragon Wave', nameZh: '蒼龍出海' },

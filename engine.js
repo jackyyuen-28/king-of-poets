@@ -31,7 +31,7 @@
     if(!id || !window.POET_EFFECTS || !window.POET_EFFECTS[id]) return null;
     if(!EFFECT_IMGS[id]){
       const im = new Image();
-      im.src = `assets/effects/${id}.png?v=20270110`;
+      im.src = `assets/effects/${id}.png?v=20270111`;
       EFFECT_IMGS[id] = im;
     }
     const im = EFFECT_IMGS[id];
@@ -114,6 +114,60 @@
     if(fwd.notes.length) parts.push(`1P ${fwd.notes.join('；')}`);
     if(rev.notes.length) parts.push(`2P ${rev.notes.join('；')}`);
     return parts.join('　|　');
+  }
+
+  // === FACTIONS （流派）===
+  // Data: data/factions.js (144) + data/factions-24c.js (24), merged in
+  // data.js into window.POET_FACTIONS and character.faction.
+  // primary = principal school; secondary = documented affinity.
+  // Same primary = full synergy; primary/secondary cross-match = partial.
+  function factionOf(id){
+    const c = D.CHARS.find(ch => ch.id === id);
+    if(c && c.faction) return c.faction;
+    return (window.POET_FACTIONS && window.POET_FACTIONS[id]) || null;
+  }
+  function factionLabel(id){
+    const f = factionOf(id);
+    if(!f) return '';
+    return f.secondary ? `${f.primary} · ${f.secondary}` : f.primary;
+  }
+  // { level:2|1|0, name, dmgMult, scoreMult, meterBonus }
+  function factionSynergy(idA, idB){
+    const a = factionOf(idA), b = factionOf(idB);
+    const none = { level: 0, name: '', dmgMult: 1, scoreMult: 1, meterBonus: 0 };
+    if(!a || !b || idA === idB) return none;
+    if(a.primary && a.primary === b.primary){
+      return { level: 2, name: a.primary, dmgMult: 1.05, scoreMult: 1.25, meterBonus: 8 };
+    }
+    const cross = (a.primary && a.primary === b.secondary) ? a.primary
+      : (b.primary && b.primary === a.secondary) ? b.primary
+      : (a.secondary && a.secondary === b.secondary) ? a.secondary : '';
+    if(cross) return { level: 1, name: cross, dmgMult: 1.025, scoreMult: 1.10, meterBonus: 4 };
+    return none;
+  }
+  const FACTION_LIST = (() => {
+    const counts = {};
+    D.CHARS.forEach(c => {
+      const f = factionOf(c.id); if(!f) return;
+      if(f.primary) counts[f.primary] = (counts[f.primary] || 0) + 2;
+      if(f.secondary) counts[f.secondary] = (counts[f.secondary] || 0) + 1;
+    });
+    return Object.keys(counts).sort((x, y) => counts[y] - counts[x] || x.localeCompare(y, 'zh-Hant'));
+  })();
+  // Short display name for grid cells / map labels: surname part after · or ・
+  function shortNameZh(c){
+    return (c.nameZh || '').split(/[·・]/).pop().trim() || c.nameZh || c.name;
+  }
+  // Effective birth year for era/decade logic; null birth = not publicly
+  // documented (living poets) — treated as active from 1960, never displayed.
+  function poetBirth(c){
+    if(!c || !c.geo) return null;
+    if(typeof c.geo.birth === 'number') return c.geo.birth;
+    return (typeof c.geo.death === 'number') ? c.geo.death - 60 : 1960;
+  }
+  function poetDeath(c){
+    if(!c || !c.geo) return null;
+    return (typeof c.geo.death === 'number') ? c.geo.death : 2100;
   }
 
   function pickProjectileVfx(p){
@@ -370,30 +424,30 @@
     }
   };
 
-  // Explicit poet -> soundtrack mapping for all 96 poets. One track may
+  // Explicit poet -> soundtrack mapping for all 168 poets. One track may
   // serve several poets (shared culture / region / mood); no poet falls
   // through to a default. Fight BGM follows the 1P poet (activeThemeForScene).
   const POET_BGM = {};
   Object.entries({
     latin: ['neruda', 'paz', 'limon', 'aime_cesaire', 'pizarnik', 'dalton', 'huidobro'],
-    harlem_swing: ['angelou', 'gorman', 'claudia_rankine', 'kwame_dawes', 'leopold_sedar_senghor', 'lorde', 'brathwaite', 'soyinka'],
-    levant: ['darwish', 'carson', 'adonis', 'fady_joudah', 'nazim_hikmet', 'nizar_qabbani', 'faiz_ahmed_faiz', 'forugh_farrokhzad', 'constantine_cavafy', 'george_seferis', 'amichai', 'adnan', 'sappho', 'rumi', 'hafiz'],
+    harlem_swing: ['angelou', 'gorman', 'claudia_rankine', 'kwame_dawes', 'leopold_sedar_senghor', 'lorde', 'brathwaite', 'soyinka', 'okri'],
+    levant: ['darwish', 'carson', 'adonis', 'fady_joudah', 'nazim_hikmet', 'nizar_qabbani', 'faiz_ahmed_faiz', 'forugh_farrokhzad', 'constantine_cavafy', 'george_seferis', 'amichai', 'adnan', 'sappho', 'rumi', 'hafiz', 'gibran'],
     chopin_salon: ['szymborska', 'holub', 'zagajewski', 'czeslaw_milosz', 'herbert'],
-    celtic: ['heaney', 'thomas', 'walcott', 'imtiaz_dharker', 'ted_hughes', 'boland'],
-    london_chamber: ['plath', 'gluck', 'eliot', 'w_h_auden', 'carol_ann_duffy', 'simon_armitage', 'warsan_shire', 'philip_larkin', 'murray', 'shakespeare', 'keats', 'blake', 'shelley'],
-    jazzbeat: ['ginsberg', 'harjo', 'linton_kwesi_johnson', 'niyi_osundare', 'ohara'],
+    celtic: ['heaney', 'thomas', 'walcott', 'imtiaz_dharker', 'ted_hughes', 'boland', 'byron', 'yeats'],
+    london_chamber: ['plath', 'gluck', 'eliot', 'w_h_auden', 'carol_ann_duffy', 'simon_armitage', 'warsan_shire', 'philip_larkin', 'murray', 'shakespeare', 'keats', 'blake', 'shelley', 'wordsworth', 'coleridge'],
+    jazzbeat: ['ginsberg', 'harjo', 'linton_kwesi_johnson', 'niyi_osundare', 'ohara', 'ashbery'],
     vienna_elegy: ['celan', 'rilke', 'dante', 'goethe'],
     haizi_dawn: ['beidao', 'haizi', 'gu_cheng', 'shu_ting'],
     seoul_snow: ['hankang', 'kimhyesoon', 'yun_dongju'],
     edo_haiku: ['tanikawa', 'basho', 'terayama'],
-    hk_nocturne: ['xixi', 'yeshi', 'liaowei', 'yin_jiang', 'choi_yan_pui', 'huang_canran'],
-    americana: ['vuong', 'dickinson', 'whitman', 'tracy_k_smith', 'natasha_trethewey', 'gary_snyder', 'adrienne_rich', 'bishop'],
+    hk_nocturne: ['xixi', 'yeshi', 'liaowei', 'yin_jiang', 'choi_yan_pui', 'huang_canran', 'chen_mie', 'luo_feng', 'huang_yubang', 'deng_xiaohua', 'yuan_zhaochang', 'guan_mengnan', 'ng_mei_kwan'],
+    americana: ['vuong', 'dickinson', 'whitman', 'tracy_k_smith', 'natasha_trethewey', 'gary_snyder', 'adrienne_rich', 'bishop', 'mary_oliver', 'anne_sexton', 'robert_lowell', 'robert_frost', 'wallace_stevens'],
     babel_boss: ['borges'],
-    taiwan_ink: ['lofu', 'yugwongchung', 'zhengchouyu', 'xia_yu'],
-    nordic: ['transtromer', 'edith_sodergran', 'christensen'],
-    slavic: ['mandelstam', 'akhmatova', 'marina_tsvetaeva', 'pushkin', 'mayakovsky', 'brodsky'],
+    taiwan_ink: ['lofu', 'yugwongchung', 'zhengchouyu', 'xia_yu', 'ling_yu', 'cao_yubo'],
+    nordic: ['transtromer', 'edith_sodergran', 'christensen', 'atwood'],
+    slavic: ['mandelstam', 'akhmatova', 'marina_tsvetaeva', 'pushkin', 'mayakovsky', 'brodsky', 'pasternak'],
     andes: ['vallejo', 'nicanor_parra', 'gabriela_mistral'],
-    fado: ['pessoa', 'montale'],
+    fado: ['pessoa', 'montale', 'ezra_pound'],
     granada: ['lorca', 'machado'],
     paris_waltz: ['baudelaire', 'rimbaud', 'guillaume_apollinaire', 'rene_char', 'eluard', 'bonnefoy', 'hugo', 'verlaine'],
     india_lotus: ['tagore', 'tishani_doshi', 'rupi_kaur', 'kamala_das', 'okigbo', 'krog'],
@@ -692,7 +746,7 @@
 
   // === GLOBAL GAME STATE ===
   let scene = 'title'; // title | select | stageSelect | codex | vault | loading | fight | worldMap
-  let mapEra = 5, mapReturn = 'title', mapSel = null, stageMapMode = false;
+  let mapEra = 17, mapReturn = 'title', mapSel = null, mapRegion = 'global', mapHover = null, stageMapMode = false; // mapEra indexes MAP_PERIODS (17 = 2020s)
   let loadingGate = null; // { imgs, t, args } preload gate before a fight
   let loadingBypass = false; // true when re-entering startMatch after gate/timeout
   let gameMode = 'team3v3'; // arcade1v1 | tower | team3v3 | quick1v1
@@ -708,7 +762,7 @@
 
   let cursor = 0, selectPage = 0, stagePage = 0;
   const REGION_FILTERS = [
-    { id:'all', label:'ALL 144', labelZh:'全部', color:'#ffd166' },
+    { id:'all', label:'ALL 168', labelZh:'全部', color:'#ffd166' },
     { id:'eastasia', label:'EAST ASIA', labelZh:'東亞', color:'#80ed99' },
     { id:'southasia', label:'SOUTH ASIA', labelZh:'南亞', color:'#fcbf49' },
     { id:'europe', label:'EUROPE', labelZh:'歐洲', color:'#9bf6ff' },
@@ -721,14 +775,14 @@
 
   function enterCharacterSelect(){
     scene = 'select';
-    filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all';
+    filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all';
     previewOppId = null;
     selectPage = Math.max(0, Math.ceil(D.CHARS.length / 24) - 1);
     cursor = selectPage * 24;
   }
 
   let filterRegion = 'all';
-  let filterZodiac = 'all', filterMbti = 'all', filterElement = 'all';
+  let filterZodiac = 'all', filterMbti = 'all', filterElement = 'all', filterFaction = 'all';
   let stageFilter = 'all'; // all | region | era | poet
   let previewOppId = null;
   let stageCursor = 0;
@@ -946,6 +1000,10 @@
       if(filterZodiac !== 'all' && (!pers || pers.zodiac !== filterZodiac)) return false;
       if(filterMbti !== 'all' && (!pers || pers.mbti !== filterMbti)) return false;
       if(filterElement !== 'all' && (!pers || ZODIAC_ELEMENT[pers.zodiac] !== filterElement)) return false;
+      if(filterFaction !== 'all'){
+        const fac = factionOf(c.id);
+        if(!fac || (fac.primary !== filterFaction && fac.secondary !== filterFaction)) return false;
+      }
       return true;
     });
   }
@@ -954,6 +1012,7 @@
   function cycleFilter(kind){
     if(kind === 'zodiac'){ const all = ['all', ...ZODIAC_LIST]; filterZodiac = all[(all.indexOf(filterZodiac) + 1) % all.length]; }
     else if(kind === 'mbti'){ const all = ['all', ...MBTI_LIST]; filterMbti = all[(all.indexOf(filterMbti) + 1) % all.length]; }
+    else if(kind === 'faction'){ const all = ['all', ...FACTION_LIST]; filterFaction = all[(all.indexOf(filterFaction) + 1) % all.length]; }
     else { const all = ['all','火','土','風','水']; filterElement = all[(all.indexOf(filterElement) + 1) % all.length]; }
     cursor = 0; selectPage = 0; sfx.move();
   }
@@ -1001,7 +1060,7 @@
           <div class="move-row"><span class="move-key">J · K · S+K</span><span>Light · Heavy · Low Sweep Launcher (輕攻擊 / 重擊 / 下段掃腿)</span></div>
           <div class="move-row"><span class="move-key">L · ; (or S+L)</span><span>Signature Special 1 &amp; Special 2 (兩大代表詩作必殺技)</span></div>
           <div class="move-row"><span class="move-key">U · I</span><span>Guard-Break Throw · Phantom Step (破防詩摔 / 無敵幻影步閃避)</span></div>
-          <div class="move-row"><span class="move-key">O</span><span>3v3 Striker Assist / 1v1 EX Burst (隊友援護或爆氣強化，消耗33%氣)</span></div>
+          <div class="move-row"><span class="move-key">O</span><span>3v3 Striker Assist / 1v1 EX Burst (隊友援護或爆氣強化，消耗33%氣)；同流派援護：攻擊 +5%、分數 ×1.25（主副流派交叉 +2.5%／×1.10）；同流派對手開場雙方儲氣 +8%</span></div>
           <div class="move-row"><span class="move-key">SPACE</span><span>Unique MAX Desperation Super (每位詩人專屬大絕招，100%氣)</span></div>
         </div>
         <div class="guide-box">
@@ -1232,6 +1291,7 @@
       hitstun: 0, invuln: 0, freeze: 0, counter: 0, rollT: 0, dashT: 0, dashDir: 1,
       attack: null, state: 'idle', anim: Math.random()*10,
       buffDmg: 1, buffSpeed: 1, buffTime: 0, buffColor: null, enjabGlow: 0,
+      factionBuffT: 0, factionDmgMult: 1, factionScoreMult: 1, factionName: '',
       isCPU,
       in: { left:false, right:false, down:false, jump:false, block:false },
       act: { light:false, heavy:false, special:false, special2:false, super:false, jump:false, throw:false, roll:false, striker:false },
@@ -1358,7 +1418,16 @@
       poemCard = { title:'POETIC RIVALRY · 詩壇交鋒', titleZh:rv[1], line:rv[1], lineZh:rv[0], src:currentStage.nameZh || currentStage.name, t:3.6, color:'#ffd166' };
     }
     const affSum = affinitySummary(id1, id2);
-    affinityBanner = { t: 3.4, line1: `${p1.char.nameZh} ${personalityBigLabel(id1)}  VS  ${p2.char.nameZh} ${personalityBigLabel(id2)}`, line2: affSum ? `相生相剋：${affSum}` : 'MBTI × 星座：本場無相生相剋加成' };
+    // Same-faction opponents: rivalry meter bonus for both fighters.
+    const rivalSyn = factionSynergy(id1, id2);
+    if(rivalSyn.level > 0){
+      p1.meter = Math.min(100, p1.meter + rivalSyn.meterBonus);
+      p2.meter = Math.min(100, p2.meter + rivalSyn.meterBonus);
+    }
+    const rivalNote = rivalSyn.level > 0
+      ? `同流派對決【${rivalSyn.name}】雙方儲氣 +${rivalSyn.meterBonus}%`
+      : '';
+    affinityBanner = { t: 3.4, line1: `${p1.char.nameZh} ${personalityBigLabel(id1)}  VS  ${p2.char.nameZh} ${personalityBigLabel(id2)}`, line2: [affSum ? `相生相剋：${affSum}` : 'MBTI × 星座：本場無相生相剋加成', rivalNote].filter(Boolean).join('　|　') };
     if(round === 1) sfx.annVoice('round_1');
     else if(round === 2) sfx.annVoice('round_2');
     else if(round >= 3) sfx.annVoice('final_round');
@@ -1559,7 +1628,8 @@
       const laureateMult = (atk.laureateReady && (opts.isSpecial || opts.isSuper)) ? 1.20 : 1;
       if(laureateMult > 1) atk.laureateReady = false;
       const aff = affinityFor(atk.char.id, def.char.id, opts);
-      actual = (Number(dmg) || 0) * (atk.buffDmg || 1) * stageMult * comboScale * laureateMult * aff.dmgMult;
+      const factionMult = (atk.factionBuffT > 0) ? (atk.factionDmgMult || 1) : 1;
+      actual = (Number(dmg) || 0) * (atk.buffDmg || 1) * stageMult * comboScale * laureateMult * aff.dmgMult * factionMult;
       if(!Number.isFinite(actual)) actual = 0;
 
       // Couplet Link: Alternating Special 1 -> Special 2 within 3.0s grants Bonus DMG!
@@ -1602,7 +1672,7 @@
       atk.combo = atkCombo + 1;
       atk.comboTimer = 2.4;
       if(atk === p1){
-        p1Score += Math.round(actual * 140 * (1 + atk.combo*0.1));
+        p1Score += Math.round(actual * 140 * (1 + atk.combo*0.1) * ((atk.factionBuffT > 0) ? (atk.factionScoreMult || 1) : 1));
         if(atk.combo > (SAVE.maxCombo || 0)){
           SAVE.maxCombo = atk.combo;
           saveProgress();
@@ -1748,13 +1818,29 @@
       if(bench.length > 0){
         f.meter -= cost;
         const stChar = D.charById(bench[0]);
+        // Same-faction striker/assist synergy: +5% attack (full primary
+        // match; +2.5% cross-match) and a score multiplier for 6s. The
+        // striker's own hit goes through applyHit(owner) so it benefits too.
+        const syn = factionSynergy(f.char.id, stChar.id);
+        if(syn.level > 0){
+          f.factionBuffT = 6.0;
+          f.factionDmgMult = syn.dmgMult;
+          f.factionScoreMult = syn.scoreMult;
+          f.factionName = syn.name;
+        }
         striker = {
           char: stChar, owner: f, target: o,
           x: f.x - f.facing*150, y: FLOOR - 280,
-          vx: f.facing * 520, vy: 560, facing: f.facing, phase: 'enter', t: 0
+          vx: f.facing * 520, vy: 560, facing: f.facing, phase: 'enter', t: 0,
+          factionSyn: syn
         };
         sfx.striker();
         spawnPopup(f.x, f.y - 200, mythicReady ? 'MYTHIC STRIKER! 15%' : 'STRIKER ASSIST! 詩友援護', stChar.nameZh, '#80ed99', true);
+        if(syn.level > 0){
+          spawnPopup(f.x, f.y - 245,
+            `同流派援護【${syn.name}】攻擊 +${Math.round((syn.dmgMult - 1) * 1000) / 10}% · 分數 ×${syn.scoreMult}`,
+            `${shortNameZh(f.char)} × ${shortNameZh(stChar)}`, '#ffd166', true);
+        }
         return;
       }
     }
@@ -2881,6 +2967,7 @@
       f.buffTime -= dt;
       if(f.buffTime <= 0){ f.buffDmg = 1; f.buffSpeed = 1; f.buffColor = null; }
     }
+    if(f.factionBuffT > 0) f.factionBuffT -= dt;
     if(f.armorT > 0) f.armorT = Math.max(0, f.armorT - dt);
     if(f.phoenixCoat > 0) f.phoenixCoat = Math.max(0, f.phoenixCoat - dt);
     if(f.burnT > 0){
@@ -3356,8 +3443,14 @@
     }
 
     if(scene === 'worldMap'){
-      if(pressed['ArrowRight'] || pressed['KeyD']){ mapEra = Math.min(MAP_ERAS.length - 1, mapEra + 1); mapSel = null; sfx.move(); }
-      if(pressed['ArrowLeft'] || pressed['KeyA']){ mapEra = Math.max(0, mapEra - 1); mapSel = null; sfx.move(); }
+      if(pressed['ArrowRight'] || pressed['KeyD']){ mapEra = Math.min(MAP_PERIODS.length - 1, mapEra + 1); sfx.move(); }
+      if(pressed['ArrowLeft'] || pressed['KeyA']){ mapEra = Math.max(0, mapEra - 1); sfx.move(); }
+      if(pressed['ArrowDown'] || pressed['KeyS'] || pressed['ArrowUp'] || pressed['KeyW']){
+        const dir = (pressed['ArrowDown'] || pressed['KeyS']) ? 1 : -1;
+        const ri = MAP_REGIONS.findIndex(r => r.id === mapRegion);
+        mapRegion = MAP_REGIONS[(ri + dir + MAP_REGIONS.length) % MAP_REGIONS.length].id;
+        sfx.move();
+      }
       if(pressed['Escape']){ scene = mapReturn; sfx.select(); }
       if((pressed['Enter'] || pressed['Space']) && mapSel) chooseFromMap(mapSel);
       for(const k in pressed) delete pressed[k];
@@ -3375,6 +3468,7 @@
       if(pressed['ArrowLeft']  || pressed['KeyA']){ cursor = (cursor + list.length - 1) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
       if(pressed['ArrowDown']  || pressed['KeyS']){ cursor = (cursor + COLS) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
       if(pressed['ArrowUp']    || pressed['KeyW']){ cursor = (cursor + list.length - COLS) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
+      if(pressed['KeyF']) cycleFilter('faction');
       if((pressed['Enter'] || pressed['Space'] || pressed['KeyJ']) && list[cursor]) pickPoetFromSelect(list[cursor]);
       if(pressed['Escape']){
         if(p1Team.length > 0){ p1Team.pop(); sfx.deny(); }
@@ -3806,7 +3900,7 @@
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
       wrapText('無符合篩選的詩人', 200, 240, 280, 22, 2);
       ctx.fillStyle = '#a8b8d0'; ctx.font = '14px "Noto Sans TC", sans-serif';
-      wrapText('點按「全部 144」重設所有篩選', 200, 286, 280, 19, 2);
+      wrapText('點按「全部 168」重設所有篩選', 200, 286, 280, 19, 2);
       ctx.textAlign = 'left';
     }
     ctx.fillStyle = 'rgba(3, 8, 24, 0.82)';
@@ -3842,7 +3936,7 @@
       if(filled){
         SPRITES.drawPortrait(ctx, filled, sx+4, sy+4, 94, 78, false, 'idle');
         ctx.fillStyle = '#ffd166'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(filled.nameZh.split('·').pop(), sx+51, sy+96);
+        ctx.fillText(shortNameZh(filled), sx+51, sy+96);
       } else {
         drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#ff4d6d' : '#3a425c', '#000', 'center');
       }
@@ -3906,7 +4000,7 @@
 
       ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(x, y + ch - 16, cw, 16);
       ctx.save(); ctx.beginPath(); ctx.rect(x, y + ch - 16, cw, 16); ctx.clip();
-      drawFittedText((unlocked ? '' : '🔒') + c.nameZh.split('·').pop(), x + cw/2, y + ch - 4, cw - 4,
+      drawFittedText((unlocked ? '' : '🔒') + shortNameZh(c), x + cw/2, y + ch - 4, cw - 4,
         'bold 11.5px "Noto Sans TC", sans-serif', isCur ? '#ffd166' : (unlocked ? '#ffffff' : '#d5b8ff'), 'center', 8);
       ctx.restore();
       if(isCur){
@@ -3924,8 +4018,8 @@
     const pageBtnW = Math.floor((gridW - (totalPages - 1) * 6) / Math.max(1, totalPages));
     for(let page=0; page<totalPages; page++){
       const count = Math.min(24, Math.max(0, list.length - page*24));
-      const pageLabel = `PAGE ${page+1} (${count})`;
-      addBtn(gx + page*(pageBtnW+6), 374, pageBtnW, 24, pageLabel, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
+      const pageLabel = `PAGE ${page+1} · ${count}`;
+      addBtn(gx + page*(pageBtnW+6), 374, pageBtnW, 22, pageLabel, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
         selectPage = page;
         cursor = Math.min(page*24, Math.max(0, list.length-1));
         sfx.move();
@@ -3935,21 +4029,21 @@
     // 8 regional filters in 2 neat rows of 4 (y=408 & y=438)
     REGION_FILTERS.forEach((region, idx)=>{
       const col = idx % 4, row = Math.floor(idx / 4);
-      const bw = 114, bx = gx + col * 120, by = 402 + row * 28;
+      const bw = 114, bx = gx + col * 120, by = 400 + row * 26;
       const hovered = mouseX >= bx && mouseX <= bx + bw && mouseY >= by && mouseY <= by + 26;
       const count = region.id === 'all' ? D.CHARS.length : D.CHARS.filter(c => regionForChar(c) === region.id).length;
       const label = `${region.labelZh} ${count}`;
-      hitBoxes.push({ x:bx, y:by, w:bw, h:24, onClick:()=>{ filterRegion = region.id; if(region.id === 'all'){ filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; } cursor = 0; selectPage = 0; sfx.move(); } });
+      hitBoxes.push({ x:bx, y:by, w:bw, h:22, onClick:()=>{ filterRegion = region.id; if(region.id === 'all'){ filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all'; } cursor = 0; selectPage = 0; sfx.move(); } });
       ctx.save();
       ctx.fillStyle = filterRegion === region.id ? 'rgba(255,190,60,0.28)' : (hovered ? 'rgba(255,255,255,0.14)' : 'rgba(11,17,36,0.88)');
-      ctx.beginPath(); ctx.roundRect(bx, by, bw, 24, 5); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, 22, 5); ctx.fill();
       ctx.strokeStyle = hovered || filterRegion === region.id ? '#ffd166' : region.color; ctx.lineWidth = 1.8; ctx.stroke();
       ctx.textAlign = 'center'; ctx.fillStyle = filterRegion === region.id ? '#ffd166' : '#fff'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(label, bx + bw/2, by + 16);
+      ctx.fillText(label, bx + bw/2, by + 15);
       ctx.restore();
     });
 
-    // Zodiac / MBTI / element filters + world map (y=466)
+    // Zodiac / MBTI / element filters + world map (y=452), faction row (y=476)
     const fBtns = [
       [`星座：${filterZodiac === 'all' ? '全部' : filterZodiac}`, ()=>cycleFilter('zodiac')],
       [`MBTI：${filterMbti === 'all' ? '全部' : filterMbti}`, ()=>cycleFilter('mbti')],
@@ -3957,43 +4051,60 @@
       ['🌍 地圖選詩人', ()=>{ mapReturn = 'select'; scene = 'worldMap'; sfx.select(); }]
     ];
     fBtns.forEach(([label, fn], idx)=>{
-      addBtn(gx + idx * 120, 458, 114, 24, label, '', '#d5b8ff', fn,
+      addBtn(gx + idx * 120, 452, 114, 22, label, '', '#d5b8ff', fn,
         (idx === 0 && filterZodiac !== 'all') || (idx === 1 && filterMbti !== 'all') || (idx === 2 && filterElement !== 'all'));
     });
+    const factionCount = filterFaction === 'all' ? D.CHARS.length
+      : D.CHARS.filter(c => { const f = factionOf(c.id); return f && (f.primary === filterFaction || f.secondary === filterFaction); }).length;
+    addBtn(gx, 476, gridW, 22,
+      `流派 FACTION：${filterFaction === 'all' ? '全部' : filterFaction}（${factionCount} 位）· 點按切換 [F]`,
+      '', '#80ed99', ()=>cycleFilter('faction'), filterFaction !== 'all');
     if(list.length === 0){
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 16px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('無符合篩選的詩人 — 點按上方篩選掣切換', W/2, 240);
     }
-    // Select OR Unlock Button (y=486)
+    // Select OR Unlock Button (y=502)
     if(!hasSel){
-      addBtn(gx + 24, 486, gridW - 48, 36, '重設所有篩選 · 全部 144', 'RESET ALL FILTERS', '#ffd166', ()=>{
-        filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all';
+      addBtn(gx + 24, 502, gridW - 48, 32, '重設所有篩選 · 全部 168', 'RESET ALL FILTERS', '#ffd166', ()=>{
+        filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all';
         cursor = 0; selectPage = 0; sfx.move();
       }, true);
     } else if(!selUnlocked){
       const cost = sel.unlockReq.inkCost || 300;
-      addBtn(gx + 24, 486, gridW - 48, 36, `🔒 UNLOCK ${sel.nameZh} · 消耗 ${cost} 墨韻解鎖`,
+      addBtn(gx + 24, 502, gridW - 48, 32, `🔒 UNLOCK ${shortNameZh(sel)} · 消耗 ${cost} 墨韻解鎖`,
         `或達成: ${sel.unlockReq.label}`, '#d5b8ff', ()=>unlockWithInk(sel), SAVE.ink >= cost);
     } else {
-      addBtn(gx + 24, 486, gridW - 48, 36, `SELECT ${sel.name} · ${sel.nameZh} [ENTER]`,
+      addBtn(gx + 24, 502, gridW - 48, 32, `▶ SELECT [ENTER] · 選取 ${shortNameZh(sel)}`,
         gameMode === 'team3v3' ? `還需挑選 Select ${3 - p1Team.length} more poet(s)` : (gameMode === 'tower' ? '進入無盡詩塔 Tower Floor 1' : '前往選擇舞台 Stage Select'),
         '#ffd166', ()=>pickPoetFromSelect(sel), true);
     }
 
-    drawPanel(gx, 528, gridW, 174, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
+    drawPanel(gx, 540, gridW, 162, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
     ctx.textAlign = 'left';
     if(hasSel){
-      let sy = 550;
+      let sy = 560;
+      const selFaction = factionOf(sel.id);
+      if(selFaction){
+        const mateSyn = p1Team.map(id => factionSynergy(sel.id, id)).find(x => x.level > 0);
+        // Clicking the faction line filters select to that primary faction.
+        hitBoxes.push({ x: gx + 10, y: sy - 14, w: gridW - 20, h: 20, onClick: ()=>{
+          filterFaction = selFaction.primary; cursor = 0; selectPage = 0; sfx.move();
+        } });
+        drawFittedText(`流派：${selFaction.primary}${selFaction.secondary ? ' · ' + selFaction.secondary : ''}（點按篩選）` +
+          (mateSyn ? `　★ 同流派援護【${mateSyn.name}】攻擊 +${Math.round((mateSyn.dmgMult - 1) * 1000) / 10}% · 分數 ×${mateSyn.scoreMult}` : ''),
+          gx + 14, sy, gridW - 28, 'bold 14.5px "Noto Sans TC", sans-serif', '#80ed99', 'left', 10.5);
+        sy += 20;
+      }
       if(selPers){
         const el2 = ZODIAC_ELEMENT[selPers.zodiac];
-        drawFittedText(personalityBigLabel(sel.id), gx + 14, sy, gridW - 28, '900 19px "Noto Sans TC", sans-serif', el2 ? ELEMENT_COLOR[el2] : '#d5b8ff', 'left', 13);
-        ctx.fillStyle = '#f2e9ff'; ctx.font = '14px "Noto Sans TC", sans-serif';
-        sy = wrapText(selPers.relationZh || selPers.mbtiNoteZh, gx + 14, sy + 18, gridW - 28, 17, 3);
+        drawFittedText(personalityBigLabel(sel.id), gx + 14, sy, gridW - 28, '900 18px "Noto Sans TC", sans-serif', el2 ? ELEMENT_COLOR[el2] : '#d5b8ff', 'left', 13);
+        ctx.fillStyle = '#f2e9ff'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+        sy = wrapText(selPers.relationZh || selPers.mbtiNoteZh, gx + 14, sy + 17, gridW - 28, 16, 2);
       }
       ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
-      sy = wrapText(firstSentenceZh(sel.bioZh), gx + 14, sy + 2, gridW - 28, 16, 3);
+      sy = wrapText(firstSentenceZh(sel.bioZh), gx + 14, sy + 2, gridW - 28, 15, 2);
       drawFittedText(sel.quote ? `❝ ${sel.quote.quoteZh} — ${sel.quote.source}` : `✦ ${sel.knowledgeZh}`,
-        gx + 14, Math.min(sy + 14, 692), gridW - 28, 'bold 13px "Noto Sans TC", sans-serif', '#5ce1e6', 'left', 10);
+        gx + 14, Math.min(sy + 13, 692), gridW - 28, 'bold 13px "Noto Sans TC", sans-serif', '#5ce1e6', 'left', 10);
     }
   }
 
@@ -4009,7 +4120,7 @@
         stageFilter = id;
         const list = filteredStageIndices();
         if(list.length && !list.includes(stageCursor)) stageCursor = list[0];
-        stagePage = 0; sfx.move();
+        stagePage = Math.max(0, Math.floor(Math.max(0, list.indexOf(stageCursor)) / 12)); sfx.move();
       }, stageFilter === id);
     });
     addBtn(1096, 16, 160, 34, '🌍 地圖選戰場', '', '#80ed99', ()=>{ mapReturn = 'stageSelect'; scene = 'worldMap'; sfx.select(); });
@@ -4044,7 +4155,7 @@
       const firstStage = page*12 + 1;
       const lastStage = Math.min(stageList.length, firstStage + 11);
       const pagerW = Math.floor((W - 48 - (stagePageCount - 1) * 6) / stagePageCount);
-      addBtn(24 + page*(pagerW+6), 224, pagerW, 28, `STAGES ${firstStage}–${lastStage}`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
+      addBtn(24 + page*(pagerW+6), 224, pagerW, 28, `${page+1} · ${firstStage}–${lastStage}`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
         stagePage = page; if(stageList[page*12] !== undefined) stageCursor = stageList[page*12]; sfx.move();
       }, stagePage === page);
     }
@@ -4084,15 +4195,51 @@
     }, true);
   }
 
-  // === WORLD MAP TIMELINE ===
-  const MAP_ERAS = [
-    { id:'ancient', label:'古代', range:'公元前–500', from:-1000, to:500, ocean:'#d9c49a', land:'#b89b62', ink:'#5a4632', accent:'#8a5a2b' },
-    { id:'medieval', label:'中世紀', range:'500–1400', from:500, to:1400, ocean:'#cbb489', land:'#a8895a', ink:'#4a3826', accent:'#7a4a21' },
-    { id:'renaissance', label:'文藝復興', range:'1400–1700', from:1400, to:1700, ocean:'#b7c9c0', land:'#8fae94', ink:'#33473a', accent:'#b8860b' },
-    { id:'romantic', label:'浪漫主義', range:'1700–1900', from:1700, to:1900, ocean:'#a8c4d4', land:'#7fa37a', ink:'#2c4438', accent:'#c0392b' },
-    { id:'modern', label:'現代主義', range:'1900–1970', from:1900, to:1970, ocean:'#7fb2d9', land:'#6f9e6a', ink:'#1d3557', accent:'#e63946' },
-    { id:'contemporary', label:'當代', range:'1970–今', from:1970, to:2100, ocean:'#0b2a4a', land:'#1d5c4d', ink:'#d9f2ff', accent:'#5ce1e6' }
+  // === WORLD MAP: ERA / DECADE TIMELINE + REGIONAL ZOOM ===
+  // Painted backgrounds: assets/maps/era_*.jpg (global, style shifts with
+  // period) and assets/maps/region_*.jpg (regional zoom). Poets are shown
+  // only when alive in the selected period, projected by lat/lon within
+  // the selected region's bounds. Labels and dots are both clickable;
+  // hover only highlights — selection changes on click alone.
+  const MAP_PERIODS = [
+    { id:'ancient',      label:'古代',     range:'公元前–500', from:-1000, to:500,  img:'era_ancient',      ocean:'#d9c49a', land:'#b89b62', ink:'#5a4632', accent:'#8a5a2b', dark:false },
+    { id:'medieval',     label:'中世紀',   range:'500–1400',   from:500,   to:1400, img:'era_medieval',     ocean:'#cbb489', land:'#a8895a', ink:'#4a3826', accent:'#7a4a21', dark:false },
+    { id:'renaissance',  label:'文藝復興', range:'1400–1700',  from:1400,  to:1700, img:'era_renaissance',  ocean:'#b7c9c0', land:'#8fae94', ink:'#33473a', accent:'#b8860b', dark:false },
+    { id:'romantic',     label:'浪漫主義', range:'1700–1800',  from:1700,  to:1800, img:'era_romantic',     ocean:'#a8c4d4', land:'#7fa37a', ink:'#2c4438', accent:'#c0392b', dark:false },
+    { id:'1800s',        label:'1800s',    range:'1800–1899',  from:1800,  to:1899, img:'era_romantic',     ocean:'#a8c4d4', land:'#7fa37a', ink:'#2c4438', accent:'#c0392b', dark:false },
+    ...Array.from({ length: 13 }, (_, i) => {
+      const d = 1900 + i * 10;
+      const modern = d < 1970;
+      return {
+        id: `${d}s`, label: `${d}s`, range: `${d}–${d + 9}`, from: d, to: d + 9,
+        img: modern ? 'era_modern' : 'era_contemporary',
+        ocean: modern ? '#7fb2d9' : '#0b2a4a', land: modern ? '#6f9e6a' : '#1d5c4d',
+        ink: modern ? '#1d3557' : '#d9f2ff', accent: modern ? '#e63946' : '#5ce1e6',
+        dark: !modern
+      };
+    })
   ];
+  const MAP_REGIONS = [
+    { id:'global',       label:'全球',       img:null,                            lon:[-180, 180], lat:[-58, 82] },
+    { id:'china',        label:'中原中國',   img:'region_china',                  lon:[73, 136],   lat:[17, 54] },
+    { id:'europe',       label:'歐洲',       img:'region_europe',                 lon:[-12, 45],   lat:[35, 71] },
+    { id:'eastasia',     label:'東亞',       img:'region_eastasia',               lon:[100, 147],  lat:[20, 47] },
+    { id:'americas',     label:'美洲',       img:'region_americas',               lon:[-170, -30], lat:[-56, 72] },
+    { id:'middleeast',   label:'中東中亞',   img:'region_middleeast_centralasia', lon:[25, 90],    lat:[12, 45] },
+    { id:'africa_oceania', label:'非洲大洋洲', img:'region_africa_oceania',       lon:[-20, 180],  lat:[-50, 38] }
+  ];
+  const MAP_IMGS = {};
+  function mapImg(name){
+    if(!name) return null;
+    let im = MAP_IMGS[name];
+    if(!im){
+      im = new Image();
+      im.decoding = 'async';
+      im.src = `assets/maps/${name}.jpg?v=20270111`;
+      MAP_IMGS[name] = im;
+    }
+    return (im.complete && im.naturalWidth > 0) ? im : null;
+  }
   // Stylised continents as [lon,lat] polygons (recognisable, not survey-grade)
   const CONTINENTS = [
     [[-168,66],[-140,70],[-125,72],[-110,68],[-95,70],[-85,66],[-80,62],[-78,58],[-65,50],[-60,46],[-70,42],[-74,39],[-76,35],[-80,32],[-81,26],[-84,30],[-90,29],[-97,26],[-97,22],[-94,18],[-90,14],[-83,9],[-79,9],[-83,15],[-87,21],[-90,21],[-97,16],[-102,18],[-105,20],[-110,24],[-114,29],[-117,33],[-122,37],[-124,46],[-130,54],[-145,60],[-160,58],[-168,66]],
@@ -4105,48 +4252,77 @@
     [[-5,50],[-3,53],[-5,56],[-3,58],[-1,57],[0,53],[1,51],[-5,50]],
     [[95,5],[100,0],[105,-5],[110,-7],[115,-8],[120,-9],[125,-9],[120,-5],[110,-2],[100,2],[95,5]]
   ];
-  function mapXY(lon, lat, x, y, w, h){
-    return [x + (lon + 180) / 360 * w, y + (82 - lat) / 140 * h];
+  function mapProject(lon, lat, region, x, y, w, h){
+    return [
+      x + (lon - region.lon[0]) / (region.lon[1] - region.lon[0]) * w,
+      y + (region.lat[1] - lat) / (region.lat[1] - region.lat[0]) * h
+    ];
   }
-  function poetsInEra(era){
-    return D.CHARS.filter(c => c.geo && c.geo.birth <= era.to && (c.geo.death === null || c.geo.death >= era.from));
+  function poetsInPeriod(period){
+    return D.CHARS.filter(c => c.geo && poetBirth(c) <= period.to && poetDeath(c) >= period.from);
+  }
+  function poetInMapRegion(c, region){
+    if(region.id === 'global') return true;
+    const { lon, lat } = c.geo;
+    const inBounds = lon >= region.lon[0] && lon <= region.lon[1] && lat >= region.lat[0] && lat <= region.lat[1];
+    if(!inBounds) return false;
+    if(region.id === 'china') return regionForChar(c) === 'eastasia' && lon <= 123;
+    if(region.id === 'eastasia') return regionForChar(c) === 'eastasia';
+    if(region.id === 'africa_oceania') return ['africa', 'oceania'].includes(regionForChar(c));
+    return true; // europe / americas / middleeast: geographic bounds decide
   }
   function renderWorldMap(){
-    const era = MAP_ERAS[mapEra];
-    ctx.fillStyle = era.ocean; ctx.fillRect(0, 0, W, H);
-    const mx = 40, my = 96, mw = W - 80, mh = 470;
-    // graticule
-    ctx.strokeStyle = 'rgba(0,0,0,0.14)'; ctx.lineWidth = 1;
-    for(let lon = -150; lon <= 150; lon += 30){ const [gx] = mapXY(lon, 0, mx, my, mw, mh); ctx.beginPath(); ctx.moveTo(gx, my); ctx.lineTo(gx, my + mh); ctx.stroke(); }
-    for(let lat = -30; lat <= 60; lat += 30){ const [, gy] = mapXY(0, lat, mx, my, mw, mh); ctx.beginPath(); ctx.moveTo(mx, gy); ctx.lineTo(mx + mw, gy); ctx.stroke(); }
-    // continents
-    ctx.fillStyle = era.land; ctx.strokeStyle = era.ink; ctx.lineWidth = 2;
-    for(const poly of CONTINENTS){
-      ctx.beginPath();
-      poly.forEach(([lon, lat], i)=>{ const [px, py] = mapXY(lon, lat, mx, my, mw, mh); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
-      ctx.closePath(); ctx.fill(); ctx.stroke();
+    const period = MAP_PERIODS[clamp(mapEra, 0, MAP_PERIODS.length - 1)];
+    const region = MAP_REGIONS.find(r => r.id === mapRegion) || MAP_REGIONS[0];
+    ctx.fillStyle = period.dark ? '#06182e' : period.ocean; ctx.fillRect(0, 0, W, H);
+    const mx = 40, my = 86, mw = W - 80, mh = 450;
+    // Painted map background (era style globally, region art when zoomed);
+    // stylised continent polygons are the fallback while art lazy-loads.
+    const bgImg = mapImg(region.img || period.img);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(mx, my, mw, mh); ctx.clip();
+    if(bgImg){
+      ctx.drawImage(bgImg, mx, my, mw, mh);
+      ctx.fillStyle = period.dark ? 'rgba(4,18,38,0.18)' : 'rgba(255,248,230,0.10)';
+      ctx.fillRect(mx, my, mw, mh);
+    } else {
+      ctx.fillStyle = period.ocean; ctx.fillRect(mx, my, mw, mh);
+      ctx.fillStyle = period.land; ctx.strokeStyle = period.ink; ctx.lineWidth = 2;
+      for(const poly of CONTINENTS){
+        ctx.beginPath();
+        poly.forEach(([lon, lat], i)=>{ const [px, py] = mapProject(lon, lat, region, mx, my, mw, mh); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
     }
-    if(mapEra <= 1){ // parchment compass rose
-      ctx.save(); ctx.translate(W - 130, 170); ctx.strokeStyle = era.ink; ctx.fillStyle = era.accent;
-      for(let k = 0; k < 8; k++){ ctx.rotate(Math.PI/4); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(6,-10); ctx.lineTo(0,-44); ctx.lineTo(-6,-10); ctx.closePath(); ctx.fill(); }
-      ctx.restore();
+    ctx.strokeStyle = period.dark ? 'rgba(160,220,255,0.16)' : 'rgba(0,0,0,0.14)'; ctx.lineWidth = 1;
+    for(let i = 1; i < 6; i++){
+      ctx.beginPath(); ctx.moveTo(mx + mw * i / 6, my); ctx.lineTo(mx + mw * i / 6, my + mh); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(mx, my + mh * i / 6); ctx.lineTo(mx + mw, my + mh * i / 6); ctx.stroke();
     }
-    addBtn(24, 16, 120, 40, '◀ BACK 返回', '', '#ff6b6b', ()=>{ scene = mapReturn; sfx.select(); });
-    drawOutlinedText(`🌍 世界詩人地圖 · ${era.label}（${era.range}）`, W/2, 48, 'bold 27px "Noto Sans TC", sans-serif', era.id === 'contemporary' ? '#5ce1e6' : '#3a2a18', era.id === 'contemporary' ? '#000' : 'rgba(255,248,230,0.9)', 'center');
-    const alive = poetsInEra(era);
+    ctx.restore();
+    ctx.strokeStyle = period.accent; ctx.lineWidth = 2.5; ctx.strokeRect(mx, my, mw, mh);
+
+    addBtn(24, 14, 120, 36, '◀ BACK 返回', '', '#ff6b6b', ()=>{ scene = mapReturn; sfx.select(); });
+    drawOutlinedText(`🌍 世界詩人地圖 · ${period.label}（${period.range}）· ${region.label}`,
+      W/2, 44, 'bold 26px "Noto Sans TC", sans-serif',
+      period.dark ? '#5ce1e6' : '#3a2a18', period.dark ? '#000' : 'rgba(255,248,230,0.9)', 'center', 920);
+    const alive = poetsInPeriod(period).filter(c => poetInMapRegion(c, region));
     if(mapSel && !alive.includes(mapSel)) mapSel = null;
-    ctx.fillStyle = era.ink; ctx.font = 'bold 15px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(`此時代詩人 ${alive.length} 位 — 點選地圖上的名字選擇（鍵盤 ←→ 切換時代，Enter 選取）`, W/2, 76);
-    // era timeline buttons
-    MAP_ERAS.forEach((e, i)=>{
-      const bw = 190;
-      addBtn(40 + i * (bw + 10), 580, bw, 40, `${e.label}`, e.range, e.accent, ()=>{ mapEra = i; mapSel = null; sfx.move(); }, i === mapEra, era.id !== 'contemporary');
-    });
-    // Markers + decluttered labels: greedy collision-avoidance placement
-    // (spiral candidate offsets, leader lines), nearest-marker hover/click.
+    ctx.fillStyle = period.ink; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`此時段此地區詩人 ${alive.length} 位 — 點按名字選擇（再點一次確認；懸停只高亮）· ←→ 時段 · ↑↓ 地區`, W/2, 74);
+
+    // Markers (same-coordinate poets jittered apart) + decluttered labels
+    const coordSeen = {};
     const markers = alive.map(c => {
-      const [px, py] = mapXY(c.geo.lon, c.geo.lat, mx, my, mw, mh);
-      return { c, px, py, label: c.nameZh.split('·').pop() };
+      let [px, py] = mapProject(c.geo.lon, c.geo.lat, region, mx, my, mw, mh);
+      const key = `${c.geo.lon.toFixed(1)},${c.geo.lat.toFixed(1)}`;
+      const dup = coordSeen[key] = (coordSeen[key] || 0) + 1;
+      if(dup > 1){
+        const ang = (dup - 1) * 2.4, rad = 8 * Math.sqrt(dup - 1);
+        px += Math.cos(ang) * rad; py += Math.sin(ang) * rad;
+      }
+      px = clamp(px, mx + 8, mx + mw - 8); py = clamp(py, my + 8, my + mh - 8);
+      return { c, px, py, label: shortNameZh(c) };
     });
     ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
     for(const m of markers){
@@ -4161,13 +4337,11 @@
       return acc + (ox > 0 && oy > 0 ? ox * oy : 0);
     }, 0);
     const candidates = [];
-    for(const d of [9, 18, 30, 44, 60, 78, 98]){
+    for(const d of [10, 20, 32, 46, 62, 80, 100, 124, 150]){
       candidates.push([d, -8], [-d, -8], [0, -8 - d], [0, 8 + d],
         [d * 0.75, -8 - d * 0.6], [-d * 0.75, -8 - d * 0.6],
         [d * 0.75, 8 + d * 0.6], [-d * 0.75, 8 + d * 0.6]);
     }
-    // Densest clusters first so their labels claim space; isolated poets
-    // can always take a far offset without colliding.
     for(const m of [...markers].sort((a, b) => b.density - a.density)){
       let best = null;
       for(const [dx, dy] of candidates){
@@ -4178,71 +4352,121 @@
         ly = clamp(ly, my + 2, my + mh - m.lh - 2);
         const rect = { x: lx, y: ly, w: m.lw, h: m.lh };
         const dist = Math.hypot(lx + m.lw / 2 - m.px, ly + m.lh / 2 - m.py);
-        const score = overlaps(rect) * 4 + dist;
+        const score = overlaps(rect) * 6 + dist;
         if(!best || score < best.score) best = { rect, score, dist };
         if(score <= 12) break;
       }
       m.rect = best.rect; m.leader = best.dist > 26;
       placed.push(best.rect);
     }
-    // Hover = nearest marker/label centre only (no last-drawn wins).
+    // Hover highlights only; it never changes the selection.
     let hoverM = null, hoverD = 1e9;
     for(const m of markers){
       const inLabel = mouseX >= m.rect.x && mouseX <= m.rect.x + m.rect.w && mouseY >= m.rect.y && mouseY <= m.rect.y + m.rect.h;
       const d = inLabel ? 0 : Math.hypot(mouseX - m.px, mouseY - m.py);
       if((inLabel || d < 16) && d < hoverD){ hoverD = d; hoverM = m; }
     }
-    if(hoverM && (!mapSel || mapSel.id !== hoverM.c.id)) mapSel = hoverM.c;
+    mapHover = hoverM ? hoverM.c : null;
     for(const m of markers){
       const { c, px, py, rect } = m;
       const isSel = mapSel && mapSel.id === c.id;
-      hitBoxes.push({ x: rect.x, y: rect.y, w: rect.w, h: rect.h, onClick: ()=>{ mapSel = c; sfx.move(); } });
-      hitBoxes.push({ x: px - 9, y: py - 9, w: 18, h: 18, onClick: ()=>{ mapSel = c; sfx.move(); } });
+      const isHover = mapHover && mapHover.id === c.id;
+      const pick = ()=>{
+        if(mapSel && mapSel.id === c.id) chooseFromMap(c); // second click confirms
+        else { mapSel = c; sfx.move(); }
+      };
+      hitBoxes.push({ x: px - 10, y: py - 10, w: 20, h: 20, onClick: pick });
+      hitBoxes.push({ x: rect.x, y: rect.y, w: rect.w, h: rect.h, onClick: pick });
       ctx.save();
       if(m.leader){
-        ctx.strokeStyle = era.id === 'contemporary' ? 'rgba(160,220,255,0.65)' : 'rgba(90,70,50,0.65)';
+        ctx.strokeStyle = period.dark ? 'rgba(160,220,255,0.65)' : 'rgba(90,70,50,0.65)';
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(px, py);
         ctx.lineTo(clamp(px, rect.x, rect.x + rect.w), clamp(py, rect.y, rect.y + rect.h));
         ctx.stroke();
       }
+      if(isHover && !isSel){
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.fillStyle = isSel ? '#ffd166' : c.accentCol;
       ctx.beginPath(); ctx.arc(px, py, isSel ? 7 : 5, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#111'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = isSel ? 'rgba(255,209,102,0.95)' : (era.id === 'contemporary' ? 'rgba(4,16,34,0.80)' : 'rgba(255,248,230,0.88)');
+      ctx.fillStyle = isSel ? 'rgba(255,209,102,0.97)'
+        : (isHover ? 'rgba(255,255,255,0.97)' : (period.dark ? 'rgba(4,16,34,0.82)' : 'rgba(255,248,230,0.90)'));
       ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
-      ctx.strokeStyle = isSel ? '#8a5a2b' : 'rgba(0,0,0,0.25)'; ctx.lineWidth = isSel ? 1.8 : 1;
+      ctx.strokeStyle = isSel ? '#8a5a2b' : (isHover ? '#ffffff' : 'rgba(0,0,0,0.30)');
+      ctx.lineWidth = isSel || isHover ? 1.8 : 1;
       ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
       ctx.font = `${isSel ? '900' : 'bold'} 11px "Noto Sans TC", sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillStyle = isSel ? '#4a2f16' : era.ink;
+      ctx.fillStyle = isSel ? '#4a2f16' : (period.dark && !isHover ? '#d9f2ff' : period.ink);
+      if(isHover && !isSel) ctx.fillStyle = '#1d3557';
       ctx.fillText(m.label, rect.x + rect.w / 2, rect.y + 12.5);
       ctx.restore();
     }
-    // selected poet card
-    const sel = mapSel || alive[0];
+
+    // Timeline stepper: ◀ era/decade ticks ▶ (1900s–2020s + earlier eras)
+    addBtn(40, 544, 44, 34, '◀', '', period.accent, ()=>{ mapEra = Math.max(0, mapEra - 1); sfx.move(); }, false, !period.dark);
+    addBtn(W - 84, 544, 44, 34, '▶', '', period.accent, ()=>{ mapEra = Math.min(MAP_PERIODS.length - 1, mapEra + 1); sfx.move(); }, false, !period.dark);
+    const tickX = 92, tickW = (W - 92 - 92) / MAP_PERIODS.length;
+    MAP_PERIODS.forEach((per, i)=>{
+      const x = tickX + i * tickW;
+      const active = i === mapEra;
+      const hovered = mouseX >= x && mouseX <= x + tickW - 3 && mouseY >= 544 && mouseY <= 578;
+      hitBoxes.push({ x, y: 544, w: tickW - 3, h: 34, onClick: ()=>{ mapEra = i; sfx.move(); } });
+      ctx.save();
+      ctx.fillStyle = active ? period.accent : (period.dark ? 'rgba(10,30,55,0.90)' : 'rgba(255,248,230,0.88)');
+      ctx.beginPath(); ctx.roundRect(x, 544, tickW - 3, 34, 5); ctx.fill();
+      ctx.strokeStyle = hovered || active ? '#ffd166' : 'rgba(0,0,0,0.30)'; ctx.lineWidth = active ? 2.5 : 1.2; ctx.stroke();
+      drawFittedText(per.label, x + (tickW - 3) / 2, 566, tickW - 9,
+        `${active ? '900' : 'bold'} 12px "Noto Sans TC", sans-serif`,
+        active ? '#ffffff' : period.ink, 'center', 9);
+      ctx.restore();
+    });
+
+    // Regional zoom buttons
+    const regW = (mw - (MAP_REGIONS.length - 1) * 8) / MAP_REGIONS.length;
+    MAP_REGIONS.forEach((reg, i)=>{
+      addBtn(mx + i * (regW + 8), 584, regW, 34, reg.label, '', period.accent,
+        ()=>{ mapRegion = reg.id; sfx.move(); }, reg.id === mapRegion, !period.dark);
+    });
+
+    // Selected poet card (selection only — hover never rewrites this)
+    const sel = mapSel;
+    drawPanel(40, 626, W - 80, 78, 'rgba(8,13,28,0.94)', sel ? sel.accentCol : 'rgba(255,209,102,0.55)');
     if(sel){
-      drawPanel(40, 632, W - 80, 72, 'rgba(8,13,28,0.94)', sel.accentCol);
-      SPRITES.drawPortrait(ctx, sel, 52, 640, 56, 56, false, 'idle');
+      SPRITES.drawPortrait(ctx, sel, 52, 634, 62, 62, false, 'idle');
       ctx.textAlign = 'left';
-      drawFittedText(`${displayTitle(sel)} · ${sel.years} · ${sel.geo.placeZh} · ${personalityBigLabel(sel.id)}`,
-        122, 658, 760, 'bold 19px "Noto Sans TC", sans-serif', '#ffffff', 'left', 12);
+      drawFittedText(`${displayTitle(sel)} · ${sel.years}`,
+        126, 648, 820, 'bold 19px "Noto Sans TC", sans-serif', '#ffffff', 'left', 12);
+      drawFittedText(`${sel.geo.placeZh} · ${personalityBigLabel(sel.id)} · 流派：${factionLabel(sel.id)}`,
+        126, 668, 820, 'bold 14px "Noto Sans TC", sans-serif', '#80ed99', 'left', 10);
       ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-      wrapText(firstSentenceZh(sel.bioZh), 122, 678, 760, 16, 2);
-      addBtn(W - 300, 644, 248, 48, mapReturn === 'stageSelect' ? '以其主場開戰 ▶' : '選擇此詩人 ▶', '', '#ffd166', ()=>chooseFromMap(sel), true);
+      wrapText(firstSentenceZh(sel.bioZh), 126, 686, 820, 15, 1);
+      addBtn(W - 300, 640, 248, 50, mapReturn === 'stageSelect' ? '以其主場開戰 ▶' : '選擇此詩人 ▶', '', '#ffd166', ()=>chooseFromMap(sel), true);
+    } else {
+      ctx.textAlign = 'left';
+      drawFittedText('尚未選擇詩人 — 點按地圖上的名字或圓點選擇，再點一次或按右方按鈕確認',
+        60, 660, 860, 'bold 16px "Noto Sans TC", sans-serif', '#ffe8a3', 'left', 11);
+      drawFittedText(mapReturn === 'stageSelect' ? '選擇詩人後將以其主場舞台直接開戰' : '選擇後進入選角／對戰流程',
+        60, 686, 860, '14px "Noto Sans TC", sans-serif', '#a8b8d0', 'left', 11);
+      addBtn(W - 300, 640, 248, 50, '點選名字選擇', '', '#a8b8d0', ()=>sfx.deny(), false);
     }
   }
   function chooseFromMap(sel){
+    if(!sel) return;
     sfx.select();
     if(mapReturn === 'stageSelect'){
-      stageCursor = sel.homeStage || 0;
+      // Start the fight directly on the chosen poet's exact home stage.
+      stageCursor = (typeof sel.homeStage === 'number') ? sel.homeStage : 0;
       stagePage = Math.floor(stageCursor / 12);
       revealStage(D.STAGES[stageCursor]);
       startMatch(p1Team, p2Team, stageCursor, gameMode);
       return;
     }
     if(mapReturn === 'title'){ gameMode = 'quick1v1'; p1Team = []; p2Team = []; }
-    filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all';
+    filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all';
     const idx = D.CHARS.indexOf(sel);
     cursor = idx; selectPage = Math.floor(idx / 24);
     scene = 'select';
@@ -4258,12 +4482,12 @@
       if(!resident || !p1c) return true;
       if(stageFilter === 'region') return regionForChar(resident) === regionForChar(p1c);
       if(stageFilter === 'era'){
-        const a = resident.geo, b = p1c.geo;
-        if(!a || !b) return false;
-        const aEnd = a.death === null || a.death === undefined ? 2026 : a.death;
-        const bEnd = b.death === null || b.death === undefined ? 2026 : b.death;
-        const overlap = a.birth <= bEnd && b.birth <= aEnd;
-        return overlap || Math.abs(a.birth - b.birth) <= 60;
+        // 同年代: lifetimes overlap, or birth years within 60 years.
+        // (e.g. Goethe 1749–1832 excludes Borges/Eliot/Lorca.)
+        const aBirth = poetBirth(resident), bBirth = poetBirth(p1c);
+        if(aBirth === null || bBirth === null) return false;
+        const overlap = aBirth <= poetDeath(p1c) && bBirth <= poetDeath(resident);
+        return overlap || Math.abs(aBirth - bBirth) <= 60;
       }
       if(stageFilter === 'poet') return p1Team.includes(s.poetId) || p2Team.includes(s.poetId);
       return true;
@@ -4300,7 +4524,7 @@
       // Secret Archon Milestone Bar
       drawPanel(24, 114, W-48, 48, 'rgba(16, 22, 48, 0.92)', '#d5b8ff');
       ctx.textAlign = 'left'; ctx.fillStyle = '#d5b8ff'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
-      const unlStr = D.CHARS.filter(c=>c.unlockReq).map(c => `${c.nameZh.split('·').pop()}: ${isPoetUnlocked(c) ? '✓已解鎖' : c.unlockReq.label}`).join('   |   ');
+      const unlStr = D.CHARS.filter(c=>c.unlockReq).map(c => `${shortNameZh(c)}: ${isPoetUnlocked(c) ? '✓已解鎖' : c.unlockReq.label}`).join('   |   ');
       ctx.fillText(fitText(`★ 隱藏詩神解鎖條件: ${unlStr}`, W - 80), 40, 143);
 
       if(verseList.length === 0){
@@ -4346,12 +4570,11 @@
         if(!unlocked){ ctx.fillStyle='rgba(8,6,22,0.58)'; ctx.fillRect(x+10,y+10,88,112); }
 
         ctx.textAlign = 'left';
-        ctx.fillStyle = c.accentCol; ctx.font = 'bold 15.5px "Noto Sans TC", sans-serif';
-        ctx.fillText(fitText(displayTitle(c), 282), x + 108, y + 26);
-        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14px monospace';
-        ctx.fillText(unlocked ? `Lv.${rank.lv} ${rank.zh} · ${rank.en} (${getPoetExp(c.id)} EXP)` : `🔒 SECRET ARCHON`, x + 108, y + 48);
-        ctx.fillStyle = '#a8b8d0'; ctx.font = '13px "Noto Sans TC", sans-serif';
-        ctx.fillText(unlocked ? `+${rank.hpBonus} HP · ×${rank.dmgMult.toFixed(2)} DMG · Start ${rank.meterStart}% POW` : fitText(c.unlockReq.label, 282), x + 108, y + 68);
+        drawFittedText(displayTitle(c), x + 108, y + 26, 282, 'bold 15.5px "Noto Sans TC", sans-serif', c.accentCol, 'left', 10);
+        drawFittedText(unlocked ? `Mastery Lv.${rank.lv} ${rank.zh} · ${rank.en} (${getPoetExp(c.id)} EXP)` : `🔒 SECRET ARCHON`,
+          x + 108, y + 48, 282, 'bold 14px monospace', '#ffd166', 'left', 9.5);
+        drawFittedText(unlocked ? `+${rank.hpBonus} HP · ×${rank.dmgMult.toFixed(2)} DMG · Start ${rank.meterStart}% POW` : c.unlockReq.label,
+          x + 108, y + 68, 282, '13px "Noto Sans TC", sans-serif', '#a8b8d0', 'left', 9.5);
 
         if(unlocked){
           addBtn(x + 108, y + 84, 276, 36, 'TRAIN +120 EXP (100 INK 墨韻)', '', '#80ed99', ()=>{ trainPoetWithInk(c); });
@@ -4388,7 +4611,7 @@
       ['stage', 'STAGE · 舞台導覽']
     ];
     tabs.forEach(([id, label], index)=>{
-      addBtn(40 + index*170, 126, 158, 34, label, '', id === codexTab ? '#ffd166' : '#5ce1e6', ()=>{
+      addBtn(40 + index*176, 126, 164, 34, label, '', id === codexTab ? '#ffd166' : '#5ce1e6', ()=>{
         codexTab = id; sfx.move();
       }, id === codexTab);
     });
@@ -4396,7 +4619,7 @@
     ctx.fillStyle = c.accentCol; ctx.font = 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif';
     drawFittedText(displayTitle(c) + (unlocked ? '' : '  🔒 HIDDEN'), 568, 152, 654, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', c.accentCol, 'left', 15);
     ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 15.5px monospace';
-    drawFittedText(`${c.country} (${c.years}) · ${c.archetype} · Mastery Lv.${rank.lv} ${rank.zh}`, 568, 176, 654, 'bold 15.5px monospace', '#5ce1e6', 'left', 10);
+    drawFittedText(`${c.country} (${c.years}) · ${c.archetype} · Mastery Lv.${rank.lv} ${rank.zh}`, 568, 176, 654, 'bold 15.5px monospace', '#5ce1e6', 'left', 9);
     const pers = personalityOf(c.id);
     if(pers){
       const el = ZODIAC_ELEMENT[pers.zodiac];
@@ -4414,16 +4637,24 @@
 
     if(codexTab === 'profile'){
       let cy = 214;
-      if(pers){
-        ctx.fillStyle = '#f2e9ff'; ctx.font = '15px "Noto Sans TC", sans-serif';
-        cy = wrapText(pers.relationZh || pers.mbtiNoteZh, 568, cy + 12, 654, 19, 2);
+      const codexFaction = factionOf(c.id);
+      if(codexFaction){
+        drawFittedText(`流派 FACTION：${codexFaction.primary}${codexFaction.secondary ? ' · ' + codexFaction.secondary : ''}（同流派援護攻擊 +5% · 分數 ×1.25）`,
+          568, cy + 10, 654, 'bold 14.5px "Noto Sans TC", sans-serif', '#80ed99', 'left', 10);
+        cy += 18;
       }
+      if(pers){
+        ctx.fillStyle = '#f2e9ff'; ctx.font = '14.5px "Noto Sans TC", sans-serif';
+        cy = wrapText(pers.relationZh || pers.mbtiNoteZh, 568, cy + 12, 654, 18, 2);
+      }
+      // Full bilingual bios: line budgets + wrapText font-shrink keep the
+      // complete text above the quote box (no ellipsis truncation).
       ctx.fillStyle = '#ffe8a3'; ctx.font = '14px "Noto Sans TC", sans-serif';
-      cy = wrapText(c.bioZh, 568, cy + 4, 654, 18, 5);
+      cy = wrapText(c.bioZh, 568, cy + 3, 654, 17, 4);
       ctx.fillStyle = '#ffffff'; ctx.font = '13px Georgia, serif';
-      cy = wrapText(c.bio, 568, cy + 2, 654, 16, 7);
+      cy = wrapText(c.bio, 568, cy + 1, 654, 15, 6);
       ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
-      cy = wrapText(`✦ ${c.knowledgeZh}${c.geo ? ` · 主要活動地：${c.geo.placeZh}` : ''}`, 568, cy + 4, 654, 17, 2);
+      cy = wrapText(`✦ ${c.knowledgeZh}${c.geo ? ` · 主要活動地：${c.geo.placeZh}` : ''}`, 568, cy + 3, 654, 16, 2);
       // Authentic quotation (original line / published translation) — kept
       // distinct from the original battle captions used for moves.
       if(c.quote){
@@ -5085,6 +5316,14 @@
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.strokeRect(px, gy, 20, 18);
       }
       drawOutlinedText(safeM >= 100 ? 'MAX READY!' : `${Math.floor(safeM)}%`, bx + 90, gy + 13, 'bold 13px monospace', '#ffffff', '#000', 'center');
+    });
+
+    // Same-faction assist buff indicator
+    [[p1, 30, 'left'], [p2, W - 30, 'right']].forEach(([f, hx, align])=>{
+      if(f.factionBuffT > 0){
+        drawFittedText(`同流派【${f.factionName}】攻擊 +${Math.round((f.factionDmgMult - 1) * 1000) / 10}% · 分數 ×${f.factionScoreMult} · ${f.factionBuffT.toFixed(1)}s`,
+          hx, H - 52, 330, 'bold 13px "Noto Sans TC", sans-serif', '#ffd166', align, 10);
+      }
     });
 
     // Stanza Combo Counters

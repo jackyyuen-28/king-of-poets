@@ -57,6 +57,7 @@ window.POET_SPRITES = (function(){
     'aime_cesaire',
     'gu_cheng', 'shu_ting', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'huang_canran', 'xia_yu', 'bishop', 'ohara', 'lorde', 'boland', 'herbert', 'christensen', 'amichai', 'adnan', 'pizarnik', 'dalton', 'brathwaite', 'okigbo', 'krog', 'murray', 'terayama', 'yun_dongju',
     'shakespeare', 'sappho', 'keats', 'eluard', 'bonnefoy', 'dante', 'rumi', 'hafiz', 'goethe', 'blake', 'shelley', 'hugo', 'verlaine', 'pushkin', 'mayakovsky', 'machado', 'huidobro', 'brodsky', 'montale', 'soyinka', 'dai_wangshu', 'ai_qing', 'bian_zhilin', 'feng_zhi',
+    'ling_yu', 'ashbery', 'atwood', 'okri', 'cao_yubo', 'chen_mie', 'luo_feng', 'huang_yubang', 'deng_xiaohua', 'yuan_zhaochang', 'guan_mengnan', 'ng_mei_kwan', 'mary_oliver', 'anne_sexton', 'robert_lowell', 'wordsworth', 'byron', 'gibran', 'pasternak', 'coleridge', 'yeats', 'robert_frost', 'ezra_pound', 'wallace_stevens',
   ];
   const portraitImages = {};
   function ensurePortraitImage(id){
@@ -65,7 +66,7 @@ window.POET_SPRITES = (function(){
     if(!img){
       img = new Image();
       img.decoding = 'async';
-      img.src = `assets/portraits/${id}.jpg?v=20270110`;
+      img.src = `assets/portraits/${id}.jpg?v=20270111`;
       portraitImages[id] = img;
     }
     return img;
@@ -122,6 +123,7 @@ window.POET_SPRITES = (function(){
     'aime_cesaire',
     'gu_cheng', 'shu_ting', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'huang_canran', 'xia_yu', 'bishop', 'ohara', 'lorde', 'boland', 'herbert', 'christensen', 'amichai', 'adnan', 'pizarnik', 'dalton', 'brathwaite', 'okigbo', 'krog', 'murray', 'terayama', 'yun_dongju',
     'shakespeare', 'sappho', 'keats', 'eluard', 'bonnefoy', 'dante', 'rumi', 'hafiz', 'goethe', 'blake', 'shelley', 'hugo', 'verlaine', 'pushkin', 'mayakovsky', 'machado', 'huidobro', 'brodsky', 'montale', 'soyinka', 'dai_wangshu', 'ai_qing', 'bian_zhilin', 'feng_zhi',
+    'ling_yu', 'ashbery', 'atwood', 'okri', 'cao_yubo', 'chen_mie', 'luo_feng', 'huang_yubang', 'deng_xiaohua', 'yuan_zhaochang', 'guan_mengnan', 'ng_mei_kwan', 'mary_oliver', 'anne_sexton', 'robert_lowell', 'wordsworth', 'byron', 'gibran', 'pasternak', 'coleridge', 'yeats', 'robert_frost', 'ezra_pound', 'wallace_stevens',
   ];
   const POSE_MAP_STD = { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 };
   function ensureSprite(id){
@@ -131,7 +133,7 @@ window.POET_SPRITES = (function(){
       const img = new Image();
       img.decoding = 'async';
       img.fetchPriority = 'high';
-      img.src = `assets/sprites/${id}.png?v=20270110`;
+      img.src = `assets/sprites/${id}.png?v=20270111`;
       rs = { img, cellW: 340, cellH: 340, map: POSE_MAP_STD };
       RASTER_SPRITES[id] = rs;
     }

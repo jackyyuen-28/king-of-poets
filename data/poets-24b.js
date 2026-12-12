@@ -797,8 +797,8 @@ window.POET_EXPANSION_24B = [
         "REED! 蘆笛",
         "LIGHT! 光"
       ],
-      "bio": "Jalaluddin Rumi (1207-1273), born in Balkh and settled in Konya, was a Sufi scholar transformed by his encounter with the wandering dervish Shams of Tabriz. His Masnavi, some 25,000 couplets of story and teaching, is called the Qur'an in Persian, while the Divan of Shams pours out ecstatic lyric. He founded the Mevlevi order of whirling dervishes. Today he is among the most widely read poets on earth.",
-      "bioZh": "賈拉魯丁·魯米（1207–1273）生於巴爾赫，定居科尼亞，原為蘇菲學者，因遇見流浪苦行僧大不里士的沙姆斯而徹底改變。其《瑪斯納維》約二萬五千聯句，以故事與教誨寫成，被稱為「波斯語的古蘭經」；《沙姆斯詩集》則傾瀉狂喜抒情。他創立旋轉托缽僧的梅夫拉維教團。今日他是全球讀者最廣的詩人之一。",
+      "bio": "Jalaluddin Rumi (1207-1273), born in Balkh and settled in Konya, was a Sufi scholar transformed by his encounter with the wandering dervish Shams of Tabriz. His Masnavi, some 25,000 couplets of story and teaching, is called the Qur'an in Persian, while the Divan of Shams pours out ecstatic lyric. His followers founded the Mevlevi order of whirling dervishes after his death. Today he is among the most widely read poets on earth.",
+      "bioZh": "賈拉魯丁·魯米（1207–1273）生於巴爾赫，定居科尼亞，原為蘇菲學者，因遇見流浪苦行僧大不里士的沙姆斯而徹底改變。其《瑪斯納維》約二萬五千聯句，以故事與教誨寫成，被稱為「波斯語的古蘭經」；《沙姆斯詩集》則傾瀉狂喜抒情。他身後，弟子創立旋轉托缽僧的梅夫拉維教團。今日他是全球讀者最廣的詩人之一。",
       "knowledge": "Persian Sufi poet whose Masnavi sings divine love and the reed's lament.",
       "knowledgeZh": "《瑪斯納維》開篇即是蘆笛的哀訴——蘆葦被割離蘆葦叢，如靈魂與源頭分離；他口述詩句，由弟子筆錄成書。",
       "moves": {
@@ -1013,9 +1013,9 @@ window.POET_EXPANSION_24B = [
     "slug": "goethe",
     "character": {
       "id": "goethe",
-      "name": "JOHANN WOLFGANG VON GOETHE",
+      "name": "GOETHE",
       "fullName": "JOHANN WOLFGANG VON GOETHE",
-      "nameZh": "約翰·沃爾夫岡·馮·歌德",
+      "nameZh": "歌德",
       "country": "GERMANY",
       "flag": "🇩🇪",
       "years": "1749–1832",
@@ -1220,7 +1220,7 @@ window.POET_EXPANSION_24B = [
         "special2": {
           "name": "Jerusalem",
           "nameZh": "耶路撒冷",
-          "src": "〈Jerusalem〉",
+          "src": "〈Milton〉序言 (And did those feet)",
           "poem": "Jerusalem is built among the dark Satanic mills, stone by visionary stone.",
           "poemZh": "耶路撒冷在黑暗的撒旦磨坊之間築起，一塊幻想之石接一塊。",
           "spType": "tide_surge",

@@ -1,12 +1,12 @@
 /* ============================================================================
-   THE KING OF POETS — DATA ARCHIVE (96 POETS & 96 STAGES — ONE HOME STAGE PER POET)
+   THE KING OF POETS — DATA ARCHIVE (168 POETS & 170 STAGES — ONE HOME STAGE PER POET + 2 HIDDEN)
    ============================================================================ */
 'use strict';
 
 window.POET_DATA = (function(){
 
   const MOVEMENTS = [
-    { id: 'all',       label: 'ALL 144 POETS',         labelZh: '全部 144 位詩人', color: '#ffd166' },
+    { id: 'all',       label: 'ALL 168 POETS',         labelZh: '全部 168 位詩人', color: '#ffd166' },
     { id: 'giants',    label: 'MODERN LAUREATES',     labelZh: '世界桂冠巨匠',   color: '#5ce1e6' },
     { id: 'beat',      label: 'BEAT & CONFESSIONAL',  labelZh: '垮掉與自白派',   color: '#ff6b6b' },
     { id: 'eastasia',  label: 'EAST ASIAN VANGUARD',  labelZh: '東亞當代先鋒',   color: '#80ed99' },
@@ -619,7 +619,7 @@ window.POET_DATA = (function(){
       words:['ICE AGE! 冰川','IRON ROSE! 鐵玫瑰','ANSWER! 回答','AWAKE! 喚醒'],
       bio:'Pioneer of Chinese Misty Poetry and co-founder of Hong Kong International Poetry Nights. Defied hollow slogans with razor-edged parables like "The Answer" and "Declaration."',
       bioZh:'華語現代派朦朧詩開山巨擘、「香港國際詩歌之夜」創辦人。以〈回答〉「我不相信」與〈宣告〉打破虛妄教條，影響無數世代讀者。',
-      knowledge:'Co-founded the landmark literary journal "Today" (今天) in 1978, twice winning the PEN/Barbara Goldsmith Freedom to Write Award and lecturing across continents.',
+      knowledge:'Co-founded the landmark literary journal "Today" (今天) in 1978, winning the PEN/Barbara Goldsmith Freedom to Write Award in 1990 and lecturing across continents.',
       knowledgeZh:'1978年與芒克創辦傳奇文學刊物《今天》，定居香港中文大學後創立「香港國際詩歌之夜」，連結全球頂尖詩人來港對談朗誦。',
       moves:{
         light:{name:'Glacier Fang', nameZh:'冰川紀冰凌刺', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
@@ -629,7 +629,7 @@ window.POET_DATA = (function(){
         special:{name:'Cup Moves The Table', nameZh:'杯子推動念力桌', spType:'table_rush', dmg:12, color:'#70d6ff', glyph:'桌',
           poem:'"That is the dream of a cup / moving the table."', poemZh:'「那是杯子的夢想／推動桌子。」', src:'Midnight’s Gate (2005)'},
         special2:{name:'Bell-Time Pillar', nameZh:'敲鐘破曉昇龍柱', spType:'antiair_pillar', dmg:13, color:'#ffd166', glyph:'鐘',
-          poem:'"The scoundrel’s epitaph is his passport; the noble’s nobility is his epitaph."', poemZh:'「卑鄙是卑鄙者的通行證，高尚是高尚者的墓誌銘。」', src:'回答 The Answer (1976)'},
+          poem:'"Baseness is the passport of the base; nobility, the epitaph of the noble."', poemZh:'「卑鄙是卑鄙者的通行證，高尚是高尚者的墓誌銘。」', src:'回答 The Answer (1976)'},
         super:{name:'5,000 Hieroglyphs', nameZh:'五千年象形文字飛桌天印', superType:'telekinesis_tables', dmg:22, color:'#70d6ff',
           effectDesc:'Launches 4 telekinetic desks from both flanks + stele burst', effectDescZh:'左右四張念力木桌齊射夾擊＋墓誌銘石碑爆發',
           poem:'"I do not believe the sky is blue; five thousand years of hieroglyphs stare out!"', poemZh:'「我不相信天是藍的；五千年的象形文字正凝視著未來人的眼睛！」', src:'回答 The Answer (1976)'}
@@ -658,7 +658,7 @@ window.POET_DATA = (function(){
           poem:'"Do not die. Please do not die."', poemZh:'「請不要死。在所有白雪尚未融化之前。」', src:'The White Book (2016)'},
         super:{name:'World-Tree Snowfall', nameZh:'世界樹白花暴雪療癒', superType:'worldtree_snow', dmg:21, color:'#e6ffe9',
           effectDesc:'6 falling snow crystals slow foe + restores 14 HP', effectDescZh:'六道降雪霜瓣減速對手＋回復14HP與淨化灼傷',
-          poem:'"Why is the world so violent and yet so overwhelmingly beautiful?"', poemZh:'「為何這個世界如此殘酷暴力，卻又美得令人屏息？」', src:'Human Acts / Poems'}
+          poem:'"Why is the world so violent and yet so overwhelmingly beautiful?"', poemZh:'「為何這個世界如此殘酷暴力，卻又美得令人屏息？」', src:'Nobel Lecture, Light and Thread (2024)'}
       }
     },
     {
@@ -1057,7 +1057,7 @@ window.POET_DATA = (function(){
     },
     {
       id:'zhengchouyu', name:'ZHENG CHOUYU', fullName:'ZHENG CHOUYU 鄭愁予', nameZh:'鄭愁予',
-      country:'TAIWAN', flag:'🇹🇼', years:'1933–', movement:'sinophone',
+      country:'TAIWAN', flag:'🇹🇼', years:'1933–2025', movement:'sinophone',
       archetype:'ERRANT RIDER · 浪子馬蹄', style:'BEAUTIFUL MISTAKE',
       topCol:'#7a5a3a', accentCol:'#ff8fa3', pantsCol:'#262322', skin:'#dfc3a5', hair:'#24201f', eyeCol:'#1e1815',
       outfit:'trench', hairStyle:'parted', glasses:false, facial:'none', prop:'pen', companion:'none',
@@ -1387,11 +1387,11 @@ window.POET_DATA = (function(){
         light:{name:'En-Dash Spark', nameZh:'破折號—電火花刺', dmg:5, range:100, startup:0.05, active:0.07, recovery:0.10, kb:60,
           poem:'"I dwell in Possibility—a fairer House than Prose."', poemZh:'「我棲居於可能性之中——比散文更輝煌的殿堂。」', src:'Fascicles'},
         heavy:{name:'Slant Rhyme Wing', nameZh:'阿默斯特白鳥掠擊', dmg:14, range:118, startup:0.15, active:0.10, recovery:0.22, kb:215,
-          poem:'"Tell all the truth but tell it slant—Success in Circuit lies."', poemZh:'「說出全部真理，但請用斜韻微傾訴說。」', src:'Poem 1129'},
+          poem:'"Tell all the truth but tell it slant—Success in Circuit lies."', poemZh:'「說出全部真理，但請用斜韻微傾訴說。」', src:'Poem 1129, Johnson numbering'},
         special:{name:'Feather Quill Dart', nameZh:'希望之羽疾光翎', spType:'homing_flock', dmg:12, color:'#70d6ff', glyph:'羽',
-          poem:'"Hope is the thing with feathers—that perches in the soul."', poemZh:'「希望是那披著羽毛的生靈——棲息在靈魂枝頭歌唱。」', src:'Poem 254'},
+          poem:'"Hope is the thing with feathers—that perches in the soul."', poemZh:'「希望是那披著羽毛的生靈——棲息在靈魂枝頭歌唱。」', src:'Poem 254, Johnson numbering / Fr 314'},
         special2:{name:'Volcano Chamber Counter', nameZh:'靜室火山當身反擊', spType:'counter', dmg:17, color:'#ffd166', glyph:'靜',
-          poem:'"The Soul selects her own Society—Then—shuts the Door!"', poemZh:'「靈魂親自揀選自己的伴侶——隨後——闔上大門！」', src:'Poem 303'},
+          poem:'"The Soul selects her own Society—Then—shuts the Door!"', poemZh:'「靈魂親自揀選自己的伴侶——隨後——闔上大門！」', src:'Poem 303, Johnson numbering'},
         super:{name:'Circumference Feathered Volley', nameZh:'圓周無限白羽雙向夾擊', superType:'feathered_hope_barrage', dmg:21, color:'#70d6ff',
           effectDesc:'6 luminous Hope feathers fire simultaneously from left & right edges', effectDescZh:'六支希望光羽從左右兩側極限齊射封鎖全場空間',
           poem:'"My Business is Circumference—Hope sings on through the wildest storm!"', poemZh:'「我畢生的志業即是宇宙圓周——在最狂暴的風雪裡依然高唱！」', src:'Letters & Poem 254'}
@@ -1671,7 +1671,7 @@ window.POET_DATA = (function(){
       words:['OSMANTHUS! 桂花','DRUNK! 醉花','AUTUMN! 秋愁','SLOW SONG! 慢詞'],
       bio:'Song-dynasty poet and prose writer renowned for technically refined ci poetry, intimate emotion, and a distinctive female voice.',
       bioZh:'宋代女詞人李清照，前期詞作清麗活潑，南渡後轉為深沉蒼涼，並以精湛詞論立名。',
-      knowledge:'Her “Shuyu Ci” essays discuss the craft and musical forms of ci poetry.',
+      knowledge:'Her ci collection is the Shuyu Ci (《漱玉詞》); her separate Essay on Ci Poetry (《詞論》) argues the lyric is a genre apart.',
       knowledgeZh:'李清照提出詞「別是一家」的創作見解，〈聲聲慢〉與〈如夢令〉是其代表作。',
       moves:{
         light:{name:'Drunken Osmanthus Step', nameZh:'醉花陰輕旋', dmg:6, range:100, startup:0.05, active:0.08, recovery:0.11, kb:65,
@@ -3617,6 +3617,17 @@ window.POET_DATA = (function(){
     CHARS.push(entry.character);
   });
 
+  const expansion24c = Array.isArray(window.POET_EXPANSION_24C) ? window.POET_EXPANSION_24C : [];
+  expansion24c.forEach((entry, index) => {
+    if (!entry || !entry.character || !entry.stage) throw new Error(`Invalid poet expansion 24c entry at index ${index}.`);
+    if (CHARS.some(char => char.id === entry.character.id) || STAGES.some(stage => stage.id === entry.stage.id)) {
+      throw new Error(`Duplicate expansion 24c id at index ${index}: ${entry.character.id}.`);
+    }
+    entry.character.homeStage = STAGES.length;
+    STAGES.push(entry.stage);
+    CHARS.push(entry.character);
+  });
+
   // 26 dedicated stages: every poet now has a home stage of their own
   // (70 shared arenas + 26 new = 96 stages for 96 poets).
   const dedicated26 = Array.isArray(window.POET_STAGES_26) ? window.POET_STAGES_26 : [];
@@ -3649,7 +3660,7 @@ window.POET_DATA = (function(){
 
   // One authentic quotation per poet (data/quotes.js), kept separate from the
   // original battle captions attached to moves below.
-  const quoteBook = window.POET_QUOTES || {};
+  const quoteBook = Object.assign({}, window.POET_QUOTES || {}, window.POET_QUOTES_24C || {});
   CHARS.forEach(character => {
     character.quote = quoteBook[character.id] || null;
     if (!character.quote && typeof console !== 'undefined') {
@@ -3658,14 +3669,16 @@ window.POET_DATA = (function(){
   });
 
   // Detailed bios / geo-era / poet-specific move lines (data/poet-detail.js)
-  const detailBook = window.POET_DETAIL || {};
+  const detailBook = Object.assign({}, window.POET_DETAIL || {}, window.POET_DETAIL_24C || {});
+  const geoBook24c = window.POET_GEO_24C || {};
   CHARS.forEach(character => {
     const d = detailBook[character.id];
-    if(!d) return;
+    if(!d){ if(geoBook24c[character.id]) character.geo = geoBook24c[character.id]; return; }
     if(d.bioLong) character.bio = d.bioLong;
     if(d.bioLongZh) character.bioZh = d.bioLongZh;
     if(d.knowZh) character.knowledgeZh = d.knowZh;
     if(d.geo) character.geo = d.geo;
+    else if(geoBook24c[character.id]) character.geo = geoBook24c[character.id];
     if(d.moveFix) Object.entries(d.moveFix).forEach(([key, fix]) => {
       const m = character.moves[key]; if(!m) return;
       if(fix.name) m.name = fix.name;
@@ -3679,6 +3692,26 @@ window.POET_DATA = (function(){
       if(line.effectDesc) m.effectDesc = line.effectDesc;
       if(line.effectDescZh) m.effectDescZh = line.effectDescZh;
     });
+  });
+
+  // Factions （流派） for all 168 poets: data/factions.js (144) merged with
+  // data/factions-24c.js (24, which also carries each new poet's BGM theme
+  // and move-effect id). Personality and effect books are merged the same
+  // way so engine/validator see one complete book per system.
+  const factionBook = Object.assign({}, window.POET_FACTIONS || {});
+  Object.entries(window.POET_FACTIONS_24C || {}).forEach(([id, f]) => {
+    factionBook[id] = { primary: f.primary, secondary: f.secondary };
+    if(f.effect && window.POET_EFFECT && !window.POET_EFFECT[id]) window.POET_EFFECT[id] = f.effect;
+  });
+  window.POET_FACTIONS = factionBook;
+  if(window.POET_PERSONALITY && window.POET_PERSONALITY_24C){
+    Object.assign(window.POET_PERSONALITY, window.POET_PERSONALITY_24C);
+  }
+  CHARS.forEach(character => {
+    character.faction = factionBook[character.id] || null;
+    if(!character.faction && typeof console !== 'undefined') {
+      console.warn(`Missing faction for poet: ${character.id}`);
+    }
   });
 
   const visualShapes = ['orbit', 'diamond', 'triangle', 'hexagon', 'cross', 'star', 'crescent', 'spiral', 'square', 'petal', 'rune', 'wave'];

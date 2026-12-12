@@ -316,9 +316,9 @@ window.POET_EXPANSION_26 = [
       knowledge: 'His work draws on mountain life, Zen practice, Indigenous knowledge, and environmental ethics.',
       knowledgeZh: '其作品取材於山居生活、禪修、原住民知識與環境倫理。',
       moves: {
-        light: { name: 'Trail-Step Jab', nameZh: '山徑踏刺', dmg: 7, range: 106, startup: .06, active: .08, recovery: .12, kb: 80, poem: 'A careful step opens the forest path.', poemZh: '小心一步，開出森林路徑。', src: 'Riprap (1965)' },
+        light: { name: 'Trail-Step Jab', nameZh: '山徑踏刺', dmg: 7, range: 106, startup: .06, active: .08, recovery: .12, kb: 80, poem: 'A careful step opens the forest path.', poemZh: '小心一步，開出森林路徑。', src: 'Riprap (1959)' },
         heavy: { name: 'Granite Axe Break', nameZh: '花崗斧破', dmg: 16, range: 128, startup: .17, active: .11, recovery: .25, kb: 232, poem: 'Stone splits along the grain of the mountain.', poemZh: '石頭沿山脈纹理裂開。', src: 'Turtle Island (1974)' },
-        special: { name: 'Tide-Surge Forest', nameZh: '潮湧森林', spType: 'tide_surge', dmg: 12, color: '#83C57A', glyph: '林', poem: 'Roots rise with the slow force of a tide.', poemZh: '根系隨緩慢潮力升起。', src: 'Riprap (1965)' },
+        special: { name: 'Tide-Surge Forest', nameZh: '潮湧森林', spType: 'tide_surge', dmg: 12, color: '#83C57A', glyph: '林', poem: 'Roots rise with the slow force of a tide.', poemZh: '根系隨緩慢潮力升起。', src: 'Riprap (1959)' },
         special2: { name: 'Mountain Orbit', nameZh: '山嶺軌道', spType: 'orbit_lattice', dmg: 11, color: '#D7A94A', glyph: '山', poem: 'The ridge circles the sky in silence.', poemZh: '山脊在沉默中環繞天空。', src: 'Turtle Island (1974)' },
         super: { name: 'Earth House of Many Rivers', nameZh: '萬川大地之家', superType: 'global_echo', dmg: 25, color: '#83C57A', effectDesc: 'River, forest, and mountain converge in an ecological wave.', effectDescZh: '河流、森林與山脈合成生態巨浪。', poem: 'A house is built where every river has a voice.', poemZh: '每條河都有聲音之處，便是家。', src: 'Turtle Island (1974)' }
       }

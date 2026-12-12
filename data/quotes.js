@@ -1,5 +1,5 @@
 /* ============================================================================
-   THE KING OF POETS — AUTHENTIC POET QUOTATIONS (144 POETS)
+   THE KING OF POETS — AUTHENTIC POET QUOTATIONS (BASE 144 POETS; 24C IN data/quotes-24c.js, 168 TOTAL)
    One verified short line per poet: original line or a well-known published
    English translation, with a Traditional Chinese counterpart and the source
    work. Shown in the Codex profile, the Command List and the victory screen.
@@ -706,9 +706,9 @@ window.POET_QUOTES = {
       "confidence": "medium"
   },
   "yu_jian": {
-      "quoteEn": "Number Six Shangyi Street was the old French consulate.",
-      "quoteZh": "尚義街六號是法國領事館的舊址。",
-      "source": "〈尚義街六號〉 (1985)",
+      "quoteEn": "No. 6 Shangyi Street — a yellow French-style house.",
+      "quoteZh": "尚義街六號／法國式的黃房子",
+      "source": "〈尚義街六號〉 (1986)",
       "langNote": "原文／譯文",
       "confidence": "high"
   },
@@ -762,11 +762,11 @@ window.POET_QUOTES = {
       "confidence": "high"
   },
   "boland": {
-      "quoteEn": "History is a woman.",
-      "quoteZh": "歷史是一個女人。",
-      "source": "Boland poetry",
+      "quoteEn": "Everything that burdened and distinguished me will be lost in this: I was a voice.",
+      "quoteZh": "一切曾使我負累、使我與眾不同的，終將消逝於此：我曾是一個聲音。",
+      "source": "〈Anna Liffey〉, In a Time of Violence (1994)",
       "langNote": "原文／譯文",
-      "confidence": "medium"
+      "confidence": "high"
   },
   "herbert": {
       "quoteEn": "Be faithful. Go.",

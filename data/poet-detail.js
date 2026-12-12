@@ -1,5 +1,5 @@
 'use strict';
-/* Detailed bios, geo/era data and poet-specific move lines for all 144 poets. */
+/* Detailed bios, geo/era data and poet-specific move lines for the base 144 poets (24C in data/detail-24c.js; merged to 168 in data.js). */
 window.POET_DETAIL = {
  "neruda": {
   "bioLong": "Chilean poet Pablo Neruda (1904–1973), born Ricardo Eliécer Neftalí Reyes Basoalto, won the Nobel Prize in Literature in 1971. His early Twenty Love Poems and a Song of Despair made him famous as a love poet, while Residence on Earth, Canto General and the Elemental Odes widened his range to surreal inwardness, Latin American history and praise of ordinary things. A diplomat, senator and committed communist, he spent years in exile and died days after Chile's 1973 military coup. His cascading catalogues and sensuous material imagery made him one of the most widely read poets of the twentieth century.",
@@ -295,13 +295,13 @@ window.POET_DETAIL = {
    "super": {
     "name": "Omeros Maelstrom Pincer",
     "nameZh": "奧梅羅斯左右夾擊海嘯",
-    "src": "Omeros (1990)"
+    "src": "Love After Love, Sea Grapes (1976)"
    }
   }
  },
  "carson": {
-  "bioLong": "Anne Carson (born 1950), the Canadian poet, classicist and translator, has rebuilt ancient Greek texts as contemporary experiments in Autobiography of Red, Red Doc>, Nox and Float. Her translation of Sappho, If Not, Winter, preserves the brackets and gaps of damaged papyrus so that loss itself becomes part of the reading. Essays such as Eros the Bittersweet and Economy of the Unlost mix scholarship, memoir and aphorism without settling into any one genre. She has received a MacArthur fellowship and the Eliot Prize, and taught classics for many years at McGill University.",
-  "bioLongZh": "安妮·卡森（1950年生）是加拿大詩人、古典學者與翻譯家，在《紅的自傳》《Red Doc>》《Nox》與《Float》中把古希臘文本重建為當代實驗作品。她翻譯莎孚的《若非冬天》保留破損紙莎草的方括號與空白，讓遺失本身成為閱讀的一部分。《苦甜的愛神》與《未失者的經濟學》等散文，混融學術、回憶與格言，不歸入任何單一文類。她曾獲麥克阿瑟獎學金與艾略特詩歌獎，並多年在麥基爾大學教授古典學。",
+  "bioLong": "Anne Carson (born 1950), the Canadian poet, classicist and translator, has rebuilt ancient Greek texts as contemporary experiments in Autobiography of Red, Red Doc>, Nox and Float. Her translation of Sappho, If Not, Winter, preserves the brackets and gaps of damaged papyrus so that loss itself becomes part of the reading. Essays such as Eros the Bittersweet and Economy of the Unlost mix scholarship, memoir and aphorism without settling into any one genre. She has received a MacArthur fellowship and the Eliot Prize, taught classics for many years at McGill University, and won the Nobel Prize in Literature in 2026.",
+  "bioLongZh": "安妮·卡森（1950年生）是加拿大詩人、古典學者與翻譯家，在《紅的自傳》《Red Doc>》《Nox》與《Float》中把古希臘文本重建為當代實驗作品。她翻譯莎孚的《若非冬天》保留破損紙莎草的方括號與空白，讓遺失本身成為閱讀的一部分。《苦甜的愛神》與《未失者的經濟學》等散文，混融學術、回憶與格言，不歸入任何單一文類。她曾獲麥克阿瑟獎學金與艾略特詩歌獎，多年在麥基爾大學教授古典學，並於2026年獲諾貝爾文學獎。",
   "knowZh": "《紅的自傳》把希臘神話中長著紅翅膀的怪物格里昂，寫成一個在當代世界學攝影、談戀愛的少年。",
   "geo": {
    "lat": 45.501,
@@ -339,8 +339,8 @@ window.POET_DETAIL = {
   "moveLines": {}
  },
  "limon": {
-  "bioLong": "Ada Limón (born 1976), raised in Sonoma, California, became the twenty-fourth United States Poet Laureate in 2022 and was reappointed for a second term. Bright Dead Things, a National Book Award finalist, The Carrying, which won the National Book Critics Circle Award, and You Want a Friend Instead trace grief, infertility, horses, gardens and the wish to remain astonished. Her poem “In Praise of Mystery”, engraved on NASA's Europa Clipper spacecraft, travelled toward Jupiter's moon Europa in 2024. Her direct, conversational lyric voice has brought poetry to a wide public through readings, anthologies and the Slowdown podcast.",
-  "bioLongZh": "艾達·利蒙（1976年生）在美國加州索諾馬長大，2022年成為第二十四任美國桂冠詩人，其後獲續任。入圍美國國家圖書獎的《燦爛的逝者》、獲國家書評人協會獎的《承載》，以及《你想要的其實是一個朋友》，書寫悲傷、不孕、馬匹、花園與保持驚奇的願望。她的詩〈讚頌奧秘〉刻在美國太空總署的「歐羅巴快船」太空船上，於2024年啟程前往木星的衛星歐羅巴。她直接而如談話的抒情聲音，透過朗誦、選集與播客《慢下來》把詩歌帶給廣大公眾。",
+  "bioLong": "Ada Limón (born 1976), raised in Sonoma, California, became the twenty-fourth United States Poet Laureate in 2022 and was reappointed for a second term. Bright Dead Things, a National Book Award finalist, The Carrying, which won the National Book Critics Circle Award, and The Hurting Kind (2022) trace grief, infertility, horses, gardens and the wish to remain astonished. Her poem “In Praise of Mystery”, engraved on NASA's Europa Clipper spacecraft, travelled toward Jupiter's moon Europa in 2024. Her direct, conversational lyric voice has brought poetry to a wide public through readings, anthologies and the Slowdown podcast.",
+  "bioLongZh": "艾達·利蒙（1976年生）在美國加州索諾馬長大，2022年成為第二十四任美國桂冠詩人，其後獲續任。入圍美國國家圖書獎的《燦爛的逝者》、獲國家書評人協會獎的《承載》，以及《受傷的那種》（The Hurting Kind, 2022），書寫悲傷、不孕、馬匹、花園與保持驚奇的願望。她的詩〈讚頌奧秘〉刻在美國太空總署的「歐羅巴快船」太空船上，於2024年啟程前往木星的衛星歐羅巴。她直接而如談話的抒情聲音，透過朗誦、選集與播客《慢下來》把詩歌帶給廣大公眾。",
   "knowZh": "她的詩〈讚頌奧秘〉隨「歐羅巴快船」飛向木星衛星，預計2030年抵達，是少數離開地球的當代詩作之一。",
   "geo": {
    "lat": 38.04,
@@ -455,15 +455,15 @@ window.POET_DETAIL = {
   "moveLines": {}
  },
  "zhengchouyu": {
-  "bioLong": "Zheng Chouyu (born 1933 in Shandong) grew up in wartime China, moved to Taiwan in 1949, and later taught Chinese literature at Yale. His 1954 poem Mistake, with its da-da hoofbeats and the traveller who is no returning guest, became one of the best-loved lyrics in modern Chinese. Across collections such as Dream and Wine, his supple, musical lines keep a classical grace while registering exile, love and historical sorrow.",
-  "bioLongZh": "鄭愁予1933年生於山東，在戰亂中成長，1949年赴台，後曾在耶魯大學教授中國文學。他1954年寫的〈錯誤〉以「達達的馬蹄」與「我不是歸人，是個過客」成為現代漢詩中最受喜愛的抒情名篇之一。《夢與酒》等詩集語言流轉而富音樂性，在古典雅致中寄託流離、愛情與歷史之哀。",
+  "bioLong": "Zheng Chouyu (1933–2025), born in Shandong, grew up in wartime China, moved to Taiwan in 1949, and later taught Chinese literature at Yale. His 1954 poem Mistake, with its da-da hoofbeats and the traveller who is no returning guest, became one of the best-loved lyrics in modern Chinese. Across collections such as Dreamland (《夢土上》), his supple, musical lines keep a classical grace while registering exile, love and historical sorrow.",
+  "bioLongZh": "鄭愁予（1933–2025）生於山東，在戰亂中成長，1949年赴台，後曾在耶魯大學教授中國文學。他1954年寫的〈錯誤〉以「達達的馬蹄」與「我不是歸人，是個過客」成為現代漢詩中最受喜愛的抒情名篇之一。《夢土上》等詩集語言流轉而富音樂性，在古典雅致中寄託流離、愛情與歷史之哀。",
   "knowZh": "鄭愁予本姓鄭，祖籍河北；〈錯誤〉寫於他二十一歲時，詩中江南、蓮花與青石街道的意象並非實地經驗，而是想像中的故國。",
   "geo": {
    "lat": 25.033,
    "lon": 121.5654,
    "placeZh": "台北",
    "birth": 1933,
-   "death": null
+   "death": 2025
   },
   "moveLines": {}
  },
@@ -567,7 +567,7 @@ window.POET_DETAIL = {
    "special": {
     "name": "Heteronym Dual Cast",
     "nameZh": "雙重異名分身召喚",
-    "src": "Autopsychography (Autopsicografia, 1932)"
+    "src": "Páginas Íntimas e de Auto-Interpretação (posthumous, 1966)"
    }
   }
  },
@@ -652,12 +652,12 @@ window.POET_DETAIL = {
    "light": {
     "name": "En-Dash Spark",
     "nameZh": "破折號—電火花刺",
-    "src": "Poem 657 (I dwell in Possibility)"
+    "src": "Poem 657, Johnson numbering (I dwell in Possibility)"
    },
    "super": {
     "name": "Circumference Feathered Volley",
     "nameZh": "圓周無限白羽雙向夾擊",
-    "src": "Poem 254 (Hope is the thing with feathers)"
+    "src": "Poem 254, Johnson numbering / Fr 314 (Hope is the thing with feathers)"
    }
   }
  },
@@ -703,7 +703,7 @@ window.POET_DETAIL = {
    "heavy": {
     "name": "Hell Season Break",
     "nameZh": "地獄一季星辰破踢",
-    "src": "Une saison en enfer (1873)"
+    "src": "Seer letter to Paul Demeny (1871)"
    }
   }
  },
@@ -1175,7 +1175,7 @@ window.POET_DETAIL = {
  "yang_mu": {
   "bioLong": "Yang Mu (1940-2020), born Wang Ching-hsien in Hualien, Taiwan, studied at Tunghai University and the University of Iowa and taught for many years at the University of Washington before returning to Hualien. Writing early under the pen name Yeh Shan, he published collections including Legend, Taboo Games and The Sevenfold Coast, alongside influential essays and translations. His poetry joins classical Chinese allusion, myth and European modernism to travel, history and the Taiwan landscape, in a controlled, musical free verse. He is regarded as one of the major modern Chinese-language poets of Taiwan.",
   "bioLongZh": "楊牧（1940–2020）本名王靖獻，生於臺灣花蓮，先後就讀東海大學與美國愛荷華大學，長年在華盛頓大學任教，晚年返回花蓮。早期以筆名葉珊寫作，詩集包括《傳說》《禁忌的遊戲》與《海岸七疊》，散文與翻譯亦具影響。其詩融合古典典故、神話與歐洲現代主義，寫旅行、歷史與臺灣風土，自由詩而節奏嚴謹。他是臺灣現代漢語詩的重要代表人物之一。",
-  "knowZh": "他早年以「葉珊」為筆名發表散文，後來才以「楊牧」之名寫詩與治學；花蓮的海岸與中央山脈是其晚年詩作反覆回到的地景。",
+  "knowZh": "他早年以「葉珊」為筆名寫詩與散文，1972年改用「楊牧」；花蓮的海岸與中央山脈是其晚年詩作反覆回到的地景。",
   "geo": {
    "lat": 23.99,
    "lon": 121.6,
@@ -1606,7 +1606,7 @@ window.POET_DETAIL = {
  "adrienne_rich": {
   "bioLong": "Adrienne Rich (1929-2012), born in Baltimore, published her first collection at twenty-one and moved from formal lyric to a politically engaged, exploratory verse. Diving into the Wreck (1973), The Dream of a Common Language (1978) and later books joined feminist, lesbian and anti-imperialist politics to questions of language, history and responsibility. Her essays, including 'Compulsory Heterosexuality and Lesbian Existence', shaped feminist thought. She refused the National Medal of Arts in protest in 1997 and remained a major American poet and public intellectual.",
   "bioLongZh": "亞德里安・里奇（1929–2012）生於巴爾的摩，二十一歲出版首部詩集，詩風由形式嚴謹的抒情轉向政治參與與探索。《潛入沉船》（1973）《共同語言之夢》（1978）及後期作品，把女性主義、女同志與反帝國主義政治，與語言、歷史與責任的問題結合。她的散文如〈強制異性戀與女同志存在〉深刻影響女性主義思想。1997年她拒領美國國家藝術獎章以示抗議，終生是重要的美國詩人與公共知識分子。",
-  "knowZh": "她1974年獲國家圖書獎時，與另外兩位入圍女詩人共同領獎，以抗議文學界對女性的忽視。",
+  "knowZh": "她1974年憑《潛入沉船》與金斯堡同獲國家圖書獎，卻拒絕以個人身分領獎，邀請同屆入圍的奧德麗·洛德與艾莉絲·沃克一同上台，代表所有被噤聲的女性接受。",
   "geo": {
    "lat": 36.97,
    "lon": -122.03,
@@ -2874,8 +2874,8 @@ window.POET_DETAIL = {
   }
  },
  "rumi": {
-  "bioLong": "Jalaluddin Rumi (1207-1273), born in Balkh and settled in Konya, was a Sufi scholar transformed by his encounter with the wandering dervish Shams of Tabriz. His Masnavi, some 25,000 couplets of story and teaching, is called the Qur'an in Persian, while the Divan of Shams pours out ecstatic lyric. He founded the Mevlevi order of whirling dervishes. Today he is among the most widely read poets on earth.",
-  "bioLongZh": "賈拉魯丁·魯米（1207–1273）生於巴爾赫，定居科尼亞，原為蘇菲學者，因遇見流浪苦行僧大不里士的沙姆斯而徹底改變。其《瑪斯納維》約二萬五千聯句，以故事與教誨寫成，被稱為「波斯語的古蘭經」；《沙姆斯詩集》則傾瀉狂喜抒情。他創立旋轉托缽僧的梅夫拉維教團。今日他是全球讀者最廣的詩人之一。",
+  "bioLong": "Jalaluddin Rumi (1207-1273), born in Balkh and settled in Konya, was a Sufi scholar transformed by his encounter with the wandering dervish Shams of Tabriz. His Masnavi, some 25,000 couplets of story and teaching, is called the Qur'an in Persian, while the Divan of Shams pours out ecstatic lyric. His followers founded the Mevlevi order of whirling dervishes after his death. Today he is among the most widely read poets on earth.",
+  "bioLongZh": "賈拉魯丁·魯米（1207–1273）生於巴爾赫，定居科尼亞，原為蘇菲學者，因遇見流浪苦行僧大不里士的沙姆斯而徹底改變。其《瑪斯納維》約二萬五千聯句，以故事與教誨寫成，被稱為「波斯語的古蘭經」；《沙姆斯詩集》則傾瀉狂喜抒情。他身後，弟子創立旋轉托缽僧的梅夫拉維教團。今日他是全球讀者最廣的詩人之一。",
   "knowZh": "《瑪斯納維》開篇即是蘆笛的哀訴——蘆葦被割離蘆葦叢，如靈魂與源頭分離；他口述詩句，由弟子筆錄成書。",
   "geo": {
    "lat": 37.8746,

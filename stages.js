@@ -83,7 +83,8 @@ window.POET_STAGES = (function(){
     'baijuyi_xunyang_pipa',
     'taoyuanming_five_willows',
     'gu_cheng_stage', 'shu_ting_stage', 'zhai_yongming_stage', 'yu_jian_stage', 'zheng_xiaoqiong_stage', 'yu_xiuhua_stage', 'huang_canran_stage', 'xia_yu_stage', 'bishop_stage', 'ohara_stage', 'lorde_stage', 'boland_stage', 'herbert_stage', 'christensen_stage', 'amichai_stage', 'adnan_stage', 'pizarnik_stage', 'dalton_stage', 'brathwaite_stage', 'okigbo_stage', 'krog_stage', 'murray_stage', 'terayama_stage', 'yun_dongju_stage',
-    'shakespeare_stage', 'sappho_stage', 'keats_stage', 'eluard_stage', 'bonnefoy_stage', 'dante_stage', 'rumi_stage', 'hafiz_stage', 'goethe_stage', 'blake_stage', 'shelley_stage', 'hugo_stage', 'verlaine_stage', 'pushkin_stage', 'mayakovsky_stage', 'machado_stage', 'huidobro_stage', 'brodsky_stage', 'montale_stage', 'soyinka_stage', 'dai_wangshu_stage', 'ai_qing_stage', 'bian_zhilin_stage', 'feng_zhi_stage'
+    'shakespeare_stage', 'sappho_stage', 'keats_stage', 'eluard_stage', 'bonnefoy_stage', 'dante_stage', 'rumi_stage', 'hafiz_stage', 'goethe_stage', 'blake_stage', 'shelley_stage', 'hugo_stage', 'verlaine_stage', 'pushkin_stage', 'mayakovsky_stage', 'machado_stage', 'huidobro_stage', 'brodsky_stage', 'montale_stage', 'soyinka_stage', 'dai_wangshu_stage', 'ai_qing_stage', 'bian_zhilin_stage', 'feng_zhi_stage',
+    'ling_yu_stage', 'ashbery_stage', 'atwood_stage', 'okri_stage', 'cao_yubo_stage', 'chen_mie_stage', 'luo_feng_stage', 'huang_yubang_stage', 'deng_xiaohua_stage', 'yuan_zhaochang_stage', 'guan_mengnan_stage', 'ng_mei_kwan_stage', 'mary_oliver_stage', 'anne_sexton_stage', 'robert_lowell_stage', 'wordsworth_stage', 'byron_stage', 'gibran_stage', 'pasternak_stage', 'coleridge_stage', 'yeats_stage', 'robert_frost_stage', 'ezra_pound_stage', 'wallace_stevens_stage'
   ];
   const stageImages = {};
   // Lazy-load stage art on first draw instead of preloading all ~98 images:
@@ -95,7 +96,7 @@ window.POET_STAGES = (function(){
       img = new Image();
       img.decoding = 'async';
       if('fetchPriority' in img) img.fetchPriority = 'high';
-      img.src = `assets/stages/${id}.jpg?v=20261219`;
+      img.src = `assets/stages/${id}.jpg?v=20270111`;
       stageImages[id] = img;
     }
     return img;

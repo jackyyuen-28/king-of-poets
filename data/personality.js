@@ -1,5 +1,5 @@
 /* ============================================================================
-   MBTI + Zodiac （星座） for all 144 poets — 相生相剋 affinity system
+   MBTI + Zodiac （星座） for the base 144 poets (24C in data/personality-24c.js; merged to 168 in data.js) — 相生相剋 affinity system
    ----------------------------------------------------------------------------
    Zodiac: derived from documented birth dates (zodiacBasis states the date).
    Where the birth date is genuinely unknown or disputed across signs, the
@@ -117,7 +117,7 @@ aime_cesaire: { mbti:'ENFJ', zodiac:'巨蟹座', zodiacBasis:'生於1913年6月2
 gu_cheng: { mbti:'INFP', zodiac:'天秤座', zodiacBasis:'生於1956年9月24日（近處女座交界）', mbtiNoteZh:'以童話式意象守護內心世界，《一代人》在黑暗中執意尋找光明，理想主義而內向。', relationZh:'INFP守護童話式內心，與天秤座追求和諧美感相映；《一代人》在黑暗中尋光，正是理想主義不肯向粗糙現實低頭的姿態，也令他的抒情帶著拒絕長大的純真與脆弱。' },
 shu_ting: { mbti:'INFJ', zodiac:'雙子座', zodiacBasis:'生於1952年5月25日', mbtiNoteZh:'《致橡樹》以平等獨立的愛情觀立論，抒情中帶堅定價值判斷與使命感。', relationZh:'INFJ的價值使命感遇上雙子座的思辨靈動，使《致橡樹》既抒情又立論；她談愛情不依附，正是內在信念與理性表達的平衡，朦朧詩的柔聲因此並不柔弱。' },
 zhai_yongming: { mbti:'INTJ', zodiac:'不詳', zodiacBasis:'生於1955年5月，確切日期不詳，橫跨金牛與雙子兩座', mbtiNoteZh:'《女人》組詩以冷峻智性剖開女性黑夜意識，後經營「白夜」文化空間，獨立而有策略。', relationZh:'INTJ的冷峻智性貫穿《女人》組詩，她剖開女性黑夜意識而不煽情；後來經營「白夜」，也見其獨立布局、掌控文化空間的策略感，而非依賴文壇庇蔭。' },
-yu_jian: { mbti:'ISTP', zodiac:'獅子座', zodiacBasis:'生於1954年8月', mbtiNoteZh:'做過鉚工、焊工等多年工人，以口語寫日常器物如《尚義街6號》，務實反抒情。', relationZh:'ISTP的務實手感來自鉚工、焊工歲月，獅子座的自信則讓他敢以口語正面挑戰抒情傳統；《尚義街6號》把日常器物寫得理直氣壯，而非借宏大意象裝飾貧乏經驗。' },
+yu_jian: { mbti:'ISTP', zodiac:'獅子座', zodiacBasis:'生於1954年8月8日', mbtiNoteZh:'做過鉚工、焊工等多年工人，以口語寫日常器物如《尚義街6號》，務實反抒情。', relationZh:'ISTP的務實手感來自鉚工、焊工歲月，獅子座的自信則讓他敢以口語正面挑戰抒情傳統；《尚義街6號》把日常器物寫得理直氣壯，而非借宏大意象裝飾貧乏經驗。' },
 zheng_xiaoqiong: { mbti:'ISFJ', zodiac:'不詳', zodiacBasis:'生於1980年6月，確切日期不詳，橫跨雙子與巨蟹兩座', mbtiNoteZh:'在東莞工廠打工十餘年，《女工記》以具體勞動細節為底層女性作證，堅忍而重實錄。', relationZh:'ISFJ的堅忍與重實錄，落在東莞工廠十餘年的身體經驗上；《女工記》不空喊口號，只以勞動細節默默為底層女性作證，讓流水線上的青春不被時代輕易抹去。' },
 yu_xiuhua: { mbti:'ENFP', zodiac:'白羊座', zodiacBasis:'生於1976年3月22日（近雙魚座交界）', mbtiNoteZh:'《穿過大半個中國去睡你》直白熱烈地表達愛慾，坦率外放、不加掩飾。', relationZh:'ENFP的坦率熱情加上白羊座的直衝，使《穿過大半個中國去睡你》愛慾直白不繞彎；鄉村困境中，她仍以詩主動奪回表達權，而非等待外界憐憫或許可。' },
 huang_canran: { mbti:'INTP', zodiac:'不詳', zodiacBasis:'生於1963年，月份不詳', mbtiNoteZh:'長年翻譯卡瓦菲斯、策蘭並寫詩論，辭去報社工作隱居深圳鄉村，沉思好學。', relationZh:'INTP的沉思好學見於長年翻譯卡瓦菲斯、策蘭與寫詩論；辭去報社隱居深圳鄉村，是他為思想自由主動削減社交與名利，把閱讀與寫作還原為安靜的日常修行。' },
