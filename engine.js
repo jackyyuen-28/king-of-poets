@@ -4108,15 +4108,15 @@
         cy = wrapText(pers.relationZh || pers.mbtiNoteZh, 568, cy + 12, 654, 20, 3);
       }
       ctx.fillStyle = '#ffffff'; ctx.font = '15.5px Georgia, serif';
-      cy = wrapText(c.bio, 568, cy + 10, 654, 20, 3);
+      cy = wrapText(c.bio, 568, cy + 10, 654, 20, 2);
       ctx.fillStyle = '#ffe8a3'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
-      cy = wrapText(c.bioZh, 568, cy + 6, 654, 21, 4);
+      cy = wrapText(c.bioZh, 568, cy + 6, 654, 21, 3);
       ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
-      cy = wrapText(`✦ ${c.knowledgeZh}`, 568, cy + 8, 654, 19, 3);
+      cy = wrapText(`✦ ${c.knowledgeZh}`, 568, cy + 8, 654, 19, 2);
       // Authentic quotation (original line / published translation) — kept
       // distinct from the original battle captions used for moves.
       if(c.quote){
-        const qy = Math.max(cy + 12, 486);
+        const qy = 486; // fixed: text block above capped to end <=460, quote box 486-618, rationale 634
         drawPanel(568, qy, 654, 132, 'rgba(255,209,102,0.08)', '#ffd166');
         ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
         ctx.fillText(`❝ 原詩句 AUTHENTIC LINE · ${c.quote.langNote}`, 584, qy + 26);
