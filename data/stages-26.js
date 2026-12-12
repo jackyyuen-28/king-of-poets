@@ -313,7 +313,7 @@ window.POET_STAGES_26 = [
     poetId: 'sushi',
     stage: {
       id: 'sushi_red_cliff', name: 'HUANZHOU RED CLIFF MOON', nameZh: '蘇軾・黃州赤壁明月江',
-      poet: 'Su Shi 蘇軾·東坡',
+      poet: 'Su Shi 蘇軾',
       sky: ['#141e36', '#3a4e7a', '#c8d8e8'], accent: '#70d6ff', floorCol: '#4e5462',
       gimmickId: 'celestialwine',
       gimmick: 'RED CLIFF WINE & MOON · 赤壁酒月 (Falling gourds grant POW and brief Super Armor 仙酒急遽回氣護體)',

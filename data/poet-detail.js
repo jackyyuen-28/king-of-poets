@@ -1410,7 +1410,7 @@ window.POET_DETAIL = {
  },
  "gary_snyder": {
   "bioLong": "Gary Snyder (born 1930), raised in the Pacific Northwest, studied anthropology and East Asian languages, worked as a logger, lookout and seaman, and spent years studying Zen in Japan. Associated with the Beats, he published Riprap and Cold Mountain Poems and won the Pulitzer Prize for Turtle Island (1974), a manifesto of ecological and Indigenous-informed inhabitation of North America. Later books include Axe Handles and Mountains and Rivers Without End. His plainspoken, place-based verse has made him a central voice of American ecological poetry.",
-  "bioLongZh": "加利・史奈德（1930年生）在美國太平洋西北地區成長，修讀人類學與東亞語言，曾任伐木工、瞭望員與船員，並赴日本修習禪宗多年。他與垮掉派關係密切，著有《砌石》與《寒山詩》英譯，詩集《龜島》（1974）獲普立茲獎，倡導生態與原住民知識啟示下的棲居之道。後期作品包括《斧柄》與《山河無盡》。其詩語言樸素、扎根地方，是美國生態詩歌的核心聲音之一。",
+  "bioLongZh": "加里・斯奈德（1930年生）在美國太平洋西北地區成長，修讀人類學與東亞語言，曾任伐木工、瞭望員與船員，並赴日本修習禪宗多年。他與垮掉派關係密切，著有《砌石》與《寒山詩》英譯，詩集《龜島》（1974）獲普立茲獎，倡導生態與原住民知識啟示下的棲居之道。後期作品包括《斧柄》與《山河無盡》。其詩語言樸素、扎根地方，是美國生態詩歌的核心聲音之一。",
   "knowZh": "他曾把唐代寒山詩譯成英文；「龜島」是北美原住民對這片大陸的稱呼，也是他詩集之名。",
   "geo": {
    "lat": 39.26,

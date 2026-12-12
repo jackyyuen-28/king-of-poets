@@ -1,7 +1,7 @@
 'use strict';
 window.POET_DETAIL_IPNHK = {
  "song_zijiang": {
-  "bioLong": "Chris Song Zijiang (born in Guangdong in 1985, long based in Hong Kong and now teaching linguistics in Toronto) writes bilingually and translates as a second act of composition. From Wiping the Dim Sky and Strolling to Mirror Me and Whisky Effusions, his poems test how a self survives being carried across languages, cities and other poets' voices; editing Voice & Verse and directing International Poetry Nights in Hong Kong made that crossing an institution as well as a poetics. The 2017 Hong Kong Arts Development Award for Young Artist and the 2019 Haizi Poetry Prize mark a career built between Guangdong, Macao, Hong Kong and the wider Sinophone world.",
+  "bioLong": "Chris Song 宋子江 (born in Guangdong in 1985, long based in Hong Kong and now teaching linguistics in Toronto) writes bilingually and translates as a second act of composition. From Wiping the Dim Sky and Strolling to Mirror Me and Whisky Effusions, his poems test how a self survives being carried across languages, cities and other poets' voices; editing Voice & Verse and directing International Poetry Nights in Hong Kong made that crossing an institution as well as a poetics. The 2017 Hong Kong Arts Development Award for Young Artist and the 2019 Haizi Poetry Prize mark a career built between Guangdong, Macao, Hong Kong and the wider Sinophone world.",
   "bioLongZh": "宋子江1985年生於廣東，長居香港，現於多倫多大學任教語言學；他的寫作本身就是雙語的，翻譯則是第二次創作。由早期雙語詩集、《千行》到《自噬之花》《格物尋人》，他反覆追問：一個自我被語言、城市與他人詩句搬運之後，還剩下甚麼。主編《聲韻詩刊》、出任香港國際詩歌之夜執行總監，把這種跨界由詩學變成制度；2017年香港藝術發展獎藝術新秀獎與2019年海子詩歌獎，正是這條廣東—澳門—香港—華語世界路線的路標。",
   "knowZh": "《自噬之花》的英文書名不用 suicide flower 而用 Mirror Me：譯詩是映出本然，譯文也是我之鏡像。",
   "geo": {
@@ -600,7 +600,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "conchitina_cruz": {
   "bioLong": "Conchitina Cruz (born Manila, 1975) teaches creative writing and comparative literature at the University of the Philippines Diliman. Dark Hours (2005), her prose-poem reckoning with Manila rain, taxis and missed romance, won the National Book Award for Poetry; Disappear, elsewhere held and lingered, There is no emergency and Modus followed. Co-founder of the Youth & Beauty Brigade small press, she writes in a second person that implicates the reader—'All day I rehearse show tunes in the second person'—and argues poets should court disappearance rather than immortality.",
-  "bioLongZh": "康慈天娜・告魯茲，1975年生於馬尼拉，於菲律賓大學迪利曼分校教授創意寫作與比較文學。散文詩集《黑暗時刻》（2005）寫馬尼拉的雨、的士與錯失的浪漫，獲菲律賓國家圖書詩歌獎；其後有《消失》《別處徘徊》《並無緊急事故》與《方式》。她參與創辦青春美麗旅小型出版社，慣用第二人稱把讀者拖進詩裏，並主張詩人應追求消失而非不朽。",
+  "bioLongZh": "康奇蒂娜・克魯茲，1975年生於馬尼拉，於菲律賓大學迪利曼分校教授創意寫作與比較文學。散文詩集《黑暗時刻》（2005）寫馬尼拉的雨、的士與錯失的浪漫，獲菲律賓國家圖書詩歌獎；其後有《消失》《別處徘徊》《並無緊急事故》與《方式》。她參與創辦青春美麗旅小型出版社，慣用第二人稱把讀者拖進詩裏，並主張詩人應追求消失而非不朽。",
   "knowZh": "她參與創辦小型出版社青春美麗旅，扶持馬尼拉的獨立出版。",
   "geo": {
    "lat": 14.599,
@@ -665,7 +665,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "dunya_mikhail": {
   "bioLong": "Dunya Mikhail (born Baghdad, 1965, to a Chaldean Catholic family) fled Iraq in 1995 after her writing was deemed subversive, settling in the United States. The War Works Hard (2005), translated by Elizabeth Winslow and shortlisted for the Griffin Prize, made her the first female Iraqi poet with a book published in America. Diary of a Wave Outside the Sea, The Iraqi Nights, In Her Feminine Sign and Tablets: Secrets of the Clay move between Arabic, Aramaic and English; The Beekeeper records Yazidi women who escaped ISIS, and her novel The Bird Tattoo was shortlisted for the International Prize for Arabic Fiction.",
-  "bioLongZh": "杜尼亞・米哈伊爾，1965年生於巴格達迦勒底天主教家庭，1995年因寫作被視為顛覆而離開伊拉克，定居美國。《戰爭勤奮工作》（2005）由溫斯洛英譯、入圍格里芬獎，使她成為首位在美國出書的伊拉克女詩人。《海外的浪之日記》《伊拉克之夜》《在她的陰性符號裏》與《泥版：黏土的秘密》在阿拉伯語、亞蘭語與英語之間移動；《養蜂人》記錄逃離伊斯蘭國的雅茲迪女性，小說《鳥的紋身》入圍阿拉伯小說國際獎。",
+  "bioLongZh": "敦雅・米卡埃爾，1965年生於巴格達迦勒底天主教家庭，1995年因寫作被視為顛覆而離開伊拉克，定居美國。《戰爭勤奮工作》（2005）由溫斯洛英譯、入圍格里芬獎，使她成為首位在美國出書的伊拉克女詩人。《海外的浪之日記》《伊拉克之夜》《在她的陰性符號裏》與《泥版：黏土的秘密》在阿拉伯語、亞蘭語與英語之間移動；《養蜂人》記錄逃離伊斯蘭國的雅茲迪女性，小說《鳥的紋身》入圍阿拉伯小說國際獎。",
   "knowZh": "她獲聯合國人權獎與古根漢獎學金；《養蜂人》入圍美國國家圖書獎。",
   "geo": {
    "lat": 33.315,
@@ -730,7 +730,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "raul_zurita": {
   "bioLong": "Raúl Zurita (born Santiago, 10 January 1950), an engineering student, was arrested on the morning of Pinochet's 1973 coup and tortured in a ship's hold; poems thrown into the sea were rewritten from memory. Purgatorio (1979), whose cover showed his self-burned cheek, Anteparaíso and La vida nueva form a Dantean trilogy answering dictatorship with love. In 1982 five planes sky-wrote La vida nueva over New York; in 1993 'Ni pena ni miedo' was bulldozed 3,140 metres into the Atacama. Canto a su amor desaparecido, INRI and Zurita, and Chile's National Prize for Literature, sealed a monumental oeuvre.",
-  "bioLongZh": "勞爾・蘇里塔，1950年1月10日生於聖地牙哥，原為工程學生，1973年政變當日被捕，在船艙受虐，被扔入海的詩稿憑記憶重寫。《煉獄》（1979）封面是他自焚的臉頰，與《前天堂》《新生活》構成但丁式三部曲，以愛回應獨裁。1982年五架飛機在紐約上空寫下《新生活》；1993年「無悲無懼」被推土刻進阿塔卡馬沙漠，長3,140米。《為消失的愛而歌》《INRI》《蘇里塔》與智利國家文學獎，奠定其豐碑式創作。",
+  "bioLongZh": "勞爾・朱利塔，1950年1月10日生於聖地牙哥，原為工程學生，1973年政變當日被捕，在船艙受虐，被扔入海的詩稿憑記憶重寫。《煉獄》（1979）封面是他自焚的臉頰，與《前天堂》《新生活》構成但丁式三部曲，以愛回應獨裁。1982年五架飛機在紐約上空寫下《新生活》；1993年「無悲無懼」被推土刻進阿塔卡馬沙漠，長3,140米。《為消失的愛而歌》《INRI》《蘇里塔》與智利國家文學獎，奠定其豐碑式創作。",
   "knowZh": "《煉獄》封面是他1975年以烙鐵自傷臉頰的照片。",
   "geo": {
    "lat": -33.449,
@@ -860,7 +860,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "gemma_gorga": {
   "bioLong": "Gemma Gorga (born 1968 in Barcelona) teaches medieval and Renaissance Spanish literature at the University of Barcelona, where she took her philology doctorate. Her Catalan collections move from Ocellania (1997) and El desordre de les mans (2003) through Instruments òptics (2005) and the prose poems of Llibre dels minuts (2006) to Diafragma (2012), Mur (2015) and Viatge al centre (2020). Sharon Dolin's Book of Minutes (2019) and Late to the House of Words (2021), a Griffin Prize finalist, show her method: a wall, a lens, a minute or a pencil is held still until it opens onto body, home and silence.",
-  "bioLongZh": "杰瑪·戈爾加（1968年生於巴塞隆納）在巴塞隆納大學教授中世紀與文藝復興西班牙文學，並於該校取得語文學博士。加泰羅尼亞語詩集由《Ocellania》（1997）、《手的失序》（2003）、《光學儀器》（2005）、散文詩《分鐘之書》（2006），至《光圈》（2012）、《牆》（2015）與《向中心之旅》（2020）。她把牆、鏡片、一分鐘或一支鉛筆凝定下來，直到日常物象打開身體、家與沉默的深處。",
+  "bioLongZh": "詹瑪·歌爾伽（1968年生於巴塞隆納）在巴塞隆納大學教授中世紀與文藝復興西班牙文學，並於該校取得語文學博士。加泰羅尼亞語詩集由《Ocellania》（1997）、《手的失序》（2003）、《光學儀器》（2005）、散文詩《分鐘之書》（2006），至《光圈》（2012）、《牆》（2015）與《向中心之旅》（2020）。她把牆、鏡片、一分鐘或一支鉛筆凝定下來，直到日常物象打開身體、家與沉默的深處。",
   "knowZh": "《分鐘之書》是六十首散文詩；英譯本與《遲到於詞語之屋》先後入圍格里芬詩歌獎。",
   "geo": {
    "lat": 41.387,
@@ -925,7 +925,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "mohammed_bennis": {
   "bioLong": "Mohammed Bennis (born 1948 in Fez) is a Moroccan poet and scholar who taught at Mohammed V University in Rabat from 1980 and stands among the central makers of modern Arabic poetry. Adonis published his early poems in 1969; he went on to found the journal Al-Thaqafa al-Jadida, co-found Dar Toubkal and Morocco's House of Poetry, and press UNESCO to declare 21 March World Poetry Day. Seasons of the East (1985), Gift of the Void (1992, Morocco's book prize), The Book of Love (1994, with painter Dia Azzawi) and River Between Two Funerals (2000) join Andalusian memory to a poetry of measure and trance.",
-  "bioLongZh": "穆罕默德·本尼斯（1948年生於非斯）是摩洛哥詩人與學者，1980年起任教拉巴特穆罕默德五世大學，是現代阿拉伯詩歌的核心建構者之一。1969年阿多尼斯刊登其早期詩作；他其後創辦《新文化》雜誌，共同創辦圖卜卡爾出版社與摩洛哥詩歌之家，並推動聯合國定3月21日為世界詩歌日。《東方的季節》（1985）、獲摩洛哥圖書獎的《虛空之贈》（1992）、與畫家迪亞·阿扎維合作的《愛之書》（1994）與《兩場葬禮之間的河》（2000），把安達盧斯記憶與節律、出神之詩相接。",
+  "bioLongZh": "穆罕默德·貝尼斯（1948年生於非斯）是摩洛哥詩人與學者，1980年起任教拉巴特穆罕默德五世大學，是現代阿拉伯詩歌的核心建構者之一。1969年阿多尼斯刊登其早期詩作；他其後創辦《新文化》雜誌，共同創辦圖卜卡爾出版社與摩洛哥詩歌之家，並推動聯合國定3月21日為世界詩歌日。《東方的季節》（1985）、獲摩洛哥圖書獎的《虛空之贈》（1992）、與畫家迪亞·阿扎維合作的《愛之書》（1994）與《兩場葬禮之間的河》（2000），把安達盧斯記憶與節律、出神之詩相接。",
   "knowZh": "世界詩歌日定在3月21日，他是主要推手；《愛之書》是與伊拉克畫家阿扎維的共同冒險。",
   "geo": {
    "lat": 34.018,
@@ -1029,7 +1029,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "anja_utler": {
   "bioLong": "Anja Utler (born 24 July 1973 in Schwandorf) studied Slavic and English studies and speech science, taking her Regensburg doctorate in 2003 on Russian modernist women poets. After aufsagen (1999), münden – entzüngeln (2004) won the Leonce-und-Lena Prize and, in Kurt Beals's translation engulf – enkindle (2010), was a Best Translated Book Award finalist. brinnen (2006) came as book and audio CD of two spoken routes; jana, vermacht (2009) is a book with acoustic text installation; kommen sehen (2020) is a hymn. She translates Anne Carson and Mila Haugová, and won the Ernst Jandl Prize in 2023.",
-  "bioLongZh": "安雅·烏特勒（1973年7月24日生於施萬多夫）修讀斯拉夫學、英語學與言語科學，2003年於雷根斯堡大學以俄國現代主義女詩人研究取得博士。繼《朗誦》（1999）後，《匯入—燃舌》（2004）獲萊昂采與萊娜獎，英譯《吞沒—燃起》（2010）入選最佳翻譯書獎決選。《brinnen》（2006）以書與朗讀CD雙路徑出版；《jana，被遺贈》（2009）附聲音文本裝置；《來看》（2020）是一首讚歌。她譯安妮·卡森與米拉·豪戈娃，2023年獲恩斯特·揚德爾獎。",
+  "bioLongZh": "安雅·烏德勒（1973年7月24日生於施萬多夫）修讀斯拉夫學、英語學與言語科學，2003年於雷根斯堡大學以俄國現代主義女詩人研究取得博士。繼《朗誦》（1999）後，《匯入—燃舌》（2004）獲萊昂采與萊娜獎，英譯《吞沒—燃起》（2010）入選最佳翻譯書獎決選。《brinnen》（2006）以書與朗讀CD雙路徑出版；《jana，被遺贈》（2009）附聲音文本裝置；《來看》（2020）是一首讚歌。她譯安妮·卡森與米拉·豪戈娃，2023年獲恩斯特·揚德爾獎。",
   "knowZh": "她的詩必須朗讀：冒號與斷裂是呼吸的標記，文本與聲音互為身體。",
   "geo": {
    "lat": 49.326,
@@ -1211,7 +1211,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "maram_al_masri": {
   "bioLong": "Maram al-Masri (born 1962, Latakia) studied English literature in Damascus, published I Threaten You with a White Dove in 1984, and has lived in France since 1982, writing in Arabic and French. A Red Cherry on a White-tiled Floor (1997), judged too erotic by Syrian publishers and issued in Tunisia, made her name internationally in Khaled Mattawa's translation. Barefoot Souls turns to wifehood, motherhood and housekeeping; Elle va nue la liberté / Liberty Walks Naked answers the Syrian war from social-media images of the dead and displaced; Le Rapt / The Abduction (2015) recounts thirteen years separated from her son. She also edits anthologies of Arab and Kurdish women poets, including Love and War: Contemporary Kurdish Poets (2024).",
-  "bioLongZh": "瑪拉姆・馬斯里（1962年生於拉塔基亞）在大馬士革修讀英文文學，1984年出版《我以白鴿威脅你》，1982年起居法國，以阿拉伯語與法語寫作。《白瓷磚上的紅櫻桃》（1997）被敘利亞出版商視為過於情色，改由突尼斯出版，經馬塔瓦英譯享譽國際。《赤足的靈魂》寫妻職、母職與家務；《自由赤身而行》以社交媒體上的死者與流離者影像回應敘利亞戰爭；《綁架》（2015）記述與兒子被迫分離的十三年。她亦編選阿拉伯與庫爾德女詩人選集，包括《愛與戰爭：當代庫爾德詩人》（2024）。",
+  "bioLongZh": "馬蘭・阿勒瑪斯麗（1962年生於拉塔基亞）在大馬士革修讀英文文學，1984年出版《我以白鴿威脅你》，1982年起居法國，以阿拉伯語與法語寫作。《白瓷磚上的紅櫻桃》（1997）被敘利亞出版商視為過於情色，改由突尼斯出版，經馬塔瓦英譯享譽國際。《赤足的靈魂》寫妻職、母職與家務；《自由赤身而行》以社交媒體上的死者與流離者影像回應敘利亞戰爭；《綁架》（2015）記述與兒子被迫分離的十三年。她亦編選阿拉伯與庫爾德女詩人選集，包括《愛與戰爭：當代庫爾德詩人》（2024）。",
   "knowZh": "紅櫻桃落在白瓷磚上：情慾、脆弱與不肯遮掩，是她的簽名意象。",
   "geo": {
    "lat": 35.531,
@@ -1951,7 +1951,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "yolanda_castano": {
-  "bioLong": "Yolanda Castaño Pereira, born in Santiago de Compostela in 1977 and based in A Coruña, is the most international poet in Galician literature, combining writing with cultural management, television and performance. From Elevar as pálpebras (1995), published in her teens, through O libro da egoísta (2003), Profundidade de campo (2007) and A segunda lingua (2014) to Materia (2022), winner of Spain's National Poetry Prize in 2023, she writes the body, refused motherhood and family. She directs a writers' residence in Galicia and the Poetas Di(n)versos reading cycle.",
+  "bioLong": "Yolanda Castaño, born in Santiago de Compostela in 1977 and based in A Coruña, is the most international poet in Galician literature, combining writing with cultural management, television and performance. From Elevar as pálpebras (1995), published in her teens, through O libro da egoísta (2003), Profundidade de campo (2007) and A segunda lingua (2014) to Materia (2022), winner of Spain's National Poetry Prize in 2023, she writes the body, refused motherhood and family. She directs a writers' residence in Galicia and the Poetas Di(n)versos reading cycle.",
   "bioLongZh": "約蘭達·卡斯塔尼奧1977年生於聖地亞哥-德孔波斯特拉，居拉科魯尼亞，是加利西亞文學最具國際性的詩人，兼事文化管理、電視與表演。自少年時出版《抬起眼瞼》（1995），經《自私者之書》（2003）、《景深》（2007）、《第二語言》（2014）至獲2023年西班牙國家詩歌獎的《物質》（2022），她寫身體、拒絕的母職與家庭。她在加利西亞主持作家駐留與 Poetas Di(n)versos 朗誦系列。",
   "knowZh": "《物質》同時獲加利西亞語評論獎與西班牙國家詩歌獎。",
   "geo": {

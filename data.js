@@ -926,7 +926,7 @@ window.POET_DATA = (function(){
 
     // === MOVEMENT 5: SINOPHONE MODERNISTS (6) ===
     {
-      id:'yeshi', name:'YESI', fullName:'LEUNG PING-KWAN 也斯', nameZh:'也斯',
+      id:'yeshi', name:'YESI', fullName:'YESI 也斯', nameZh:'也斯',
       country:'HONG KONG', flag:'🇭🇰', years:'1949–2013', movement:'sinophone',
       archetype:'TEA & POSTCARD · 食詩茶道', style:'HONG KONG EVERYDAY',
       topCol:'#6b4423', accentCol:'#f4d35e', pantsCol:'#3a322c', skin:'#dec09c', hair:'#1f1c1a', eyeCol:'#1e1815',
@@ -1188,7 +1188,7 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'adonis', name:'ADONIS', fullName:'ADONIS (ALI AHMAD SAID)', nameZh:'阿多尼斯',
+      id:'adonis', name:'ADONIS', fullName:'ADONIS 阿多尼斯', nameZh:'阿多尼斯',
       country:'SYRIA / LEBANON', flag:'🇱🇧', years:'1930–', movement:'european',
       archetype:'PHOENIX MIRAGE · 煉金鳳凰', style:'MIHYAR & MIRRORS',
       topCol:'#242633', accentCol:'#ffb703', pantsCol:'#1a1b24', skin:'#e2c6ae', hair:'#d9d9e0', eyeCol:'#2a2420',
@@ -1450,7 +1450,7 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'rimbaud', name:'★ RIMBAUD', fullName:'ARTHUR RIMBAUD', nameZh:'亞瑟·蘭波',
+      id:'rimbaud', name:'RIMBAUD', fullName:'ARTHUR RIMBAUD', nameZh:'亞瑟·蘭波',
       country:'FRANCE', flag:'🇫🇷', years:'1854–1891', movement:'timeless',
       archetype:'SECRET REBEL · 醉舟電光', style:'VOYELLES & DRUNKEN BOAT',
       topCol:'#183a5a', accentCol:'#5ce1e6', pantsCol:'#121c29', skin:'#edd0b8', hair:'#6e4028', eyeCol:'#224466',
@@ -1477,7 +1477,7 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'basho', name:'★ BASHŌ', fullName:'MATSUO BASHŌ 松尾芭蕉', nameZh:'松尾芭蕉',
+      id:'basho', name:'BASHŌ', fullName:'MATSUO BASHŌ 松尾芭蕉', nameZh:'松尾芭蕉',
       country:'JAPAN · HIDDEN', flag:'🇯🇵', years:'1644–1694', movement:'timeless',
       archetype:'ZEN HAIKU PARRY · 俳聖靜水', style:'OLD POND & NARROW ROAD',
       topCol:'#1d3a4f', accentCol:'#80ed99', pantsCol:'#162633', skin:'#edd2b4', hair:'#5c5854', eyeCol:'#1e242b',
@@ -1504,7 +1504,7 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'sushi', name:'★ SU SHI', fullName:'SU SHI (SU DONGPO) 蘇軾', nameZh:'蘇軾·東坡',
+      id:'sushi', name:'SU SHI', fullName:'SU SHI 蘇軾', nameZh:'蘇軾',
       country:'SONG CHINA · HIDDEN', flag:'🇨🇳', years:'1037–1101', movement:'timeless',
       archetype:'MOONLIGHT & BAMBOO · 豪放東坡', style:'RED CLIFF & SHUIDIAOGETOU',
       topCol:'#354a66', accentCol:'#ffd166', pantsCol:'#e6dec8', skin:'#e3c19e', hair:'#1c1a1c', eyeCol:'#1e1815',
@@ -1688,7 +1688,7 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'xinqiji', name:'XIN QIJI', fullName:'XIN QIJI 辛棄疾 · 詞中之龍', nameZh:'辛棄疾·詞中之龍',
+      id:'xinqiji', name:'XIN QIJI', fullName:'XIN QIJI 辛棄疾', nameZh:'辛棄疾',
       country:'SONG CHINA', flag:'🇨🇳', years:'1140–1207', movement:'timeless',
       archetype:'BATTLEFIELD RUSHER · 鐵馬冰河', style:'SWORD & FRONTIER DUST',
       topCol:'#75452f', accentCol:'#ff9f43', pantsCol:'#302a2a', skin:'#d9b392', hair:'#201a18', eyeCol:'#1d1716',
@@ -1740,7 +1740,7 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'taoyuanming', name:'TAO YUANMING', fullName:'TAO YUANMING 陶淵明 · 五柳先生', nameZh:'陶淵明·五柳先生',
+      id:'taoyuanming', name:'TAO YUANMING', fullName:'TAO YUANMING 陶淵明', nameZh:'陶淵明',
       country:'EASTERN JIN CHINA', flag:'🇨🇳', years:'365–427', movement:'timeless',
       archetype:'GARDEN HERMIT · 歸田療癒', style:'CHRYSANTHEMUM & WINE',
       topCol:'#687247', accentCol:'#c8d68a', pantsCol:'#393b2d', skin:'#dfc1a2', hair:'#28261d', eyeCol:'#1c1c16',

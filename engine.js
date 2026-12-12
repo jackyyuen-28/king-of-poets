@@ -31,7 +31,7 @@
     if(!id || !window.POET_EFFECTS || !window.POET_EFFECTS[id]) return null;
     if(!EFFECT_IMGS[id]){
       const im = new Image();
-      im.src = `assets/effects/${id}.png?v=20270116`;
+      im.src = `assets/effects/${id}.png?v=20270117`;
       EFFECT_IMGS[id] = im;
     }
     const im = EFFECT_IMGS[id];
@@ -4255,7 +4255,7 @@
     if(!im){
       im = new Image();
       im.decoding = 'async';
-      im.src = `assets/maps/${name}.jpg?v=20270116`;
+      im.src = `assets/maps/${name}.jpg?v=20270117`;
       MAP_IMGS[name] = im;
     }
     return (im.complete && im.naturalWidth > 0) ? im : null;

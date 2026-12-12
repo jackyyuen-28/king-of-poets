@@ -5,7 +5,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "song_zijiang",
    "name": "CHRIS SONG",
-   "fullName": "Chris Song Zijiang",
+   "fullName": "Chris Song 宋子江",
    "nameZh": "宋子江",
    "country": "HONG KONG",
    "flag": "🇭🇰",
@@ -38,7 +38,7 @@ window.POET_EXPANSION_IPNHK = [
     "宋子江!",
     "CHRIS SONG!"
    ],
-   "bio": "Chris Song Zijiang (born in Guangdong in 1985, long based in Hong Kong and now teaching linguistics in Toronto) writes bilingually and translates as a second act of composition. From Wiping the Dim Sky and Strolling to Mirror Me and Whisky Effusions, his poems test how a self survives being carried across languages, cities and other poets' voices; editing Voice & Verse and directing International Poetry Nights in Hong Kong made that crossing an institution as well as a poetics. The 2017 Hong Kong Arts Development Award for Young Artist and the 2019 Haizi Poetry Prize mark a career built between Guangdong, Macao, Hong Kong and the wider Sinophone world.",
+   "bio": "Chris Song 宋子江 (born in Guangdong in 1985, long based in Hong Kong and now teaching linguistics in Toronto) writes bilingually and translates as a second act of composition. From Wiping the Dim Sky and Strolling to Mirror Me and Whisky Effusions, his poems test how a self survives being carried across languages, cities and other poets' voices; editing Voice & Verse and directing International Poetry Nights in Hong Kong made that crossing an institution as well as a poetics. The 2017 Hong Kong Arts Development Award for Young Artist and the 2019 Haizi Poetry Prize mark a career built between Guangdong, Macao, Hong Kong and the wider Sinophone world.",
    "bioZh": "宋子江1985年生於廣東，長居香港，現於多倫多大學任教語言學；他的寫作本身就是雙語的，翻譯則是第二次創作。由早期雙語詩集、《千行》到《自噬之花》《格物尋人》，他反覆追問：一個自我被語言、城市與他人詩句搬運之後，還剩下甚麼。主編《聲韻詩刊》、出任香港國際詩歌之夜執行總監，把這種跨界由詩學變成制度；2017年香港藝術發展獎藝術新秀獎與2019年海子詩歌獎，正是這條廣東—澳門—香港—華語世界路線的路標。",
    "knowledge": "《自噬之花》的英文書名不用 suicide flower 而用 Mirror Me：譯詩是映出本然，譯文也是我之鏡像。",
    "knowledgeZh": "《自噬之花》的英文書名不用 suicide flower 而用 Mirror Me：譯詩是映出本然，譯文也是我之鏡像。",
@@ -253,7 +253,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "zheng_zhengheng",
    "name": "MATTHEW CHENG",
-   "fullName": "Matthew Ching-hang Cheng",
+   "fullName": "Matthew Cheng 鄭政恆",
    "nameZh": "鄭政恆",
    "country": "HONG KONG",
    "flag": "🇭🇰",
@@ -1865,7 +1865,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "akegata_misei",
    "name": "AKEGATA MISEI",
-   "fullName": "Akegata Misei (Marie Kanai)",
+   "fullName": "Akegata Misei 暁方ミセイ",
    "nameZh": "暁方ミセイ",
    "country": "JAPAN",
    "flag": "🇯🇵",
@@ -2484,9 +2484,9 @@ window.POET_EXPANSION_IPNHK = [
   "slug": "hijazi",
   "character": {
    "id": "hijazi",
-   "name": "AHMAD HIJAZI",
-   "fullName": "Ahmad Abdul Muti Hijazi",
-   "nameZh": "阿赫穆德·海加茲",
+   "name": "AHMED HIJAZI",
+   "fullName": "Ahmed Hijazi 艾哈邁德·希賈齊",
+   "nameZh": "艾哈邁德·希賈齊",
    "country": "EGYPT",
    "flag": "🇪🇬",
    "years": "1935–",
@@ -2515,8 +2515,8 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "阿赫穆德·海加茲!",
-    "AHMAD HIJAZI!"
+    "艾哈邁德·希賈齊!",
+    "AHMED HIJAZI!"
    ],
    "bio": "Egyptian pioneer of Arabic free verse (b.1935, Menoufia) whose Cairo poems record a villager's bewilderment before crowds, railings, glass and anonymous death. Me and the City and City Without a Heart (1959) made alienation concrete: a lemon-seller boy, streets like pits of fire, a child run over and unidentified. Nothing Remains but Confession, Creatures of the Kingdom of the Night, Cement Trees and Ruins of Time darken that city into confession, night creatures and concrete replacing trees.",
    "bioZh": "1935年生於埃及米努夫省，阿拉伯自由體詩先驅。他的開羅詩寫鄉下人面對人潮、欄杆、玻璃與無名死亡的茫然。《我與城市》與1959年《無心之城》把異化寫實：賣檸檬的少年、如火坑的街道、被車撞死而無人認領的孩子。其後《只剩告白》《夜國生靈》《水泥樹》《時間廢墟》，城市再沉入告白、夜的生靈與取代樹木的水泥。",
@@ -2589,7 +2589,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "hijazi_stage",
    "name": "CAIRO, CITY WITHOUT A HEART",
    "nameZh": "開羅・無心之城",
-   "poet": "AHMAD HIJAZI 阿赫穆德·海加茲",
+   "poet": "AHMED HIJAZI 艾哈邁德·希賈齊",
    "sky": [
     "#2b1a08",
     "#8a5a19",
@@ -2982,7 +2982,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "coral_bracho",
    "name": "CORAL BRACHO",
    "fullName": "Coral Bracho",
-   "nameZh": "卡羅·布拉喬",
+   "nameZh": "科拉爾·布拉喬",
    "country": "MEXICO",
    "flag": "🇲🇽",
    "years": "1951–",
@@ -3011,7 +3011,7 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "卡羅·布拉喬!",
+    "科拉爾·布拉喬!",
     "CORAL BRACHO!"
    ],
    "bio": "Mexican poet and translator (b.1951, Mexico City) whose long, breathing lines join body, garden and mortality without separating them. Peces de piel fugaz and El ser que va a morir (National Poetry Prize) announce a being already dying; Tierra de entraña ardiente, made with painter Irma Palacios, and La voluntad del ámbar turn childhood memory conceptual and sensuous at once. Ese espacio, ese jardín, dedicated to her father and awarded the Xavier Villaurrutia Prize, lets death sing at the courtyard threshold; Cuarto de hotel views the world from a hospital room that becomes a prison.",
@@ -3085,7 +3085,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "coral_bracho_stage",
    "name": "THAT SPACE, THAT GARDEN",
    "nameZh": "那空間·那花園",
-   "poet": "CORAL BRACHO 卡羅·布拉喬",
+   "poet": "CORAL BRACHO 科拉爾·布拉喬",
    "sky": [
     "#3d2c1e",
     "#e07a5f",
@@ -3229,7 +3229,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "hung_hung",
    "name": "HUNG HUNG",
-   "fullName": "Hung Hung (Yen Hung-ya)",
+   "fullName": "Hung Hung 鴻鴻",
    "nameZh": "鴻鴻",
    "country": "TAIWAN",
    "flag": "🇹🇼",
@@ -3353,7 +3353,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "wu_yin_ching",
    "name": "WU YIN-CHING",
-   "fullName": "Wu Yin-ching (Hu Yanqing)",
+   "fullName": "Wu Yin-ching 胡燕青",
    "nameZh": "胡燕青",
    "country": "HONG KONG",
    "flag": "🇭🇰",
@@ -3477,7 +3477,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "yip_fai",
    "name": "YIP FAI",
-   "fullName": "Yip Fai (Ye Hui)",
+   "fullName": "Yip Fai 葉輝",
    "nameZh": "葉輝",
    "country": "HONG KONG",
    "flag": "🇭🇰",
@@ -3849,7 +3849,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "cd_wright",
    "name": "C. D. WRIGHT",
-   "fullName": "Carolyn D. Wright",
+   "fullName": "C. D. Wright 卡洛琳·賴特",
    "nameZh": "卡洛琳·賴特",
    "country": "USA",
    "flag": "🇺🇸",
@@ -4098,7 +4098,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "muldoon",
    "name": "PAUL MULDOON",
    "fullName": "Paul Muldoon",
-   "nameZh": "保羅·穆爾頓",
+   "nameZh": "保羅·穆耳頓",
    "country": "IRELAND",
    "flag": "🇮🇪",
    "years": "1951–",
@@ -4127,7 +4127,7 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "保羅·穆爾頓!",
+    "保羅·穆耳頓!",
     "PAUL MULDOON!"
    ],
    "bio": "Irish poet (b.1951, Portadown; raised near Moy, County Armagh) whose verbal virtuosity — sonnets, sestinas, ballads, rhymes of English with language and New York City with yeti — carries Northern Irish Catholic childhood, emigration and America. New Weather appeared under Heaney's shadow; Why Brownlee Left asks why a contented farmer vanished from his plough; Quoof names the family hot-water bottle carried to strange beds like a sword. Moy Sand and Gravel won the Pulitzer and Griffin prizes; Horse Latitudes keeps the associative engine running.",
@@ -4201,7 +4201,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "muldoon_stage",
    "name": "THE MOY, SAND AND GRAVEL",
    "nameZh": "莫伊河・沙與礫",
-   "poet": "PAUL MULDOON 保羅·穆爾頓",
+   "poet": "PAUL MULDOON 保羅·穆耳頓",
    "sky": [
     "#1b4332",
     "#2a9d8f",
@@ -4594,7 +4594,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "vivek_narayanan",
    "name": "VIVEK NARAYANAN",
    "fullName": "Vivek Narayanan",
-   "nameZh": "維韋克·納拉揚南",
+   "nameZh": "維瓦克·那拉揚南",
    "country": "INDIA",
    "flag": "🇮🇳",
    "years": "1972–",
@@ -4623,7 +4623,7 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "維韋克·納拉揚南!",
+    "維瓦克·那拉揚南!",
     "VIVEK NARAYANAN!"
    ],
    "bio": "Indian poet (b.1972) raised in Zambia, trained in anthropology at Stanford and creative writing at Boston University, co-editor of Almost Island. Universal Beach moves between India, southern Africa and the digital Anglophone world — Silk Smitha on a beach, car horns, cement, a line of Auden beside the Powerpuff Girls. Life and Times of Mr S compresses a life into one-line poems; After (2022), a decade's writing-through of Valmiki's Ramayana first called The Jewelled Deer, lets Ahalya the stone, Shiva and Dasaratha speak to contemporary violence.",
@@ -4697,7 +4697,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "vivek_narayanan_stage",
    "name": "UNIVERSAL BEACH, JEWELLED DEER",
    "nameZh": "普遍海岸・寶石鹿",
-   "poet": "VIVEK NARAYANAN 維韋克·納拉揚南",
+   "poet": "VIVEK NARAYANAN 維瓦克·那拉揚南",
    "sky": [
     "#3a2a10",
     "#ff9f1c",
@@ -5213,7 +5213,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "xi_chuan",
    "name": "XI CHUAN",
-   "fullName": "Xi Chuan (Liu Jun)",
+   "fullName": "Xi Chuan 西川",
    "nameZh": "西川",
    "country": "CHINA",
    "flag": "🇨🇳",
@@ -5337,7 +5337,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "yao_feng",
    "name": "YAO FENG",
-   "fullName": "YAO FENG (YAO JINGMING)",
+   "fullName": "YAO FENG 姚風",
    "nameZh": "姚風",
    "country": "MACAU",
    "flag": "🇲🇴",
@@ -5710,7 +5710,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "conchitina_cruz",
    "name": "CONCHITINA CRUZ",
    "fullName": "CONCHITINA CRUZ",
-   "nameZh": "康慈天娜・告魯茲",
+   "nameZh": "康奇蒂娜・克魯茲",
    "country": "PHILIPPINES",
    "flag": "🇵🇭",
    "years": "1975–",
@@ -5739,11 +5739,11 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "康慈天娜・告魯茲!",
+    "康奇蒂娜・克魯茲!",
     "CONCHITINA CRUZ!"
    ],
    "bio": "Conchitina Cruz (born Manila, 1975) teaches creative writing and comparative literature at the University of the Philippines Diliman. Dark Hours (2005), her prose-poem reckoning with Manila rain, taxis and missed romance, won the National Book Award for Poetry; Disappear, elsewhere held and lingered, There is no emergency and Modus followed. Co-founder of the Youth & Beauty Brigade small press, she writes in a second person that implicates the reader—'All day I rehearse show tunes in the second person'—and argues poets should court disappearance rather than immortality.",
-   "bioZh": "康慈天娜・告魯茲，1975年生於馬尼拉，於菲律賓大學迪利曼分校教授創意寫作與比較文學。散文詩集《黑暗時刻》（2005）寫馬尼拉的雨、的士與錯失的浪漫，獲菲律賓國家圖書詩歌獎；其後有《消失》《別處徘徊》《並無緊急事故》與《方式》。她參與創辦青春美麗旅小型出版社，慣用第二人稱把讀者拖進詩裏，並主張詩人應追求消失而非不朽。",
+   "bioZh": "康奇蒂娜・克魯茲，1975年生於馬尼拉，於菲律賓大學迪利曼分校教授創意寫作與比較文學。散文詩集《黑暗時刻》（2005）寫馬尼拉的雨、的士與錯失的浪漫，獲菲律賓國家圖書詩歌獎；其後有《消失》《別處徘徊》《並無緊急事故》與《方式》。她參與創辦青春美麗旅小型出版社，慣用第二人稱把讀者拖進詩裏，並主張詩人應追求消失而非不朽。",
    "knowledge": "她參與創辦小型出版社青春美麗旅，扶持馬尼拉的獨立出版。",
    "knowledgeZh": "她參與創辦小型出版社青春美麗旅，扶持馬尼拉的獨立出版。",
    "moves": {
@@ -5813,7 +5813,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "conchitina_cruz_stage",
    "name": "MANILA IN THE RAIN",
    "nameZh": "馬尼拉・雨中城市",
-   "poet": "CONCHITINA CRUZ 康慈天娜・告魯茲",
+   "poet": "CONCHITINA CRUZ 康奇蒂娜・克魯茲",
    "sky": [
     "#1a1a2e",
     "#4361ee",
@@ -6330,7 +6330,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "dunya_mikhail",
    "name": "DUNYA MIKHAIL",
    "fullName": "DUNYA MIKHAIL",
-   "nameZh": "杜尼亞・米哈伊爾",
+   "nameZh": "敦雅・米卡埃爾",
    "country": "IRAQ",
    "flag": "🇮🇶",
    "years": "1965–",
@@ -6359,11 +6359,11 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "杜尼亞・米哈伊爾!",
+    "敦雅・米卡埃爾!",
     "DUNYA MIKHAIL!"
    ],
    "bio": "Dunya Mikhail (born Baghdad, 1965, to a Chaldean Catholic family) fled Iraq in 1995 after her writing was deemed subversive, settling in the United States. The War Works Hard (2005), translated by Elizabeth Winslow and shortlisted for the Griffin Prize, made her the first female Iraqi poet with a book published in America. Diary of a Wave Outside the Sea, The Iraqi Nights, In Her Feminine Sign and Tablets: Secrets of the Clay move between Arabic, Aramaic and English; The Beekeeper records Yazidi women who escaped ISIS, and her novel The Bird Tattoo was shortlisted for the International Prize for Arabic Fiction.",
-   "bioZh": "杜尼亞・米哈伊爾，1965年生於巴格達迦勒底天主教家庭，1995年因寫作被視為顛覆而離開伊拉克，定居美國。《戰爭勤奮工作》（2005）由溫斯洛英譯、入圍格里芬獎，使她成為首位在美國出書的伊拉克女詩人。《海外的浪之日記》《伊拉克之夜》《在她的陰性符號裏》與《泥版：黏土的秘密》在阿拉伯語、亞蘭語與英語之間移動；《養蜂人》記錄逃離伊斯蘭國的雅茲迪女性，小說《鳥的紋身》入圍阿拉伯小說國際獎。",
+   "bioZh": "敦雅・米卡埃爾，1965年生於巴格達迦勒底天主教家庭，1995年因寫作被視為顛覆而離開伊拉克，定居美國。《戰爭勤奮工作》（2005）由溫斯洛英譯、入圍格里芬獎，使她成為首位在美國出書的伊拉克女詩人。《海外的浪之日記》《伊拉克之夜》《在她的陰性符號裏》與《泥版：黏土的秘密》在阿拉伯語、亞蘭語與英語之間移動；《養蜂人》記錄逃離伊斯蘭國的雅茲迪女性，小說《鳥的紋身》入圍阿拉伯小說國際獎。",
    "knowledge": "她獲聯合國人權獎與古根漢獎學金；《養蜂人》入圍美國國家圖書獎。",
    "knowledgeZh": "她獲聯合國人權獎與古根漢獎學金；《養蜂人》入圍美國國家圖書獎。",
    "moves": {
@@ -6433,7 +6433,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "dunya_mikhail_stage",
    "name": "BAGHDAD TIGRIS DUSK",
    "nameZh": "巴格達・底格里斯河黃昏",
-   "poet": "DUNYA MIKHAIL 杜尼亞・米哈伊爾",
+   "poet": "DUNYA MIKHAIL 敦雅・米卡埃爾",
    "sky": [
     "#3a2415",
     "#bc6c25",
@@ -6950,7 +6950,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "raul_zurita",
    "name": "RAUL ZURITA",
    "fullName": "RAÚL ZURITA",
-   "nameZh": "勞爾・蘇里塔",
+   "nameZh": "勞爾・朱利塔",
    "country": "CHILE",
    "flag": "🇨🇱",
    "years": "1950–",
@@ -6979,11 +6979,11 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "勞爾・蘇里塔!",
+    "勞爾・朱利塔!",
     "RAUL ZURITA!"
    ],
    "bio": "Raúl Zurita (born Santiago, 10 January 1950), an engineering student, was arrested on the morning of Pinochet's 1973 coup and tortured in a ship's hold; poems thrown into the sea were rewritten from memory. Purgatorio (1979), whose cover showed his self-burned cheek, Anteparaíso and La vida nueva form a Dantean trilogy answering dictatorship with love. In 1982 five planes sky-wrote La vida nueva over New York; in 1993 'Ni pena ni miedo' was bulldozed 3,140 metres into the Atacama. Canto a su amor desaparecido, INRI and Zurita, and Chile's National Prize for Literature, sealed a monumental oeuvre.",
-   "bioZh": "勞爾・蘇里塔，1950年1月10日生於聖地牙哥，原為工程學生，1973年政變當日被捕，在船艙受虐，被扔入海的詩稿憑記憶重寫。《煉獄》（1979）封面是他自焚的臉頰，與《前天堂》《新生活》構成但丁式三部曲，以愛回應獨裁。1982年五架飛機在紐約上空寫下《新生活》；1993年「無悲無懼」被推土刻進阿塔卡馬沙漠，長3,140米。《為消失的愛而歌》《INRI》《蘇里塔》與智利國家文學獎，奠定其豐碑式創作。",
+   "bioZh": "勞爾・朱利塔，1950年1月10日生於聖地牙哥，原為工程學生，1973年政變當日被捕，在船艙受虐，被扔入海的詩稿憑記憶重寫。《煉獄》（1979）封面是他自焚的臉頰，與《前天堂》《新生活》構成但丁式三部曲，以愛回應獨裁。1982年五架飛機在紐約上空寫下《新生活》；1993年「無悲無懼」被推土刻進阿塔卡馬沙漠，長3,140米。《為消失的愛而歌》《INRI》《蘇里塔》與智利國家文學獎，奠定其豐碑式創作。",
    "knowledge": "《煉獄》封面是他1975年以烙鐵自傷臉頰的照片。",
    "knowledgeZh": "《煉獄》封面是他1975年以烙鐵自傷臉頰的照片。",
    "moves": {
@@ -7053,7 +7053,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "raul_zurita_stage",
    "name": "ATACAMA DESERT INSCRIPTION",
    "nameZh": "阿塔卡馬沙漠・銘文",
-   "poet": "RAUL ZURITA 勞爾・蘇里塔",
+   "poet": "RAUL ZURITA 勞爾・朱利塔",
    "sky": [
     "#2a0a0a",
     "#d00000",
@@ -7197,7 +7197,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "lan_lan",
    "name": "LAN LAN",
-   "fullName": "LAN LAN (HU LANLAN)",
+   "fullName": "LAN LAN 藍藍",
    "nameZh": "藍藍",
    "country": "CHINA",
    "flag": "🇨🇳",
@@ -7693,7 +7693,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "anne_waldman",
    "name": "ANNE WALDMAN",
-   "fullName": "ANNE LESLEY WALDMAN",
+   "fullName": "ANNE WALDMAN",
    "nameZh": "安妮・沃爾德曼",
    "country": "USA",
    "flag": "🇺🇸",
@@ -8065,7 +8065,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "fernando_pinto_do_amaral",
    "name": "FERNANDO PINTO DO AMARAL",
-   "fullName": "FERNANDO JOSÉ BRANCO PINTO DO AMARAL",
+   "fullName": "FERNANDO PINTO DO AMARAL",
    "nameZh": "費爾南多・平托・多・阿馬拉爾",
    "country": "PORTUGAL",
    "flag": "🇵🇹",
@@ -8190,7 +8190,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "gemma_gorga",
    "name": "GORGA",
    "fullName": "Gemma Gorga",
-   "nameZh": "杰瑪·戈爾加",
+   "nameZh": "詹瑪·歌爾伽",
    "country": "SPAIN",
    "flag": "🇪🇸",
    "years": "1968–",
@@ -8219,11 +8219,11 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "杰瑪·戈爾加!",
+    "詹瑪·歌爾伽!",
     "GORGA!"
    ],
    "bio": "Gemma Gorga (born 1968 in Barcelona) teaches medieval and Renaissance Spanish literature at the University of Barcelona, where she took her philology doctorate. Her Catalan collections move from Ocellania (1997) and El desordre de les mans (2003) through Instruments òptics (2005) and the prose poems of Llibre dels minuts (2006) to Diafragma (2012), Mur (2015) and Viatge al centre (2020). Sharon Dolin's Book of Minutes (2019) and Late to the House of Words (2021), a Griffin Prize finalist, show her method: a wall, a lens, a minute or a pencil is held still until it opens onto body, home and silence.",
-   "bioZh": "杰瑪·戈爾加（1968年生於巴塞隆納）在巴塞隆納大學教授中世紀與文藝復興西班牙文學，並於該校取得語文學博士。加泰羅尼亞語詩集由《Ocellania》（1997）、《手的失序》（2003）、《光學儀器》（2005）、散文詩《分鐘之書》（2006），至《光圈》（2012）、《牆》（2015）與《向中心之旅》（2020）。她把牆、鏡片、一分鐘或一支鉛筆凝定下來，直到日常物象打開身體、家與沉默的深處。",
+   "bioZh": "詹瑪·歌爾伽（1968年生於巴塞隆納）在巴塞隆納大學教授中世紀與文藝復興西班牙文學，並於該校取得語文學博士。加泰羅尼亞語詩集由《Ocellania》（1997）、《手的失序》（2003）、《光學儀器》（2005）、散文詩《分鐘之書》（2006），至《光圈》（2012）、《牆》（2015）與《向中心之旅》（2020）。她把牆、鏡片、一分鐘或一支鉛筆凝定下來，直到日常物象打開身體、家與沉默的深處。",
    "knowledge": "《分鐘之書》是六十首散文詩；英譯本與《遲到於詞語之屋》先後入圍格里芬詩歌獎。",
    "knowledgeZh": "《分鐘之書》是六十首散文詩；英譯本與《遲到於詞語之屋》先後入圍格里芬詩歌獎。",
    "moves": {
@@ -8293,7 +8293,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "gemma_gorga_stage",
    "name": "BARCELONA MINUTE ROOM",
    "nameZh": "巴塞隆納・分鐘之房",
-   "poet": "GORGA 杰瑪·戈爾加",
+   "poet": "GORGA 詹瑪·歌爾伽",
    "sky": [
     "#1d3557",
     "#457b9d",
@@ -8810,7 +8810,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "mohammed_bennis",
    "name": "BENNIS",
    "fullName": "Mohammed Bennis",
-   "nameZh": "穆罕默德·本尼斯",
+   "nameZh": "穆罕默德·貝尼斯",
    "country": "MOROCCO",
    "flag": "🇲🇦",
    "years": "1948–",
@@ -8839,11 +8839,11 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "穆罕默德·本尼斯!",
+    "穆罕默德·貝尼斯!",
     "BENNIS!"
    ],
    "bio": "Mohammed Bennis (born 1948 in Fez) is a Moroccan poet and scholar who taught at Mohammed V University in Rabat from 1980 and stands among the central makers of modern Arabic poetry. Adonis published his early poems in 1969; he went on to found the journal Al-Thaqafa al-Jadida, co-found Dar Toubkal and Morocco's House of Poetry, and press UNESCO to declare 21 March World Poetry Day. Seasons of the East (1985), Gift of the Void (1992, Morocco's book prize), The Book of Love (1994, with painter Dia Azzawi) and River Between Two Funerals (2000) join Andalusian memory to a poetry of measure and trance.",
-   "bioZh": "穆罕默德·本尼斯（1948年生於非斯）是摩洛哥詩人與學者，1980年起任教拉巴特穆罕默德五世大學，是現代阿拉伯詩歌的核心建構者之一。1969年阿多尼斯刊登其早期詩作；他其後創辦《新文化》雜誌，共同創辦圖卜卡爾出版社與摩洛哥詩歌之家，並推動聯合國定3月21日為世界詩歌日。《東方的季節》（1985）、獲摩洛哥圖書獎的《虛空之贈》（1992）、與畫家迪亞·阿扎維合作的《愛之書》（1994）與《兩場葬禮之間的河》（2000），把安達盧斯記憶與節律、出神之詩相接。",
+   "bioZh": "穆罕默德·貝尼斯（1948年生於非斯）是摩洛哥詩人與學者，1980年起任教拉巴特穆罕默德五世大學，是現代阿拉伯詩歌的核心建構者之一。1969年阿多尼斯刊登其早期詩作；他其後創辦《新文化》雜誌，共同創辦圖卜卡爾出版社與摩洛哥詩歌之家，並推動聯合國定3月21日為世界詩歌日。《東方的季節》（1985）、獲摩洛哥圖書獎的《虛空之贈》（1992）、與畫家迪亞·阿扎維合作的《愛之書》（1994）與《兩場葬禮之間的河》（2000），把安達盧斯記憶與節律、出神之詩相接。",
    "knowledge": "世界詩歌日定在3月21日，他是主要推手；《愛之書》是與伊拉克畫家阿扎維的共同冒險。",
    "knowledgeZh": "世界詩歌日定在3月21日，他是主要推手；《愛之書》是與伊拉克畫家阿扎維的共同冒險。",
    "moves": {
@@ -8913,7 +8913,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "mohammed_bennis_stage",
    "name": "FEZ MEDINA OF INK",
    "nameZh": "非斯・墨之老城",
-   "poet": "BENNIS 穆罕默德·本尼斯",
+   "poet": "BENNIS 穆罕默德·貝尼斯",
    "sky": [
     "#1d3557",
     "#457b9d",
@@ -9802,7 +9802,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "anja_utler",
    "name": "UTLER",
    "fullName": "Anja Utler",
-   "nameZh": "安雅·烏特勒",
+   "nameZh": "安雅·烏德勒",
    "country": "GERMANY",
    "flag": "🇩🇪",
    "years": "1973–",
@@ -9831,11 +9831,11 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "安雅·烏特勒!",
+    "安雅·烏德勒!",
     "UTLER!"
    ],
    "bio": "Anja Utler (born 24 July 1973 in Schwandorf) studied Slavic and English studies and speech science, taking her Regensburg doctorate in 2003 on Russian modernist women poets. After aufsagen (1999), münden – entzüngeln (2004) won the Leonce-und-Lena Prize and, in Kurt Beals's translation engulf – enkindle (2010), was a Best Translated Book Award finalist. brinnen (2006) came as book and audio CD of two spoken routes; jana, vermacht (2009) is a book with acoustic text installation; kommen sehen (2020) is a hymn. She translates Anne Carson and Mila Haugová, and won the Ernst Jandl Prize in 2023.",
-   "bioZh": "安雅·烏特勒（1973年7月24日生於施萬多夫）修讀斯拉夫學、英語學與言語科學，2003年於雷根斯堡大學以俄國現代主義女詩人研究取得博士。繼《朗誦》（1999）後，《匯入—燃舌》（2004）獲萊昂采與萊娜獎，英譯《吞沒—燃起》（2010）入選最佳翻譯書獎決選。《brinnen》（2006）以書與朗讀CD雙路徑出版；《jana，被遺贈》（2009）附聲音文本裝置；《來看》（2020）是一首讚歌。她譯安妮·卡森與米拉·豪戈娃，2023年獲恩斯特·揚德爾獎。",
+   "bioZh": "安雅·烏德勒（1973年7月24日生於施萬多夫）修讀斯拉夫學、英語學與言語科學，2003年於雷根斯堡大學以俄國現代主義女詩人研究取得博士。繼《朗誦》（1999）後，《匯入—燃舌》（2004）獲萊昂采與萊娜獎，英譯《吞沒—燃起》（2010）入選最佳翻譯書獎決選。《brinnen》（2006）以書與朗讀CD雙路徑出版；《jana，被遺贈》（2009）附聲音文本裝置；《來看》（2020）是一首讚歌。她譯安妮·卡森與米拉·豪戈娃，2023年獲恩斯特·揚德爾獎。",
    "knowledge": "她的詩必須朗讀：冒號與斷裂是呼吸的標記，文本與聲音互為身體。",
    "knowledgeZh": "她的詩必須朗讀：冒號與斷裂是呼吸的標記，文本與聲音互為身體。",
    "moves": {
@@ -9905,7 +9905,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "anja_utler_stage",
    "name": "REGENSBURG SOUND CHAMBER",
    "nameZh": "雷根斯堡・聲音之室",
-   "poet": "UTLER 安雅·烏特勒",
+   "poet": "UTLER 安雅·烏德勒",
    "sky": [
     "#1d3557",
     "#457b9d",
@@ -11538,7 +11538,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "maram_al_masri",
    "name": "AL-MASRI",
    "fullName": "MARAM AL-MASRI",
-   "nameZh": "瑪拉姆・馬斯里",
+   "nameZh": "馬蘭・阿勒瑪斯麗",
    "country": "SYRIA / FRANCE",
    "flag": "🇸🇾",
    "years": "1962–",
@@ -11567,11 +11567,11 @@ window.POET_EXPANSION_IPNHK = [
     4
    ],
    "words": [
-    "瑪拉姆・馬斯里!",
+    "馬蘭・阿勒瑪斯麗!",
     "AL-MASRI!"
    ],
    "bio": "Maram al-Masri (born 1962, Latakia) studied English literature in Damascus, published I Threaten You with a White Dove in 1984, and has lived in France since 1982, writing in Arabic and French. A Red Cherry on a White-tiled Floor (1997), judged too erotic by Syrian publishers and issued in Tunisia, made her name internationally in Khaled Mattawa's translation. Barefoot Souls turns to wifehood, motherhood and housekeeping; Elle va nue la liberté / Liberty Walks Naked answers the Syrian war from social-media images of the dead and displaced; Le Rapt / The Abduction (2015) recounts thirteen years separated from her son. She also edits anthologies of Arab and Kurdish women poets, including Love and War: Contemporary Kurdish Poets (2024).",
-   "bioZh": "瑪拉姆・馬斯里（1962年生於拉塔基亞）在大馬士革修讀英文文學，1984年出版《我以白鴿威脅你》，1982年起居法國，以阿拉伯語與法語寫作。《白瓷磚上的紅櫻桃》（1997）被敘利亞出版商視為過於情色，改由突尼斯出版，經馬塔瓦英譯享譽國際。《赤足的靈魂》寫妻職、母職與家務；《自由赤身而行》以社交媒體上的死者與流離者影像回應敘利亞戰爭；《綁架》（2015）記述與兒子被迫分離的十三年。她亦編選阿拉伯與庫爾德女詩人選集，包括《愛與戰爭：當代庫爾德詩人》（2024）。",
+   "bioZh": "馬蘭・阿勒瑪斯麗（1962年生於拉塔基亞）在大馬士革修讀英文文學，1984年出版《我以白鴿威脅你》，1982年起居法國，以阿拉伯語與法語寫作。《白瓷磚上的紅櫻桃》（1997）被敘利亞出版商視為過於情色，改由突尼斯出版，經馬塔瓦英譯享譽國際。《赤足的靈魂》寫妻職、母職與家務；《自由赤身而行》以社交媒體上的死者與流離者影像回應敘利亞戰爭；《綁架》（2015）記述與兒子被迫分離的十三年。她亦編選阿拉伯與庫爾德女詩人選集，包括《愛與戰爭：當代庫爾德詩人》（2024）。",
    "knowledge": "紅櫻桃落在白瓷磚上：情慾、脆弱與不肯遮掩，是她的簽名意象。",
    "knowledgeZh": "紅櫻桃落在白瓷磚上：情慾、脆弱與不肯遮掩，是她的簽名意象。",
    "moves": {
@@ -11641,7 +11641,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "maram_al_masri_stage",
    "name": "LATAKIA WHITE TILES",
    "nameZh": "拉塔基亞・白瓷磚與海",
-   "poet": "AL-MASRI 瑪拉姆・馬斯里",
+   "poet": "AL-MASRI 馬蘭・阿勒瑪斯麗",
    "sky": [
     "#3A2A4A",
     "#C0392B",
@@ -14017,7 +14017,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "maozi",
    "name": "MAOZI",
-   "fullName": "Maozi (Yu Qing)",
+   "fullName": "Maozi 毛子",
    "nameZh": "毛子",
    "country": "China",
    "flag": "🇨🇳",
@@ -14141,7 +14141,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "mathura",
    "name": "MATHURA",
-   "fullName": "Mathura (Margus Lattik)",
+   "fullName": "Mathura 馬圖拉",
    "nameZh": "馬圖拉",
    "country": "Estonia",
    "flag": "🇪🇪",
@@ -17489,7 +17489,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "ya_shi",
    "name": "YA SHI",
-   "fullName": "Ya Shi (Chen Xiaoping)",
+   "fullName": "Ya Shi 啞石",
    "nameZh": "啞石",
    "country": "CHINA",
    "flag": "🇨🇳",
@@ -18357,7 +18357,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "wolfgang_kubin",
    "name": "WOLFGANG KUBIN",
-   "fullName": "Wolfgang Kubin (Gu Bin)",
+   "fullName": "Wolfgang Kubin 顧彬",
    "nameZh": "沃爾夫岡·顧彬",
    "country": "GERMANY",
    "flag": "🇩🇪",
@@ -18605,7 +18605,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "yolanda_castano",
    "name": "YOLANDA CASTAÑO",
-   "fullName": "Yolanda Castaño Pereira",
+   "fullName": "Yolanda Castaño",
    "nameZh": "約蘭達·卡斯塔尼奧",
    "country": "SPAIN (GALICIA)",
    "flag": "🇪🇸",
@@ -18638,7 +18638,7 @@ window.POET_EXPANSION_IPNHK = [
     "約蘭達·卡斯塔尼奧!",
     "YOLANDA CASTAÑO!"
    ],
-   "bio": "Yolanda Castaño Pereira, born in Santiago de Compostela in 1977 and based in A Coruña, is the most international poet in Galician literature, combining writing with cultural management, television and performance. From Elevar as pálpebras (1995), published in her teens, through O libro da egoísta (2003), Profundidade de campo (2007) and A segunda lingua (2014) to Materia (2022), winner of Spain's National Poetry Prize in 2023, she writes the body, refused motherhood and family. She directs a writers' residence in Galicia and the Poetas Di(n)versos reading cycle.",
+   "bio": "Yolanda Castaño, born in Santiago de Compostela in 1977 and based in A Coruña, is the most international poet in Galician literature, combining writing with cultural management, television and performance. From Elevar as pálpebras (1995), published in her teens, through O libro da egoísta (2003), Profundidade de campo (2007) and A segunda lingua (2014) to Materia (2022), winner of Spain's National Poetry Prize in 2023, she writes the body, refused motherhood and family. She directs a writers' residence in Galicia and the Poetas Di(n)versos reading cycle.",
    "bioZh": "約蘭達·卡斯塔尼奧1977年生於聖地亞哥-德孔波斯特拉，居拉科魯尼亞，是加利西亞文學最具國際性的詩人，兼事文化管理、電視與表演。自少年時出版《抬起眼瞼》（1995），經《自私者之書》（2003）、《景深》（2007）、《第二語言》（2014）至獲2023年西班牙國家詩歌獎的《物質》（2022），她寫身體、拒絕的母職與家庭。她在加利西亞主持作家駐留與 Poetas Di(n)versos 朗誦系列。",
    "knowledge": "《物質》同時獲加利西亞語評論獎與西班牙國家詩歌獎。",
    "knowledgeZh": "《物質》同時獲加利西亞語評論獎與西班牙國家詩歌獎。",
@@ -19101,7 +19101,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "yu_fan",
    "name": "YU FAN",
-   "fullName": "Yu Fan (Alex Chan; real name Chan Kwok-ping)",
+   "fullName": "Yu Fan 語凡",
    "nameZh": "語凡",
    "country": "SINGAPORE",
    "flag": "🇸🇬",
@@ -19845,7 +19845,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "you_yipiao",
    "name": "YOU YIPIAO",
-   "fullName": "YOU YIPIAO (YOW CHEUN HOE)",
+   "fullName": "YOU YIPIAO 游以飄",
    "nameZh": "游以飄",
    "country": "MALAYSIA / SINGAPORE",
    "flag": "🇲🇾",
@@ -20093,7 +20093,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "hai_sui_yu",
    "name": "HAI-SUI YU",
-   "fullName": "HAI-SUI YU (NAN XIANGZI)",
+   "fullName": "HAI-SUI YU 余海歲",
    "nameZh": "余海歲",
    "country": "CHINA / UK",
    "flag": "🇨🇳",
@@ -20465,7 +20465,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "jacky_yuen",
    "name": "JACKY YUEN",
-   "fullName": "JACKY MAN-LEUK YUEN",
+   "fullName": "JACKY YUEN 阮文略",
    "nameZh": "阮文略",
    "country": "HONG KONG",
    "flag": "🇭🇰",
@@ -20713,7 +20713,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "zhu_yu",
    "name": "ZHU YU",
-   "fullName": "ZHU YU (ZHU QINYUN)",
+   "fullName": "ZHU YU 茱萸",
    "nameZh": "茱萸",
    "country": "CHINA",
    "flag": "🇨🇳",
@@ -20837,7 +20837,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "jiang_libo",
    "name": "JIANG LIBO",
-   "fullName": "JIANG LIBO (CHEN JIANONG)",
+   "fullName": "JIANG LIBO 蔣立波",
    "nameZh": "蔣立波",
    "country": "CHINA",
    "flag": "🇨🇳",
@@ -23193,7 +23193,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "zhou_mengdie",
    "name": "CHOU MENG-TIEH",
-   "fullName": "Chou Meng-tieh (Zhou Mengdie)",
+   "fullName": "Chou Meng-tieh 周夢蝶",
    "nameZh": "周夢蝶",
    "country": "Taiwan",
    "flag": "🇹🇼",
@@ -23317,7 +23317,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "ya_xian",
    "name": "YA HSIEN",
-   "fullName": "Ya Hsien (Ya Xian)",
+   "fullName": "Ya Hsien 瘂弦",
    "nameZh": "瘂弦",
    "country": "Taiwan",
    "flag": "🇹🇼",
@@ -23441,7 +23441,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "bai_qiu",
    "name": "BAI QIU",
-   "fullName": "Bai Qiu (Pai Chiu)",
+   "fullName": "Bai Qiu 白萩",
    "nameZh": "白萩",
    "country": "Taiwan",
    "flag": "🇹🇼",
@@ -23689,7 +23689,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "chin_lien",
    "name": "CHIN LIEN",
-   "fullName": "Chin Lien (Jin Lian)",
+   "fullName": "Chin Lien 錦連",
    "nameZh": "錦連",
    "country": "Taiwan",
    "flag": "🇹🇼",
@@ -23937,7 +23937,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "hsi_mujung",
    "name": "HSI MU-JUNG",
-   "fullName": "Hsi Mu-jung (Xi Murong)",
+   "fullName": "Hsi Mu-jung 席慕蓉",
    "nameZh": "席慕蓉",
    "country": "Taiwan",
    "flag": "🇹🇼",
@@ -24061,7 +24061,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "hsiang_yang",
    "name": "HSIANG YANG",
-   "fullName": "Hsiang Yang (Xiang Yang)",
+   "fullName": "Hsiang Yang 向陽",
    "nameZh": "向陽",
    "country": "Taiwan",
    "flag": "🇹🇼",
@@ -24185,7 +24185,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "tang_chuan",
    "name": "TANG CHUAN",
-   "fullName": "Tang Chuan (Tang Juan)",
+   "fullName": "Tang Chuan 唐捐",
    "nameZh": "唐捐",
    "country": "Taiwan",
    "flag": "🇹🇼",
@@ -24308,8 +24308,8 @@ window.POET_EXPANSION_IPNHK = [
   "slug": "ching_hsianghai",
   "character": {
    "id": "ching_hsianghai",
-   "name": "WHALE TO SEA",
-   "fullName": "Jing Xianghai (Whale to the Sea)",
+   "name": "JING XIANGHAI",
+   "fullName": "Jing Xianghai 鯨向海",
    "nameZh": "鯨向海",
    "country": "Taiwan",
    "flag": "🇹🇼",
@@ -24413,7 +24413,7 @@ window.POET_EXPANSION_IPNHK = [
    "id": "ching_hsianghai_stage",
    "name": "COASTAL HOSPITAL & WHALE SEA",
    "nameZh": "海岸病院・鯨海",
-   "poet": "WHALE TO SEA 鯨向海",
+   "poet": "JING XIANGHAI 鯨向海",
    "sky": [
     "#16283d",
     "#3a7aa6",
@@ -24557,7 +24557,7 @@ window.POET_EXPANSION_IPNHK = [
   "character": {
    "id": "yeh_ching",
    "name": "YEH CHING",
-   "fullName": "Yeh Ching (Ye Qing)",
+   "fullName": "Yeh Ching 葉青",
    "nameZh": "葉青",
    "country": "Taiwan",
    "flag": "🇹🇼",

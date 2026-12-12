@@ -305,7 +305,7 @@ window.POET_EXPANSION_26 = [
     slug: 'gary_snyder',
     sources: [{ title: 'Gary Snyder', url: 'https://en.wikipedia.org/wiki/Gary_Snyder' }],
     character: {
-      id: 'gary_snyder', name: 'SNYDER', fullName: 'GARY SNYDER', nameZh: '加利・史奈德',
+      id: 'gary_snyder', name: 'SNYDER', fullName: 'GARY SNYDER', nameZh: '加里・斯奈德',
       country: 'UNITED STATES', flag: '🇺🇸', years: '1930–', region: 'americas', era: 'contemporary',
       movement: 'beat', archetype: 'AMERICAN POET · 山林生態行者', style: 'BEAT & ECOPOETICS',
       topCol: '#3E5A49', accentCol: '#D7A94A', pantsCol: '#2D332D', skin: '#C69370', hair: '#3A332B', eyeCol: '#2E2A24',

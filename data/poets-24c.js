@@ -2024,7 +2024,7 @@ window.POET_EXPANSION_24C = [
    "id": "byron",
    "name": "LORD BYRON",
    "fullName": "LORD BYRON",
-   "nameZh": "拜倫勳爵",
+   "nameZh": "拜倫",
    "country": "ENGLAND",
    "flag": "🇬🇧",
    "years": "1788–1824",
@@ -2129,7 +2129,7 @@ window.POET_EXPANSION_24C = [
    "id": "byron_stage",
    "name": "MISSOLONGHI LAGOON",
    "nameZh": "邁索隆吉・潟湖",
-   "poet": "LORD BYRON 拜倫勳爵",
+   "poet": "LORD BYRON 拜倫",
    "sky": [
     "#16233d",
     "#3d5a80",
