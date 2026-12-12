@@ -1016,7 +1016,7 @@ window.POET_FACTIONS_IPNHK = {
  },
  "li_nan": {
   "primary": "現代漢詩",
-  "secondary": "鄉土",
+  "secondary": "女性詩歌",
   "bgm": "eastasia",
   "effect": "desert_sand"
  },

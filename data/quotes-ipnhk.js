@@ -3,7 +3,7 @@ window.POET_QUOTES_IPNHK = {
  "song_zijiang": {
   "quoteEn": "Wordless makes you uneasy.",
   "quoteZh": "失語使你難受",
-  "source": "〈自噬之花〉,《自噬之花 Mirror Me》",
+  "source": "〈自噬之花〉，《自噬之花 Mirror Me》",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
@@ -15,11 +15,11 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "high"
  },
  "zheng_zhengheng": {
-  "quoteEn": "Water opened a flower on the ground.",
-  "quoteZh": "水在地上開了一朵花",
-  "source": "〈皇后大道上聽電車駛遠〉,《記憶前書》",
+  "quoteEn": "Everyone has their own unique garden of memory.",
+  "quoteZh": "每個人都有自己獨特的記憶花園。",
+  "source": "《記憶散步》作者自述",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "zhou_hanhui": {
   "quoteEn": "Our lives can bear dirt, but we love what is beautiful.",
@@ -31,28 +31,28 @@ window.POET_QUOTES_IPNHK = {
  "tsang_wingchung": {
   "quoteEn": "I do not want, while we embrace, someone outside busy ending their life.",
   "quoteZh": "我不想我們擁抱的此刻，外面有人忙著輕生。",
-  "source": "〈拒絕〉",
+  "source": "〈拒絕〉（2021）",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "yim_honyam": {
   "quoteEn": "Illusions interlock to form the world; the world reconciles with illusion to form poetry.",
   "quoteZh": "錯覺環環相扣，形成了世界；世界與錯覺和解，形成了詩。",
-  "source": "《錯覺與和解》札記引句",
+  "source": "《錯覺與和解》札記（書名出處）",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "lo_chunyu": {
   "quoteEn": "I saw the world gently lifted and surrounded, vaster than hell.",
   "quoteZh": "我看見世界被溫柔掀起，包圍，而比地獄更遼闊。",
-  "source": "〈觀海・三首：藍海石白〉",
+  "source": "〈觀海三首：藍海石白〉",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "xu_lizhi": {
   "quoteEn": "A screw fell to the ground / on this night of overtime.",
   "quoteZh": "一顆螺絲掉在地上／在這個加班的夜晚",
-  "source": "〈一顆螺絲掉在地上〉",
+  "source": "〈一顆螺絲掉在地上〉（2014）",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
@@ -66,7 +66,7 @@ window.POET_QUOTES_IPNHK = {
  "cao_shuying": {
   "quoteEn": "All things that flash past must be fairies.",
   "quoteZh": "所有一閃而過的事物，一定是妖精。",
-  "source": "〈妖精〉,《金雪》",
+  "source": "〈妖精〉，《金雪》",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
@@ -80,247 +80,247 @@ window.POET_QUOTES_IPNHK = {
  "hu_sang": {
   "quoteEn": "An instant as eternity is the ideal way of remembering.",
   "quoteZh": "一瞬即永恆，是理想的記憶方式。",
-  "source": "胡桑訪談語（澎湃新聞）",
+  "source": "澎湃新聞訪談《對話胡桑：「一瞬即永恆」是理想的記憶方式》",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "yang_qingxiang": {
-  "quoteEn": "Everyone is completing a life, even if in the end it is only an ordinary fate.",
-  "quoteZh": "每個人都在完成生活，即使最後不過是普通的命運。",
-  "source": "《這些年，在人間》書介引句",
+  "quoteEn": "Give your tears to the one they belong to, and then you can die.",
+  "quoteZh": "把眼淚給了該給的人，就可以死了。",
+  "source": "《我選擇哭泣和愛你》所收詩句（書評引述）",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "saihate_tahi": {
   "quoteEn": "Don't die, live; use up that convenient word called love.",
   "quoteZh": "死ぬな、生きろ、都合のいい愛という言葉を使い果たせ。",
-  "source": "〈香水の詩〉,《死んでしまう系のぼくらに》",
+  "source": "〈香水の詩〉，《死んでしまう系のぼくらに》",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "fuzuki_yumi": {
   "quoteEn": "Surely a day will come when I can laugh at all this diary as childish.",
   "quoteZh": "きっと、この日記のすべてが幼いと笑える日がくる。",
-  "source": "〈日記帳のわたしへ〉,《洗礼ダイアリー》",
+  "source": "〈日記帳のわたしへ〉，《洗礼ダイアリー》",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "akegata_misei": {
   "quoteEn": "Detached particles scatter and, as I watch, patter down.",
   "quoteZh": "剥離している粒子が散り散りになって、見ているうちにぱらぱら落ちる。",
-  "source": "〈東北本線〉,《ブルーサンダー》",
+  "source": "〈東北本線〉，《ブルーサンダー》",
+  "langNote": "原文／譯文",
+  "confidence": "medium"
+ },
+ "okamoto_maho": {
+  "quoteEn": "Really, is it all right that it's me? I'm sloppy, and I have this many umbrellas.",
+  "quoteZh": "ほんとうにあたしでいいの？ずぼらだし、傘もこんなにたくさんあるし",
+  "source": "《水上バス浅草行き》",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
- "okamoto_maho": {
-  "quoteEn": "Autumn pouring into the time until it becomes the blue I think of as season.",
-  "quoteZh": "季節と思う青になるまでの時間に降り注ぐ秋",
-  "source": "《水上バス浅草行き》短歌",
-  "langNote": "原文／譯文",
-  "confidence": "medium"
- },
  "shibata_satoko": {
-  "quoteEn": "I'll dig with sense alone.",
-  "quoteZh": "センスだけで掘ってやんだぜ",
-  "source": "〈さばーく〉歌詞",
+  "quoteEn": "A hot spring wells up — I'll dig it out with sense alone.",
+  "quoteZh": "温泉が出るんだ センスだけで掘ってやんだぜ",
+  "source": "〈さばーく〉歌詞（《愛の休日》）",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "kishida_masayuki": {
   "quoteEn": "My lasso is your ring, a ring that does not fall even when you wave goodbye.",
   "quoteZh": "僕の投げ輪はきみの指輪、さよならの手を振っても落ちない指輪。",
-  "source": "〈県道〉,《風の領分》",
+  "source": "〈県道〉，《風の領分》",
+  "langNote": "原文／譯文",
+  "confidence": "medium"
+ },
+ "weinberger": {
+  "quoteEn": "There's lots of first persons, but I'm the last person.",
+  "quoteZh": "第一人稱很多，但我排在最後。",
+  "source": "Paris Review, The Art of the Essay No.4 interview",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
- "weinberger": {
-  "quoteEn": "I never make things up.",
-  "quoteZh": "我從不杜撰。",
-  "source": "statement on his essay method, widely quoted",
-  "langNote": "原文／譯文",
-  "confidence": "medium"
- },
  "hijazi": {
-  "quoteEn": "In the big city people are mere numbers.",
-  "quoteZh": "在大城市裏，人只是數字。",
-  "source": "elegy for a village boy, in City Without a Heart, English translation",
+  "quoteEn": "In the big city people are mere numbers: one boy came, one boy died.",
+  "quoteZh": "在大城市裏，人只是數字：一個男孩來了，一個男孩死了。",
+  "source": "Elegy for a village boy run over in Cairo, in City Without a Heart, quoted in A Critical Introduction to Modern Arabic Poetry",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "takahashi_mutsuo": {
   "quoteEn": "Only the watching eyes, bloodshot and dry, grow old and remain.",
   "quoteZh": "只有凝視的眼睛，布滿血絲而乾澀，漸老而留下。",
-  "source": "'Eyes', trans. Jeffrey Angles, from Only Yesterday",
+  "source": "'Eyes', trans. Jeffrey Angles, from Only Yesterday (2018), Action Books",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "lleshanaku": {
-  "quoteEn": "Language arrived fragmentary, split in syllables, like code in times of war.",
-  "quoteZh": "語言支離破碎地來到，裂成音節，如戰時的密碼。",
-  "source": "'Negative Space', trans. Ani Gjika",
+  "quoteEn": "Language arrived fragmentary, split in syllables, spasmodic, like code in times of war.",
+  "quoteZh": "語言支離破碎地來到，裂成音節，抽搐著，如戰時的密碼。",
+  "source": "'Negative Space', trans. Ani Gjika, New Directions (2018)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "drawert": {
-  "quoteEn": "Why I see the past in the present as the future.",
-  "quoteZh": "為何我看見過去在現在之中，作為未來。",
-  "source": "Spiegelland, quoted in scholarship, translation",
+  "quoteEn": "There is no home if it does not exist within ourselves. And yet we are all homeless, aren't we?",
+  "quoteZh": "若家不存在於我們自身之內，便沒有家。而我們全都無家可歸，不是嗎？",
+  "source": "Spiegelland (1992), self-quoted in Dresden. Die zweite Zeit (2020), trans. in scholarship",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "coral_bracho": {
-  "quoteEn": "That space, that garden.",
-  "quoteZh": "那空間，那花園。",
-  "source": "title line of Ese espacio, ese jardín (2003)",
+  "quoteEn": "Death sings gently at the courtyard's threshold, in the silence of the lemon trees.",
+  "quoteZh": "死亡在庭院門檻輕聲歌唱，在檸檬樹的寂靜裏。",
+  "source": "Ese espacio, ese jardín (2003), trans. Forrest Gander",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "ouyang_jianghe": {
   "quoteEn": "From seeing to seeing, between them there is only glass.",
   "quoteZh": "從看見到看見，中間只有玻璃。",
-  "source": "〈玻璃工廠〉, English rendering",
+  "source": "〈玻璃工廠〉 opening line, original Chinese verified",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "hung_hung": {
   "quoteEn": "A mercury lamp shines on the empty road; a dog stands on the centre line, watching.",
   "quoteZh": "水銀燈照在空曠的馬路上，一隻狗站在分向線中央，觀望。",
-  "source": "〈城市動物園〉, quoted in scholarship",
+  "source": "〈城市動物園〉, quoted in scholarship on Hung Hung",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "wu_yin_ching": {
-  "quoteEn": "On the long slate beside the well, a neighbour's clogs, their wooden clatter.",
-  "quoteZh": "井邊長石板上，鄰人的木屐，木聲作響。",
-  "source": "poem in Pangolin House, English translation",
+  "quoteEn": "Once time has passed, it is at once compressed into a thin sheet of paper.",
+  "quoteZh": "時間一旦過去，馬上就壓縮成薄薄的一張紙。",
+  "source": "Wu Yin-ching, quoted in 當代香港詩人系列 introduction",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "yip_fai": {
-  "quoteEn": "We finally know the truth, knowing who we are, who we are.",
-  "quoteZh": "我們終於知道真相，知道我們是誰，我們是誰。",
-  "source": "〈彌敦道〉, as paraphrased in scholarship; wording medium",
+  "quoteEn": "We live in a labyrinth of a world.",
+  "quoteZh": "我們活在迷宮那樣的大世界。",
+  "source": "〈我們活在迷宮那樣的大世界〉, Nathan Road chapbook contents (2011), bilingual title",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "dragomoshchenko": {
-  "quoteEn": "Description.",
-  "quoteZh": "描述。",
-  "source": "title word of Description (1990), trans. Lyn Hejinian",
+  "quoteEn": "Poetry is always somewhere else.",
+  "quoteZh": "詩總在別處。",
+  "source": "Dragomoshchenko, quoted by Marjorie Perloff on his poetics",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "bejan_matur": {
-  "quoteEn": "Every night is sacred.",
-  "quoteZh": "每一夜都是神聖的。",
-  "source": "How Abraham Abandoned Me, English translation",
+  "quoteEn": "Every night is sacred, said one; every night sacred, there will be many more nights of longing.",
+  "quoteZh": "「每夜皆神聖，」有人說；每夜神聖，思念的夜還有很多。",
+  "source": "How Abraham Abandoned Me (2008; Eng. 2012), 'Seven Night', trans. Christie & Berilgen",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "cd_wright": {
-  "quoteEn": "One with others.",
-  "quoteZh": "與他人一起。",
-  "source": "title line of One With Others (2010)",
+  "quoteEn": "The world is not ineluctably finished.",
+  "quoteZh": "世界並非無可挽回地完結。",
+  "source": "One With Others (2010), Academy of American Poets text",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "maria_baranda": {
-  "quoteEn": "I waited, humming a song with closed eyes.",
-  "quoteZh": "我等待著，閉眼哼著歌。",
-  "source": "'The Garden of the Enchantments', in The New World Written, translation",
+  "quoteEn": "Everything begins with the moon and a desolate sky.",
+  "quoteZh": "一切始於月亮與荒涼的天空。",
+  "source": "Ficticia (2006), opening, trans. Joshua Edwards",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "muldoon": {
   "quoteEn": "I have taken it into so many lovely heads, or laid it between us like a sword.",
-  "quoteZh": "我把它帶進許多可愛的頭顱，或把它如劍般放在我們之間。",
-  "source": "'Quoof' (1983)",
+  "quoteZh": "我把它帶進那麼多可愛的頭顱，或把它如劍般放在我們之間。",
+  "source": "'Quoof', Quoof (1983)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "bonvicino": {
   "quoteEn": "Almost no one sees what I see in the words.",
-  "quoteZh": "幾乎無人看見我在詞中看見的。",
-  "source": "untitled poem for Dragomoshchenko, Words & the World translation",
+  "quoteZh": "幾乎無人看見我在詞語中看見的。",
+  "source": "Untitled poem for Arkadii Dragomoshchenko, Blue Tile / Words & the World (2011)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "scheuermann": {
-  "quoteEn": "The weight of the snow heavily bears down on the branches of the vinegar tree.",
-  "quoteZh": "雪的重量沉沉壓在醋樹枝上。",
-  "source": "poem in English translation, Poemist",
+  "quoteEn": "I maintain we'll grow old together.",
+  "quoteZh": "我堅持，我們會一起老去。",
+  "source": "'The weight of the snow…', trans. Oeser & Rosenstock",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "salamun": {
-  "quoteEn": "I am tired of the image of my tribe and I went into exile.",
-  "quoteZh": "我厭倦了部族的形象，於是自我流放。",
-  "source": "first poem of Poker (1966), translation",
+  "quoteEn": "I got tired of the image of my tribe and moved out.",
+  "quoteZh": "我厭倦了部落的形象，搬了出去。",
+  "source": "'Eclipse', Poker (1966), Poetry Foundation introduction",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "vivek_narayanan": {
-  "quoteEn": "Universal Beach.",
-  "quoteZh": "普遍的海岸。",
-  "source": "title line of Universal Beach (2006)",
+  "quoteEn": "A stone ringed by fine white sand, but otherwise anonymous, more than half-sunk into ground.",
+  "quoteZh": "一塊被細白沙環繞的石頭，此外無名，半截以上沉入土中。",
+  "source": "'Ahalya', from After, Granta",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "chen_ko_hua": {
-  "quoteEn": "A truly good poem is because you feel it is right; the viscera feel it right, the soul feels it right.",
-  "quoteZh": "真正一首好詩，是因為你覺得他說得對，臟腑覺得對，靈魂覺得對。",
-  "source": "《與騎鯨少年相遇：陳克華的詩想》",
+  "quoteEn": "Write down whatever comes to mind, because I don't know if this body will still be here tomorrow.",
+  "quoteZh": "想到什麼就寫下來，因為不知道此身明天還在不在了。",
+  "source": "Guide for Garbage Classification (2018), author's introduction",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "lo_chih_cheng": {
   "quoteEn": "Book of Light.",
   "quoteZh": "光之書。",
-  "source": "title line of 《光之書》",
+  "source": "Title of 《光之書》(1979)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "tian_yuan": {
-  "quoteEn": "Birth of the shore.",
-  "quoteZh": "岸的誕生。",
-  "source": "title line of 《岸の誕生》(2004)",
+  "quoteEn": "And so the shore was born.",
+  "quoteZh": "就這樣，岸誕生了。",
+  "source": "そうして岸が誕生した, title of Japanese collection (2004)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "wong_leung_wo": {
-  "quoteEn": "Pomelo lantern.",
-  "quoteZh": "柚燈。",
-  "source": "title line of 《柚燈》",
+  "quoteEn": "If the ruined house in my memory could become simple lines under your pen, I could fly.",
+  "quoteZh": "如果我記憶中的破屋，能變成你筆下簡單的線條，我就可以飛揚。",
+  "source": "〈如果我〉, in 舊物 (2011), quoted in review",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "xi_chuan": {
-  "quoteEn": "Ten thousand mosquitoes unite into a tiger; but one mosquito is just one mosquito.",
-  "quoteZh": "一萬隻蚊子結成老虎；但一隻蚊子只是一隻蚊子。",
-  "source": "'Notes on the Mosquito', trans. Lucas Klein",
+  "quoteEn": "Time is like a box of matches; sometimes it suddenly all burns.",
+  "quoteZh": "時間像一盒火柴，有時會突然全部燃燒。",
+  "source": "〈虛構的家譜〉, original Chinese verified",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "yao_feng": {
-  "quoteEn": "When the fish close their eyes",
-  "quoteZh": "當魚閉上眼睛",
-  "source": "《當魚閉上眼睛》(2007) 書名句",
+  "quoteEn": "they stare at travellers with wide rainbow eyes",
+  "quoteZh": "牠們以寬闊的虹色眼睛凝視旅人",
+  "source": "〈Nanjing〉, Poetry International (rain-flower pebbles)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "yu_xiang": {
   "quoteEn": "I have a lonely yet / stable life",
   "quoteZh": "我有一種孤獨卻穩定的生活",
-  "source": "I Can Almost See the Clouds of Dust (2013), tr. Fiona Sze-Lorrain",
+  "source": "〈My House〉, I Can Almost See the Clouds of Dust, tr. Fiona Sze-Lorrain",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "aase_berg": {
   "quoteEn": "A glass deer here / branches break, thigh bones",
   "quoteZh": "一頭玻璃鹿在此／樹枝折斷，大腿骨",
-  "source": "〈Glass Deer〉, Dark Matter, tr. Johannes Göransson",
+  "source": "〈Glass Deer〉, With Deer, tr. Johannes Göransson",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "conchitina_cruz": {
   "quoteEn": "What is a mirror but water that refuses to budge?",
@@ -334,14 +334,14 @@ window.POET_QUOTES_IPNHK = {
   "quoteZh": "雨的薊。",
   "source": "〈Storm in Brooklyn Subway〉, Parch (2025)",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "lee_seong_bok": {
   "quoteEn": "That summer I stood in the centers of storms",
   "quoteZh": "那年夏天，我站在風暴的中心",
   "source": "〈That Summer's End〉, tr. Anton Hur",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "tim_lilburn": {
   "quoteEn": "I am seduced by the shapeliness / of the failure of knowledge",
@@ -353,86 +353,86 @@ window.POET_QUOTES_IPNHK = {
  "zeyar_lynn": {
   "quoteEn": "Our errors evolved into nature.",
   "quoteZh": "我們的錯誤演化成了自然。",
-  "source": "〈Two Poems〉, Granta, tr. ko ko thett",
+  "source": "〈Each stands up & introduces herself〉, Granta, tr. ko ko thett",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "dunya_mikhail": {
   "quoteEn": "How magnificent the war is! / How eager / and efficient!",
   "quoteZh": "戰爭多麼壯麗！／多麼熱切／多麼有效率！",
   "source": "〈The War Works Hard〉, tr. Elizabeth Winslow",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "peter_minter": {
-  "quoteEn": "raindrops / resting on leaves of grass like indian mirrors",
-  "quoteZh": "雨滴／停在草葉上，如印度鏡子",
-  "source": "〈Living Systems〉, Poetry International",
+  "quoteEn": "raindrops resting on leaves of grass like Indian mirrors",
+  "quoteZh": "雨滴停在草葉上，如印度鏡子",
+  "source": "〈Living Systems〉, Empty Texas",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "tomasz_rozycki": {
-  "quoteEn": "the poet in his room will then eat God",
-  "quoteZh": "詩人在房間裏，繼而吞下上帝",
-  "source": "〈Ants and Sharks〉",
+  "quoteEn": "The poet in his room / will then eat God",
+  "quoteZh": "詩人在房間裏／繼而吞下上帝",
+  "source": "〈Ants and Sharks〉, tr. Mira Rosenthal",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "olvido_garcia_valdes": {
-  "quoteEn": "And we were all alive",
-  "quoteZh": "而我們都活著",
-  "source": "Y todos estábamos vivos (2006) 書名句",
+  "quoteEn": "With the March moon came / the photo and we were all / alive",
+  "quoteZh": "三月之月帶來／那張照片，我們都／活著",
+  "source": "Y todos estábamos vivos (2006), opening lines",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "jeffrey_yang": {
-  "quoteEn": "It is said an encounter with a seahorse in a dream is an encounter with the unconscious.",
-  "quoteZh": "據說在夢中遇見海馬，就是遇見潛意識。",
+  "quoteEn": "It is said an encounter with a seahorse in a dream is an encounter with the unconscious",
+  "quoteZh": "據說在夢中遇見海馬，就是遇見潛意識",
   "source": "〈Seahorse〉, An Aquarium (2008)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "raul_zurita": {
   "quoteEn": "Ni pena ni miedo — without pain or fear",
   "quoteZh": "無悲無懼",
-  "source": "Atacama desert inscription (1993)",
+  "source": "La vida nueva; Atacama inscription (1993)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "han_dong": {
-  "quoteEn": "so you've seen the sea / you've imagined the sea",
-  "quoteZh": "你見過大海了／你想像過大海",
-  "source": "〈你見過大海〉, tr. Maghiel van Crevel",
+  "quoteEn": "you've seen the ocean / you've imagined the ocean",
+  "quoteZh": "你見過大海／你想象過大海",
+  "source": "〈你見過大海〉",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "lan_lan": {
-  "quoteEn": "She cuts time, our faces, our dreams, our crystal gaze.",
-  "quoteZh": "她切割時間、我們的臉、夢與水晶般的凝視。",
-  "source": "Canyon in the Body (2013) 介紹語引詩意象",
+  "quoteEn": "My loosened hand holds you tight / The door is shut for you to pass",
+  "quoteZh": "我鬆開的手緊握着你／門關着，是為讓你通過",
+  "source": "〈Dream, Dream〉, Canyon in the Body, tr. Fiona Sze-Lorrain",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "un_sio_san": {
-  "quoteEn": "Naked picnic",
-  "quoteZh": "裸體野餐",
-  "source": "《裸體野餐》Naked Picnic (2013) 書名句",
+  "quoteEn": "In such a bright autumn, the trees are in rags",
+  "quoteZh": "在這樣明媚的秋天，樹木衣衫襤褸",
+  "source": "〈裸體野餐〉Naked Picnic",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "ye_mimi": {
-  "quoteEn": "A moth laid its eggs in my armpit, and then it died",
-  "quoteZh": "蛾在腋下產卵，然後死去",
-  "source": "〈蛾在腋下產卵，然後死去〉(2013) 詩題句",
+  "quoteEn": "Last night / a moth laid its eggs in my armpit",
+  "quoteZh": "昨晚／蛾在我的腋下產卵",
+  "source": "〈蛾在腋下產卵，然後死去〉",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "agi_mishol": {
   "quoteEn": "I love to say Papua New Guinea. / Otherwise I wouldn't have come here",
   "quoteZh": "我愛說巴布亞新畿內亞。／不然我不會來到這裏",
-  "source": "〈Papua New Guinea〉, Look There",
+  "source": "〈Papua New Guinea〉, Look There, tr. Lisa Katz",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "anne_waldman": {
   "quoteEn": "I'm a rock woman / I'm a horse woman / I'm a monkey woman",
@@ -443,15 +443,15 @@ window.POET_QUOTES_IPNHK = {
  },
  "chen_li": {
   "quoteEn": "Isn't the mundane world the greatest theme of my poetry?",
-  "quoteZh": "平凡世界不正是我的詩最大的主題嗎？",
+  "quoteZh": "世俗難道不是我詩作最大的主題嗎？",
   "source": "《動物搖籃曲》後記 (1980)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "etienne_lalonde": {
   "quoteEn": "Because the sky was real",
   "quoteZh": "因為天空是真的",
-  "source": "Because The Sky Was Real (IPNHK 2015) 書名句",
+  "source": "Because the Sky Was Real (bilingual chapbook, 2016) 書名句",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
@@ -463,163 +463,163 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "medium"
  },
  "gemma_gorga": {
-  "quoteEn": "Late to the house of words",
-  "quoteZh": "遲到於詞語之屋",
-  "source": "Late to the House of Words (selected poems, trans. Sharon Dolin), title",
+  "quoteEn": "Home is the incorruptible verticality of the wind.",
+  "quoteZh": "家是風那不可腐蝕的垂直。",
+  "source": "‘I don’t know any space’, in Late to the House of Words, trans. Sharon Dolin (2021); Griffin Poetry Prize selected poems",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "ghassan_zaqtan": {
-  "quoteEn": "Like a straw bird it follows me",
-  "quoteZh": "如一隻稻草鳥，它跟隨着我",
-  "source": "Like a Straw Bird It Follows Me (trans. Fady Joudah), title",
+  "quoteEn": "You're not alone in the wilderness!",
+  "quoteZh": "你並不孤身在荒野！",
+  "source": "‘You’re Not Alone in the Wilderness’, in Like a Straw Bird It Follows Me, trans. Fady Joudah (2012)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "gleb_shulpyakov": {
-  "quoteEn": "A fireproof box",
-  "quoteZh": "一隻防火箱",
-  "source": "A Fireproof Box (trans. Christopher Mattison), title",
+  "quoteEn": "blizzard over Bosphorous and sea vessels / wail in the dark like gypsies",
+  "quoteZh": "博斯普魯斯上空暴風雪，海船在黑暗中如吉普賽人哀號",
+  "source": "From ‘Acorn’ section of A Fireproof Box, trans. Christopher Mattison (2011), quoted in The Rumpus review",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "jean_michel_espitallier": {
   "quoteEn": "Espitallier's theorem",
   "quoteZh": "埃斯比達列理論",
-  "source": "Le théorème d'Espitallier (2003), title",
+  "source": "Le théorème d'Espitallier (2003), title; no verified line found in accessible sources",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "ko_ko_thett": {
-  "quoteEn": "a poet by choice and a Burmese by chance",
+  "quoteEn": "a poet by choice and Burmese by chance",
   "quoteZh": "詩人出於選擇，緬甸人出於偶然",
-  "source": "Author's self-description, CUHK Press / Zephyr Press bios",
+  "source": "Author's standing self-description (Zephyr Press / Ethos Books bios)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "mohammed_bennis": {
   "quoteEn": "Gift of the void",
   "quoteZh": "虛空之贈",
-  "source": "Hibat al-Faragh / Gift of the Void (1992), title",
+  "source": "Hibat al-Faragh / Gift of the Void (1992), title; no verified line in accessible translation",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "nikola_madzirov": {
   "quoteEn": "History is the first border I have to cross.",
   "quoteZh": "歷史是我必須跨越的第一道邊界。",
-  "source": "Quoted in Bloodaxe Books description of Remnants of Another Age",
+  "source": "‘Revealing’, in Remnants of Another Age (2011), quoted by Bloodaxe Books",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "noriko_mizuta": {
   "quoteEn": "Sea of blue algae",
   "quoteZh": "青藻之海",
-  "source": "Sea of Blue Algae (2013), title",
+  "source": "Sea of Blue Algae (2013), title; English edition trans. Jordan A. Y. Smith (2016)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "peter_cole": {
-  "quoteEn": "Hymns and qualms",
-  "quoteZh": "讚美詩與疑慮",
-  "source": "Hymns & Qualms (1998/2017), title",
+  "quoteEn": "smallness stands / tall through all / lending a hand / to creation",
+  "quoteZh": "渺小挺立／貫穿一切／伸手／參與創造",
+  "source": "‘Yud’, in Draw Me After (2022), quoted in Jewish Review of Books",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "song_lin": {
   "quoteEn": "Writing can continue, or stop, if there is no love.",
   "quoteZh": "書寫可以繼續也可以停止，如果沒有愛。",
-  "source": "《斷片與驪歌》 excerpt in 《告訴雲彩：宋琳詩選》",
+  "source": "Attributed to 《斷片與驪歌》 excerpt in 《告訴雲彩：宋琳詩選》; not independently confirmed in web sources",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "wang_xiaoni": {
   "quoteEn": "Now, I walk on thin moonlight.",
   "quoteZh": "現在，我走在稀薄的月光上。",
-  "source": "〈致無用的力量〉, in 《致另一個世界：王小妮詩選》 excerpt",
+  "source": "〈致無用的力量〉, in 《致另一個世界：王小妮詩選》 (2013), opening line",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "yoko_tawada": {
-  "quoteEn": "Nothing only where you are",
-  "quoteZh": "唯有你在之處，空無一物",
-  "source": "Nur da wo du bist da ist nichts (1987), title",
+  "quoteEn": "Often it sickened me to hear people speak their native tongues fluently.",
+  "quoteZh": "聽見人們流利地說母語，常令我作嘔。",
+  "source": "From ‘Talisman’, in Where Europe Begins (2002), trans. Susan Bernofsky; quoted in SF Encyclopedia entry",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "agnes_lam": {
-  "quoteEn": "Vanilla in the stars",
-  "quoteZh": "星辰中的香草",
-  "source": "'Vanilla in the Stars', Nosside Prize poem, title",
+  "quoteEn": "Through writing poetry, I reorder my inner dissonance.",
+  "quoteZh": "透過寫詩，我重整內在的不和諧。",
+  "source": "Introduction to Woman to Woman and Other Poems (1997), p.9, as quoted in criticism",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "anja_utler": {
-  "quoteEn": "engulf – enkindle",
-  "quoteZh": "吞沒—燃起",
-  "source": "münden – entzüngeln / engulf – enkindle, title",
+  "quoteEn": "the field / purges its limbs and: crusts / the lungs beneath them",
+  "quoteZh": "田野／淨化其肢體並：結痂／其下的肺",
+  "source": "engulf – enkindle, trans. Kurt Beals (2010), quoted in Kenyon Review",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "charles_bernstein": {
-  "quoteEn": "All the whiskey in heaven",
-  "quoteZh": "天堂所有的威士忌",
-  "source": "All the Whiskey in Heaven (2010), title",
+  "quoteEn": "Not for all the whiskey in heaven / Not for all the flies in Vermont",
+  "quoteZh": "不為天堂所有的威士忌／不為佛蒙特所有的蒼蠅",
+  "source": "‘All the Whiskey in Heaven’, closing poem of All the Whiskey in Heaven (2010); Academy of American Poets",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "chen_dongdong": {
-  "quoteEn": "Horse in the rain",
-  "quoteZh": "雨中的馬",
-  "source": "《雨中的馬》（1995), title",
+  "quoteEn": "Put the lamp into the stone, let them see / the posture of the sea",
+  "quoteZh": "把燈點到石頭裏去，讓他們看看／海的姿態",
+  "source": "〈點燈〉, widely anthologised; English rendering ours",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "chen_xianfa": {
   "quoteEn": "My thirst for lack exceeds my thirst to be filled.",
   "quoteZh": "我對匱乏的渴求勝於被填飽的渴求",
-  "source": "〈菠菜帖〉 excerpt in 《養鶴問題》",
+  "source": "〈菠菜帖〉, in 《養鶴問題：陳先發詩選》 (2015)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "chow_yiu_fai": {
-  "quoteEn": "Love in the time of plague",
-  "quoteZh": "愛在瘟疫蔓延時",
-  "source": "〈愛在瘟疫蔓延時〉(1989), song title",
+  "quoteEn": "The wind stirs the grass, shaking the whole sky; the wind's voice is shrill, with crane tears",
+  "quoteZh": "風吹草動盪滿天　風聲淒厲伴鶴淚",
+  "source": "〈愛在瘟疫蔓延時〉 (1989), opening lines, music by Tats Lau for Tat Ming Pair",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "dmitry_vedenyapin": {
   "quoteEn": "Between the wardrobe and the sky",
   "quoteZh": "在衣櫃與天空之間",
-  "source": "Between the Wardrobe and the Sky (2009), title",
+  "source": "Between the Wardrobe and the Sky (2009), title (also rendered Between the Cupboard and the Sky)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "gabeba_baderoon": {
-  "quoteEn": "The dream in the next body",
-  "quoteZh": "鄰身之夢",
-  "source": "The Dream in the Next Body (2005), title",
+  "quoteEn": "When you touched me in a dream, / your skin an hour ago did not end / where it joined mine",
+  "quoteZh": "當你在夢中觸碰我，／你一小時前的皮膚並未止於／與我相接之處",
+  "source": "‘The Dream in the Next Body’, Poetry International",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "george_szirtes": {
   "quoteEn": "Fresh out of the sky",
   "quoteZh": "新鮮出天",
-  "source": "Fresh Out of the Sky (2021), title",
+  "source": "Fresh Out of the Sky (2021), title sequence",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "haris_vlavianos": {
-  "quoteEn": "Vacation in reality",
-  "quoteZh": "現實中的假期",
-  "source": "Vacation in Reality (2009), title",
+  "quoteEn": "I am the wisest / man alive, though I never / wrote a single line.",
+  "quoteZh": "我是世上／最有智慧的人，雖然我／從未寫過一行字。",
+  "source": "‘Socrates’, in The History of Western Philosophy in 100 Haiku (2011), The Common excerpt",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "javier_bello": {
   "quoteEn": "I decided to dissolve",
   "quoteZh": "我決定溶解自己",
-  "source": "I Decided to Dissolve (IPNHK 2017 volume title)",
+  "source": "I Decided to Dissolve, title of his IPNHK 2017 bilingual volume (CUHK Press)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
@@ -631,72 +631,72 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "high"
  },
  "julia_fiedorczuk": {
-  "quoteEn": "In what language should I speak to you, sun",
+  "quoteEn": "in what language should I speak to you, sun",
   "quoteZh": "我該用什麼語言對你說話，太陽",
-  "source": "Psalm III, in Psalms (trans. Bill Johnston, 2023)",
+  "source": "Psalm III, in Psalms, trans. Bill Johnston (Univ. of Wisconsin Press, 2023)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "lorna_crozier": {
   "quoteEn": "Don't play dead until you die",
   "quoteZh": "未死之前，不要裝死",
-  "source": "What's Missing in Heaven, in What the Soul Doesn't Want (2017)",
+  "source": "What's Missing in Heaven, in What the Soul Doesn't Want (2017), p.54",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "major_jackson": {
-  "quoteEn": "Poetry, like all imaginative creations, divines the human enterprise",
+  "quoteEn": "poetry, like all imaginative creations, divines the human enterprise",
   "quoteZh": "詩如一切想像創造，占卜人類的事業",
-  "source": "statement attributed to Major Jackson (Goodreads author page)",
+  "source": "author statement quoted on his Goodreads author page; original venue unverified",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "maram_al_masri": {
   "quoteEn": "We sow, she sprouts, she grows, she explodes",
   "quoteZh": "我們播種，她萌芽、生長、爆發",
-  "source": "poem in English translation (Atunis Poetry)",
+  "source": "poem in English translation, Atunis Poetry (translator not credited there)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "moon_chung_hee": {
   "quoteEn": "I want to knock my whole body against a massive wall and fall",
   "quoteZh": "我想以全身撞向巨牆，然後倒下",
-  "source": "Song of Hwangjini, quoted in biographical summary (trans. medium)",
+  "source": "Hwangjiniui norae (Song of Hwangjini), English version quoted in biographical summary",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "hirata_toshiko": {
   "quoteEn": "Is it poetry?",
   "quoteZh": "這是詩嗎？",
-  "source": "Shinanoka (2004), title pun: poems on the seventh day",
+  "source": "Shinanoka (2004), title pun: shi-nanoka, poems on the seventh day",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "nuno_judice": {
   "quoteEn": "He fell into desire, the melancholy sin of love",
   "quoteZh": "他墜入慾望，那憂鬱的愛之罪",
-  "source": "Biography, in Meditação sobre Ruínas (1994), trans. Richard Zenith",
+  "source": "Biography, in Meditação sobre Ruínas (1994), trans. Richard Zenith (1997)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "jerome_game": {
   "quoteEn": "This is not a list",
   "quoteZh": "這不是一份清單",
-  "source": "Ceci n'est pas une liste (2005)",
+  "source": "Ceci n'est pas une liste (2005), title",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "semezdin_mehmedinovic": {
-  "quoteEn": "Writing is, finally, quite a personal thing",
-  "quoteZh": "寫作終究是相當私人的事",
-  "source": "author statement in Sarajevo Blues (City Lights, 1998)",
+  "quoteEn": "writing is, finally, quite a personal thing that doesn't make much sense unless you are practicing for the last word",
+  "quoteZh": "寫作終究是相當私人的事，除非你在練習說出最後一個詞，否則沒什麼意義",
+  "source": "author statement in Sarajevo Blues (City Lights English ed., 1998)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "mark_tredinnick": {
   "quoteEn": "I am a fool for places",
   "quoteZh": "我是地方的傻瓜",
-  "source": "author statement, quoted in biographical profile",
+  "source": "author statement quoted in biographical profiles of Tredinnick",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
@@ -708,9 +708,9 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "high"
  },
  "ana_luisa_amaral": {
-  "quoteEn": "Like the Rose—no, like its perfume: ungovernable. Free.",
-  "quoteZh": "如玫瑰——不，如其芬芳：不可管束。自由。",
-  "source": "What's in a Name (trans. Margaret Jull Costa, 2019)",
+  "quoteEn": "like the Rose—no, like its perfume: ungovernable. Free.",
+  "quoteZh": "如玫瑰——不，如它的香氣：不可治理。自由。",
+  "source": "What's in a Name, trans. Margaret Jull Costa (New Directions, 2019)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
@@ -722,158 +722,158 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "medium"
  },
  "renato_sandoval": {
-  "quoteEn": "To be word",
-  "quoteZh": "成為詞",
-  "source": "Ser palabra, selected poem title (Homer Medal)",
+  "quoteEn": "in the word I have no age, neither skin nor open bone",
+  "quoteZh": "在詞裏我沒有年齡，沒有皮膚，也沒有敞開的骨",
+  "source": "Ser palabra (To Be Word), opening lines in Spanish; English rendering here",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "jen_bervin": {
   "quoteEn": "The gorgeous nothings",
   "quoteZh": "華麗的虛無",
-  "source": "The Gorgeous Nothings: Emily Dickinson's Envelope Poems (2012)",
+  "source": "The Gorgeous Nothings: Emily Dickinson's Envelope Poems (2012), co-edited volume title",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "ana_blandiana": {
   "quoteEn": "My gift is tragic, like some ancient punishment",
-  "quoteZh": "我的天賦是悲劇的，如古老的懲罰",
-  "source": "The Gift, quoted in Encyclopedia.com profile (trans. medium)",
+  "quoteZh": "我的天賦是悲劇的，如某種古老的懲罰",
+  "source": "The Gift, opening line, English version quoted in Encyclopedia.com profile",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "tamim_al_barghouti": {
   "quoteEn": "We passed the beloved's house, and the enemy's law and wall turned us from the door",
-  "quoteZh": "我們經過摯愛的家，敵人的法與牆把我們擋在門外",
-  "source": "In Jerusalem (2004), opening in English translation",
+  "quoteZh": "我們經過摯愛的家，敵人的法律與牆把我們擋在門外",
+  "source": "In Jerusalem (Fi al-Quds), opening line in English translation",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "abbas_beydoun": {
-  "quoteEn": "No need for more in one day",
-  "quoteZh": "一天之內，無需更多",
-  "source": "poem title, in A Woodcutter-Like Tree (2005)",
+  "quoteEn": "There's no need for more, no need for more in one day",
+  "quoteZh": "不必再多，一天之內不必再多",
+  "source": "No Need for More in One Day, in A Woodcutter-Like Tree (2005), English translation",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "milosz_biedrzycki": {
-  "quoteEn": "The dog already swallowed half the moon",
-  "quoteZh": "狗已經吞下半個月亮",
-  "source": "Mitteleuropa, in 69 (trans. Frank L. Vigoda)",
+  "quoteEn": "the dog already swallowed half the moon",
+  "quoteZh": "狗已經吞了半個月亮",
+  "source": "Mitteleuropa, in 69 (2006), trans. Frank L. Vigoda (Zephyr, 2010)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "derek_chung": {
   "quoteEn": "What is growing up? Accepting disappearance.",
   "quoteZh": "成長是什麼？接受消失。",
-  "source": "interview, Ming Pao (2023)",
+  "source": "interview, Ming Pao Sunday Literature, 21 May 2023",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "louise_dupre": {
-  "quoteEn": "Higher than the flames",
-  "quoteZh": "高於火焰",
-  "source": "Plus haut que les flammes (2011), title",
+  "quoteEn": "you are dancing / the child against your breast / you are dancing / till the day / becomes dizziness",
+  "quoteZh": "你在起舞／孩子貼在你胸前／你在起舞／直到白晝／變成眩暈",
+  "source": "Beyond the Flames (Plus haut que les flammes, 2011), English excerpt",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "forrest_gander": {
   "quoteEn": "It's not the mirror that is draped, but what remains unspoken between us",
-  "quoteZh": "被蒙住的不是鏡子，而是我們之間未說出口的",
+  "quoteZh": "被遮蓋的不是鏡子，而是我們之間未說出口的",
   "source": "Son, in Be With (2018)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "hwang_yuwon": {
-  "quoteEn": "there is no escaping reality — there is only maximization",
-  "quoteZh": "無從逃避現實——只有最大化",
-  "source": "Everything in the World, Maximized, trans. Jake Levine et al.",
+  "quoteEn": "ten thousand guitars in the baggage car, loaded and running",
+  "quoteZh": "行李車廂裡一萬把結他，裝滿了，正在奔跑",
+  "source": "'Everything in the World, Maximized', Asia Pacific Poetry Series 14 (Vagabond, 2020)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "maozi": {
-  "quoteEn": "My homesickness is different from yours",
-  "quoteZh": "我的鄉愁和你們不同",
-  "source": "《我的鄉愁和你們不同》詩集名",
+  "quoteEn": "But I saw the difficulties of time — when those who were once with us do not return",
+  "quoteZh": "但我看到了時間的難處——當那些曾和我們一起的人，不再回來",
+  "source": "〈難處〉，見劉波論毛子詩歌引文",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "mathura": {
-  "quoteEn": "I work at every word, shape my lines like well-tended garden beds",
-  "quoteZh": "我琢磨每個詞，把詩行修整如打理好的菜畦",
-  "source": "quoted in ilb Berlin author portrait",
+  "quoteEn": "Suddenly everything stops, thickens into the one and only word that I cannot say out loud",
+  "quoteZh": "忽然一切停住，凝成那唯一一個我無法大聲說出的詞",
+  "source": "Kumalasepäev (Bumblebee Day, 2012), quoted in Estonian Literary Magazine",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "sergio_raimondi": {
-  "quoteEn": "We have to investigate literature thoroughly, not by means of the criticism it has created",
-  "quoteZh": "我們必須徹底調查文學，而不是借助它所製造的批評",
+  "quoteEn": "We have to investigate literature thoroughly, not by means of the criticism it has created — stretching the verse in view of the gun barrel",
+  "quoteZh": "我們必須徹底調查文學，而不是借助它所製造的批評——在槍口前拉長詩行",
   "source": "Poesía civil (2001), quoted by ilb Berlin",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "ana_ristovic": {
-  "quoteEn": "Cutlery does not a home make, though an extra spoon comes in handy",
-  "quoteZh": "餐具造不成一個家，雖然多一把匙羹總有用",
-  "source": "'Snow in Your Shoes', The New Yorker 2014, trans. Teref",
+  "quoteEn": "One does not build a house collecting cutlery, even though a few extra spoons come in handy sometimes",
+  "quoteZh": "收集餐具造不成一個家，雖然多幾把匙羹有時確實有用",
+  "source": "'Snow in Your Shoes', trans. Novica Petrović, Prairie Schooner / New European Poets",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "satchidanandan": {
-  "quoteEn": "Stammer is no handicap. It is a mode of speech.",
+  "quoteEn": "A stammer is no handicap. It is a mode of speech.",
   "quoteZh": "口吃不是缺陷，它是一種說話的方式。",
-  "source": "'Stammer' (Vikku, 2002)",
+  "source": "'Stammer', Poetry International",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "martin_solotruk": {
   "quoteEn": "waiting for a bit of emptiness in the pool to swim in",
   "quoteZh": "等待池中一點空，好泳游其間",
-  "source": "'Improbable Balance of Roots', IPNHK 2019",
+  "source": "'Improbable Balance of Roots', IPNHK 2019 selection",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "ales_steger": {
   "quoteEn": "between the time of the word and the time when a word is devoured",
   "quoteZh": "在詞語的時間與詞語被吞噬的時間之間",
-  "source": "Burning Tongues (2022), quoted by Bloodaxe",
+  "source": "Burning Tongues (Bloodaxe, 2022), trans. Brian Henry",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "maria_stepanova": {
-  "quoteEn": "where sunrise quivers in the cinders, draws out the spear-tips",
-  "quoteZh": "日出在餘燼中顫抖，抽出矛尖",
-  "source": "War of the Beasts and the Animals, trans. Sasha Dugdale",
+  "quoteEn": "transparent pine legs flicker past like a shadowy borodino battle",
+  "quoteZh": "透明的松木桌腿閃掠而過，如一場影影綽綽的博羅季諾戰役",
+  "source": "'Spolia', trans. Sasha Dugdale, quoted in Harper's (2021)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "krisztina_toth": {
   "quoteEn": "in my heart I carry an inherited dread",
   "quoteZh": "我心中帶著繼承而來的恐懼",
-  "source": "'East Europe Triptych', trans. via HLO",
+  "source": "'East Europe Triptych', trans. via Hungarian Literature Online",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "ijeoma_umebinyuo": {
-  "quoteEn": "too foreign for home, too foreign for here. Never enough for both.",
-  "quoteZh": "對家太異鄉，對此地也太異鄉。兩邊都不夠。",
+  "quoteEn": "So, here you are — too foreign for home, too foreign for here. Never enough for both.",
+  "quoteZh": "於是你在此——對家太異鄉，對此地也太異鄉。兩邊都不夠。",
   "source": "Questions for Ada (2015)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "anastassis_vistonitis": {
-  "quoteEn": "A poem is not the sky's azure, its lucid air.",
-  "quoteZh": "一首詩不是天空之藍，不是清爽的空氣。",
-  "source": "'Ars Poetica', Pangolin House",
+  "quoteEn": "A poem is a stake through the world's heart, a glinting blade driven through the towns",
+  "quoteZh": "一首詩是穿透世界心臟的木樁，是刺穿城鎮的閃光利刃",
+  "source": "'Ars Poetica', trans. Vistonitis & George O'Connell, Pangolin House",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "jan_wagner": {
   "quoteEn": "i lifted the lid and stared into the giant eye of the blackbird",
   "quoteZh": "我掀開蓋子，凝視烏鶇巨大的眼睛",
-  "source": "'Rain Barrel Variations', trans. David Keplinger",
+  "source": "'Rain Barrel Variations', trans. David Keplinger, The Art of Topiary (2017)",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "ernest_wichner": {
   "quoteEn": "am just as if unlocked",
@@ -885,37 +885,37 @@ window.POET_QUOTES_IPNHK = {
  "yang_chiahsien": {
   "quoteEn": "Poetry is my most precious thing; what is not worth loving is not worth writing into a poem",
   "quoteZh": "詩是我最珍貴的；不值得愛的，不值得寫成詩",
-  "source": "《金烏》作者語，木馬文化版介",
+  "source": "《金烏》作者語（木馬文化版介）",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "yasuhiro_yotsumoto": {
   "quoteEn": "a family is constituted; its members gather in a living room littered with fish bones and bird feathers",
   "quoteZh": "一個家庭就此組成；成員聚在散落魚骨與鳥羽的客廳",
-  "source": "'Family Room', trans. author/IWP sample",
+  "source": "'Family Room', trans. author, IWP sample",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "yu_youyou": {
   "quoteEn": "at three o'clock in the morning you put your arms around a tree because there's no-one to put their arms around you",
   "quoteZh": "凌晨三點你抱住一棵樹，因為沒有人抱你",
-  "source": "'Sleepwalking', trans. Haysom & Blakemore",
+  "source": "'Sleepwalking', trans. Haysom & Blakemore, My Tenantless Body (2019)",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "zhou_yunpeng": {
-  "quoteEn": "we harvest each other one last time, and from then on hatred is deep as the sea",
-  "quoteZh": "我們最後一次收割對方，從此仇深似海",
-  "source": "〈不會說話的愛情〉(2011)",
+  "quoteEn": "Embroidery done, the cow and goat come down the mountain; we burn our house and our bodies to make a fire",
+  "quoteZh": "繡花繡得累了，牛羊也下山咯；我們燒自己的房子和身體，生起火來",
+  "source": "〈不會說話的愛情〉，《牛羊下山》(2010)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "diana_bellessi": {
-  "quoteEn": "If what sustains us is illusion, then let us celebrate these mountains, these plains",
-  "quoteZh": "若支撐我們的是幻象，就讓我們慶祝這些山、這些平原",
-  "source": "Sur (1998), 'Naturaleza encantada'",
+  "quoteEn": "I have built a garden, as one makes the right gestures in the wrong place",
+  "quoteZh": "我建了一座花園，如人在錯誤的地方做正確的手勢",
+  "source": "'Good lines' from El jardín, trans. Leo Boix, Academy of American Poets",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "olga_sedakova": {
   "quoteEn": "We'll build ourselves two tall houses: one of gold and one of gloom, and both will sound like the sea",
@@ -929,61 +929,61 @@ window.POET_QUOTES_IPNHK = {
   "quoteZh": "我們以心臟噴濺碎片的太陽說話",
   "source": "'Haiti', Asia & Haiti (1995)",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "frank_baez": {
   "quoteEn": "I've tried to write a love poem but the poems never say what we mean",
   "quoteZh": "我試過寫情詩，但詩從不說我們的意思",
-  "source": "'Last Night I Dreamt I Was a DJ' (2014)",
+  "source": "'Last Night I Dreamt I Was a DJ', Anoche soñé que era un DJ (2014)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "yvon_le_men": {
   "quoteEn": "Taut between sky and water the fisherman beats time, paddle and body one",
   "quoteZh": "在天與水之間繃緊，漁夫以槳與身體合一打拍子",
-  "source": "'The Niger I', trans. Anne Smith",
+  "source": "'The Niger I', trans. Anne Smith, Verseville",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "koike_masayo": {
   "quoteEn": "Sprinkled water glistens on the road",
   "quoteZh": "灑過的水在路上閃光",
-  "source": "Selected Poems, trans. Leith Morton",
+  "source": "Masayo Koike: Selected Poems, trans. Leith Morton (Vagabond, 2006)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "lesley_harrison": {
   "quoteEn": "and the end of the street / is the limit of the world / where the ocean retreats and retreats",
   "quoteZh": "街道的盡頭／是世界的界限／海洋在那裏退了又退",
-  "source": "Kitchen Music (New Directions, 2023), publisher excerpt",
+  "source": "Kitchen Music (New Directions, 2023), publisher's excerpt",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "daniela_danz": {
   "quoteEn": "Oh my beautifully filled blooming fading head",
   "quoteZh": "啊，我那美麗地充盈、盛開又凋零的頭顱",
-  "source": "Portolan, quoted in publisher praise (trans. Monika Cassel)",
+  "source": "Portolan, quoted in publisher praise (trans. Monika Cassel); wording not checked against the German original",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "lu_yating": {
-  "quoteEn": "I am not lucky in genetics, so only admit my natural curls which are hard, are explosive and disobedient",
-  "quoteZh": "我是不受基因待見的人，只承認我的自來卷兒它硬，它爆炸它不順，它難守規則",
-  "source": "IPNHK 2024 anthology sample poem (500 Meters Ahead…)",
+  "quoteEn": "我是不受基因待見的人，只接納我的自來卷兒／它硬，它爆炸它不順，它難守規則",
+  "quoteZh": "I am not favoured by genetics; I only accept my natural curls — hard, explosive, disobedient, hard to keep to rules",
+  "source": "〈這次別再像上次那樣〉，幸存者詩刊選載文本",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "jiang_tao": {
   "quoteEn": "Of course, we are a strange joy passing hurriedly by, briefly holding off the cold",
   "quoteZh": "當然，我們是匆匆路過的／一陣奇怪的歡喜／暫時抵住了寒意",
-  "source": "quoted in reader reviews of A Day in the Cave (洞中一日)",
+  "source": "quoted in reader reviews of 《洞中一日》; exact poem not confirmed",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "lu_dean": {
   "quoteEn": "I am sure there are other things that will be greater, purer; to listen to them, one must first disappear oneself",
   "quoteZh": "我肯定另有一些事物將更偉大，更純潔，要對它們保持傾聽，就必須首先消失自己",
-  "source": "quoted in reader reviews of Right Place (適得其所)",
+  "source": "《適得其所》序詩，讀者引文核對",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
@@ -1002,16 +1002,16 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "high"
  },
  "florence_ng": {
-  "quoteEn": "Twelve Ways of Looking at Blue",
-  "quoteZh": "觀看藍的12種態度",
-  "source": "poem/collection title, Where Else anthology (2023) and Kubrick collection",
+  "quoteEn": "With you the furred-and-clawed in me is howling in unison",
+  "quoteZh": "與你一起，我體內多毛帶爪的部分正齊聲嚎叫",
+  "source": "'To the wild boar swimming in Victoria Harbour' (Poetry School, 2017)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "bai_hua": {
   "quoteEn": "Only old days bring us happiness",
   "quoteZh": "唯有舊日子帶給我們幸福",
-  "source": "〈唯有舊日子帶給我們幸福〉(1984), in The Man Who Watches for Qi",
+  "source": "〈唯有舊日子帶給我們幸福〉(1984), in 《望氣的人》",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
@@ -1023,372 +1023,372 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "high"
  },
  "aura_christi": {
-  "quoteEn": "Autumn has come",
-  "quoteZh": "秋天來了",
-  "source": "〈Autumn Has Come〉, in The God's Orbit (2016), trans. Petru Iamandi",
+  "quoteEn": "Everything outside of you returns you to yourself, rescues you",
+  "quoteZh": "你之外的一切使你回到自身，拯救你",
+  "source": "poem in The God's Orbit, quoted in The High Window Romanian supplement (trans. Gabi Reigh)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "afrizal_malna": {
   "quoteEn": "Poetry doesn't live in itself. Poetry lives in the reader",
   "quoteZh": "詩不活在自身之中，詩活在讀者裏",
-  "source": "2001 interview with Emilio Araúxo, quoted in Jacket2",
+  "source": "2001 interview, as cited in original batch; not re-verified this pass",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "wolfgang_kubin": {
   "quoteEn": "The New Song of Old Despair",
   "quoteZh": "舊絕望的新歌",
-  "source": "collection title Das neue Lied von der alten Verzweiflung (2000)",
+  "source": "collection title Das neue Lied von der alten Verzweiflung (2000); no verified line available",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "wang_xiaolong": {
   "quoteEn": "Everyone realizes they're obsolete. Everyone smells how they are getting old",
-  "quoteZh": "所有人都發現自己已經過時，所有人聞到了老去的氣味",
+  "quoteZh": "所有人都發現自己已經過時／所有人聞到了老去的氣味",
   "source": "〈所有人〉(2023), trans. MW, New Century Poetry Canon",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "yolanda_castano": {
-  "quoteEn": "The Book of the Selfish Woman",
-  "quoteZh": "自私者之書",
-  "source": "collection title O libro da egoísta (2003)",
+  "quoteEn": "Poetry is a minoritized language",
+  "quoteZh": "詩歌是一種被邊緣化的語言",
+  "source": "'A poesía é unha lingua minorizada', in A segunda lingua / Second Tongue (trans. Keith Payne)",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "si_rongyun": {
-  "quoteEn": "Youngsters, bear it for a while",
-  "quoteZh": "年輕人，請忍受一下",
-  "source": "collection/poem title 《年輕人，請忍受一下》(2018)",
+  "quoteEn": "But you can still bear it. Imagine this room as a ship",
+  "quoteZh": "但你仍然可以忍受。把這間屋子想象為／一艘船",
+  "source": "〈年輕人，請忍受一下〉，書評引文",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "lidija_dimkovska": {
-  "quoteEn": "Do not awaken them with hammers",
-  "quoteZh": "不要用錘子喚醒他們",
-  "source": "English collection title Do Not Awaken Them With Hammers (2006)",
+  "quoteEn": "Has someone underwritten his life / in black and white",
+  "quoteZh": "是否有人以黑白／為他的人生作保",
+  "source": "'Hump', trans. Ljubica Arsovska and Patricia Marsh, Los Angeles Review",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "liang_xiaoming": {
   "quoteEn": "My hand is like sunlight: wherever it reaches, things bloom",
   "quoteZh": "我的手就像陽光，伸到哪裏，哪裏就開放",
-  "source": "interview headline, Ya Lijuan Interviews: Liang Xiaoming",
+  "source": "interview headline, Ya Lijuan Interviews: Liang Xiaoming; poem source not confirmed",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "yu_fan": {
   "quoteEn": "No such person",
   "quoteZh": "查無此人",
-  "source": "collection title 《查無此人》(2022), sixty-poem sequence",
+  "source": "collection title 《查無此人》(2022); no verified line available",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "zhou_yu": {
-  "quoteEn": "Two kinds of lives",
-  "quoteZh": "兩種生活",
-  "source": "collection title 《兩種生活》",
+  "quoteEn": "Midday, a rest marked out in the day, / I lie in bed staring at the white ceiling",
+  "quoteZh": "午間，一日裏劃出的休止符，／我躺在床上，盯着白色天花板",
+  "source": "〈兩種生活〉，幸存者詩刊選載文本",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "kiwao_nomura": {
   "quoteEn": "We, madly are we sown with dust...",
   "quoteZh": "我們，瘋狂地被撒滿塵土……",
-  "source": "early poem quoted in Poetry International profile",
+  "source": "early poem title/line quoted in Poetry International profile",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "senadin_musabegovic": {
   "quoteEn": "Body strikes",
   "quoteZh": "身體打擊",
-  "source": "collection title Udarci tijela (1995)",
+  "source": "collection title Udarci tijela (1995); no verified line available",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "maria_negroni": {
-  "quoteEn": "Night journey",
-  "quoteZh": "夜之旅",
-  "source": "collection title El viaje de la noche (1994) / Night Journey",
+  "quoteEn": "A certain wild containment in the feet, like a permanent desire to be off",
+  "quoteZh": "雙足中某種野性的克制，如永恒的離去慾望",
+  "source": "Islandia, quoted in George Quasha's PEN Award presentation (trans. Anne Twitty)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "srikanth_reddy": {
-  "quoteEn": "Facts for visitors",
-  "quoteZh": "給訪客的事實",
-  "source": "collection title Facts for Visitors (2004)",
+  "quoteEn": "formal objectivity / might be / a personal matter",
+  "quoteZh": "形式上的客觀／或許是／一件私事",
+  "source": "Voyager, quoted in review excerpts on the author's site; erasure text",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "you_yipiao": {
   "quoteEn": "Does the palm print of the one rushing back and forth remain as clear as mountains and rivers?",
   "quoteZh": "奔波者的掌紋，是否仍如山河般清晰？",
-  "source": "〈知否〉, IPNHK 2026 feature (English rendering via festival post)",
+  "source": "〈知否〉, as featured for IPNHK 2026; wording not independently confirmed in print",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "alvin_pang": {
   "quoteEn": "I want a bedroom so capacious I can park a Jaguar in it. Two Jaguars.",
   "quoteZh": "我想要一間大得能停進一輛積架的睡房。兩輛。",
-  "source": "‘Upgrading’, City of Rain (2003)",
+  "source": "‘Upgrading’, City of Rain (2003); verified in The Straits Times quotation feature",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "hai_sui_yu": {
-  "quoteEn": "By the Xin'an River a guest; in Huangshan, mist and rain.",
-  "quoteZh": "新安江畔客，黃山煙雨情。",
-  "source": "〈回鄉小住又別〉, quoted in preface to 《天涯夢回》",
+  "quoteEn": "Polish the rust-spotted ancient times. In a daze, the sky of the Tang Dynasty surges forth.",
+  "quoteZh": "擦亮鏽蝕斑斑的古時光。恍惚間，唐朝的天空洶湧而至。",
+  "source": "〈杜甫草堂〉, IPNHK 2026 poet feature (Phoenix/Medium), trans. Lu Wenyan, Peter Hughes and Emma Nortfods",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "kulleh_grasi": {
-  "quoteEn": "the rhythms from sebayan, qasidahs from bunian",
-  "quoteZh": "來自sebayan的節奏，來自bunian的頌歌",
-  "source": "Tell Me, Kenyalang (2019), trans. Pauline Fan, as quoted by publisher",
+  "quoteEn": "these dreams we carry / seek poems from the jungle, / rhythms from sebayan, / qasidahs from bunian",
+  "quoteZh": "我們攜帶的這些夢／向叢林求詩，／求sebayan的節奏，／求bunian的頌歌",
+  "source": "‘Ibun’, Tell Me, Kenyalang (2019), trans. Pauline Fan; quoted in Fan's essay on translating Kulleh Grasi",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "osaki_sayaka": {
   "quoteEn": "Language is the first disaster that humanity experiences.",
   "quoteZh": "語言是人類經歷的第一場災難。",
-  "source": "Author's note to ‘Noisy Animal’, in Noisy Animal (2023)",
+  "source": "Author's note to ‘Noisy Animal’; Words Without Borders / Vagabond Press (2023), trans. Jeffrey Angles",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "jacky_yuen": {
   "quoteEn": "Crossing the bridge: this shore is Tsuen Wan, the other shore is Tsing Yi.",
   "quoteZh": "過橋，此岸是荃灣，彼岸是青衣。",
-  "source": "〈過青衣北橋〉, 《生態演替》pp.260-263 (Head Hole excerpt)",
+  "source": "〈過青衣北橋〉, 《生態演替》pp.260–263 (Head Hole excerpt, dated 27-3-2025)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "ye_hui": {
   "quoteEn": "Once, on the counter of a candy shop, I wrote a line of poetry.",
   "quoteZh": "有一回我在糖果店的櫃檯上，寫下一行詩。",
-  "source": "〈在糖果店〉, 《在糖果店》(1999), as quoted in criticism",
+  "source": "〈在糖果店〉, 《在糖果店》(1999); text verified in Asymptote (Dong Li translations)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "zhu_yu": {
   "quoteEn": "The new moon enters the eye from the west, pulling the tides of eternity.",
   "quoteZh": "新月朝西入眼簾，牽引亙古的潮汐。",
-  "source": "〈桃花潭：和諧之五〉, IPNHK 2026 feature",
+  "source": "〈桃花潭：和諧之五〉‘Peach Blossom Pool: Harmony V’, IPNHK 2026 feature",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "jiang_libo": {
   "quoteEn": "Everyone is a nail.",
   "quoteZh": "每個人都是一枚釘子。",
-  "source": "〈釘痕學〉, IPNHK 2026 feature (paraphrase in festival summary)",
+  "source": "〈釘痕學〉, as paraphrased in IPNHK 2026 feature summary; exact wording unconfirmed",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "li_nan": {
   "quoteEn": "No one remembers this day any more.",
   "quoteZh": "沒有人記得這一天了。",
-  "source": "〈生日有感〉, IPNHK 2026 feature",
+  "source": "〈生日有感〉, as featured for IPNHK 2026; wording not independently confirmed in print",
   "langNote": "原文／譯文",
-  "confidence": "high"
+  "confidence": "medium"
  },
  "du_lulu": {
   "quoteEn": "the golden syllables sifted from the water shall belong to you.",
   "quoteZh": "從水裏篩出的金色音節，必將屬於你。",
-  "source": "〈祝辭〉, IPNHK 2026, trans. Tammy Lai-Ming Ho",
-  "langNote": "原文／譯文",
-  "confidence": "high"
- },
- "marin_sorescu": {
-  "quoteEn": "the spoken word is a crossed frontier",
-  "quoteZh": "說出的話，是一道被越過的邊界",
-  "source": "Sorescu on language, quoted in biographical profile (trans. medium)",
+  "source": "〈祝辭〉, as featured for IPNHK 2026, trans. Tammy Lai-Ming Ho; Chinese wording not independently confirmed in print",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
+ "marin_sorescu": {
+  "quoteEn": "the spoken word is a crossed frontier. By the act of saying something, I fail to say many other things",
+  "quoteZh": "說出的話是一道被越過的邊界；我一開口說某件事，便沒能說出許多別的事",
+  "source": "Sorescu on his alienation from language, quoted in biographical profiles",
+  "langNote": "原文／譯文",
+  "confidence": "high"
+ },
  "nichita_stanescu": {
-  "quoteEn": "I remained a solitary tree",
-  "quoteZh": "我留下來，成了一棵孤獨的樹",
-  "source": "Unwords (Necuvintele), English trans. quoted in anthology (medium)",
+  "quoteEn": "I stood at one side of the hour, you at the other, like two handles of an amphora",
+  "quoteZh": "我站在這一小時的一邊，你站在另一邊，像雙耳瓶的兩隻耳朵",
+  "source": "'Sentimental Story' (Poveste sentimentală), English translation widely anthologised; translator attribution varies",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "vasko_popa": {
-  "quoteEn": "Give me back my rags",
-  "quoteZh": "把我的破布還給我",
-  "source": "Give Me Back My Rags, trans. Anne Pennington (medium)",
+  "quoteEn": "Give me back my rags / my rags of pure dreaming",
+  "quoteZh": "把我的破布還給我／我那純粹夢想的破布",
+  "source": "'Give Me Back My Rags', trans. Anne Pennington, Collected Poems 1943–1976 (1978)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "miroslav_antic": {
-  "quoteEn": "I collect days, hours and moments",
-  "quoteZh": "我收集日子、時辰與瞬間",
-  "source": "Antić aphorism, Serbian original quoted (trans. medium)",
+  "quoteEn": "If you hear: I died — don't believe it. That's something I don't know how to do",
+  "quoteZh": "若你聽說我死了——別信。那是我不會做的事",
+  "source": "Besmrtna pesma (Immortal Poem), in Tako zamišljam nebo (1985); English rendering of the famous Serbian lines",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "tadeusz_rozewicz": {
-  "quoteEn": "they can be killed by a word",
-  "quoteZh": "他們可以被一個詞殺死",
-  "source": "Różewicz poem quoted by Google Arts & Culture (trans. medium)",
+  "quoteEn": "this is a table I kept saying / this is a table / on the table are bread knife / the knife is used for cutting bread",
+  "quoteZh": "這是一張桌子，我一直說／這是一張桌子／桌上有麵包、刀／刀是用來切麵包的",
+  "source": "'In the Middle of Life', trans. Joanna Trzeciak",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "vaclav_hrabe": {
   "quoteEn": "Close the windows! Summer has gone",
   "quoteZh": "關上窗！夏天已經走了",
-  "source": "Autumn, trans. C. E. Janecek, Poetry Foundation (medium)",
+  "source": "'Autumn' (Podzim), trans. C. E. Janecek, Poetry magazine / Poetry Foundation",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "ivan_wernisch": {
-  "quoteEn": "They are still waiting, the fish frozen in the ice",
-  "quoteZh": "牠們仍在等待，凍在冰裡的魚",
-  "source": "Poem in In the Puppet Gardens, trans. Jonathan Bolton (medium)",
+  "quoteEn": "They are still waiting, / the fish frozen in the ice, / to see when it ends",
+  "quoteZh": "牠們仍在等待，／凍在冰裡的魚，／看這一切何時結束",
+  "source": "Complete short poem in In the Puppet Gardens (2007), trans. Jonathan Bolton",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "dezso_tandori": {
-  "quoteEn": "Only that exists, which can",
-  "quoteZh": "唯有能存在者，才存在",
-  "source": "Az üdvözlet (Salvation), quoted on HLO (trans. medium)",
+  "quoteEn": "Only that exists, which can. / Step into / the channels running within you",
+  "quoteZh": "唯有能存在者，才存在。／踏進／你內在流淌的渠道",
+  "source": "'Az üdvözlet' (Salvation), in Töredék Hamletnek (1968), quoted in English on Hungarian Literature Online",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "agnes_nemes_nagy": {
-  "quoteEn": "It's time to learn. The winter trees",
-  "quoteZh": "是時候學習了。冬天的樹",
-  "source": "Trees, trans. George Szirtes, HLO (medium)",
+  "quoteEn": "It's time to learn. The winter trees. / How head to toe they're clad in frost",
+  "quoteZh": "是時候學習了。冬天的樹。／它們從頭到腳披著霜",
+  "source": "'Trees' (Fák), trans. George Szirtes, Hungarian Literature Online",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "janos_pilinszky": {
-  "quoteEn": "The sun can be seen from every rooftop",
-  "quoteZh": "從每一座屋頂都能看見太陽",
-  "source": "Aranykori töredék, plaque quote Budapest (trans. medium)",
+  "quoteEn": "Nowhere you are. How empty is the world",
+  "quoteZh": "你不在任何地方。世界多麼空無",
+  "source": "Apokrif (Apocrypha, 1956; in Harmadnapon, 1959), trans. Kinga Williams, Hungarian Literature Online",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "attila_jozsef": {
-  "quoteEn": "I've no father, no parent",
-  "quoteZh": "我沒有父親，沒有父母",
-  "source": "Tiszta szívvel (With a Pure Heart), trans. quoted (medium)",
+  "quoteEn": "I have neither native sod, / nor a father, mother, god",
+  "quoteZh": "我沒有故土，／沒有父親、母親、上帝",
+  "source": "Tiszta szívvel (With a Pure Heart, 1925), trans. Leslie A. Kery",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "nikola_vaptsarov": {
-  "quoteEn": "Even if I die, I shall love life",
-  "quoteZh": "即使死去，我仍將熱愛生活",
-  "source": "Vera (Faith), Bulgarian original quoted (trans. medium)",
+  "quoteEn": "Even dying, I shall love life, with its rough steel paws",
+  "quoteZh": "即使死去，我仍將愛生活，連同它粗糙的鋼爪",
+  "source": "Vera (Faith), in Motorni pesni (1940); Bulgarian original 'Дори да умирам, живота със грубите лапи челични аз пак ще обичам', English rendering",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "blaga_dimitrova": {
-  "quoteEn": "Trampled, the grass becomes a path",
-  "quoteZh": "被踐踏的草，成為一條路",
-  "source": "Dimitrova poem, Italian trans. quoted (medium)",
+  "quoteEn": "I have no fear of being / trodden down, like grass. / The trampled ground is likeliest / to make a path",
+  "quoteZh": "我不怕被踐踏，／像草一樣。／被踩踏的土地最可能／成為一條路",
+  "source": "'Grass', trans. Niko Boris & Heather McHugh, Because the Sea is Black (1989)",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "ales_debeljak": {
-  "quoteEn": "people call to each other from solitude to solitude",
-  "quoteZh": "人們從孤獨呼喚向孤獨",
-  "source": "Eyewitness in the Garden, trans. Zawacki & author (medium)",
+  "quoteEn": "If it's true that people call to each other / from solitude to solitude, call one another in vain",
+  "quoteZh": "如果人們真的彼此呼喚，／從孤獨到孤獨，徒然呼喚",
+  "source": "'Eyewitness in the Garden', trans. Andrew Zawacki & the author",
   "langNote": "原文／譯文",
-  "confidence": "medium"
+  "confidence": "high"
  },
  "georgi_gospodinov": {
   "quoteEn": "The past is my home country",
   "quoteZh": "過去是我的祖國",
-  "source": "Time Shelter, trans. Angela Rodel, quoted in review (medium)",
+  "source": "Vremeubezhishte (Time Shelter, 2020), trans. Angela Rodel; line quoted in reviews of the novel",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "kapka_kassabova": {
-  "quoteEn": "a quest for transformative encounter with places and people",
-  "quoteZh": "一場與地方和人相遇而轉化的探尋",
-  "source": "Kassabova author statement, kapka-kassabova.net (high)",
+  "quoteEn": "Margins, confluences, aftermaths – those are my places",
+  "quoteZh": "邊緣、匯流、餘波——那些是我的地方",
+  "source": "Author statement, kapka-kassabova.net (official site)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "zhou_mengdie": {
-  "quoteEn": "The past will not go, the future will not come; I am servant of the present, and its emperor too",
+  "quoteEn": "The past lingers and will not go, the future will not come; I am the servant of 'now', and also its emperor.",
   "quoteZh": "過去佇足不去，未來不來／我是「現在」的臣僕，也是帝皇",
   "source": "〈孤獨國〉，《孤獨國》（1959）",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "ya_xian": {
-  "quoteEn": "The necessity of tenderness, the necessity of affirmation, the necessity of a little wine and osmanthus",
+  "quoteEn": "The necessity of tenderness, the necessity of affirmation, the necessity of a little wine and osmanthus flowers.",
   "quoteZh": "溫柔之必要／肯定之必要／一點點酒和木樨花之必要",
-  "source": "〈如歌的行板〉，《深淵》（1968）",
+  "source": "〈如歌的行板〉（1964），《深淵》／《瘂弦詩集》",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "bai_qiu": {
-  "quoteEn": "A short stretch of road, with no distance and no horizon",
+  "quoteEn": "A short little stretch of road, with no distance and no horizon.",
   "quoteZh": "短短一小截的路／沒有遠方亦無地平線",
   "source": "〈新美街〉，《香頌》（1972）",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "lin_hengtai": {
-  "quoteEn": "Beyond the windbreak forest, still more windbreak forest",
-  "quoteZh": "防風林的外邊還有防風林的外邊還有",
-  "source": "〈風景NO.2〉，現代派時期作品",
+  "quoteEn": "Beyond the windbreak forest there is still — beyond the windbreak forest there is still —",
+  "quoteZh": "防風林的外邊還有／防風林的外邊還有",
+  "source": "〈風景NO.2〉（又題〈風景之二〉），現代派時期",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "chin_lien": {
-  "quoteEn": "There is great happiness over there; here, a small and fragile human being",
+  "quoteEn": "'There is great happiness over there; here, a small and fragile human being.'",
   "quoteZh": "那裡有很大的幸福／這裡卻有渺小而脆弱的人",
   "source": "〈獨居〉，戰後初期作品（台北二二八紀念館）",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "chen_chienwu": {
-  "quoteEn": "God is there — calling me from the depths of the heart, saying: innocence",
+  "quoteEn": "God is there — in the depths of the heart God calls to me, saying: innocence.",
   "quoteZh": "神在／神在心的深處呼喚我／說，無邪",
   "source": "〈信仰〉，陳千武詩作",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "hsi_mujung": {
-  "quoteEn": "How can I let you meet me at my most beautiful moment",
+  "quoteEn": "How can I let you meet me at my most beautiful moment?",
   "quoteZh": "如何讓你遇見我／在我最美麗的時刻",
   "source": "〈一棵開花的樹〉，《七里香》（1981）",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "hsiang_yang": {
-  "quoteEn": "In the end, like the ginkgo, rooted and returning to the axis",
+  "quoteEn": "In the end, like the ginkgo, rooted — and returning to the axis.",
   "quoteZh": "終究如銀杏一般根植而且歸軸",
   "source": "〈銀杏的仰望〉，《銀杏的仰望》（1977），作者自述引文",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
  "tang_chuan": {
-  "quoteEn": "Poetry cannot accuse. Capture. Or console.",
-  "quoteZh": "詩不能控訴。捕捉。或安慰。",
-  "source": "〈詩不能……〉，《噢，柯南》（2023）",
+  "quoteEn": "Poetry cannot accuse. Capture. Or console. It is only inscription; it is not responsible for letting go.",
+  "quoteZh": "詩不能控訴。捕捉。或安慰。／它只是銘刻。／並不負責放下。",
+  "source": "〈詩不能……〉，《噢，柯南》（2023），廖偉棠序引",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "ching_hsianghai": {
-  "quoteEn": "You are that stronger kind of wind; my soul clings to it",
-  "quoteZh": "你是那種比較強的風／我的靈魂依附在上面",
+  "quoteEn": "You are that stronger kind of wind; my soul clings to it, so easily scattered.",
+  "quoteZh": "你是那種比較強的風／我的靈魂依附在上面／是那麼容易散落",
   "source": "〈你是那種比較強的風〉，《精神病院》（2006）",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "lin_wanyu": {
-  "quoteEn": "For a little possible honey, contributing too much labour",
+  "quoteEn": "For a little possible honey, contributing far too much labour.",
   "quoteZh": "為著一點點可能的花蜜／貢獻太多勞力",
   "source": "〈可能的花蜜〉，《可能的花蜜》（2011）",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
  "yeh_ching": {
-  "quoteEn": "I love you, including loving your shadow",
-  "quoteZh": "我愛你包括愛你的影子",
+  "quoteEn": "'I love you, including loving your shadow' — can you hear it? (Never mind; your shadow has ears too.)",
+  "quoteZh": "「我愛你包括愛你的影子」／你聽得見嗎／（沒關係你的影子也有耳朵的）",
   "source": "〈愛的影子〉，《下輩子更加決定》（2011）",
   "langNote": "原文／譯文",
   "confidence": "high"
