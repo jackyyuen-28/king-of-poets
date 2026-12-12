@@ -31,7 +31,7 @@
     if(!id || !window.POET_EFFECTS || !window.POET_EFFECTS[id]) return null;
     if(!EFFECT_IMGS[id]){
       const im = new Image();
-      im.src = `assets/effects/${id}.png?v=20270109`;
+      im.src = `assets/effects/${id}.png?v=20270110`;
       EFFECT_IMGS[id] = im;
     }
     const im = EFFECT_IMGS[id];
@@ -798,6 +798,31 @@
     }
     return out.trimEnd() + '…';
   }
+  // Draw text shrinking the font (to minSize) instead of ellipsising it.
+  function drawFittedText(text, x, y, maxW, font, color, align, minSize){
+    if(!text) return;
+    const m = font.match(/(\d+(?:\.\d+)?)px/);
+    let useFont = font;
+    if(m){
+      let size = parseFloat(m[1]);
+      ctx.font = font;
+      while(size > (minSize || 10) && ctx.measureText(text).width > maxW){
+        size -= 0.5;
+        useFont = font.replace(m[0], size + 'px');
+        ctx.font = useFont;
+      }
+    }
+    ctx.save();
+    ctx.font = useFont; ctx.textAlign = align || 'left';
+    if(color) ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+  function firstSentenceZh(text){
+    if(!text) return '';
+    const i = text.indexOf('。');
+    return i >= 0 ? text.slice(0, i + 1) : text;
+  }
   // Split text into <= maxLines lines fitting maxW at current ctx.font.
   // Chinese: break at punctuation first, then greedy per character.
   // English: greedy per word. Returns null if it cannot fit.
@@ -856,8 +881,12 @@
         const tok = chunks[i];
         const test = line + tok;
         if(ctx.measureText(test.trimEnd()).width > maxW && line !== ''){
-          lines.push(line.trimEnd());
-          line = tok;
+          if(/^[，。；：！？、,.!?;:%）」』】]/.test(tok)){
+            line = line.trimEnd() + tok; // closing punctuation stays with its sentence
+          } else {
+            lines.push(line.trimEnd());
+            line = tok;
+          }
         } else {
           line = test;
         }
@@ -874,7 +903,7 @@
     let useLh = lh;
     if(maxLines && lines.length > maxLines && sizeMatch){
       const baseSize = parseFloat(sizeMatch[1]);
-      for(let size = baseSize - 0.5; size >= 11; size -= 0.5){
+      for(let size = baseSize - 0.5; size >= 10; size -= 0.5){
         ctx.font = baseFont.replace(sizeMatch[0], size + 'px');
         lines = layout();
         if(lines.length <= maxLines){ useLh = Math.max(13, lh * size / baseSize); break; }
@@ -3594,24 +3623,24 @@
   }
 
   // === UI DRAWING HELPERS ===
-  function addBtn(x, y, w, h, label, sub, col, onClick, active){
+  function addBtn(x, y, w, h, label, sub, col, onClick, active, lightBg){
     const hovered = mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
     hitBoxes.push({ x, y, w, h, onClick });
     ctx.save();
-    ctx.fillStyle = active ? 'rgba(255, 190, 60, 0.25)' : (hovered ? 'rgba(255, 255, 255, 0.16)' : 'rgba(11, 17, 36, 0.88)');
+    ctx.fillStyle = lightBg
+      ? (active ? '#4a2f16' : (hovered ? 'rgba(255,252,240,0.96)' : 'rgba(255,248,230,0.88)'))
+      : (active ? 'rgba(255, 190, 60, 0.25)' : (hovered ? 'rgba(255, 255, 255, 0.16)' : 'rgba(11, 17, 36, 0.88)'));
     ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill();
     ctx.strokeStyle = hovered || active ? '#ffd166' : (col || 'rgba(255,255,255,0.28)');
     ctx.lineWidth = hovered || active ? 3 : 2;
     ctx.stroke();
 
-    ctx.textAlign = 'center';
-    ctx.fillStyle = hovered || active ? '#ffd166' : '#ffffff';
-    ctx.font = (h <= 30 ? 'bold 14px ' : (h <= 42 ? 'bold 16px ' : 'bold 18px ')) + '"Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(label, w - 14), x + w/2, y + (sub ? h*0.44 : h*0.62));
+    const labelFont = (h <= 30 ? 'bold 14px ' : (h <= 42 ? 'bold 16px ' : 'bold 18px ')) + '"Segoe UI", "Noto Sans TC", sans-serif';
+    drawFittedText(label, x + w/2, y + (sub ? h*0.44 : h*0.62), w - 12, labelFont,
+      lightBg ? (active ? '#ffe8a3' : '#3a2a18') : (hovered || active ? '#ffd166' : '#ffffff'), 'center', 10);
     if(sub){
-      ctx.fillStyle = '#a8b8d0';
-      ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(sub, w - 14), x + w/2, y + h*0.78);
+      drawFittedText(sub, x + w/2, y + h*0.78, w - 12, '13.5px "Segoe UI", "Noto Sans TC", sans-serif',
+        lightBg ? (active ? '#f5d9a8' : '#6b543a') : '#a8b8d0', 'center', 10);
     }
     ctx.restore();
   }
@@ -3626,8 +3655,17 @@
     ctx.restore();
   }
 
-  function drawOutlinedText(txt, x, y, font, fill, stroke, align){
+  function drawOutlinedText(txt, x, y, font, fill, stroke, align, maxW){
     ctx.save();
+    if(maxW){
+      const m = font.match(/(\d+(?:\.\d+)?)px/);
+      if(m){
+        let size = parseFloat(m[1]); ctx.font = font;
+        while(size > 10 && ctx.measureText(txt).width > maxW){
+          size -= 0.5; font = font.replace(m[0], size + 'px'); ctx.font = font;
+        }
+      }
+    }
     ctx.font = font; ctx.textAlign = align || 'left';
     ctx.strokeStyle = stroke || '#000';
     const fsMatch = /([0-9.]+)px/.exec(font || '');
@@ -3727,6 +3765,7 @@
     selectPage = clamp(selectPage, 0, totalPages - 1);
     const pageStart = selectPage * 24;
     const pageList = list.slice(pageStart, pageStart + 24);
+    const hasSel = list.length > 0;
     const sel = list[cursor] || D.CHARS[0];
     const selUnlocked = isPoetUnlocked(sel);
     const selRank = getMasteryRank(sel.id);
@@ -3762,7 +3801,14 @@
 
     // LEFT HUGE KOF XIII 1P PORTRAIT + MASTERY BADGE
     drawPanel(36, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', selUnlocked ? '#ff4d6d' : '#ffd166');
-    SPRITES.drawPortrait(ctx, sel, 42, 78, 316, 384, false, 'attack');
+    if(hasSel) SPRITES.drawPortrait(ctx, sel, 42, 78, 316, 384, false, 'attack');
+    else {
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      wrapText('無符合篩選的詩人', 200, 240, 280, 22, 2);
+      ctx.fillStyle = '#a8b8d0'; ctx.font = '14px "Noto Sans TC", sans-serif';
+      wrapText('點按「全部 144」重設所有篩選', 200, 286, 280, 19, 2);
+      ctx.textAlign = 'left';
+    }
     ctx.fillStyle = 'rgba(3, 8, 24, 0.82)';
     ctx.fillRect(50, 88, 132, 22);
     ctx.fillStyle = '#ffd166';
@@ -3771,21 +3817,21 @@
     ctx.fillText(`REGION · ${regionLabel(sel)}`, 58, 104);
     ctx.textAlign = 'left';
     // Prominent MBTI/zodiac banner across portrait bottom
-    const selPers = personalityOf(sel.id);
+    const selPers = hasSel ? personalityOf(sel.id) : null;
     if(selPers){
       const el = ZODIAC_ELEMENT[selPers.zodiac];
       ctx.fillStyle = 'rgba(10, 6, 28, 0.88)'; ctx.fillRect(42, 424, 316, 38);
       ctx.strokeStyle = el ? ELEMENT_COLOR[el] : '#d5b8ff'; ctx.lineWidth = 2; ctx.strokeRect(42, 424, 316, 38);
       drawOutlinedText(personalityBigLabel(sel.id), 200, 450, '900 21px "Noto Sans TC", sans-serif', el ? ELEMENT_COLOR[el] : '#d5b8ff', '#000', 'center');
     }
-    if(!selUnlocked){
+    if(hasSel && !selUnlocked){
       ctx.fillStyle = 'rgba(8, 6, 20, 0.62)'; ctx.fillRect(42, 78, 316, 384);
       drawOutlinedText('🔒 HIDDEN ARCHON', 200, 260, 'bold 22px Impact, sans-serif', '#ffd166', '#000', 'center');
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
       wrapText(sel.unlockReq.label, 200, 290, 280, 17, 2);
     }
     drawPanel(36, 474, 328, 44, '#140818', '#ffffff');
-    drawOutlinedText(fitText(displayTitle(sel), 312), 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+    drawOutlinedText(hasSel ? displayTitle(sel) : '— 無符合詩人 —', 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center', 312);
 
     // 1P 3-Slot Team Boxes (Bottom Left)
     const slotCount = gameMode === 'team3v3' ? 3 : 1;
@@ -3801,11 +3847,11 @@
         drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#ff4d6d' : '#3a425c', '#000', 'center');
       }
     }
-    ctx.textAlign = 'left'; ctx.fillStyle = '#80ed99'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(`[L] ${sel.moves.special.nameZh} · [;] ${sel.moves.special2.nameZh}`, 328), 36, 648);
-    ctx.fillStyle = '#ffd166';
-    ctx.fillText(fitText(`[SPACE] ${sel.moves.super.nameZh}  |  Lv.${selRank.lv} ${selRank.zh}`, 328), 36, 667);
-    if(selUnlocked){
+    if(hasSel){
+      drawFittedText(`[L] ${sel.moves.special.nameZh} · [;] ${sel.moves.special2.nameZh}`, 36, 648, 328, 'bold 13px "Noto Sans TC", sans-serif', '#80ed99', 'left', 10);
+      drawFittedText(`[SPACE] ${sel.moves.super.nameZh}  |  Lv.${selRank.lv} ${selRank.zh}`, 36, 667, 328, 'bold 13px "Noto Sans TC", sans-serif', '#ffd166', 'left', 10);
+    }
+    if(hasSel && selUnlocked){
       addBtn(36, 676, 196, 26, `TRAIN +120 EXP (100墨)`, '', '#80ed99', ()=>{ trainPoetWithInk(sel); });
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 13.5px monospace'; ctx.textAlign = 'right';
       ctx.fillText(`INK 墨韻: ${SAVE.ink}`, 364, 694);
@@ -3816,7 +3862,7 @@
     drawPanel(W - 364, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', '#5ce1e6');
     SPRITES.drawPortrait(ctx, rightC, W - 358, 78, 316, 384, true, 'idle');
     drawPanel(W - 364, 474, 328, 44, '#081428', '#ffffff');
-    drawOutlinedText(fitText(displayTitle(rightC), 308), W - 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+    drawOutlinedText(displayTitle(rightC), W - 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center', 308);
 
     // 2P / CPU 3-Slot Team Boxes (Bottom Right)
     for(let s=0; s<3; s++){
@@ -3859,9 +3905,10 @@
       ctx.strokeRect(x, y, cw, ch);
 
       ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(x, y + ch - 16, cw, 16);
-      ctx.fillStyle = isCur ? '#ffd166' : (unlocked ? '#ffffff' : '#d5b8ff');
-      ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText((unlocked ? '' : '🔒') + c.nameZh.split('·').pop(), x + cw/2, y + ch - 4);
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y + ch - 16, cw, 16); ctx.clip();
+      drawFittedText((unlocked ? '' : '🔒') + c.nameZh.split('·').pop(), x + cw/2, y + ch - 4, cw - 4,
+        'bold 11.5px "Noto Sans TC", sans-serif', isCur ? '#ffd166' : (unlocked ? '#ffffff' : '#d5b8ff'), 'center', 8);
+      ctx.restore();
       if(isCur){
         ctx.fillStyle = '#c90016'; ctx.fillRect(x, y, 26, 15);
         ctx.fillStyle = '#fff'; ctx.font = 'bold 11.5px monospace'; ctx.fillText('P-1', x+13, y+11);
@@ -3878,7 +3925,7 @@
     for(let page=0; page<totalPages; page++){
       const count = Math.min(24, Math.max(0, list.length - page*24));
       const pageLabel = `PAGE ${page+1} (${count})`;
-      addBtn(gx + page*(pageBtnW+6), 376, pageBtnW, 26, pageLabel, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
+      addBtn(gx + page*(pageBtnW+6), 374, pageBtnW, 24, pageLabel, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
         selectPage = page;
         cursor = Math.min(page*24, Math.max(0, list.length-1));
         sfx.move();
@@ -3888,17 +3935,17 @@
     // 8 regional filters in 2 neat rows of 4 (y=408 & y=438)
     REGION_FILTERS.forEach((region, idx)=>{
       const col = idx % 4, row = Math.floor(idx / 4);
-      const bw = 114, bx = gx + col * 120, by = 408 + row * 30;
+      const bw = 114, bx = gx + col * 120, by = 402 + row * 28;
       const hovered = mouseX >= bx && mouseX <= bx + bw && mouseY >= by && mouseY <= by + 26;
       const count = region.id === 'all' ? D.CHARS.length : D.CHARS.filter(c => regionForChar(c) === region.id).length;
       const label = `${region.labelZh} ${count}`;
-      hitBoxes.push({ x:bx, y:by, w:bw, h:26, onClick:()=>{ filterRegion = region.id; cursor = 0; selectPage = 0; sfx.move(); } });
+      hitBoxes.push({ x:bx, y:by, w:bw, h:24, onClick:()=>{ filterRegion = region.id; if(region.id === 'all'){ filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; } cursor = 0; selectPage = 0; sfx.move(); } });
       ctx.save();
       ctx.fillStyle = filterRegion === region.id ? 'rgba(255,190,60,0.28)' : (hovered ? 'rgba(255,255,255,0.14)' : 'rgba(11,17,36,0.88)');
-      ctx.beginPath(); ctx.roundRect(bx, by, bw, 26, 5); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, 24, 5); ctx.fill();
       ctx.strokeStyle = hovered || filterRegion === region.id ? '#ffd166' : region.color; ctx.lineWidth = 1.8; ctx.stroke();
       ctx.textAlign = 'center'; ctx.fillStyle = filterRegion === region.id ? '#ffd166' : '#fff'; ctx.font = 'bold 12px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(label, bx + bw/2, by + 17);
+      ctx.fillText(label, bx + bw/2, by + 16);
       ctx.restore();
     });
 
@@ -3910,38 +3957,44 @@
       ['🌍 地圖選詩人', ()=>{ mapReturn = 'select'; scene = 'worldMap'; sfx.select(); }]
     ];
     fBtns.forEach(([label, fn], idx)=>{
-      addBtn(gx + idx * 120, 466, 114, 26, label, '', '#d5b8ff', fn,
+      addBtn(gx + idx * 120, 458, 114, 24, label, '', '#d5b8ff', fn,
         (idx === 0 && filterZodiac !== 'all') || (idx === 1 && filterMbti !== 'all') || (idx === 2 && filterElement !== 'all'));
     });
     if(list.length === 0){
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 16px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('無符合篩選的詩人 — 點按上方篩選掣切換', W/2, 240);
     }
-    // Select OR Unlock Button (y=496)
-    if(!selUnlocked){
+    // Select OR Unlock Button (y=486)
+    if(!hasSel){
+      addBtn(gx + 24, 486, gridW - 48, 36, '重設所有篩選 · 全部 144', 'RESET ALL FILTERS', '#ffd166', ()=>{
+        filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all';
+        cursor = 0; selectPage = 0; sfx.move();
+      }, true);
+    } else if(!selUnlocked){
       const cost = sel.unlockReq.inkCost || 300;
-      addBtn(gx + 24, 496, gridW - 48, 40, fitText(`🔒 UNLOCK ${sel.nameZh} · 消耗 ${cost} 墨韻解鎖`, gridW - 64),
-        fitText(`或達成: ${sel.unlockReq.label}`, gridW - 64), '#d5b8ff', ()=>unlockWithInk(sel), SAVE.ink >= cost);
+      addBtn(gx + 24, 486, gridW - 48, 36, `🔒 UNLOCK ${sel.nameZh} · 消耗 ${cost} 墨韻解鎖`,
+        `或達成: ${sel.unlockReq.label}`, '#d5b8ff', ()=>unlockWithInk(sel), SAVE.ink >= cost);
     } else {
-      addBtn(gx + 24, 496, gridW - 48, 40, fitText(`SELECT ${sel.name} · ${sel.nameZh} [ENTER]`, gridW - 64),
+      addBtn(gx + 24, 486, gridW - 48, 36, `SELECT ${sel.name} · ${sel.nameZh} [ENTER]`,
         gameMode === 'team3v3' ? `還需挑選 Select ${3 - p1Team.length} more poet(s)` : (gameMode === 'tower' ? '進入無盡詩塔 Tower Floor 1' : '前往選擇舞台 Stage Select'),
         '#ffd166', ()=>pickPoetFromSelect(sel), true);
     }
 
-    drawPanel(gx, 542, gridW, 154, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
+    drawPanel(gx, 528, gridW, 174, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
     ctx.textAlign = 'left';
-    let sy = 562;
-    if(selPers){
-      const el2 = ZODIAC_ELEMENT[selPers.zodiac];
-      ctx.fillStyle = el2 ? ELEMENT_COLOR[el2] : '#d5b8ff'; ctx.font = '900 19px "Noto Sans TC", sans-serif';
-      ctx.fillText(personalityBigLabel(sel.id), gx + 14, sy); sy += 6;
-      ctx.fillStyle = '#f2e9ff'; ctx.font = '15px "Noto Sans TC", sans-serif';
-      sy = wrapText(selPers.relationZh || selPers.mbtiNoteZh, gx + 14, sy + 18, gridW - 28, 19, 3);
+    if(hasSel){
+      let sy = 550;
+      if(selPers){
+        const el2 = ZODIAC_ELEMENT[selPers.zodiac];
+        drawFittedText(personalityBigLabel(sel.id), gx + 14, sy, gridW - 28, '900 19px "Noto Sans TC", sans-serif', el2 ? ELEMENT_COLOR[el2] : '#d5b8ff', 'left', 13);
+        ctx.fillStyle = '#f2e9ff'; ctx.font = '14px "Noto Sans TC", sans-serif';
+        sy = wrapText(selPers.relationZh || selPers.mbtiNoteZh, gx + 14, sy + 18, gridW - 28, 17, 3);
+      }
+      ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
+      sy = wrapText(firstSentenceZh(sel.bioZh), gx + 14, sy + 2, gridW - 28, 16, 3);
+      drawFittedText(sel.quote ? `❝ ${sel.quote.quoteZh} — ${sel.quote.source}` : `✦ ${sel.knowledgeZh}`,
+        gx + 14, Math.min(sy + 14, 692), gridW - 28, 'bold 13px "Noto Sans TC", sans-serif', '#5ce1e6', 'left', 10);
     }
-    ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-    sy = wrapText(sel.bioZh, gx + 14, sy + 4, gridW - 28, 17, 2);
-    ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
-    wrapText(sel.quote ? `❝ ${sel.quote.quoteZh} — ${sel.quote.source}` : `✦ ${sel.knowledgeZh}`, gx + 14, sy + 4, gridW - 28, 17, 2);
   }
 
   function renderStageSelect(){
@@ -3973,11 +4026,11 @@
     }
     ctx.textAlign = 'left';
     ctx.fillStyle = stg.accent; ctx.font = 'bold 21px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(masked ? `${stageCursor+1}. ??? 隱藏地圖 HIDDEN STAGE` : `${stageCursor+1}. ${stg.nameZh}`, 868), 46, 96);
+    drawFittedText(masked ? `${stageCursor+1}. ??? 隱藏地圖 HIDDEN STAGE` : `${stageCursor+1}. ${stg.nameZh}`, 46, 96, 868, 'bold 21px "Noto Sans TC", sans-serif', stg.accent, 'left', 13);
     ctx.fillStyle = '#d9e4f5'; ctx.font = 'bold 14px monospace';
-    ctx.fillText(fitText(masked ? '??? · 開戰即解鎖 PLAY TO REVEAL' : stg.name, 868), 46, 118);
+    drawFittedText(masked ? '??? · 開戰即解鎖 PLAY TO REVEAL' : stg.name, 46, 118, 868, 'bold 14px monospace', '#d9e4f5', 'left', 10);
     ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(masked ? '代表詩人: ???   |   ⚙ ???' : `代表詩人: ${stg.poet}   |   ⚙ ${stg.gimmick.split('(')[0]}`, 868), 46, 140);
+    drawFittedText(masked ? '代表詩人: ???   |   ⚙ ???' : `代表詩人: ${stg.poet}   |   ⚙ ${stg.gimmick.split('(')[0]}`, 46, 140, 868, 'bold 14.5px "Noto Sans TC", sans-serif', '#ffd166', 'left', 10);
     ctx.fillStyle = '#ffe8a3'; ctx.font = '15px "Noto Sans TC", sans-serif';
     const ly = wrapText(masked ? '一座被時間封存的城市。踏上擂台，謎底自會揭曉。' : stg.loreZh, 46, 162, 868, 18, 2);
     ctx.fillStyle = '#d9e4f5'; ctx.font = '14px Georgia, serif';
@@ -4020,10 +4073,10 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = act ? '#ffd166' : '#ffffff'; ctx.font = 'bold 15.5px "Noto Sans TC", sans-serif';
       wrapText(cardMasked ? `${i+1}. ??? 隱藏地圖` : `${i+1}. ${s.nameZh}`, x+136, y+26, cw - 148, 19, 2);
-      ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(cardMasked ? 'HIDDEN STAGE' : s.poet, cw - 148), x+136, y+72);
+      drawFittedText(cardMasked ? 'HIDDEN STAGE' : s.poet, x+136, y+72, cw - 148, '13.5px "Noto Sans TC", sans-serif', '#a8b8d0', 'left', 9.5);
+      drawFittedText(cardMasked ? '' : s.name, x+136, y+86, cw - 148, '10.5px monospace', '#7f93b5', 'left', 8.5);
       ctx.fillStyle = '#80ed99'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
-      wrapText(cardMasked ? '開戰即解鎖 · PLAY TO REVEAL' : s.gimmick.split('(')[0], x+136, y+92, cw - 148, 16, 2);
+      wrapText(cardMasked ? '開戰即解鎖 · PLAY TO REVEAL' : s.gimmick.split('(')[0], x+136, y+102, cw - 148, 15, 1);
     });
 
     addBtn(W/2 - 200, 654, 400, 48, 'FIGHT ON THIS STAGE · 開戰 [ENTER]', '', '#ffd166', ()=>{
@@ -4081,39 +4134,89 @@
     addBtn(24, 16, 120, 40, '◀ BACK 返回', '', '#ff6b6b', ()=>{ scene = mapReturn; sfx.select(); });
     drawOutlinedText(`🌍 世界詩人地圖 · ${era.label}（${era.range}）`, W/2, 48, 'bold 27px "Noto Sans TC", sans-serif', era.id === 'contemporary' ? '#5ce1e6' : '#3a2a18', era.id === 'contemporary' ? '#000' : 'rgba(255,248,230,0.9)', 'center');
     const alive = poetsInEra(era);
+    if(mapSel && !alive.includes(mapSel)) mapSel = null;
     ctx.fillStyle = era.ink; ctx.font = 'bold 15px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(`此時代詩人 ${alive.length} 位 — 點選地圖上的名字選擇（鍵盤 ←→ 切換時代，Enter 選取）`, W/2, 76);
     // era timeline buttons
     MAP_ERAS.forEach((e, i)=>{
       const bw = 190;
-      addBtn(40 + i * (bw + 10), 580, bw, 40, `${e.label}`, e.range, e.accent, ()=>{ mapEra = i; mapSel = null; sfx.move(); }, i === mapEra);
+      addBtn(40 + i * (bw + 10), 580, bw, 40, `${e.label}`, e.range, e.accent, ()=>{ mapEra = i; mapSel = null; sfx.move(); }, i === mapEra, era.id !== 'contemporary');
     });
-    // markers (jitter duplicates deterministically)
-    const seen = {};
+    // Markers + decluttered labels: greedy collision-avoidance placement
+    // (spiral candidate offsets, leader lines), nearest-marker hover/click.
     const markers = alive.map(c => {
-      let [px, py] = mapXY(c.geo.lon, c.geo.lat, mx, my, mw, mh);
-      const key = `${Math.round(px/14)},${Math.round(py/14)}`;
-      const n = seen[key] = (seen[key] || 0) + 1;
-      if(n > 1){ px += ((n - 1) % 3 - 1) * 16; py += Math.floor((n - 1) / 3) * 15; }
-      return { c, px, py };
+      const [px, py] = mapXY(c.geo.lon, c.geo.lat, mx, my, mw, mh);
+      return { c, px, py, label: c.nameZh.split('·').pop() };
     });
-    for(const { c, px, py } of markers){
+    ctx.font = 'bold 11px "Noto Sans TC", sans-serif';
+    for(const m of markers){
+      m.lw = Math.ceil(ctx.measureText(m.label).width) + 8;
+      m.lh = 16;
+      m.density = markers.filter(o => o !== m && Math.abs(o.px - m.px) < 90 && Math.abs(o.py - m.py) < 40).length;
+    }
+    const placed = [];
+    const overlaps = (r) => placed.reduce((acc, q) => {
+      const ox = Math.min(r.x + r.w, q.x + q.w) - Math.max(r.x, q.x);
+      const oy = Math.min(r.y + r.h, q.y + q.h) - Math.max(r.y, q.y);
+      return acc + (ox > 0 && oy > 0 ? ox * oy : 0);
+    }, 0);
+    const candidates = [];
+    for(const d of [9, 18, 30, 44, 60, 78, 98]){
+      candidates.push([d, -8], [-d, -8], [0, -8 - d], [0, 8 + d],
+        [d * 0.75, -8 - d * 0.6], [-d * 0.75, -8 - d * 0.6],
+        [d * 0.75, 8 + d * 0.6], [-d * 0.75, 8 + d * 0.6]);
+    }
+    // Densest clusters first so their labels claim space; isolated poets
+    // can always take a far offset without colliding.
+    for(const m of [...markers].sort((a, b) => b.density - a.density)){
+      let best = null;
+      for(const [dx, dy] of candidates){
+        let lx = dx >= 0 ? m.px + dx : m.px + dx - m.lw;
+        if(dx === 0) lx = m.px - m.lw / 2;
+        let ly = m.py + dy - (dy > 0 ? 0 : m.lh / 2);
+        lx = clamp(lx, mx + 2, mx + mw - m.lw - 2);
+        ly = clamp(ly, my + 2, my + mh - m.lh - 2);
+        const rect = { x: lx, y: ly, w: m.lw, h: m.lh };
+        const dist = Math.hypot(lx + m.lw / 2 - m.px, ly + m.lh / 2 - m.py);
+        const score = overlaps(rect) * 4 + dist;
+        if(!best || score < best.score) best = { rect, score, dist };
+        if(score <= 12) break;
+      }
+      m.rect = best.rect; m.leader = best.dist > 26;
+      placed.push(best.rect);
+    }
+    // Hover = nearest marker/label centre only (no last-drawn wins).
+    let hoverM = null, hoverD = 1e9;
+    for(const m of markers){
+      const inLabel = mouseX >= m.rect.x && mouseX <= m.rect.x + m.rect.w && mouseY >= m.rect.y && mouseY <= m.rect.y + m.rect.h;
+      const d = inLabel ? 0 : Math.hypot(mouseX - m.px, mouseY - m.py);
+      if((inLabel || d < 16) && d < hoverD){ hoverD = d; hoverM = m; }
+    }
+    if(hoverM && (!mapSel || mapSel.id !== hoverM.c.id)) mapSel = hoverM.c;
+    for(const m of markers){
+      const { c, px, py, rect } = m;
       const isSel = mapSel && mapSel.id === c.id;
-      const hovered = Math.abs(mouseX - px) < 34 && Math.abs(mouseY - py) < 12;
-      hitBoxes.push({ x: px - 34, y: py - 11, w: 68, h: 22, onClick: ()=>{ mapSel = c; sfx.move(); } });
-      if(hovered && (!mapSel || mapSel.id !== c.id)) mapSel = c;
+      hitBoxes.push({ x: rect.x, y: rect.y, w: rect.w, h: rect.h, onClick: ()=>{ mapSel = c; sfx.move(); } });
+      hitBoxes.push({ x: px - 9, y: py - 9, w: 18, h: 18, onClick: ()=>{ mapSel = c; sfx.move(); } });
       ctx.save();
+      if(m.leader){
+        ctx.strokeStyle = era.id === 'contemporary' ? 'rgba(160,220,255,0.65)' : 'rgba(90,70,50,0.65)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(px, py);
+        ctx.lineTo(clamp(px, rect.x, rect.x + rect.w), clamp(py, rect.y, rect.y + rect.h));
+        ctx.stroke();
+      }
       ctx.fillStyle = isSel ? '#ffd166' : c.accentCol;
       ctx.beginPath(); ctx.arc(px, py, isSel ? 7 : 5, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#111'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.font = `${isSel ? '900 15px' : 'bold 12.5px'} "Noto Sans TC", sans-serif`;
-      ctx.textAlign = 'left';
-      const label = c.nameZh.split('·').pop();
-      const tw = ctx.measureText(label).width;
-      ctx.fillStyle = era.id === 'contemporary' ? 'rgba(4,16,34,0.78)' : 'rgba(255,248,230,0.82)';
-      ctx.fillRect(px + 8, py - 10, tw + 8, 19);
-      ctx.fillStyle = isSel ? '#b8860b' : era.ink;
-      ctx.fillText(label, px + 12, py + 4);
+      ctx.fillStyle = isSel ? 'rgba(255,209,102,0.95)' : (era.id === 'contemporary' ? 'rgba(4,16,34,0.80)' : 'rgba(255,248,230,0.88)');
+      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+      ctx.strokeStyle = isSel ? '#8a5a2b' : 'rgba(0,0,0,0.25)'; ctx.lineWidth = isSel ? 1.8 : 1;
+      ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
+      ctx.font = `${isSel ? '900' : 'bold'} 11px "Noto Sans TC", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = isSel ? '#4a2f16' : era.ink;
+      ctx.fillText(m.label, rect.x + rect.w / 2, rect.y + 12.5);
       ctx.restore();
     }
     // selected poet card
@@ -4122,10 +4225,10 @@
       drawPanel(40, 632, W - 80, 72, 'rgba(8,13,28,0.94)', sel.accentCol);
       SPRITES.drawPortrait(ctx, sel, 52, 640, 56, 56, false, 'idle');
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 19px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(`${displayTitle(sel)} · ${sel.years} · ${sel.geo.placeZh} · ${personalityBigLabel(sel.id)}`, 760), 122, 660);
-      ctx.fillStyle = '#ffe8a3'; ctx.font = '14.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(sel.bioZh, 760), 122, 686);
+      drawFittedText(`${displayTitle(sel)} · ${sel.years} · ${sel.geo.placeZh} · ${personalityBigLabel(sel.id)}`,
+        122, 658, 760, 'bold 19px "Noto Sans TC", sans-serif', '#ffffff', 'left', 12);
+      ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
+      wrapText(firstSentenceZh(sel.bioZh), 122, 678, 760, 16, 2);
       addBtn(W - 300, 644, 248, 48, mapReturn === 'stageSelect' ? '以其主場開戰 ▶' : '選擇此詩人 ▶', '', '#ffd166', ()=>chooseFromMap(sel), true);
     }
   }
@@ -4134,7 +4237,8 @@
     if(mapReturn === 'stageSelect'){
       stageCursor = sel.homeStage || 0;
       stagePage = Math.floor(stageCursor / 12);
-      scene = 'stageSelect';
+      revealStage(D.STAGES[stageCursor]);
+      startMatch(p1Team, p2Team, stageCursor, gameMode);
       return;
     }
     if(mapReturn === 'title'){ gameMode = 'quick1v1'; p1Team = []; p2Team = []; }
@@ -4156,7 +4260,10 @@
       if(stageFilter === 'era'){
         const a = resident.geo, b = p1c.geo;
         if(!a || !b) return false;
-        return Math.abs((a.birth || 0) - (b.birth || 0)) <= 150;
+        const aEnd = a.death === null || a.death === undefined ? 2026 : a.death;
+        const bEnd = b.death === null || b.death === undefined ? 2026 : b.death;
+        const overlap = a.birth <= bEnd && b.birth <= aEnd;
+        return overlap || Math.abs(a.birth - b.birth) <= 60;
       }
       if(stageFilter === 'poet') return p1Team.includes(s.poetId) || p2Team.includes(s.poetId);
       return true;
@@ -4287,56 +4394,53 @@
     });
     ctx.textAlign = 'left';
     ctx.fillStyle = c.accentCol; ctx.font = 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(displayTitle(c) + (unlocked ? '' : '  🔒 HIDDEN'), 700), 568, 152);
+    drawFittedText(displayTitle(c) + (unlocked ? '' : '  🔒 HIDDEN'), 568, 152, 654, 'bold 26px "Segoe UI", "Noto Sans TC", sans-serif', c.accentCol, 'left', 15);
     ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 15.5px monospace';
-    ctx.fillText(fitText(`${c.country} (${c.years}) · ${c.archetype} · Mastery Lv.${rank.lv} ${rank.zh}`, 650), 568, 176);
+    drawFittedText(`${c.country} (${c.years}) · ${c.archetype} · Mastery Lv.${rank.lv} ${rank.zh}`, 568, 176, 654, 'bold 15.5px monospace', '#5ce1e6', 'left', 10);
     const pers = personalityOf(c.id);
     if(pers){
       const el = ZODIAC_ELEMENT[pers.zodiac];
-      ctx.fillStyle = el ? ELEMENT_COLOR[el] : '#d5b8ff'; ctx.font = '900 22px "Noto Sans TC", sans-serif';
-      ctx.fillText(personalityBigLabel(c.id), 568, 202);
-      ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(pers.zodiacBasis, 380), 880, 202);
+      const elCol = el ? ELEMENT_COLOR[el] : '#d5b8ff';
+      drawFittedText(personalityBigLabel(c.id), 568, 202, 300, '900 22px "Noto Sans TC", sans-serif', elCol, 'left', 14);
+      drawFittedText(pers.zodiacBasis, 1222, 202, 340, '13.5px "Noto Sans TC", sans-serif', '#a8b8d0', 'right', 10);
     }
 
     SPRITES.drawPortrait(ctx, c, 48, 174, 220, 255, false, 'idle');
-    const demo = { char: c, x: 158, y: 660, facing:1, state:'idle', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:true };
-    SPRITES.drawFighter(ctx, demo, time, 660);
+    const demo = { char: c, x: 158, y: 668, facing:1, state:'idle', anim:time, crouching:false, blocking:false, attack:null, buffTime:0, counter:0, enjabGlow:0, rollT:0, hitstun:0, trail:[], onGround:true };
+    ctx.save();
+    ctx.translate(158, 668); ctx.scale(0.60, 0.60); ctx.translate(-158, -668);
+    SPRITES.drawFighter(ctx, demo, time, 668);
+    ctx.restore();
 
     if(codexTab === 'profile'){
-      let cy = 216;
+      let cy = 214;
       if(pers){
-        ctx.fillStyle = '#f2e9ff'; ctx.font = '15.5px "Noto Sans TC", sans-serif';
-        cy = wrapText(pers.relationZh || pers.mbtiNoteZh, 568, cy + 12, 654, 20, 2);
+        ctx.fillStyle = '#f2e9ff'; ctx.font = '15px "Noto Sans TC", sans-serif';
+        cy = wrapText(pers.relationZh || pers.mbtiNoteZh, 568, cy + 12, 654, 19, 2);
       }
-      ctx.fillStyle = '#ffe8a3'; ctx.font = '15px "Noto Sans TC", sans-serif';
-      cy = wrapText(c.bioZh, 568, cy + 6, 654, 20, 5);
-      ctx.fillStyle = '#ffffff'; ctx.font = '14px Georgia, serif';
-      cy = wrapText(c.bio, 568, cy + 4, 654, 18, 4);
-      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
-      cy = wrapText(`✦ ${c.knowledgeZh}${c.geo ? ` · 主要活動地：${c.geo.placeZh}` : ''}`, 568, cy + 6, 654, 18, 2);
+      ctx.fillStyle = '#ffe8a3'; ctx.font = '14px "Noto Sans TC", sans-serif';
+      cy = wrapText(c.bioZh, 568, cy + 4, 654, 18, 5);
+      ctx.fillStyle = '#ffffff'; ctx.font = '13px Georgia, serif';
+      cy = wrapText(c.bio, 568, cy + 2, 654, 16, 7);
+      ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
+      cy = wrapText(`✦ ${c.knowledgeZh}${c.geo ? ` · 主要活動地：${c.geo.placeZh}` : ''}`, 568, cy + 4, 654, 17, 2);
       // Authentic quotation (original line / published translation) — kept
       // distinct from the original battle captions used for moves.
       if(c.quote){
-        const qy = 486; // fixed: text block above capped to end <=460, quote box 486-618, rationale 634
-        drawPanel(568, qy, 654, 132, 'rgba(255,209,102,0.08)', '#ffd166');
-        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px "Noto Sans TC", sans-serif';
-        ctx.fillText(`❝ 原詩句 AUTHENTIC LINE · ${c.quote.langNote}`, 584, qy + 26);
-        ctx.fillStyle = '#ffffff'; ctx.font = 'italic 17px Georgia, "Noto Sans TC", serif';
-        let qy2 = wrapText(c.quote.quoteEn, 584, qy + 54, 622, 21, 2);
-        ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif';
-        qy2 = wrapText(c.quote.quoteZh, 584, qy2 + 4, 622, 22, 2);
-        ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
-        ctx.fillText(fitText(`— ${c.quote.source}`, 622), 584, qy + 120);
+        const qy = 522; // text block above ends <=512; quote box 522-626
+        drawPanel(568, qy, 654, 104, 'rgba(255,209,102,0.08)', '#ffd166');
+        drawFittedText(`❝ 原詩句 AUTHENTIC LINE · ${c.quote.langNote}`, 584, qy + 22, 622, 'bold 14px "Noto Sans TC", sans-serif', '#ffd166', 'left', 10);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'italic 15.5px Georgia, "Noto Sans TC", serif';
+        let qy2 = wrapText(c.quote.quoteEn, 584, qy + 44, 622, 19, 2);
+        ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 16px "Noto Sans TC", sans-serif';
+        qy2 = wrapText(c.quote.quoteZh, 584, qy2 + 2, 622, 20, 1);
+        drawFittedText(`— ${c.quote.source}`, 584, qy + 96, 622, '13px "Segoe UI", "Noto Sans TC", sans-serif', '#a8b8d0', 'left', 10);
       }
       if(pers){
-        ctx.fillStyle = '#d5b8ff'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-        ctx.fillText(fitText(`MBTI ${pers.mbti}（詮釋性歸屬）：${pers.mbtiNoteZh}`, 654), 568, 634);
+        drawFittedText(`MBTI ${pers.mbti}（詮釋性歸屬）：${pers.mbtiNoteZh}`, 568, 642, 654, '13.5px "Noto Sans TC", sans-serif', '#d5b8ff', 'left', 10);
       }
-      ctx.fillStyle = '#d9e4f5'; ctx.font = '14px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(`♫ 主題音樂：${BGM_THEMES[themeForChar(c.id)].label}`, 654), 568, 652);
-      ctx.fillStyle = '#a8b8d0';
-      ctx.fillText(fitText(`主場舞台：${stage.nameZh} · ${c.style} · ${c.prop}意象`, 654), 568, 676);
+      drawFittedText(`♫ 主題音樂：${BGM_THEMES[themeForChar(c.id)].label}`, 568, 660, 654, '14px "Segoe UI", "Noto Sans TC", sans-serif', '#d9e4f5', 'left', 10);
+      drawFittedText(`主場舞台：${stage.nameZh} · ${c.style} · ${c.prop}意象`, 568, 678, 654, '14px "Segoe UI", "Noto Sans TC", sans-serif', '#a8b8d0', 'left', 10);
     } else if(codexTab === 'moves'){
       const moves = [
         ['[J] LIGHT', c.moves.light],
@@ -4349,27 +4453,27 @@
         const x = 568 + col*330, y = 202 + row*198, w = 312, h = 190;
         drawPanel(x, y, w, h, 'rgba(255,255,255,0.04)', index >= 2 ? '#ffd166' : c.accentCol);
         ctx.fillStyle = index >= 2 ? '#ffd166' : c.accentCol; ctx.font = 'bold 15px "Segoe UI", "Noto Sans TC", sans-serif';
-        ctx.fillText(fitText(`${tag} · ${move.name} · ${move.nameZh}`, w-20), x+12, y+22);
+        drawFittedText(`${tag} · ${move.name} · ${move.nameZh}`, x+12, y+22, w-24, 'bold 15px "Segoe UI", "Noto Sans TC", sans-serif', index >= 2 ? '#ffd166' : c.accentCol, 'left', 10);
         ctx.fillStyle = '#d9e4f5'; ctx.font = 'italic 13.5px Georgia, serif';
         let my = wrapText(move.explanation, x+12, y+46, w-24, 17, 4);
         ctx.fillStyle = '#ffe8a3'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
         my = wrapText(move.explanationZh, x+12, my+4, w-24, 17, 4);
         ctx.fillStyle = '#80ed99'; ctx.font = 'bold 12.5px monospace';
-        ctx.fillText(fitText(`${move.src}`, w-24), x+12, y+180);
+        drawFittedText(`${move.src}`, x+12, y+180, w-24, 'bold 12.5px monospace', '#80ed99', 'left', 9.5);
       });
       const superMove = c.moves.super;
       drawPanel(568, 598, 654, 76, 'rgba(255,209,102,0.09)', '#ffd166');
       ctx.fillStyle = '#ffd166'; ctx.font = 'bold 15px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(`[SPACE] ${superMove.name} · ${superMove.nameZh}`, 630), 580, 620);
+      drawFittedText(`[SPACE] ${superMove.name} · ${superMove.nameZh}`, 580, 620, 630, 'bold 15px "Segoe UI", "Noto Sans TC", sans-serif', '#ffd166', 'left', 10);
       ctx.fillStyle = '#d9e4f5'; ctx.font = '13.5px "Segoe UI", "Noto Sans TC", sans-serif';
       wrapText(`${superMove.explanationZh}`, 580, 644, 630, 18, 2);
     } else {
       // Stage tour: scene thumbnail first, then the poet-linked lore.
       drawPanel(568, 196, 654, 492, 'rgba(255,255,255,0.04)', stage.accent);
       ctx.fillStyle = stage.accent; ctx.font = 'bold 21px "Segoe UI", "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(`${stage.nameZh}`, 626), 582, 226);
+      drawFittedText(`${stage.nameZh}`, 582, 226, 626, 'bold 21px "Segoe UI", "Noto Sans TC", sans-serif', stage.accent, 'left', 12);
       ctx.fillStyle = '#d9e4f5'; ctx.font = 'bold 14px monospace';
-      ctx.fillText(fitText(stage.name, 626), 582, 248);
+      drawFittedText(stage.name, 582, 248, 626, 'bold 14px monospace', '#d9e4f5', 'left', 10);
       STAGES_API.drawStageThumbnail(ctx, stage, 582, 260, 626, 220, time);
       if(!STAGES_API.hasPaintedStage(stage)){
         ctx.fillStyle = 'rgba(6,9,20,0.72)'; ctx.fillRect(582, 452, 626, 28);
@@ -4384,7 +4488,7 @@
       ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
       wrapText(`⚙ ${stage.gimmick}`, 582, sy + 6, 626, 18, 2);
       ctx.fillStyle = '#a8b8d0'; ctx.font = '13.5px monospace';
-      ctx.fillText(fitText(`Stage ${c.homeStage+1} / ${D.STAGES.length} · ${stage.poet} · ♫ ${BGM_THEMES[themeForChar(c.id)].label}`, 626), 582, 674);
+      drawFittedText(`Stage ${c.homeStage+1} / ${D.STAGES.length} · ${stage.poet} · ♫ ${BGM_THEMES[themeForChar(c.id)].label}`, 582, 674, 626, '13.5px monospace', '#a8b8d0', 'left', 9.5);
     }
   }
 
@@ -4940,15 +5044,15 @@
     drawOutlinedText(String(Math.ceil(roundTimer)).padStart(2,'0'), W/2, 72, '900 54px "Impact", sans-serif', gState.climaxTriggered ? '#ff4d6d' : '#ff9f1c', '#1a0600', 'center');
     drawPanel(W/2 - 195, 80, 390, 38, 'rgba(8,12,24,0.86)', currentStage.accent);
     ctx.textAlign = 'center'; ctx.fillStyle = currentStage.accent; ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText('STAGE: ' + currentStage.gimmick.split('(')[0].trim(), 372), W/2, 95);
+    drawFittedText(`${currentStage.nameZh} · ${currentStage.gimmick.split('(')[0].trim()}`, W/2, 95, 372, 'bold 13px "Noto Sans TC", sans-serif', currentStage.accent, 'center', 9.5);
     const ostLabel = (BGM_THEMES[SND.curTheme] || BGM_THEMES.arcade).label;
     ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 12.5px "Noto Sans TC", sans-serif';
-    ctx.fillText(fitText(`♫ ${ostLabel}${gState.climaxTriggered ? ' · CLIMAX!' : ''}`, 372), W/2, 111);
+    drawFittedText(`♫ ${ostLabel}${gState.climaxTriggered ? ' · CLIMAX!' : ''}`, W/2, 111, 372, 'bold 12.5px "Noto Sans TC", sans-serif', '#ffe8a3', 'center', 9.5);
 
     // Classic Arcade Blue/Red Nameplates below HP Bar + Guard Gauge
     ctx.font = 'bold 17px "Impact", "Noto Sans TC", sans-serif';
-    drawOutlinedText(fitText(`${p1.char.name} · ${p1.char.nameZh}`, 310), 124, 78, 'bold 17px "Impact", "Noto Sans TC", sans-serif', '#9bf6ff', '#001233', 'left');
-    drawOutlinedText(fitText(`${p2.char.nameZh} · ${p2.char.name}`, 310), W - 124, 78, 'bold 17px "Impact", "Noto Sans TC", sans-serif', '#ff8fa3', '#330000', 'right');
+    drawOutlinedText(`${p1.char.name} · ${p1.char.nameZh}`, 124, 78, 'bold 17px "Impact", "Noto Sans TC", sans-serif', '#9bf6ff', '#001233', 'left', 310);
+    drawOutlinedText(`${p2.char.nameZh} · ${p2.char.name}`, W - 124, 78, 'bold 17px "Impact", "Noto Sans TC", sans-serif', '#ff8fa3', '#330000', 'right', 310);
     [[124, p1, true], [W - 124 - 92, p2, false]].forEach(([gx, f, isLeft])=>{
       const gp = clamp((f.guardHp || 100)/100, 0, 1);
       ctx.fillStyle = '#0d1526'; ctx.fillRect(gx, 88, 92, 6);
@@ -4994,12 +5098,12 @@
     }
 
     if(affinityBanner && affinityBanner.t > 0){
-      drawPanel(W/2 - 400, 126, 800, 56, 'rgba(10, 8, 30, 0.92)', '#d5b8ff');
+      drawPanel(W/2 - 440, 124, 880, 74, 'rgba(10, 8, 30, 0.92)', '#d5b8ff');
+      drawFittedText(affinityBanner.line1, W/2, 148, 852, '900 19px "Noto Sans TC", sans-serif', '#f2e9ff', 'center', 12);
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#f2e9ff'; ctx.font = '900 19px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(affinityBanner.line1, 776), W/2, 150);
-      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 15.5px "Noto Sans TC", sans-serif';
-      ctx.fillText(fitText(affinityBanner.line2, 776), W/2, 173);
+      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 15px "Noto Sans TC", sans-serif';
+      wrapText(affinityBanner.line2, W/2, 170, 852, 18, 2);
+      ctx.textAlign = 'left';
     }
     // Non-intrusive Live Verse Toast (Centered neatly between left & right POW meters!)
     if(poemCard && !cine){
@@ -5016,10 +5120,10 @@
     // Center Round / KO Announce (clamped so long stage gimmick subtitles never clip off-screen!)
     if(announce.t > 0){
       ctx.font = 'italic 900 66px "Impact", "Noto Sans TC", sans-serif';
-      drawOutlinedText(fitText(announce.text, 1160), W/2, 280, 'italic 900 66px "Impact", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center');
+      drawOutlinedText(announce.text, W/2, 280, 'italic 900 66px "Impact", "Noto Sans TC", sans-serif', '#ffd166', '#000', 'center', 1160);
       if(announce.sub){
         ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
-        drawOutlinedText(fitText(announce.sub, 1140), W/2, 326, 'bold 24px "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center');
+        drawOutlinedText(announce.sub, W/2, 326, 'bold 24px "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center', 1140);
       }
     }
 

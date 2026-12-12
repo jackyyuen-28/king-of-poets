@@ -6,7 +6,7 @@ window.POET_EXPANSION_26 = [
     sources: [{ title: 'Yin Jiang', url: 'https://zh.wikipedia.org/wiki/%E9%A3%B2%E6%B1%9F' }],
     character: {
       id: 'yin_jiang', name: 'YIN JIANG', fullName: 'YIN JIANG', nameZh: '飲江',
-      country: 'HONG KONG / CHINA', flag: '🇭🇰', years: '1968–', region: 'eastasia', era: 'contemporary',
+      country: 'HONG KONG / CHINA', flag: '🇭🇰', years: '1949–', region: 'eastasia', era: 'contemporary',
       movement: 'sinophone', archetype: 'URBAN WORDCUTTER · 城市斷句', style: 'HONG KONG STREET LANGUAGE',
       topCol: '#243A56', accentCol: '#F05D5E', pantsCol: '#111827', skin: '#D7A77E', hair: '#17161A', eyeCol: '#201C1D',
       outfit: 'modern', hairStyle: 'short', glasses: false, facial: 'none', prop: 'mic', companion: 'none', pitch: 0.93,
@@ -36,7 +36,7 @@ window.POET_EXPANSION_26 = [
     sources: [{ title: 'Choi Yan-pui', url: 'https://zh.wikipedia.org/wiki/%E8%94%A1%E7%82%8E%E5%9F%B9' }],
     character: {
       id: 'choi_yan_pui', name: 'CHOI', fullName: 'CHOI YAN-PUI', nameZh: '蔡炎培',
-      country: 'HONG KONG', flag: '🇭🇰', years: '1945–', region: 'eastasia', era: 'contemporary',
+      country: 'HONG KONG', flag: '🇭🇰', years: '1935–2021', region: 'eastasia', era: 'contemporary',
       movement: 'sinophone', archetype: 'BILINGUAL WARRIOR · 雙語詩劍', style: 'CITY & LANGUAGE',
       topCol: '#34506F', accentCol: '#FFD166', pantsCol: '#1A202C', skin: '#D4A37B', hair: '#252124', eyeCol: '#29201C',
       outfit: 'modern', hairStyle: 'short', glasses: true, facial: 'none', prop: 'book', companion: 'none', pitch: 0.9,
