@@ -2146,9 +2146,9 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "jacky_yuen": {
-  "bioLong": "Jacky Man-leuk Yuen, pen name Yinghuo (born 16 October 1986), is a Hong Kong poet who also holds a PhD in biochemistry from the Chinese University of Hong Kong, lectures part-time, mentors iGEM synthetic-biology teams, writes newspaper columns and teaches creative writing. His collections include Synaptic Gap, Red Earth Blueprint, Species Formation, Species Propagation and Ecological Succession; the last gathers poems of 2023–24, the post-pandemic years, under the sign of a community changing over time. Critics note the long, digressive, apparently rambling line that suddenly lands a single sentence and knocks the reader down. He has received the Hong Kong Arts Development Award for Young Artist (Literary Arts), the Motie Poetry Award Poet of the Year (2023), and championships in the Youth and University Literature Awards; his poems are translated into several languages.",
-  "bioLongZh": "阮文略，筆名熒惑，1986年10月16日生，香港詩人，香港中文大學生物化學哲學博士，兼職講師，指導iGEM合成生物學團隊，撰寫報章專欄並教授創意寫作。詩集包括《突觸間隙》、《赤地藍圖》、《物種形成》、《物種繁衍》與《生態演替》；《生態演替》收2023至2024年後疫情時期的詩，以群落隨時間變遷為記。評者指出他的詩篇幅綿長、瑣碎東拉西扯，卻常突然一句把讀者打倒。曾獲香港藝術發展獎青年新秀獎（文學）、磨鐵詩歌獎2023年度詩人、青年文學獎及大學文學獎冠軍，詩作被譯成多種語言。",
-  "knowZh": "〈過青衣北橋〉：此岸荃灣，彼岸青衣——過橋後兩岸互換。",
+  "bioLong": "Jacky Yuen Man-leuk (born 16 October 1986), pen name Yinghuo, is a Hong Kong poet who also lectures part-time and teaches creative writing. His poems often begin from everyday life, the natural world and experience of the city, in plain language with a questioning, reflective turn. Representative works include 'The Pianist of Kyiv' (2014), 'Sang Rou' (2017, in the collection Wan Bi Sang Rou), 'To the Birds on the Bridge' (2019), 'Secret' (2019), 'Bones Shall Ring — for Zeyar Lynn' (2019), 'After Reading' (from the period of Synaptic Gap), 'Turning Over a Stone' (2026) and 'Night Voyage II' (2026, in Secondary Succession). He has received the Hong Kong Arts Development Award for Young Artist (Literary Arts) and the Motie Poetry Award Poet of the Year, and his poems have been translated into several languages.",
+  "bioLongZh": "阮文略，筆名熒惑，1986年10月16日生，香港詩人，兼職講師並教授創意寫作。作品常以身邊日常、自然生態及城市經驗為切入點，語言質樸而具思辨力。代表作包括〈基輔的鋼琴師〉（2014）、〈桑柔〉（2017，收錄於詩集《菀彼桑柔》）、〈致橋上的鳥兒〉（2019）、〈秘密〉（2019）、〈骨將鳴——致 Zeyar Lynn〉（2019）、〈書事了〉（《突觸間隙》時期作品）、〈翻開石頭〉（2026）與〈夜航二〉（2026，收錄於詩集《次生演替》）。曾獲香港藝術發展獎青年新秀獎（文學）與磨鐵詩歌獎年度詩人，詩作被譯成多種語言。",
+  "knowZh": "〈秘密〉（2019）：長夜不會永無終結，但是血，血永遠流動。",
   "geo": {
    "lat": 22.32,
    "lon": 114.17,

@@ -1156,9 +1156,9 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "high"
  },
  "jacky_yuen": {
-  "quoteEn": "Crossing the bridge: this shore is Tsuen Wan, the other shore is Tsing Yi.",
-  "quoteZh": "過橋，此岸是荃灣，彼岸是青衣。",
-  "source": "〈過青衣北橋〉, 《生態演替》pp.260–263 (Head Hole excerpt, dated 27-3-2025)",
+  "quoteEn": "The long night will not last forever, but blood — blood flows forever.",
+  "quoteZh": "長夜不會永無終結，但是血，血永遠流動。",
+  "source": "〈秘密〉(2019); author-supplied text",
   "langNote": "原文／譯文",
   "confidence": "high"
  },
