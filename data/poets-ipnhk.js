@@ -119,8 +119,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "typhoon",
    "gimmick": "VICTORIA HARBOUR MIRROR · 維港・鏡花",
-   "lore": "A painted arena evoking Hong Kong harbour at dusk, pomegranate branch, kite over border hills.",
-   "loreZh": "以維港・鏡花為景的繪畫擂台，呼應宋子江的作品世界。",
+   "lore": "Victoria Harbour at dusk: a pomegranate branch leans over the water, a kite crosses the border hills, and the petals of Self-Devouring Flower drift between two languages.",
+   "loreZh": "維港黃昏，石榴枝斜入水面，風箏越過邊境山丘——《自噬之花》的花瓣在兩種語言之間漂移，自我被搬運後還剩下甚麼。",
    "imagePrompt": "Hong Kong harbour at dusk, pomegranate branch, kite over border hills"
   }
  },
@@ -243,8 +243,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "clockwork",
    "gimmick": "BOUNDARY BOOKSTORE NIGHT · 界限書店・夜",
-   "lore": "A painted arena evoking independent Hong Kong bookstore at night, stacked books, ghost-fire lights.",
-   "loreZh": "以界限書店・夜為景的繪畫擂台，呼應陳子謙的作品世界。",
+   "lore": "Between the book walls of a midnight bookshop, ghost-fires light one by one and slowly take human shape — the shadow, it turns out, is fertile.",
+   "loreZh": "深夜書店的書牆之間，鬼火一盞盞亮起，漸漸長出人形；《豐饒的陰影》原來不是暗，而是暗處藏着的豐盛。",
    "imagePrompt": "independent Hong Kong bookstore at night, stacked books, ghost-fire lights"
   }
  },
@@ -367,8 +367,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "clockwork",
    "gimmick": "QUEEN'S ROAD TRAMLINE · 皇后大道・電車線",
-   "lore": "A painted arena evoking old Hong Kong tram on Queen's Road, film frames, stacked memory books.",
-   "loreZh": "以皇后大道・電車線為景的繪畫擂台，呼應鄭政恆的作品世界。",
+   "lore": "A tram rattles down Queen's Road, its windows cutting old streets, cinemas and journeys into film frames; this city is archived by montage, not monuments.",
+   "loreZh": "電車沿皇后大道駛過，車窗把舊街、戲院與遠遊剪成一格格膠片——《記憶前書》到《記憶散步》，這座城靠蒙太奇存檔。",
    "imagePrompt": "old Hong Kong tram on Queen's Road, film frames, stacked memory books"
   }
  },
@@ -491,8 +491,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "typhoon",
    "gimmick": "NGAU TAU KOK ESTATE · 牛頭角下邨・長鏡頭",
-   "lore": "A painted arena evoking Hong Kong public housing estate corridors, laundry poles, warm windows.",
-   "loreZh": "以牛頭角下邨・長鏡頭為景的繪畫擂台，呼應周漢輝的作品世界。",
+   "lore": "Laundry poles line the corridors of Ngau Tau Kok Lower Estate, warm windows lighting cell by cell while the long take follows those the city refuses to see.",
+   "loreZh": "牛頭角下邨走廊晾着衣物，暖黃窗光一格格亮起。長鏡頭不切走，靜靜跟隨那些城市視而不見的人走完整條走廊。",
    "imagePrompt": "Hong Kong public housing estate corridors, laundry poles, warm windows"
   }
  },
@@ -615,8 +615,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "echo",
    "gimmick": "WHITE NOISE CLASSROOM · 白噪音・課室",
-   "lore": "A painted arena evoking Hong Kong classroom window, white noise waves, birds over harbour.",
-   "loreZh": "以白噪音・課室為景的繪畫擂台，呼應曾詠聰的作品世界。",
+   "lore": "White noise washes over the desks as seabirds cross the classroom window; refusal, here, is an ethic — a way of holding on to those who want to let go.",
+   "loreZh": "課室窗外海鳥掠過，白噪音漫過課桌。《戒和同修》說拒絕也可以是倫理——不想擁抱的此刻，先守住想輕生的人。",
    "imagePrompt": "Hong Kong classroom window, white noise waves, birds over harbour"
   }
  },
@@ -739,8 +739,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "tide",
    "gimmick": "SHORE OF FRAGMENTS · 碎浪之岸",
-   "lore": "A painted arena evoking sea waves breaking on Hong Kong rocks, fragments of paper, wild cat silhouette.",
-   "loreZh": "以碎浪之岸為景的繪畫擂台，呼應嚴瀚欽的作品世界。",
+   "lore": "Waves break on the rocks and beat back again, paper fragments and a wild cat's shadow crossing the shore — between breaking and beating, writing and close reading share one stance.",
+   "loreZh": "浪在礁石上碎開，又一下下拍打回來，紙片與野貓的影子掠過岸邊。《碎與拍打之間》，創作與細讀是同一套身法。",
    "imagePrompt": "sea waves breaking on Hong Kong rocks, fragments of paper, wild cat silhouette"
   }
  },
@@ -863,8 +863,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "whitesnow",
    "gimmick": "SEA OF NO LIGHT · 無光之海",
-   "lore": "A painted arena evoking night sea and forest, singing bowl, torii path in mist.",
-   "loreZh": "以無光之海為景的繪畫擂台，呼應盧真瑜的作品世界。",
+   "lore": "A lightless sea joins a nightless forest; a singing bowl sounds through mist along a torii path into dream. It asks, and does not grasp.",
+   "loreZh": "沒有光的海連着沒有夜的森，頌缽聲在霧裏傳開，鳥居小徑通向夢的深處。《入不退地》只叩問，不攫取。",
    "imagePrompt": "night sea and forest, singing bowl, torii path in mist"
   }
  },
@@ -987,8 +987,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "clockwork",
    "gimmick": "SHENZHEN ASSEMBLY LINE · 深圳・流水線",
-   "lore": "A painted arena evoking Shenzhen factory assembly line at night, falling screw, dormitory window.",
-   "loreZh": "以深圳・流水線為景的繪畫擂台，呼應許立志的作品世界。",
+   "lore": "Beside a Shenzhen assembly line at night, a screw falls to the floor and a dormitory window still burns — an iron moon swallowed, youth ground down by machines.",
+   "loreZh": "深圳深夜的流水線旁，一顆螺絲掉在地上，宿舍窗還亮着。〈我咽下一枚鐵做的月亮〉——那是被機台磨低的青春留下的證詞。",
    "imagePrompt": "Shenzhen factory assembly line at night, falling screw, dormitory window"
   }
  },
@@ -1111,8 +1111,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "tide",
    "gimmick": "SOUTH OCEAN PORT · 下南洋・萬象港",
-   "lore": "A painted arena evoking Southeast Asian port, elephant silhouette, rock stage lights over sea.",
-   "loreZh": "以下南洋・萬象港為景的繪畫擂台，呼應楊碧薇的作品世界。",
+   "lore": "At dusk in Vientiane an elephant's silhouette recedes while rock-stage lights rake the sea; the old migration route south measures freedom against the ocean.",
+   "loreZh": "萬象黃昏，大象的剪影遠去，搖滾舞台的燈照着海面。《下南洋》沿舊移民路線南行，自由要用大海來量度。",
    "imagePrompt": "Southeast Asian port, elephant silhouette, rock stage lights over sea"
   }
  },
@@ -1235,8 +1235,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "whitesnow",
    "gimmick": "GOLDEN SNOW HIGHWAY · 金雪・公路",
-   "lore": "A painted arena evoking Harbin snow, golden light, highway window, pomegranate sea.",
-   "loreZh": "以金雪・公路為景的繪畫擂台，呼應曹疏影的作品世界。",
+   "lore": "Harbin snow falls through golden light past a highway window, a pomegranate sea flashing by — light and swift, yet carrying the weight of the world.",
+   "loreZh": "哈爾濱的雪在金光裏落下，公路車窗外一閃而過的是石榴海。《金雪》輕靈迅疾，抱起的卻是世界之重。",
    "imagePrompt": "Harbin snow, golden light, highway window, pomegranate sea"
   }
  },
@@ -1359,8 +1359,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "clockwork",
    "gimmick": "EXPRESS CHINA ROUTE · 快遞中國・驛路",
-   "lore": "A painted arena evoking Chinese city courier route, parcels, cherry blossoms, Wuhan street.",
-   "loreZh": "以快遞中國・驛路為景的繪畫擂台，呼應王二冬的作品世界。",
+   "lore": "Parcels travel the courier route through cherry blossoms and Wuhan streets — collect, transfer, transport, deliver — Chinese characters written across a continent.",
+   "loreZh": "包裹沿驛路穿過櫻花與武漢街道，收、轉、運、派——《快遞中國》把快件讀成寫在九百六十萬平方公里上的漢字。",
    "imagePrompt": "Chinese city courier route, parcels, cherry blossoms, Wuhan street"
   }
  },
@@ -1483,8 +1483,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "mirrors",
    "gimmick": "MENGXI RIVER TOWN · 孟溪那邊・新市",
-   "lore": "A painted arena evoking Yangtze delta canal town, conch shell, Bonn street, sea beyond sea.",
-   "loreZh": "以孟溪那邊・新市為景的繪畫擂台，呼應胡桑的作品世界。",
+   "lore": "A canal town in the Yangtze delta, a conch shell on the bank, Bonn streets far away; on the other shore lies a sea larger than the sea.",
+   "loreZh": "長江三角洲的運河小鎮，海螺殼擱在岸邊，波恩的街道在遠方。《在孟溪那邊》重構封閉村落，另一岸是比海更多的海。",
    "imagePrompt": "Yangtze delta canal town, conch shell, Bonn street, sea beyond sea"
   }
  },
@@ -1607,8 +1607,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "echo",
    "gimmick": "RENMIN UNIVERSITY GATE · 人間・零度校園",
-   "lore": "A painted arena evoking Beijing university campus, dove, zero sign in sky, human world street.",
-   "loreZh": "以人間・零度校園為景的繪畫擂台，呼應楊慶祥的作品世界。",
+   "lore": "Above a Beijing campus a dove crosses an enormous zero; daily fragments pressed into cut lines, crying and love set against the void.",
+   "loreZh": "北京校園上空，白鴿掠過一個巨大的零。《這些年，在人間》的日常碎片被壓成截句，哭泣與愛用來對抗虛無。",
    "imagePrompt": "Beijing university campus, dove, zero sign in sky, human world street"
   }
  },
@@ -1731,8 +1731,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "whitesnow",
    "gimmick": "DENSEST BLUE NIGHT SKY · 最高密度の青い夜空",
-   "lore": "A painted arena evoking Kobe night sky dense blue, perfume flowers, Shibuya crossing lights.",
-   "loreZh": "以最高密度の青い夜空為景的繪畫擂台，呼應最果タヒ的作品世界。",
+   "lore": "Kobe's night sky at its densest blue, perfume flowers and Shibuya crossing lights glittering together — a voice calling out to 'you' against death.",
+   "loreZh": "神戶的夜空藍到最高密度，香水花與澀谷路口的燈一起閃爍。《夜空はいつでも最高密度の青色だ》向「你」喊話，對抗死亡。",
    "imagePrompt": "Kobe night sky dense blue, perfume flowers, Shibuya crossing lights"
   }
  },
@@ -1855,8 +1855,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "whitesnow",
    "gimmick": "SAPPORO GOLDFISH SNOW · 札幌・金魚雪",
-   "lore": "A painted arena evoking Sapporo snow street, red goldfish in glass bowl, school uniform ribbon.",
-   "loreZh": "以札幌・金魚雪為景的繪畫擂台，呼應文月悠光的作品世界。",
+   "lore": "On a Sapporo snow street a red goldfish swims in its glass bowl past a school-uniform ribbon; a sixteen-year-old's clear voice, writing girlhood and adult tiredness alike.",
+   "loreZh": "札幌雪街上，玻璃缸裏的紅金魚游過校服緞帶。十六歲的聲音清澈依舊，寫少女的身體，也寫成人的疲憊。",
    "imagePrompt": "Sapporo snow street, red goldfish in glass bowl, school uniform ribbon"
   }
  },
@@ -1979,8 +1979,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "mirrors",
    "gimmick": "MAGIC HILL AT DAWN · 魔法の丘・暁",
-   "lore": "A painted arena evoking Yokohama dawn, virus particles as stars, Iwate farm hills, blue thunder.",
-   "loreZh": "以魔法の丘・暁為景的繪畫擂台，呼應暁方ミセイ的作品世界。",
+   "lore": "Dawn over Yokohama: virus particles rise like star clusters, Iwate hills under blue thunder, life and death observed at cellular scale from beyond the wall.",
+   "loreZh": "橫濱破曉，病毒粒子如星群升起，岩手山丘在藍色雷光下。《ウイルスちゃん》隔着一堵牆，在細胞尺度上看生死。",
    "imagePrompt": "Yokohama dawn, virus particles as stars, Iwate farm hills, blue thunder"
   }
  },
@@ -2103,8 +2103,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "tide",
    "gimmick": "WATER BUS ASAKUSA · 水上バス・浅草行き",
-   "lore": "A painted arena evoking Shimanto river, Tokyo water bus to Asakusa, bright bouquet, many umbrellas.",
-   "loreZh": "以水上バス・浅草行き為景的繪畫擂台，呼應岡本真帆的作品世界。",
+   "lore": "The Shimanto River's light joins the water bus bound for Asakusa, a bright bouquet and a crowd of umbrellas on deck — thirty-one syllables salvaging the everyday.",
+   "loreZh": "四万十川的水光連着開往淺草的水上巴士，明亮花束與許多把傘擠在甲板上——三十一音打撈日常，為自己的喜悅而作。",
    "imagePrompt": "Shimanto river, Tokyo water bus to Asakusa, bright bouquet, many umbrellas"
   }
  },
@@ -2227,8 +2227,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "jazzbeat",
    "gimmick": "DIVE-IN THEATRE · ダイブ・イン・シアター",
-   "lore": "A painted arena evoking Sapporo live house, guitar, theatre seats, island of songs.",
-   "loreZh": "以ダイブ・イン・シアター為景的繪畫擂台，呼應柴田聡子的作品世界。",
+   "lore": "Guitar sound from a Sapporo live house spills over theatre seats as an island of songs surfaces in the lights; dive in, and words dance on unexpected chains.",
+   "loreZh": "札幌 live house 的結他聲漫過劇場座椅，歌之島在燈下浮現。《ダイブ・イン・シアター》一躍而入，詞語以意想不到的鏈條跳舞。",
    "imagePrompt": "Sapporo live house, guitar, theatre seats, island of songs"
   }
  },
@@ -2351,8 +2351,8 @@ window.POET_EXPANSION_IPNHK = [
    "floorCol": "#5a5148",
    "gimmickId": "clockwork",
    "gimmick": "ASPARAGUS FIELD WIND · 愛媛・風の領分",
-   "lore": "A painted arena evoking Ehime asparagus field, wind over hills, horses left in hill shadow.",
-   "loreZh": "以愛媛・風の領分為景的繪畫擂台，呼應岸田将幸的作品世界。",
+   "lore": "Wind crosses the Ehime asparagus fields, horses left standing in the hill shadow; pen and hoe carve the taut lines together, in the wind's own territory.",
+   "loreZh": "愛媛蘆筍田上風過山丘，馬匹留在山影裏。筆與鋤一同刻下緊繃的詩行——《風の領分》是把寫作帶回土地的人的領地。",
    "imagePrompt": "Ehime asparagus field, wind over hills, horses left in hill shadow"
   }
  },
