@@ -721,8 +721,8 @@ window.POET_QUOTES = {
   },
   "yu_xiuhua": {
       "quoteEn": "Crossing half of China to sleep with you.",
-      "quoteZh": "穿越大半個中國去睡你。",
-      "source": "〈穿越大半個中國去睡你〉 (2014)",
+      "quoteZh": "穿過大半個中國去睡你。",
+      "source": "〈穿過大半個中國去睡你〉 (2014)",
       "langNote": "原文／譯文",
       "confidence": "high"
   },
@@ -825,8 +825,8 @@ window.POET_QUOTES = {
       "confidence": "high"
   },
   "krog": {
-      "quoteEn": "I write the bone country.",
-      "quoteZh": "我書寫骨之國。",
+      "quoteEn": "Country of My Skull.",
+      "quoteZh": "我頭顱之國。",
       "source": "Krog writings",
       "langNote": "原文／譯文",
       "confidence": "medium"

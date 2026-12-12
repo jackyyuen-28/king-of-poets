@@ -574,7 +574,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "yu_xiang": {
   "bioLong": "Yu Xiang (born Jinan, Shandong, 1970) began writing in 2000 while holding an office job, and became a central post-70s voice, winning the Rougang, Yulong and Cultural China poetry prizes. Exhale (2006) and the chapbooks Sorceress (2009) and Low Key (2011) feed into Fiona Sze-Lorrain's bilingual I Can Almost See the Clouds of Dust, where houseflies on a cleaned windowpane, cigarette smoke and a shut house door open onto desire and disaster. Her stated creed is plain: a mundane life does not lack poetry, it lacks being discovered.",
-  "bioLongZh": "宇向，1970年生於山東濟南，2000年開始寫詩，平日任職辦公室，成為中國七零後詩人的代表，獲柔剛、玉龍與文化中國年度詩歌獎。《呼出》（2006）及小冊《女巫》（2009）《低調》（2011）匯入英譯選集《我幾乎看到滾滾塵埃》；擦亮玻璃上的蒼蠅、煙霧與緊閉的房門，在她筆下通向慾望與災難。她說平凡生活不缺詩，只缺被發現。",
+  "bioLongZh": "宇向，1970年生於山東濟南，2000年開始寫詩，平日任職辦公室，成為中國七零後詩人的代表，獲柔剛、玉龍與文化中國年度詩歌獎。《哈氣》（2006）及小冊《女巫師》（2009）《低調》（2011）匯入英譯選集《我幾乎看到滾滾塵埃》；擦亮玻璃上的蒼蠅、煙霧與緊閉的房門，在她筆下通向慾望與災難。她說平凡生活不缺詩，只缺被發現。",
   "knowZh": "她自言生活無趣所以寫作，詩是抵禦日常乏味的精神滋養。",
   "geo": {
    "lat": 36.651,
@@ -1666,8 +1666,8 @@ window.POET_DETAIL_IPNHK = {
  },
  "yu_youyou": {
   "bioLong": "Yu Youyou (born 1990 in Sichuan, living in Chengdu) began writing in 2004 and was publishing in Poetry and other major journals before sixteen. Seven Years (2012) and Me as Bait (2016) established her as a representative post-90s voice, treating modern femininity and the body with lithe, darting images. My Tenantless Body (2019), translated by Dave Haysom and A K Blakemore, leads through haunted nightscapes of China with dark wit; the IPNHK selection Against the Body gathers poems from 'wind can't' and 'mushroom soup' to 'boneless' and 'night walk'.",
-  "bioLongZh": "余幼幼（1990年生於四川，居成都）2004年開始寫詩，未滿十六歲已在《詩刊》等重要刊物發表。《7年》（2012）與《我為誘餌》（2016）確立她作為90後代表聲音的地位，以輕捷跳躍的意象處理現代女性與身體。英譯集《我無房客的身體》（2019，戴夫·海瑟姆與A·K·布萊克莫爾譯）以黑色機鋒穿行中國的夜景；IPNHK選集《與身體作對》收〈風不能〉〈蘑菇湯〉至〈無骨〉〈夜行〉等詩。",
-  "knowZh": "她愛貓，2021年出版貓短篇集《黑貓》；曾獲《詩選刊》年度先鋒詩人獎。",
+  "bioLongZh": "余幼幼（1990年生於四川，居成都）2004年開始寫詩，未滿十六歲已在《詩刊》等重要刊物發表。《7年》（2012）與《我為誘餌》（2016）確立她作為90後代表聲音的地位，以輕捷跳躍的意象處理現代女性與身體。英譯集《我空出來的身體》（2019，戴夫·海瑟姆與A·K·布萊克莫爾譯）以黑色機鋒穿行中國的夜景；IPNHK選集《擦身》收〈風不能〉〈蘑菇湯〉至〈無骨〉〈夜行〉等詩。",
+  "knowZh": "她愛貓，2021年出版短篇集《烏有貓》；曾獲《詩選刊》年度先鋒詩人獎。",
   "geo": {
    "lat": 30.57,
    "lon": 104.07,
@@ -1938,8 +1938,8 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "wang_xiaolong": {
-  "bioLong": "Wang Xiaolong, born in Qionghai, Hainan in August 1954 and long based in Shanghai, is a poet and documentary filmmaker regarded as a founder of China's colloquial, living-language poetry. Writing from the early 1980s between Misty Poetry and the Third Generation, he turned spoken urban language, irony and scene-setting into verse. Collections include 男人也要生一次孩子， 每個年代都有它的表情， 我的老吉普 and 每一首都是情歌 (2016), gathering work from 1981 to 2015 including 〈紀念〉 and 〈永恒的時刻〉; 〈所有人〉 (2023) shows the voice still at work.",
-  "bioLongZh": "王小龍1954年8月生於海南瓊海，久居上海，詩人兼紀錄片工作者，被視為中國口語詩的源頭人物之一。八十年代初在朦朧詩與第三代之間，他把口語、反諷與現場感寫成詩。詩集有《男人也要生一次孩子》《每個年代都有它的表情》《我的老吉普》與《每一首都是情歌》（2016，收1981至2015年作品，包括〈紀念〉〈永恒的時刻〉）；〈所有人〉（2023）顯示這聲音仍在運作。",
+  "bioLong": "Wang Xiaolong, born in Qionghai, Hainan in August 1954 and long based in Shanghai, is a poet and documentary filmmaker regarded as a founder of China's colloquial, living-language poetry. Writing from the early 1980s between Misty Poetry and the Third Generation, he turned spoken urban language, irony and scene-setting into verse. Collections include 男人也要生一次孩子， 每個年代都有它的表情， 我的老吉普 and 每一首都是情歌 (2016), gathering work from 1981 to 2015 including 〈紀念〉 and 〈永恆的時刻〉; 〈所有人〉 (2023) shows the voice still at work.",
+  "bioLongZh": "王小龍1954年8月生於海南瓊海，久居上海，詩人兼紀錄片工作者，被視為中國口語詩的源頭人物之一。八十年代初在朦朧詩與第三代之間，他把口語、反諷與現場感寫成詩。詩集有《男人也要生一次孩子》《每個年代都有它的表情》《我的老吉普》與《每一首都是情歌》（2016，收1981至2015年作品，包括〈紀念〉〈永恆的時刻〉）；〈所有人〉（2023）顯示這聲音仍在運作。",
   "knowZh": "《每一首都是情歌》被評為他三十五年詩作的精選，〈紀念〉寫兒子對亡父由怨懟到和解。",
   "geo": {
    "lat": 19.25,
@@ -2017,7 +2017,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "zhou_yu": {
   "bioLong": "Zhou Yu, born in 1986, lives in Mawei, Fuzhou, and is author of the poetry collections Two Kinds of Lives and Clearing Away Practices. She won the fourth Benteng Poetry Prize, the fifth Yangzi River Young Poet Award and journal prizes from Poetry Monthly and Guangxi Literature; her sequence Eternity and a Day later won a Jiangnan Poetry Award, praised for restrained, inward writing on women and family. Poems such as 〈兩種生活〉, 〈隱居〉 and 〈奇景〉 hold two lives — the essential light and the earthly daughter — in exact balance.",
-  "bioLongZh": "周魚1986年生，居福州馬尾，著有詩集《兩種生活》與《清空練習》。她獲第四屆奔騰詩歌獎、第五屆揚子江青年詩人獎及《詩歌月刊》《廣西文學》刊物獎；組詩《永恒與一日》其後獲江南詩歌獎，評語稱其克制內斂，寫女性與家庭。〈兩種生活〉〈隱居〉〈奇景〉等詩把兩種生活——本質之光與塵世的女兒——精確地保持平衡。家庭、母親與日常空間在她筆下既具體又帶哲思。",
+  "bioLongZh": "周魚1986年生，居福州馬尾，著有詩集《兩種生活》與《清空練習》。她獲第四屆奔騰詩歌獎、第五屆揚子江青年詩人獎及《詩歌月刊》《廣西文學》刊物獎；組詩《永恆與一日》其後獲江南詩歌獎，評語稱其克制內斂，寫女性與家庭。〈兩種生活〉〈隱居〉〈奇景〉等詩把兩種生活——本質之光與塵世的女兒——精確地保持平衡。家庭、母親與日常空間在她筆下既具體又帶哲思。",
   "knowZh": "她的個人公眾號名為「白色之上的白色」，亦發表隨筆與攝影。",
   "geo": {
    "lat": 26.08,

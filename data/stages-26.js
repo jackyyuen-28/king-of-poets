@@ -79,12 +79,12 @@ window.POET_STAGES_26 = [
     poetId: 'holub',
     stage: {
       id: 'holub_prague_lab', name: 'PRAGUE MICROSCOPE LABORATORY', nameZh: '布拉格・顯微鏡實驗室',
-      poet: 'Miroslav Holub 米羅斯拉夫·霍盧布',
+      poet: 'Miroslav Holub 米羅斯拉夫·霍魯布',
       sky: ['#16262e', '#37606e', '#a8c8b8'], accent: '#80ed99', floorCol: '#4a5a58',
       gimmickId: 'clockwork',
       gimmick: 'LAB CLOCKWORK · 實驗室齒輪 (Every 11s: bonus orbs + low gravity 每11秒雙倍靈感兼低重力)',
       lore: 'A Prague immunology laboratory of microscopes, onion cells and Romanesque arches — Holub wrote poems with a scientist’s exact, unsentimental eye.',
-      loreZh: '布拉格免疫學實驗室：顯微鏡、洋蔥細胞與羅馬式拱頂——霍盧布以科學家精確而不煽情的目光寫詩。',
+      loreZh: '布拉格免疫學實驗室：顯微鏡、洋蔥細胞與羅馬式拱頂——霍魯布以科學家精確而不煽情的目光寫詩。',
       imagePrompt: 'a vintage Prague science laboratory interior with tall arched windows, brass microscopes and glass flasks on long wooden benches, a giant glowing onion cell diagram projected as light on the back wall (abstract shapes only, no letters), greenish evening light through the windows, cobblestone street and spires visible outside'
     }
   },

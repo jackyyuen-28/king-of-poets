@@ -31,7 +31,7 @@
     if(!id || !window.POET_EFFECTS || !window.POET_EFFECTS[id]) return null;
     if(!EFFECT_IMGS[id]){
       const im = new Image();
-      im.src = `assets/effects/${id}.png?v=20270114`;
+      im.src = `assets/effects/${id}.png?v=20270115`;
       EFFECT_IMGS[id] = im;
     }
     const im = EFFECT_IMGS[id];
@@ -298,14 +298,14 @@
     },
     granada: {
       label: 'GRANADA GREEN MOON · LAID BACK GUITARS (格拉納達綠月古典吉他)', bpm: 128,
-      poets: 'Federico García Lorca 羅爾卡',
+      poets: 'Federico García Lorca 洛爾迦',
       bass: [164.8,0,246.9,164.8, 174.6,0,261.6,174.6, 146.8,0,220,146.8, 130.8,146.8,164.8,123.5],
       lead: [659.2,698.5,830.6,880, 830.6,698.5,659.2,587.3, 523.2,659.2,698.5,830.6, 698.5,659.2,523.2,659.2],
       pad:  [329.6,415.3,493.9], bassWave:'triangle', leadWave:'triangle', leadCut:2100
     },
     fado: {
       label: 'LISBON HETERONYM TRAM · SARDANA FADO (里斯本異名吉他)', bpm: 136,
-      poets: 'Fernando Pessoa 佩索亞',
+      poets: 'Fernando Pessoa 佩索阿',
       bass: [164.8,0,246.9,164.8, 146.8,0,220,146.8, 130.8,0,196,130.8, 123.5,146.8,164.8,246.9],
       lead: [659.2,698.5,784,880, 784,698.5,659.2,587.3, 523.2,587.3,659.2,698.5, 659.2,587.3,493.9,659.2],
       pad:  [329.6,392,493.9], bassWave:'triangle', leadWave:'sawtooth', leadCut:2100
@@ -382,7 +382,7 @@
     },
     andes: {
       label: 'THURSDAY RAIN TANGO · TANGO DE MANZANA (秘魯巴黎小調探戈)', bpm: 134,
-      poets: 'César Vallejo 巴略霍',
+      poets: 'César Vallejo 巴列霍',
       bass: [146.8,0,220,174.6, 146.8,0,196,164.8, 130.8,0,196,146.8, 110,146.8,196,130.8],
       lead: [587.3,698.5,880,698.5, 659.2,587.3,554.4,587.3, 523.2,659.2,784,659.2, 587.3,554.4,440,587.3],
       pad:  [293.7,349.2,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2000
@@ -1403,7 +1403,7 @@
     };
     function findRivalry(a, b){
       return RIVALRY_QUOTES[`${a}|${b}`] || RIVALRY_QUOTES[`${b}|${a}`] ||
-        (a === 'libai' || b === 'libai' ? ['「天生我材必有用，千金散盡還復來！」', 'Celestial Archon: Li Bai 李白·詩仙'] :
+        (a === 'libai' || b === 'libai' ? ['「天生我材必有用，千金散盡還復來！」', 'Li Bai 李白'] :
         (a === 'borges' || b === 'borges' ? ['「我從阿萊夫之中凝視無限宇宙與巴別圖書館！」', 'Final Archon: Jorge Luis Borges'] : null));
     }
 
@@ -4255,7 +4255,7 @@
     if(!im){
       im = new Image();
       im.decoding = 'async';
-      im.src = `assets/maps/${name}.jpg?v=20270114`;
+      im.src = `assets/maps/${name}.jpg?v=20270115`;
       MAP_IMGS[name] = im;
     }
     return (im.complete && im.naturalWidth > 0) ? im : null;

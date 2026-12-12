@@ -165,7 +165,7 @@ window.POET_DETAIL = {
  },
  "holub": {
   "bioLong": "Miroslav Holub (1923–1998) was a Czech poet and immunologist who worked for decades in Prague research institutes while publishing more than a dozen collections. Poems such as “The Door”, “The Fly” and “Brief Thoughts on Cats” apply a laboratory eye and dry, ironic parable to history, war and human self-importance. Writing under Communist censorship, he travelled widely as a scientist and was championed in English by translators and poets including Seamus Heaney and Ted Hughes. His spare free verse insists that poetry and science share a discipline of exact observation.",
-  "bioLongZh": "米羅斯拉夫·霍盧布（1923–1998）是捷克詩人兼免疫學家，長年在布拉格的研究機構工作，同時出版十多部詩集。〈門〉〈蒼蠅〉〈關於貓的簡短思考〉等詩，以實驗室的眼光與冷峻反諷的寓言，審視歷史、戰爭與人類的自負。在共產政權審查之下寫作的他，曾以科學家身份廣泛外遊，並獲希尼、泰德·休斯等英語詩人與譯者推介。他簡潔的自由詩主張，詩歌與科學同樣講求精確觀察的紀律。",
+  "bioLongZh": "米羅斯拉夫·霍魯布（1923–1998）是捷克詩人兼免疫學家，長年在布拉格的研究機構工作，同時出版十多部詩集。〈門〉〈蒼蠅〉〈關於貓的簡短思考〉等詩，以實驗室的眼光與冷峻反諷的寓言，審視歷史、戰爭與人類的自負。在共產政權審查之下寫作的他，曾以科學家身份廣泛外遊，並獲希尼、泰德·休斯等英語詩人與譯者推介。他簡潔的自由詩主張，詩歌與科學同樣講求精確觀察的紀律。",
   "knowZh": "他發表過大量免疫學論文，詩中卻常讓蒼蠅冷眼旁觀克雷西會戰，以小生物的視角拆解人類的歷史敘事。",
   "geo": {
    "lat": 50.075,
@@ -457,7 +457,7 @@ window.POET_DETAIL = {
  "zhengchouyu": {
   "bioLong": "Zheng Chouyu (1933–2025), born in Shandong, grew up in wartime China, moved to Taiwan in 1949, and later taught Chinese literature at Yale. His 1954 poem Mistake, with its da-da hoofbeats and the traveller who is no returning guest, became one of the best-loved lyrics in modern Chinese. Across collections such as Dreamland (《夢土上》), his supple, musical lines keep a classical grace while registering exile, love and historical sorrow.",
   "bioLongZh": "鄭愁予（1933–2025）生於山東，在戰亂中成長，1949年赴台，後曾在耶魯大學教授中國文學。他1954年寫的〈錯誤〉以「達達的馬蹄」與「我不是歸人，是個過客」成為現代漢詩中最受喜愛的抒情名篇之一。《夢土上》等詩集語言流轉而富音樂性，在古典雅致中寄託流離、愛情與歷史之哀。",
-  "knowZh": "鄭愁予本姓鄭，祖籍河北；〈錯誤〉寫於他二十一歲時，詩中江南、蓮花與青石街道的意象並非實地經驗，而是想像中的故國。",
+  "knowZh": "鄭愁予本名鄭文韜，祖籍福建南安；〈錯誤〉寫於他二十一歲時，詩中江南、蓮花與青石街道的意象並非實地經驗，而是想像中的故國。",
   "geo": {
    "lat": 25.033,
    "lon": 121.5654,
@@ -508,8 +508,8 @@ window.POET_DETAIL = {
  },
  "vallejo": {
   "bioLong": "César Vallejo (1892-1938), born in the Peruvian Andes, published The Black Heralds and the radically fractured Trilce before leaving for Europe in 1923. In Parisian poverty he wrote the posthumous Human Poems, including Black Stone on a White Stone, where broken syntax carries hunger, guilt and tenderness. Long neglected, he is now regarded as one of the great innovators of Spanish-language poetry.",
-  "bioLongZh": "塞薩爾·巴略霍（1892-1938）生於秘魯安第斯山區，1923年赴歐前已出版《黑色使者》與形式極為破碎前衛的《特里爾塞》。他在巴黎貧困中寫下的遺作《人類詩篇》，包括〈白石上的黑石〉，以斷裂的句法承載飢餓、罪感與溫柔。他生前長期被忽視，如今被視為西班牙語詩歌最偉大的革新者之一。",
-  "knowZh": "巴略霍曾因一場騷亂被誤判入獄逾百日，獄中經驗深刻影響了《特里爾塞》；他預言自己將死於巴黎雨中的星期四，結果在1938年一個雨天的星期五逝世。",
+  "bioLongZh": "塞薩爾·巴列霍（1892-1938）生於秘魯安第斯山區，1923年赴歐前已出版《黑色使者》與形式極為破碎前衛的《特里爾塞》。他在巴黎貧困中寫下的遺作《人類詩篇》，包括〈白石上的黑石〉，以斷裂的句法承載飢餓、罪感與溫柔。他生前長期被忽視，如今被視為西班牙語詩歌最偉大的革新者之一。",
+  "knowZh": "巴列霍曾因一場騷亂被誤判入獄逾百日，獄中經驗深刻影響了《特里爾塞》；他預言自己將死於巴黎雨中的星期四，結果在1938年一個雨天的星期五逝世。",
   "geo": {
    "lat": 48.8566,
    "lon": 2.3522,
@@ -521,7 +521,7 @@ window.POET_DETAIL = {
   "moveFix": {
    "light": {
     "name": "Trilce Syntax Break",
-    "nameZh": "曲爾塞斷句快拳",
+    "nameZh": "特里爾塞斷句快拳",
     "src": "Trilce (1922)"
    }
   }
@@ -553,8 +553,8 @@ window.POET_DETAIL = {
  },
  "pessoa": {
   "bioLong": "Fernando Pessoa (1888-1935) spent most of his life in Lisbon, working as a commercial correspondent while writing in Portuguese, English and French. He created fully realised heteronyms, above all the pastoral Alberto Caeiro, the classicist Ricardo Reis and the futurist Álvaro de Campos, each with a distinct style and biography. Only one Portuguese book, Message, appeared in his lifetime, yet the posthumous archive, including The Book of Disquiet, made him Portugal's defining modern poet.",
-  "bioLongZh": "費爾南多·佩索亞（1888-1935）大半生居於里斯本，以商業書信員為業，同時以葡語、英語與法語寫作。他創造了完整的「異名」作者，最著名的是田園詩人卡埃羅、古典主義者雷伊斯與未來主義者坎波斯，各有鮮明風格與生平。他生前只出版過一本葡語詩集《訊息》，身後遺稿包括《惶然錄》，使他成為葡萄牙現代詩的代表人物。",
-  "knowZh": "佩索亞去世後留下一隻裝滿約二萬五千頁手稿的木箱，學者至今仍在整理；他的異名連同半異名計算，數目超過七十個。",
+  "bioLongZh": "費爾南多·佩索阿（1888-1935）大半生居於里斯本，以商業書信員為業，同時以葡語、英語與法語寫作。他創造了完整的「異名」作者，最著名的是田園詩人卡埃羅、古典主義者雷伊斯與未來主義者坎波斯，各有鮮明風格與生平。他生前只出版過一本葡語詩集《訊息》，身後遺稿包括《惶然錄》，使他成為葡萄牙現代詩的代表人物。",
+  "knowZh": "佩索阿去世後留下一隻裝滿約二萬五千頁手稿的木箱，學者至今仍在整理；他的異名連同半異名計算，數目超過七十個。",
   "geo": {
    "lat": 38.7223,
    "lon": -9.1393,
@@ -612,8 +612,8 @@ window.POET_DETAIL = {
  },
  "lorca": {
   "bioLong": "Federico García Lorca (1898-1936) grew up near Granada and became, with Dalí and Buñuel, an emblematic figure of Spain's Generation of 27. Gypsy Ballads, Poet in New York and the Lament for Ignacio Sánchez Mejías fuse Andalusian song, surrealist shock and a tragic sense of duende, the dark earth-spirit he theorised in lectures. Arrested and murdered by Nationalist forces at the start of the Spanish Civil War, he left plays such as Blood Wedding that remain central to modern theatre.",
-  "bioLongZh": "費德里科·加西亞·羅爾卡（1898-1936）在格拉納達附近長大，與達利、布紐爾同為西班牙「二七年一代」的代表人物。《吉普賽謠曲集》《詩人在紐約》與〈為伊格納西奧·桑切斯·梅希亞斯而作的哀歌〉，融合安達盧西亞民歌、超現實衝擊與他所論述的「杜恩德」——那股黑暗的大地之靈。西班牙內戰爆發之初他被國民軍逮捕殺害，遺下《血婚》等至今仍是現代戲劇核心的劇作。",
-  "knowZh": "羅爾卡也是出色的鋼琴家與民歌收集者，曾與作曲家法雅合作搶救安達盧西亞深歌；他的遺體至今下落不明。",
+  "bioLongZh": "費德里科·加西亞·洛爾迦（1898-1936）在格拉納達附近長大，與達利、布紐爾同為西班牙「二七年一代」的代表人物。《吉普賽謠曲集》《詩人在紐約》與〈為伊格納西奧·桑切斯·梅希亞斯而作的哀歌〉，融合安達盧西亞民歌、超現實衝擊與他所論述的「杜恩德」——那股黑暗的大地之靈。西班牙內戰爆發之初他被國民軍逮捕殺害，遺下《血婚》等至今仍是現代戲劇核心的劇作。",
+  "knowZh": "洛爾迦也是出色的鋼琴家與民歌收集者，曾與作曲家法雅合作搶救安達盧西亞深歌；他的遺體至今下落不明。",
   "geo": {
    "lat": 37.1773,
    "lon": -3.5986,
@@ -1890,7 +1890,7 @@ window.POET_DETAIL = {
  },
  "yu_xiuhua": {
   "bioLong": "Yu Xiuhua (born 1976 in Hengdian village, Zhongxiang, Hubei) lives with cerebral palsy and wrote for years as a farmer before fame arrived. Her poem 'Crossing Half of China to Sleep with You' went viral in 2015, startling readers with its frank desire. Collections such as Moonlight Falls on My Left Hand and The Rocking Human World join wheat fields, village gossip, disability and longing. Her direct, bodily lyric voice reshaped public ideas of who a Chinese poet can be.",
-  "bioLongZh": "余秀華1976年生於湖北鍾祥橫店村，患有腦性麻痺，多年以農民身分寫作，後來成名。2015年〈穿越大半個中國去睡你〉在網絡廣傳，其坦率的欲望書寫震動讀者。《月光落在左手上》與《搖搖晃晃的人間》等詩集把麥田、村莊閒話、殘疾與渴望相連。她直接而身體性的抒情聲音，改變了公眾對中國詩人形象的想像。",
+  "bioLongZh": "余秀華1976年生於湖北鍾祥橫店村，患有腦性麻痺，多年以農民身分寫作，後來成名。2015年〈穿過大半個中國去睡你〉在網絡廣傳，其坦率的欲望書寫震動讀者。《月光落在左手上》與《搖搖晃晃的人間》等詩集把麥田、村莊閒話、殘疾與渴望相連。她直接而身體性的抒情聲音，改變了公眾對中國詩人形象的想像。",
   "knowZh": "余秀華筆下的麥田與月光並非田園裝飾，而是欲望與孤獨的現場。",
   "geo": {
    "lat": 31.17,
@@ -1932,8 +1932,8 @@ window.POET_DETAIL = {
   }
  },
  "huang_canran": {
-  "bioLong": "Huang Canran (born 1963 in Fujian) moved to Hong Kong as a teenager and worked as a journalist and translator. Collections such as Meditation by the Swimming Pool, The Miracle Collection (《奇蹟集》) and The Necessary Angle (《必要的角度》) observe estates, harbours, pools and daily routines with calm precision. His plain diction and patient attention find significance in unremarkable Hong Kong moments. He is also a noted translator of foreign poetry into Chinese.",
-  "bioLongZh": "黃燦然1963年生於福建，少年時移居香港，曾任記者與譯者。《游泳池畔的冥想》、《奇蹟集》與《必要的角度》等詩集以冷靜精確的目光觀察屋邨、海港、泳池與日常。他平實的語言與耐心的注視，在香港平凡的瞬間中發現意義。他亦是知名的外國詩歌中譯者。",
+  "bioLong": "Huang Canran (born 1963 in Fujian) moved to Hong Kong as a teenager and worked as a journalist and translator. Collections such as Meditation by the Swimming Pool, The Miracle Collection (《奇跡集》) and The Necessary Angle (《必要的角度》) observe estates, harbours, pools and daily routines with calm precision. His plain diction and patient attention find significance in unremarkable Hong Kong moments. He is also a noted translator of foreign poetry into Chinese.",
+  "bioLongZh": "黃燦然1963年生於福建，少年時移居香港，曾任記者與譯者。《游泳池畔的冥想》、《奇跡集》與《必要的角度》等詩集以冷靜精確的目光觀察屋邨、海港、泳池與日常。他平實的語言與耐心的注視，在香港平凡的瞬間中發現意義。他亦是知名的外國詩歌中譯者。",
   "knowZh": "黃燦然的「奇蹟」常不在遠方，而在屋邨、泳池與日常生活的細節裏。",
   "geo": {
    "lat": 22.3193,
@@ -2923,7 +2923,7 @@ window.POET_DETAIL = {
  },
  "hafiz": {
   "bioLong": "Hafiz of Shiraz (c. 1325-1390) is Persia's supreme lyric poet, master of the ghazal, whose Divan of some 500 odes sings wine, roses, the beloved and divine intoxication in deliberate ambiguity. A Qur'an memoriser, hence his pen name, he mocked hypocritical ascetics while veiling Sufi meanings in tavern imagery. Persians still open his Divan at random for omens, fal-e Hafiz. Goethe, answering him in the West-Eastern Divan, called him a twin soul.",
-  "bioLongZh": "設拉子的哈菲茲（約1325–1390）是波斯最偉大的抒情詩人、加札爾大師，其《詩集》約五百首頌歌，以刻意的曖昧歌唱美酒、玫瑰、愛人與神聖的沉醉。他能背誦整部古蘭經，故得此筆名；他嘲諷偽善的苦行者，卻將蘇菲深意藏於酒館意象之中。波斯人至今仍隨機翻開其《詩集》占卜，稱為「哈菲茲籤」。歌德以《西東詩集》回應他，稱他為孿生靈魂。",
+  "bioLongZh": "設拉子的哈菲茲（約1325–1390）是波斯最偉大的抒情詩人、加扎勒大師，其《詩集》約五百首頌歌，以刻意的曖昧歌唱美酒、玫瑰、愛人與神聖的沉醉。他能背誦整部古蘭經，故得此筆名；他嘲諷偽善的苦行者，卻將蘇菲深意藏於酒館意象之中。波斯人至今仍隨機翻開其《詩集》占卜，稱為「哈菲茲籤」。歌德以《西東詩集》回應他，稱他為孿生靈魂。",
   "knowZh": "傳說帖木兒曾質問他為何以詩句換取撒馬爾罕與布哈拉，他答因揮霍才落得如此貧窮；其墓園至今是設拉子的朝聖地。",
   "geo": {
    "lat": 29.5918,
@@ -2935,7 +2935,7 @@ window.POET_DETAIL = {
   "moveLines": {
    "light": {
     "poem": "A rose ghazal opens petal by petal, each couplet a separate thorned strike.",
-    "poemZh": "一首玫瑰加札爾逐瓣綻開，每一聯句都是一次帶刺的擊打。"
+    "poemZh": "一首玫瑰加扎勒逐瓣綻開，每一聯句都是一次帶刺的擊打。"
    },
    "heavy": {
     "poem": "The wine cup of the tavern is raised and brought down, spilling divine intoxication.",
@@ -2951,9 +2951,9 @@ window.POET_DETAIL = {
    },
    "super": {
     "poem": "Five hundred ghazals open at once like a fal: whichever page falls open, it strikes true.",
-    "poemZh": "五百首加札爾如占卜籤同時翻開：無論翻到哪一頁，都擊中要害。",
+    "poemZh": "五百首加扎勒如占卜籤同時翻開：無論翻到哪一頁，都擊中要害。",
     "effectDesc": "Pages of the Divan flutter open in sequence, each ghazal landing as a rose-and-wine strike.",
-    "effectDescZh": "《詩集》書頁依次翻開，每首加札爾都化作玫瑰與美酒的一擊。"
+    "effectDescZh": "《詩集》書頁依次翻開，每首加扎勒都化作玫瑰與美酒的一擊。"
    }
   },
   "moveFix": {
@@ -3443,7 +3443,7 @@ window.POET_DETAIL = {
  },
  "dai_wangshu": {
   "bioLong": "Dai Wangshu (1905-1950) of Hangzhou, translator of French and Spanish poetry, was a leading figure of Chinese modernist verse in the 1930s. His Rain Alley (1928) made the lilac-like girl with an oil-paper umbrella an enduring emblem of melancholy longing. Later collections, from My Memory to the wartime Years of Disaster, grew sparer and more resolute. He edited journals in Shanghai and Hong Kong and died in Beijing at forty-five.",
-  "bioLongZh": "戴望舒（1905–1950）生於杭州，是法國與西班牙詩歌譯者，1930年代中國現代派詩歌的代表人物。〈雨巷〉（1928）使撐著油紙傘、丁香一樣的姑娘成為憂鬱渴望的永恆象徵。其後自《我的記憶》至戰時的《災難的歲月》，詩風愈趨簡練堅定。他在上海與香港編輯刊物，四十五歲卒於北京。",
+  "bioLongZh": "戴望舒（1905–1950）生於杭州，是法國與西班牙詩歌譯者，1930年代中國現代派詩歌的代表人物。〈雨巷〉（1928）使撐著油紙傘、丁香一樣的姑娘成為憂鬱渴望的永恆象徵。其後自《我底記憶》至戰時的《災難的歲月》，詩風愈趨簡練堅定。他在上海與香港編輯刊物，四十五歲卒於北京。",
   "knowZh": "〈雨巷〉因「丁香一樣的顏色，丁香一樣的芬芳」的重疊音律，被葉聖陶稱為替新詩的音節開了一個新紀元。",
   "geo": {
    "lat": 31.2304,

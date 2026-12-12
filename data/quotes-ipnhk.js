@@ -1108,7 +1108,7 @@ window.POET_QUOTES_IPNHK = {
  },
  "maria_negroni": {
   "quoteEn": "A certain wild containment in the feet, like a permanent desire to be off",
-  "quoteZh": "雙足中某種野性的克制，如永恒的離去慾望",
+  "quoteZh": "雙足中某種野性的克制，如永恆的離去慾望",
   "source": "Islandia, quoted in George Quasha's PEN Award presentation (trans. Anne Twitty)",
   "langNote": "原文／譯文",
   "confidence": "high"

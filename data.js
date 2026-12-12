@@ -182,12 +182,12 @@ window.POET_DATA = (function(){
     },
     {
       id: 'lima_rain', name: 'LIMA & PARIS THURSDAY RAIN', nameZh: '巴黎與利馬 · 星期四黑石雨街',
-      poet: 'César Vallejo 巴略霍 · Baudelaire',
+      poet: 'César Vallejo 巴列霍 · Baudelaire',
       sky: ['#10141c', '#2b3342', '#525f73'], accent: '#70d6ff', floorCol: '#3f4754',
       gimmickId: 'thursdayrain',
       gimmick: 'THURSDAY STORM · 星期四雷雨洗禮 (Driving rain washes out fire burns & triggers lightning strikes every 11s 暴雨熄滅灼燒並定期落下黑石閃電)',
       lore: 'Rain-slick Parisian cobblestones and Peruvian Andean mist beneath somber storm clouds and black iron lamps.',
-      loreZh: '大雨滂沱的巴黎石板街角與秘魯高地雲層，映證巴略霍預言「我將死在巴黎有雨的星期四」。'
+      loreZh: '大雨滂沱的巴黎石板街角與秘魯高地雲層，映證巴列霍預言「我將死在巴黎有雨的星期四」。'
     },
     {
       id: 'damascus', name: 'DAMASCUS MIHYAR COURTYARD', nameZh: '大馬士革 · 米赫亞爾煉金拱庭',
@@ -200,12 +200,12 @@ window.POET_DATA = (function(){
     },
     {
       id: 'lisbon', name: 'LISBON RUA DOS DOURADORES TRAM', nameZh: '里斯本 · 惶然錄黃電車海岸',
-      poet: 'Fernando Pessoa 佩索亞 · Neruda',
+      poet: 'Fernando Pessoa 佩索阿 · Neruda',
       sky: ['#18293d', '#3e5e7d', '#e8a864'], accent: '#ffd166', floorCol: '#736c66',
       gimmickId: 'heteronym',
       gimmick: 'HETERONYM TRAM SHIFT · 異名電車換陣 (Yellow Tram chime shifts fighter stance bonus every 9s: Power/Speed/Meter 每9秒隨機輪換三位異名加成)',
       lore: 'Clanging vintage yellow No.28 trams climbing Atlantic cobblestones past Rua dos Douradores counting-house windows.',
-      loreZh: '叮噹駛過大西洋岸斜坡的經典黃色電車與鍍金匠街書寫窗燈，佩索亞在此化身為數十個異名詩魂。'
+      loreZh: '叮噹駛過大西洋岸斜坡的經典黃色電車與鍍金匠街書寫窗燈，佩索阿在此化身為數十個異名詩魂。'
     },
     {
       id: 'granada', name: 'GRANADA ALHAMBRA GREEN MOON', nameZh: '格拉納達 · 綠色月亮與杜恩德夜庭',
@@ -214,7 +214,7 @@ window.POET_DATA = (function(){
       gimmickId: 'duendemoon',
       gimmick: 'GREEN WIND DUENDE · 綠風杜恩德月光 (Emerald Moon phases launch foes higher on aerial hits & +15% Special dmg 綠月升起延長浮空連段)',
       lore: 'Cypress silhouettes and Moorish fountains drenched in haunting "verde que te quiero verde" emerald moonlight.',
-      loreZh: '絲柏樹影、吉他琴弦與摩爾噴泉籠罩在羅爾卡名句「綠啊，我多愛這片綠」的魔幻月光裡。'
+      loreZh: '絲柏樹影、吉他琴弦與摩爾噴泉籠罩在洛爾迦名句「綠啊，我多愛這片綠」的魔幻月光裡。'
     },
     {
       id: 'shantiniketan', name: 'SHANTINIKETAN BANYAN MONSOON', nameZh: '印度聖地尼克坦 · 榕樹蓮池聖境',
@@ -322,7 +322,7 @@ window.POET_DATA = (function(){
     {
       id:'angelou', name:'ANGELOU', fullName:'MAYA ANGELOU', nameZh:'瑪雅·安傑洛',
       country:'USA', flag:'🇺🇸', years:'1928–2014', movement:'giants',
-      archetype:'COUNTER BRAWLER · 鋼鐵反擊', style:'PHENOMENAL CROWN',
+      archetype:'COUNTER BRAWLER · 鋼鐵反擊', style:'MEMOIRIST AND POET',
       topCol:'#d47a14', accentCol:'#ffd166', pantsCol:'#4a1e08', skin:'#7d4620', hair:'#181210', eyeCol:'#18100d',
       outfit:'shawl', hairStyle:'turban', glasses:false, facial:'none', prop:'mic', companion:'bird',
       homeStage:3, pitch:1.08, stats:[4,3,3,5],
@@ -453,7 +453,7 @@ window.POET_DATA = (function(){
     // === MOVEMENT 2: BEAT, CONFESSIONAL & SURREALIST (6) ===
     {
       id:'plath', name:'PLATH', fullName:'SYLVIA PLATH', nameZh:'希薇亞·普拉斯',
-      country:'USA / UK', flag:'🇺🇸', years:'1932–1963', movement:'beat',
+      country:'USA / UK', flag:'🇺🇸', years:'1932–1963', movement:'confessional',
       archetype:'GLASS CANNON · 紅蓮疾風', style:'4 A.M. ARIEL',
       topCol:'#b81d33', accentCol:'#ff8fa3', pantsCol:'#1f1924', skin:'#f5d4b8', hair:'#e09f3e', eyeCol:'#2b4c5e',
       outfit:'trench', hairStyle:'flowing', glasses:false, facial:'none', prop:'typewriter', companion:'bees',
@@ -479,7 +479,7 @@ window.POET_DATA = (function(){
     },
     {
       id:'ginsberg', name:'GINSBERG', fullName:'ALLEN GINSBERG', nameZh:'艾倫·金斯堡',
-      country:'USA', flag:'🇺🇸', years:'1926–1997', movement:'beat',
+      country:'USA', flag:'🇺🇸', years:'1926–1997', movement:'confessional',
       archetype:'SONIC ZONER · 垮掉音波', style:'BREATH & JAZZ HOWL',
       topCol:'#f0ece1', accentCol:'#d5b8ff', pantsCol:'#2b4570', skin:'#e8c39e', hair:'#241b2b', eyeCol:'#241b16',
       outfit:'academic', hairStyle:'wildcurl', glasses:true, facial:'beard', prop:'harmonium', companion:'none',
@@ -505,7 +505,7 @@ window.POET_DATA = (function(){
     },
     {
       id:'thomas', name:'DYLAN THOMAS', fullName:'DYLAN THOMAS', nameZh:'狄蘭·湯瑪斯',
-      country:'WALES', flag:'🏴󠁧󠁢󠁷󠁬󠁳󠁿', years:'1914–1953', movement:'beat',
+      country:'WALES', flag:'🏴󠁧󠁢󠁷󠁬󠁳󠁿', years:'1914–1953', movement:'confessional',
       archetype:'RAGE BRAWLER · 良夜狂拳', style:'VILLANELLE FURY',
       topCol:'#9e2a2b', accentCol:'#f5c256', pantsCol:'#e8dfd1', skin:'#e8b88a', hair:'#422819', eyeCol:'#2b3847',
       outfit:'brawler', hairStyle:'wildcurl', glasses:false, facial:'none', prop:'lantern', companion:'none',
@@ -531,7 +531,7 @@ window.POET_DATA = (function(){
     },
     {
       id:'celan', name:'PAUL CELAN', fullName:'PAUL CELAN', nameZh:'保羅·策蘭',
-      country:'ROMANIA / FRANCE', flag:'🇫🇷', years:'1920–1970', movement:'beat',
+      country:'ROMANIA / FRANCE', flag:'🇫🇷', years:'1920–1970', movement:'confessional',
       archetype:'PHANTOM MIXUP · 結晶幻影', style:'BREATHTURN SILENCE',
       topCol:'#2c354d', accentCol:'#c8d6f0', pantsCol:'#181a24', skin:'#e3c7b1', hair:'#1f1e24', eyeCol:'#222836',
       outfit:'longcoat', hairStyle:'parted', glasses:false, facial:'none', prop:'crystal', companion:'none',
@@ -557,7 +557,7 @@ window.POET_DATA = (function(){
     },
     {
       id:'gluck', name:'LOUISE GLÜCK', fullName:'LOUISE GLÜCK', nameZh:'露易絲·格麗克',
-      country:'USA', flag:'🇺🇸', years:'1943–2023', movement:'beat',
+      country:'USA', flag:'🇺🇸', years:'1943–2023', movement:'confessional',
       archetype:'GARDEN TRAP · 鳶尾冬霜', style:'WILD IRIS & AVERNO',
       topCol:'#4a3b69', accentCol:'#b8b8ff', pantsCol:'#211c2b', skin:'#eed2be', hair:'#5c4d45', eyeCol:'#3a3442',
       outfit:'shawl', hairStyle:'bun', glasses:false, facial:'none', prop:'iris', companion:'none',
@@ -582,8 +582,8 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'holub', name:'M. HOLUB', fullName:'MIROSLAV HOLUB', nameZh:'米羅斯拉夫·霍盧布',
-      country:'CZECHIA', flag:'🇨🇿', years:'1923–1998', movement:'beat',
+      id:'holub', name:'M. HOLUB', fullName:'MIROSLAV HOLUB', nameZh:'米羅斯拉夫·霍魯布',
+      country:'CZECHIA', flag:'🇨🇿', years:'1923–1998', movement:'confessional',
       archetype:'SCIENCE ZONER · 顯微詩刃', style:'IMMUNOLOGIST VERSE',
       topCol:'#e8eef5', accentCol:'#48cae4', pantsCol:'#293241', skin:'#e8c8ae', hair:'#8d99ae', eyeCol:'#2b4162',
       outfit:'academic', hairStyle:'parted', glasses:true, facial:'none', prop:'microscope', companion:'none',
@@ -747,7 +747,7 @@ window.POET_DATA = (function(){
       outfit:'longcoat', hairStyle:'silver', glasses:false, facial:'beard', prop:'oar', companion:'none',
       homeStage:0, pitch:0.74, stats:[4,3,5,3],
       words:['OMEROS! 奧梅羅斯','SEA GRAPES! 海葡萄','SALT! 鹽風','ISLANDS! 群島'],
-      bio:'1992 Nobel Laureate from Saint Lucia. Reimagined Homer’s "Odyssey" among Caribbean fishermen in hexameter epic "Omeros", fusing Creole rhythm with Renaissance oil-paint clarity.',
+      bio:'1992 Nobel Laureate from Saint Lucia. Reimagined Homer’s "Odyssey" among Caribbean fishermen in terza-rima epic "Omeros", fusing Creole rhythm with Renaissance oil-paint clarity.',
       bioZh:'聖露西亞1992年諾貝爾文學獎得主，加勒比海詩壇巨擘。在長篇史詩《奧梅羅斯》中將荷馬史詩移至加勒比漁村碧海，展現殖民歷史、大海與自我和解的深邃力量。',
       knowledge:'Simultaneously a painter in watercolor and oil; his verse plays founded the Trinidad Theatre Workshop and championed Caribbean dialect.',
       knowledgeZh:'同時是造詣深厚的水彩畫家與劇作家，名詩〈愛過之後再愛〉更提醒世人：「你終將欣喜地迎接自己歸來」。',
@@ -874,7 +874,7 @@ window.POET_DATA = (function(){
     {
       id:'gorman', name:'A. GORMAN', fullName:'AMANDA GORMAN', nameZh:'阿曼達·戈爾曼',
       country:'USA', flag:'🇺🇸', years:'1998–', movement:'vanguard',
-      archetype:'BEACON AURA · 桂冠曙光', style:'THE HILL WE CLIMB',
+      archetype:'INAUGURAL POET · 就職典禮詩人', style:'THE HILL WE CLIMB',
       topCol:'#e09f1f', accentCol:'#ff4d6d', pantsCol:'#1d1e2c', skin:'#78421d', hair:'#181414', eyeCol:'#1a120e',
       outfit:'blazer', hairStyle:'headband', glasses:false, facial:'none', prop:'laurel', companion:'none',
       homeStage:3, pitch:1.20, stats:[4,5,3,4],
@@ -898,9 +898,9 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'borges', name:'★ BORGES', fullName:'JORGE LUIS BORGES', nameZh:'豪爾赫·路易斯·波赫士',
-      country:'ARGENTINA · BOSS', flag:'🇦🇷', years:'1899–1986', movement:'vanguard',
-      archetype:'FINAL ARCHON · 巴別阿萊夫', style:'MIRRORS & THE ALEPH',
+      id:'borges', name:'BORGES', fullName:'JORGE LUIS BORGES', nameZh:'豪爾赫·路易斯·波赫士',
+      country:'ARGENTINA', flag:'🇦🇷', years:'1899–1986', movement:'vanguard',
+      archetype:'FICTION OF LABYRINTHS · 迷宮與鏡像', style:'MIRRORS & THE ALEPH',
       topCol:'#3d352e', accentCol:'#ffd166', pantsCol:'#211d1a', skin:'#dfc1a7', hair:'#c7c1b8', eyeCol:'#6b7a8c',
       outfit:'longcoat', hairStyle:'silver', glasses:false, facial:'none', prop:'aleph', companion:'tiger',
       homeStage:10, pitch:0.72, stats:[5,4,5,5],
@@ -1006,7 +1006,7 @@ window.POET_DATA = (function(){
     {
       id:'lofu', name:'LO FU', fullName:'LO FU 洛夫', nameZh:'洛夫',
       country:'TAIWAN / CANADA', flag:'🇹🇼', years:'1928–2018', movement:'sinophone',
-      archetype:'POETRY DEVIL · 超現實詩魔', style:'DEATH OF A STONE CELL',
+      archetype:'SURREALIST POET · 超現實主義詩人', style:'DEATH OF A STONE CELL',
       topCol:'#14141c', accentCol:'#b8b8ff', pantsCol:'#1a1a24', skin:'#e0c4a8', hair:'#dcdce6', eyeCol:'#242038',
       outfit:'academic', hairStyle:'parted', glasses:true, facial:'none', prop:'stele', companion:'none',
       homeStage:17, pitch:0.70, stats:[5,3,5,4],
@@ -1032,7 +1032,7 @@ window.POET_DATA = (function(){
     {
       id:'yugwongchung', name:'YU KWANG-CHUNG', fullName:'YU KWANG-CHUNG 余光中', nameZh:'余光中',
       country:'TAIWAN / HONG KONG', flag:'🇹🇼', years:'1928–2017', movement:'sinophone',
-      archetype:'NOSTALGIA BARD · 白玉苦瓜', style:'NOSTALGIA & TOLO HARBOUR',
+      archetype:'MODERN CHINESE POET · 白玉苦瓜', style:'NOSTALGIA & TOLO HARBOUR',
       topCol:'#243b61', accentCol:'#80ed99', pantsCol:'#dce3eb', skin:'#dfc3a5', hair:'#d9d9d9', eyeCol:'#1e2430',
       outfit:'academic', hairStyle:'silver', glasses:true, facial:'none', prop:'pen', companion:'none',
       homeStage:17, pitch:0.78, stats:[4,3,4,5],
@@ -1162,26 +1162,26 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'vallejo', name:'VALLEJO', fullName:'CÉSAR VALLEJO', nameZh:'塞薩爾·巴略霍',
+      id:'vallejo', name:'VALLEJO', fullName:'CÉSAR VALLEJO', nameZh:'塞薩爾·巴列霍',
       country:'PERU / FRANCE', flag:'🇵🇪', years:'1892–1938', movement:'european',
       archetype:'STORM BREAKER · 黑石雨雷', style:'TRILCE & BLACK HERALDS',
       topCol:'#242936', accentCol:'#70d6ff', pantsCol:'#161820', skin:'#c48e66', hair:'#18161a', eyeCol:'#18161a',
       outfit:'longcoat', hairStyle:'wildcurl', glasses:false, facial:'none', prop:'ice', companion:'none',
       homeStage:18, pitch:0.74, stats:[5,3,4,4],
-      words:['TRILCE! 曲爾塞','THURSDAY! 星期四','BLACK STONE! 黑石','RAIN! 暴雨'],
+      words:['TRILCE! 特里爾塞','THURSDAY! 星期四','BLACK STONE! 黑石','RAIN! 暴雨'],
       bio:'Peruvian avant-garde giant beside Neruda. Invented broken syntax in "Trilce" (1922) and prophesied dying "in Paris, with a rainstorm" in uncanny self-elegy.',
-      bioZh:'秘魯當代拉美詩壇兩大奇峰之一（與聶魯達齊名）。詩集《曲爾塞》比超現實主義更早解構語法，名篇〈黑石上的白石〉流露悲天憫人赤子之心。',
+      bioZh:'秘魯當代拉美詩壇兩大奇峰之一（與聶魯達齊名）。詩集《特里爾塞》比超現實主義更早解構語法，名篇〈白石上的黑石〉流露悲天憫人赤子之心。',
       knowledge:'Though he predicted dying "on a Thursday," Vallejo actually passed away on Good Friday (April 15, 1938) during torrential Parisian rain.',
       knowledgeZh:'他寫下著名預言「我將死在巴黎有雨的星期四」，最終於1938年春一場巴黎滂沱大雨的受難週星期五安詳離世。',
       moves:{
-        light:{name:'Trilce Syntax Break', nameZh:'曲爾塞斷句快拳', dmg:6, range:100, startup:0.06, active:0.08, recovery:0.11, kb:70,
+        light:{name:'Trilce Syntax Break', nameZh:'特里爾塞斷句快拳', dmg:6, range:100, startup:0.06, active:0.08, recovery:0.11, kb:70,
           poem:'"There are blows in life, so strong... I do not know!"', poemZh:'「生命中有許多打擊，如此沉重……我不知道！」', src:'The Black Heralds (1918)'},
         heavy:{name:'White Stone Hammer', nameZh:'黑石砸落重擊', dmg:16, range:124, startup:0.17, active:0.12, recovery:0.25, kb:240,
           poem:'"I will die in Paris with a rainstorm, on a day I already remember."', poemZh:'「我將死在巴黎的大雨中，在一個我早已記得的日子裡。」', src:'Black Stone on a White Stone'},
         special:{name:'Black Herald Boulder', nameZh:'黑色使者岩石墜落', spType:'boulder_arc', dmg:13, color:'#70d6ff', glyph:'石',
           poem:'"They are blows like the hatred of God—hard and inescapable."', poemZh:'「那些打擊猶如上帝的雷霆——從黑石之間呼嘯降落。」', src:'The Black Heralds'},
         special2:{name:'Andean Rain Surge', nameZh:'安第斯風雨逆衝', spType:'rain_barrage', dmg:13, color:'#9bf6ff', glyph:'雨',
-          poem:'"César Vallejo is dead; everyone hit him though he did nothing to them."', poemZh:'「巴略霍死了；每個人都打擊他，儘管他什麼也沒做錯。」', src:'Black Stone on a White Stone'},
+          poem:'"César Vallejo is dead; everyone hit him though he did nothing to them."', poemZh:'「巴列霍死了；每個人都打擊他，儘管他什麼也沒做錯。」', src:'Black Stone on a White Stone'},
         super:{name:'Paris Thursday Stormfall', nameZh:'巴黎有雨星期四黑石雷暴', superType:'thursday_black_rain', dmg:22, color:'#70d6ff',
           effectDesc:'7 diagonal black stormbolts shower down & slow opponent', effectDescZh:'七道斜向黑石雷雨從天劈落貫穿全場並減速敵人',
           poem:'"Today Thursday—it is already autumn, and rain hammers down on every lonely stone!"', poemZh:'「今日星期四，秋風驟起，黑雨與雷光正同時傾瀉於每一塊孤石！」', src:'Black Stone on a White Stone'}
@@ -1214,9 +1214,9 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'pessoa', name:'PESSOA', fullName:'FERNANDO PESSOA', nameZh:'費爾南多·佩索亞',
+      id:'pessoa', name:'PESSOA', fullName:'FERNANDO PESSOA', nameZh:'費爾南多·佩索阿',
       country:'PORTUGAL', flag:'🇵🇹', years:'1888–1935', movement:'european',
-      archetype:'HETERONYM CLONE · 七十二異名', style:'TRUNK OF DISQUIET',
+      archetype:'HETERONYM CLONE · 七十餘異名', style:'TRUNK OF DISQUIET',
       topCol:'#1f222e', accentCol:'#ffd166', pantsCol:'#181a22', skin:'#e8c8ae', hair:'#2b221e', eyeCol:'#222',
       outfit:'blazer', hairStyle:'fedora', glasses:true, facial:'stache', prop:'pen', companion:'none',
       homeStage:20, pitch:0.80, stats:[4,4,4,5],
@@ -1234,7 +1234,7 @@ window.POET_DATA = (function(){
           poem:'"Be plural like the universe!"', poemZh:'「要像整個宇宙一樣充滿複數！」', src:'Heteronyms'},
         special2:{name:'Caeiro Pasture Wind', nameZh:'卡埃羅牧羊微風閃', spType:'teleport_strike', dmg:12, color:'#80ed99', glyph:'真',
           poem:'"I am a keeper of sheep—I see the world purely without metaphysics."', poemZh:'「我是牧羊人——世界就在眼前，無需多餘的形上思辨。」', src:'The Keeper of Sheep'},
-        super:{name:'Seventy-Two Heteronyms Quartet', nameZh:'七十二異名詩魂四維齊發', superType:'heteronym_quartet', dmg:23, color:'#ffd166',
+        super:{name:'Seventy-Two Heteronyms Quartet', nameZh:'七十餘異名詩魂四維齊發', superType:'heteronym_quartet', dmg:23, color:'#ffd166',
           effectDesc:'4 distinct Heteronym clones strike simultaneously from 4 angles', effectDescZh:'四大異名分身從四個維度同時夾擊發射必殺',
           poem:'"To feel everything in every way—Caeiro, Campos, Reis, Soares, rise together!"', poemZh:'「以每一種方式去感受一切——我即是千萬個同時覺醒的自己！」', src:'The Book of Disquiet'}
       }
@@ -1294,7 +1294,7 @@ window.POET_DATA = (function(){
     {
       id:'akhmatova', name:'AKHMATOVA', fullName:'ANNA AKHMATOVA', nameZh:'安娜·阿赫瑪托娃',
       country:'RUSSIA', flag:'🇷🇺', years:'1889–1966', movement:'european',
-      archetype:'FROST QUEEN · 涅瓦女皇', style:'REQUIEM & SILVER AGE',
+      archetype:'ACMEIST LYRIC POET · 阿克梅派抒情詩人', style:'REQUIEM & SILVER AGE',
       topCol:'#5e1732', accentCol:'#c8d6f0', pantsCol:'#1b141f', skin:'#f0d4be', hair:'#18161a', eyeCol:'#24202e',
       outfit:'shawl', hairStyle:'bob', glasses:false, facial:'none', prop:'ice', companion:'none',
       homeStage:15, pitch:1.06, stats:[4,3,4,5],
@@ -1307,7 +1307,7 @@ window.POET_DATA = (function(){
         light:{name:'Crimson Shawl Lash', nameZh:'白銀紅披肩甩擊', dmg:6, range:102, startup:0.06, active:0.08, recovery:0.11, kb:65,
           poem:'"I taught women how to speak... yet Lord, how can I silence them now?"', poemZh:'「我曾教會女人們如何訴說……如今卻見證長夜的風雪。」', src:'Epigram'},
         heavy:{name:'Prison Gate Sceptre', nameZh:'列寧格勒冰霜重杖', dmg:15, range:120, startup:0.16, active:0.11, recovery:0.24, kb:225,
-          poem:'"Seventeen months I’ve been screaming, calling you home."', poemZh:'「十七個月來我都在呼喊，呼喚你跨越寒冬歸來。」', src:'Requiem (1935–1961)'},
+          poem:'"Seventeen months I’ve been screaming, calling you home."', poemZh:'「十七個月來我都在呼喊，呼喚你跨越寒冬歸來。」', src:'Requiem (written 1935–40)'},
         special:{name:'Five-Crystal Frost Fan', nameZh:'五連白銀冰羽刃', spType:'crystal_fan', dmg:5, color:'#c8d6f0', glyph:'雪',
           poem:'"Can you describe this? And I said: I can."', poemZh:'「妳能把這一切寫下來嗎？那時我回答：我能。」', src:'Requiem Preface'},
         special2:{name:'Bronze Witness Counter', nameZh:'冰雪尊嚴當身反擊', spType:'counter', dmg:17, color:'#ff8fa3', glyph:'證',
@@ -1318,7 +1318,7 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'lorca', name:'GARCÍA LORCA', fullName:'FEDERICO GARCÍA LORCA', nameZh:'費德里科·加西亞·羅爾卡',
+      id:'lorca', name:'GARCÍA LORCA', fullName:'FEDERICO GARCÍA LORCA', nameZh:'費德里科·加西亞·洛爾迦',
       country:'SPAIN', flag:'🇪🇸', years:'1898–1936', movement:'european',
       archetype:'GREEN DUENDE · 綠月吉他', style:'GYPSY BALLADS',
       topCol:'#19242e', accentCol:'#80ed99', pantsCol:'#12161c', skin:'#e0b892', hair:'#18161a', eyeCol:'#181818',
@@ -1451,7 +1451,7 @@ window.POET_DATA = (function(){
     },
     {
       id:'rimbaud', name:'★ RIMBAUD', fullName:'ARTHUR RIMBAUD', nameZh:'亞瑟·蘭波',
-      country:'FRANCE · HIDDEN', flag:'🇫🇷', years:'1854–1891', movement:'timeless',
+      country:'FRANCE', flag:'🇫🇷', years:'1854–1891', movement:'timeless',
       archetype:'SECRET REBEL · 醉舟電光', style:'VOYELLES & DRUNKEN BOAT',
       topCol:'#183a5a', accentCol:'#5ce1e6', pantsCol:'#121c29', skin:'#edd0b8', hair:'#6e4028', eyeCol:'#224466',
       outfit:'trench', hairStyle:'wildcurl', glasses:false, facial:'none', prop:'ice', companion:'none',
@@ -1531,9 +1531,9 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'libai', name:'★ LI BAI', fullName:'LI BAI 李白 · 詩仙', nameZh:'李白·詩仙',
-      country:'TANG CHINA · ARCHON', flag:'🇨🇳', years:'701–762', movement:'timeless',
-      archetype:'SWORD IMMORTAL · 青蓮劍仙', style:'MILKY WAY & WINE GOURD',
+      id:'libai', name:'LI BAI', fullName:'LI BAI 李白', nameZh:'李白',
+      country:'TANG CHINA', flag:'🇨🇳', years:'701–762', movement:'timeless',
+      archetype:'TANG LYRIC POET · 盛唐抒情詩人', style:'MILKY WAY & WINE GOURD',
       topCol:'#f5f7fa', accentCol:'#70d6ff', pantsCol:'#1e3254', skin:'#eed2b8', hair:'#181822', eyeCol:'#1e2438',
       outfit:'longcoat', hairStyle:'flowing', glasses:false, facial:'none', prop:'pen', companion:'crane',
       homeStage:23, pitch:0.78, stats:[5,5,5,5],
@@ -1558,7 +1558,7 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'dufu', name:'DU FU', fullName:'DU FU 杜甫 · 詩聖', nameZh:'杜甫·詩聖',
+      id:'dufu', name:'DU FU', fullName:'DU FU 杜甫', nameZh:'杜甫',
       country:'TANG CHINA', flag:'🇨🇳', years:'712–770', movement:'timeless',
       archetype:'POET SAGE · 沉鬱頓挫', style:'AUTUMN GALE & INK',
       topCol:'#465460', accentCol:'#e6c27a', pantsCol:'#252c32', skin:'#dfc2a4', hair:'#d8dce6', eyeCol:'#1e2028',
@@ -1584,7 +1584,7 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'baijuyi', name:'BAI JUYI', fullName:'BAI JUYI 白居易 · 詩魔', nameZh:'白居易·詩魔',
+      id:'baijuyi', name:'BAI JUYI', fullName:'BAI JUYI 白居易', nameZh:'白居易',
       country:'TANG CHINA', flag:'🇨🇳', years:'772–846', movement:'timeless',
       archetype:'RHYTHM STRIKER · 琵琶弦韻', style:'MOONLIGHT & PIPA',
       topCol:'#72563d', accentCol:'#ffbf69', pantsCol:'#342a24', skin:'#dfb895', hair:'#242128', eyeCol:'#211a18',
@@ -1610,7 +1610,7 @@ window.POET_DATA = (function(){
       }
     },
     {
-      id:'wangwei', name:'WANG WEI', fullName:'WANG WEI 王維 · 詩佛', nameZh:'王維·詩佛',
+      id:'wangwei', name:'WANG WEI', fullName:'WANG WEI 王維', nameZh:'王維',
       country:'TANG CHINA', flag:'🇨🇳', years:'c. 699–761', movement:'timeless',
       archetype:'MOUNTAIN COUNTER · 山水入定', style:'PINE SHADE & MIST',
       topCol:'#43634f', accentCol:'#9be0b0', pantsCol:'#293b34', skin:'#e0c2a2', hair:'#202522', eyeCol:'#17221d',
@@ -1797,7 +1797,7 @@ window.POET_DATA = (function(){
     { id:'jade_gourd', name:'Celestial Wine Gourd', nameZh:'太白青蓮酒壺', desc:'Start next floor with +40% POW Meter & +12% Meter Gain', descZh:'下層開戰額外+40%氣條並提升12%集氣速度', col:'#70d6ff' },
     { id:'green_ink',  name:'Neruda’s Green Ink',   nameZh:'聶魯達綠墨手稿', desc:'+18% Attack Damage for the rest of Tower run',          descZh:'本輪詩塔所有招式傷害永久+18%', col:'#80ed99' },
     { id:'camellia',   name:'Seoul White Camellia', nameZh:'韓江白山茶花瓣', desc:'Heal +28 HP immediately & +10 Max HP',                 descZh:'立刻回復28HP並永久提高10點血量上限', col:'#ff8fa3' },
-    { id:'duende_string', name:'Granada Duende String', nameZh:'羅爾卡杜恩德琴弦', desc:'+18% Movement Speed & automatic Start Muse Orb', descZh:'提升18%移動速度且每層開場降臨靈感球', col:'#ffd166' }
+    { id:'duende_string', name:'Granada Duende String', nameZh:'洛爾迦杜恩德琴弦', desc:'+18% Movement Speed & automatic Start Muse Orb', descZh:'提升18%移動速度且每層開場降臨靈感球', col:'#ffd166' }
   ];
 
   // Poetic Form Stanza System (Rewarding combos with literary form names!)

@@ -7,7 +7,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'yin_jiang', name: 'YIN JIANG', fullName: 'YIN JIANG', nameZh: '飲江',
       country: 'HONG KONG / CHINA', flag: '🇭🇰', years: '1949–', region: 'eastasia', era: 'contemporary',
-      movement: 'sinophone', archetype: 'URBAN WORDCUTTER · 城市斷句', style: 'HONG KONG STREET LANGUAGE',
+      movement: 'sinophone', archetype: 'HONG KONG POET · 城市斷句', style: 'HONG KONG STREET LANGUAGE',
       topCol: '#243A56', accentCol: '#F05D5E', pantsCol: '#111827', skin: '#D7A77E', hair: '#17161A', eyeCol: '#201C1D',
       outfit: 'modern', hairStyle: 'short', glasses: false, facial: 'none', prop: 'mic', companion: 'none', pitch: 0.93,
       stats: [4, 4, 4, 5], words: ['CITY! 城市', 'SLANG! 口語', 'CUT! 剪接', 'RIVER! 江流'],
@@ -37,7 +37,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'choi_yan_pui', name: 'CHOI', fullName: 'CHOI YAN-PUI', nameZh: '蔡炎培',
       country: 'HONG KONG', flag: '🇭🇰', years: '1935–2021', region: 'eastasia', era: 'contemporary',
-      movement: 'sinophone', archetype: 'BILINGUAL WARRIOR · 雙語詩劍', style: 'CITY & LANGUAGE',
+      movement: 'sinophone', archetype: 'HONG KONG POET · 香港詩人', style: 'CITY & LANGUAGE',
       topCol: '#34506F', accentCol: '#FFD166', pantsCol: '#1A202C', skin: '#D4A37B', hair: '#252124', eyeCol: '#29201C',
       outfit: 'modern', hairStyle: 'short', glasses: true, facial: 'none', prop: 'book', companion: 'none', pitch: 0.9,
       stats: [3, 4, 4, 5], words: ['BILINGUAL! 雙語', 'SIGN! 招牌', 'PORT! 港口', 'VOICE! 聲線'],
@@ -67,7 +67,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'yang_mu', name: 'YANG MU', fullName: 'YANG MU', nameZh: '楊牧',
       country: 'TAIWAN / UNITED STATES', flag: '🇹🇼🇺🇸', years: '1940–2020', region: 'eastasia', era: 'modern',
-      movement: 'sinophone', archetype: 'CLASSIC-MODERN RHAPSODIST · 古今長歌', style: 'MYTH & MODERNITY',
+      movement: 'sinophone', archetype: 'TAIWAN POET · 古今長歌', style: 'MYTH & MODERNITY',
       topCol: '#304A63', accentCol: '#D6B76B', pantsCol: '#252A34', skin: '#D6A77E', hair: '#30272C', eyeCol: '#2D2522',
       outfit: 'academic', hairStyle: 'parted', glasses: true, facial: 'none', prop: 'book', companion: 'none', pitch: 0.86,
       stats: [3, 3, 5, 5], words: ['MYTH! 神話', 'SEA! 海洋', 'CLASSIC! 古典', 'LIGHT! 光'],
@@ -97,7 +97,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'nalan_xingde', name: 'NALAN', fullName: 'NALAN XINGDE', nameZh: '納蘭性德',
       country: 'QING CHINA', flag: '🇨🇳', years: '1655–1685', region: 'eastasia', era: 'classical',
-      movement: 'timeless', archetype: 'LONELY LYRIC DUELIST · 清詞孤影', style: 'CI POETRY & LONGING',
+      movement: 'timeless', archetype: 'QING DYNASTY CI POET · 清詞孤影', style: 'CI POETRY & LONGING',
       topCol: '#35546B', accentCol: '#B5D6E8', pantsCol: '#25222C', skin: '#D6A982', hair: '#211E22', eyeCol: '#28231F',
       outfit: 'robes', hairStyle: 'topknot', glasses: false, facial: 'none', prop: 'fan', companion: 'none', pitch: 0.82,
       stats: [3, 4, 4, 5], words: ['LONGING! 相思', 'SNOW! 雪', 'LANTERN! 燈', 'DREAM! 夢'],
@@ -127,7 +127,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'xu_zhimo', name: 'XU ZHIMO', fullName: 'XU ZHIMO', nameZh: '徐志摩',
       country: 'REPUBLIC OF CHINA', flag: '🇨🇳', years: '1897–1931', region: 'eastasia', era: 'modern',
-      movement: 'sinophone', archetype: 'ROMANTIC AIR-DANCER · 康橋輕羽', style: 'ROMANTIC MODERNISM',
+      movement: 'sinophone', archetype: 'CHINESE ROMANTIC POET · 康橋輕羽', style: 'ROMANTIC MODERNISM',
       topCol: '#3A4D70', accentCol: '#C8DFFF', pantsCol: '#282D3A', skin: '#D6A983', hair: '#2D2827', eyeCol: '#2D2825',
       outfit: 'academic', hairStyle: 'parted', glasses: false, facial: 'none', prop: 'pen', companion: 'butterfly', pitch: 1.05,
       stats: [3, 5, 4, 5], words: ['CAMBRIDGE! 康橋', 'CLOUD! 雲', 'LOVE! 愛', 'LIGHT! 光'],
@@ -157,7 +157,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'li_jinfa', name: 'LI JINFA', fullName: 'LI JINFA', nameZh: '李金髮',
       country: 'CHINA / FRANCE', flag: '🇨🇳🇫🇷', years: '1900–1976', region: 'eastasia', era: 'modern',
-      movement: 'sinophone', archetype: 'SYMBOLIST SHADOW · 象徵幽影', style: 'FRENCH SYMBOLISM',
+      movement: 'sinophone', archetype: 'CHINESE SYMBOLIST POET · 象徵幽影', style: 'FRENCH SYMBOLISM',
       topCol: '#30304A', accentCol: '#B89BFF', pantsCol: '#181722', skin: '#C99B7A', hair: '#1D1A20', eyeCol: '#24202B',
       outfit: 'longcoat', hairStyle: 'parted', glasses: false, facial: 'none', prop: 'cane', companion: 'none', pitch: 0.83,
       stats: [4, 4, 5, 5], words: ['SYMBOL! 象徵', 'SHADOW! 幽影', 'MASK! 面具', 'NIGHT! 夜'],
@@ -187,7 +187,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'guillaume_apollinaire', name: 'APOLLINAIRE', fullName: 'GUILLAUME APOLLINAIRE', nameZh: '阿波利奈爾',
       country: 'FRANCE', flag: '🇫🇷', years: '1880–1918', region: 'europe', era: 'modern',
-      movement: 'european', archetype: 'CALLIGRAMME STRIKER · 圖形詩戰士', style: 'AVANT-GARDE & WAR',
+      movement: 'european', archetype: 'FRENCH POET · 圖形詩戰士', style: 'AVANT-GARDE & WAR',
       topCol: '#334F72', accentCol: '#FFB703', pantsCol: '#222334', skin: '#D5A27D', hair: '#302824', eyeCol: '#352920',
       outfit: 'longcoat', hairStyle: 'parted', glasses: false, facial: 'mustache', prop: 'pen', companion: 'none', pitch: 0.96,
       stats: [4, 4, 5, 5], words: ['CALLIGRAM! 圖形詩', 'PARIS! 巴黎', 'WAR! 戰爭', 'PLANE! 飛機'],
@@ -217,7 +217,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'rene_char', name: 'RENÉ CHAR', fullName: 'RENÉ CHAR', nameZh: '勒內・夏爾',
       country: 'FRANCE', flag: '🇫🇷', years: '1907–1988', region: 'europe', era: 'modern',
-      movement: 'european', archetype: 'RESISTANCE FLAME · 抗戰火詩', style: 'SURREALISM & RESISTANCE',
+      movement: 'european', archetype: 'FRENCH POET · 抗戰火詩', style: 'SURREALISM & RESISTANCE',
       topCol: '#394A45', accentCol: '#E8A24C', pantsCol: '#202824', skin: '#D1A17C', hair: '#2C2925', eyeCol: '#2D2A24',
       outfit: 'longcoat', hairStyle: 'parted', glasses: false, facial: 'none', prop: 'flint', companion: 'none', pitch: 0.88,
       stats: [5, 3, 5, 5], words: ['FLAME! 火焰', 'STONE! 石', 'RESIST! 抗拒', 'DAWN! 黎明'],
@@ -247,7 +247,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'czeslaw_milosz', name: 'MIŁOSZ', fullName: 'CZESŁAW MIŁOSZ', nameZh: '米沃什',
       country: 'POLAND / UNITED STATES', flag: '🇵🇱🇺🇸', years: '1911–2004', region: 'europe', era: 'modern',
-      movement: 'european', archetype: 'HISTORICAL WITNESS · 歷史見證', style: 'MEMORY & MORAL LIGHT',
+      movement: 'european', archetype: 'POLISH POET · 歷史見證', style: 'MEMORY & MORAL LIGHT',
       topCol: '#3D4D60', accentCol: '#E5C77F', pantsCol: '#22242B', skin: '#D1A17B', hair: '#2D2927', eyeCol: '#302A25',
       outfit: 'academic', hairStyle: 'parted', glasses: true, facial: 'none', prop: 'book', companion: 'none', pitch: 0.86,
       stats: [3, 3, 5, 5], words: ['WITNESS! 見證', 'LIGHT! 光', 'MEMORY! 記憶', 'CITY! 城市'],
@@ -277,7 +277,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'edith_sodergran', name: 'SÖDERGRAN', fullName: 'EDITH SÖDERGRAN', nameZh: '索德格朗',
       country: 'FINLAND', flag: '🇫🇮', years: '1892–1923', region: 'europe', era: 'modern',
-      movement: 'european', archetype: 'NORDIC LIGHT-SEER · 北境光覺', style: 'MODERNISM & FUTURISM',
+      movement: 'european', archetype: 'FINNISH POET · 北境光覺', style: 'MODERNISM & FUTURISM',
       topCol: '#455E72', accentCol: '#A9E4FF', pantsCol: '#252C38', skin: '#E1B08B', hair: '#B3B7B8', eyeCol: '#7AA4B6',
       outfit: 'dress', hairStyle: 'bob', glasses: false, facial: 'none', prop: 'mirror', companion: 'none', pitch: 1.08,
       stats: [3, 5, 5, 5], words: ['LIGHT! 光', 'FUTURE! 未來', 'SNOW! 雪', 'STAR! 星'],
@@ -307,7 +307,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'gary_snyder', name: 'SNYDER', fullName: 'GARY SNYDER', nameZh: '加利・史奈德',
       country: 'UNITED STATES', flag: '🇺🇸', years: '1930–', region: 'americas', era: 'contemporary',
-      movement: 'beat', archetype: 'MOUNTAIN ECO-WALKER · 山林生態行者', style: 'BEAT & ECOPOETICS',
+      movement: 'beat', archetype: 'AMERICAN POET · 山林生態行者', style: 'BEAT & ECOPOETICS',
       topCol: '#3E5A49', accentCol: '#D7A94A', pantsCol: '#2D332D', skin: '#C69370', hair: '#3A332B', eyeCol: '#2E2A24',
       outfit: 'workwear', hairStyle: 'long', glasses: false, facial: 'beard', prop: 'axe', companion: 'none', pitch: 0.88,
       stats: [5, 3, 4, 4], words: ['MOUNTAIN! 山', 'FOREST! 林', 'EARTH! 地', 'ZEN! 禪'],
@@ -337,7 +337,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'nicanor_parra', name: 'PARRA', fullName: 'NICANOR PARRA', nameZh: '尼卡諾爾・帕拉',
       country: 'CHILE', flag: '🇨🇱', years: '1914–2018', region: 'americas', era: 'modern',
-      movement: 'vanguard', archetype: 'ANTI-POET TRICKSTER · 反詩術師', style: 'ANTIPOETRY & PARODY',
+      movement: 'vanguard', archetype: 'CHILEAN POET · 反詩術師', style: 'ANTIPOETRY & PARODY',
       topCol: '#514B54', accentCol: '#FF8F70', pantsCol: '#242229', skin: '#C48F68', hair: '#403730', eyeCol: '#2C2825',
       outfit: 'academic', hairStyle: 'messy', glasses: true, facial: 'none', prop: 'chalk', companion: 'none', pitch: 0.91,
       stats: [4, 4, 5, 5], words: ['ANTI! 反詩', 'CHAOS! 混亂', 'CHALK! 粉筆', 'JOKE! 玩笑'],
@@ -348,9 +348,9 @@ window.POET_EXPANSION_26 = [
       moves: {
         light: { name: 'Chalk Joke Jab', nameZh: '粉筆笑話', dmg: 7, range: 104, startup: .06, active: .08, recovery: .12, kb: 78, poem: 'A joke lands before the poem can begin.', poemZh: '詩還沒開始，笑話先落地。', src: 'Poems and Antipoems (1954)' },
         heavy: { name: 'Blackboard Collapse', nameZh: '黑板崩塌', dmg: 15, range: 126, startup: .16, active: .11, recovery: .24, kb: 220, poem: 'Every perfect line falls from the board.', poemZh: '每一行完美句子，都從黑板掉落。', src: 'Poems and Antipoems (1954)' },
-        special: { name: 'Shadow-Step Antipoem', nameZh: '反詩瞬步', spType: 'shadow_step', dmg: 12, color: '#FF8F70', glyph: '反', poem: 'The poem appears where no poem should be.', poemZh: '詩出現在不該出現之處。', src: 'Antipoems (1965)' },
-        special2: { name: 'Everyday Paper Burst', nameZh: '日常紙爆', spType: 'paper_swarm', dmg: 11, color: '#FFD166', glyph: '俗', poem: 'Ordinary words refuse to stay in a row.', poemZh: '日常詞語拒絕排成一列。', src: 'Antipoems (1965)' },
-        super: { name: 'The End of the Poem', nameZh: '詩的終結', superType: 'global_echo', dmg: 24, color: '#FF8F70', effectDesc: 'The arena fractures into a chorus of absurd announcements.', effectDescZh: '擂台裂成荒誕公告合唱。', poem: 'Nothing is sacred, especially the final line.', poemZh: '沒有任何事神聖，尤其是最後一行。', src: 'Antipoems (1965)' }
+        special: { name: 'Shadow-Step Antipoem', nameZh: '反詩瞬步', spType: 'shadow_step', dmg: 12, color: '#FF8F70', glyph: '反', poem: 'The poem appears where no poem should be.', poemZh: '詩出現在不該出現之處。', src: 'Poemas y antipoemas (1954)' },
+        special2: { name: 'Everyday Paper Burst', nameZh: '日常紙爆', spType: 'paper_swarm', dmg: 11, color: '#FFD166', glyph: '俗', poem: 'Ordinary words refuse to stay in a row.', poemZh: '日常詞語拒絕排成一列。', src: 'Poemas y antipoemas (1954)' },
+        super: { name: 'The End of the Poem', nameZh: '詩的終結', superType: 'global_echo', dmg: 24, color: '#FF8F70', effectDesc: 'The arena fractures into a chorus of absurd announcements.', effectDescZh: '擂台裂成荒誕公告合唱。', poem: 'Nothing is sacred, especially the final line.', poemZh: '沒有任何事神聖，尤其是最後一行。', src: 'Poemas y antipoemas (1954)' }
       }
     },
     stage: {
@@ -367,7 +367,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'gabriela_mistral', name: 'MISTRAL', fullName: 'GABRIELA MISTRAL', nameZh: '加夫列拉・米斯特拉爾',
       country: 'CHILE', flag: '🇨🇱', years: '1889–1957', region: 'americas', era: 'modern',
-      movement: 'giants', archetype: 'MATERNAL EARTH-GUARDIAN · 大地母詩', style: 'MOTHERHOOD & LAND',
+      movement: 'giants', archetype: 'CHILEAN POET · 智利詩人', style: 'MOTHERHOOD & LAND',
       topCol: '#4D5D45', accentCol: '#F2C14E', pantsCol: '#302B29', skin: '#B97F62', hair: '#332A26', eyeCol: '#30251F',
       outfit: 'dress', hairStyle: 'bun', glasses: false, facial: 'none', prop: 'flower', companion: 'none', pitch: 0.84,
       stats: [4, 3, 5, 5], words: ['EARTH! 大地', 'CHILD! 孩子', 'SONG! 歌', 'WINE! 酒'],
@@ -397,7 +397,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'nazim_hikmet', name: 'HIKMET', fullName: 'NÂZIM HIKMET', nameZh: '納齊姆・希克梅特',
       country: 'TURKEY / USSR', flag: '🇹🇷', years: '1902–1963', region: 'middleeast', era: 'modern',
-      movement: 'giants', archetype: 'REVOLUTIONARY RHYTHM · 革命節拍', style: 'FREE VERSE & HUMANISM',
+      movement: 'giants', archetype: 'TURKISH POET · 革命節拍', style: 'FREE VERSE & HUMANISM',
       topCol: '#4A4C65', accentCol: '#FF6B6B', pantsCol: '#202330', skin: '#C99570', hair: '#2D2928', eyeCol: '#302A26',
       outfit: 'longcoat', hairStyle: 'parted', glasses: false, facial: 'mustache', prop: 'book', companion: 'none', pitch: 0.94,
       stats: [5, 4, 5, 5], words: ['RHYTHM! 節拍', 'SEA! 海', 'FREEDOM! 自由', 'SUN! 太陽'],
@@ -427,7 +427,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'nizar_qabbani', name: 'QABBANI', fullName: 'NIZAR QABBANI', nameZh: '尼扎爾・卡巴尼',
       country: 'SYRIA', flag: '🇸🇾', years: '1923–1998', region: 'middleeast', era: 'modern',
-      movement: 'giants', archetype: 'LOVE-Letter DUELIST · 情書決鬥', style: 'LOVE & POLITICAL VERSE',
+      movement: 'giants', archetype: 'SYRIAN POET · 情書決鬥', style: 'LOVE & POLITICAL VERSE',
       topCol: '#614A59', accentCol: '#FF8FAB', pantsCol: '#27212A', skin: '#C18D70', hair: '#302729', eyeCol: '#30252A',
       outfit: 'suit', hairStyle: 'parted', glasses: false, facial: 'mustache', prop: 'letter', companion: 'none', pitch: 0.95,
       stats: [3, 4, 5, 5], words: ['LOVE! 愛', 'LETTER! 信', 'CITY! 城', 'FREEDOM! 自由'],
@@ -457,7 +457,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'faiz_ahmed_faiz', name: 'FAIZ', fullName: 'FAIZ AHMED FAIZ', nameZh: '費茲・艾哈邁德・費茲',
       country: 'PAKISTAN', flag: '🇵🇰', years: '1911–1984', region: 'southasia', era: 'modern',
-      movement: 'giants', archetype: 'REBEL ROMANTIC · 反抗浪漫', style: 'ROMANCE & RESISTANCE',
+      movement: 'giants', archetype: 'PAKISTANI POET · 反抗浪漫', style: 'ROMANCE & RESISTANCE',
       topCol: '#3E4D5A', accentCol: '#D8A25F', pantsCol: '#20262C', skin: '#B98568', hair: '#2D2926', eyeCol: '#302823',
       outfit: 'longcoat', hairStyle: 'parted', glasses: false, facial: 'mustache', prop: 'pen', companion: 'none', pitch: 0.9,
       stats: [4, 4, 5, 5], words: ['LOVE! 愛', 'DAWN! 黎明', 'CHAIN! 鐵鏈', 'SONG! 歌'],
@@ -487,7 +487,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'kamala_das', name: 'KAMALA DAS', fullName: 'KAMALA DAS', nameZh: '卡馬拉・達斯',
       country: 'INDIA', flag: '🇮🇳', years: '1934–2009', region: 'southasia', era: 'modern',
-      movement: 'vanguard', archetype: 'CONFESSIONAL FIRE · 自白烈焰', style: 'CONFESSION & BODY',
+      movement: 'vanguard', archetype: 'INDIAN POET · 自白烈焰', style: 'CONFESSION & BODY',
       topCol: '#70484B', accentCol: '#FFB4A2', pantsCol: '#32252A', skin: '#B27B5E', hair: '#302522', eyeCol: '#342620',
       outfit: 'sari', hairStyle: 'long', glasses: false, facial: 'none', prop: 'flower', companion: 'none', pitch: 1.02,
       stats: [3, 4, 5, 5], words: ['BODY! 身體', 'VOICE! 聲音', 'LOVE! 愛', 'FIRE! 火'],
@@ -517,7 +517,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'forugh_farrokhzad', name: 'FARROKHZAD', fullName: 'FORUGH FARROKHZAD', nameZh: '福魯格・法羅赫扎德',
       country: 'IRAN', flag: '🇮🇷', years: '1934–1967', region: 'middleeast', era: 'modern',
-      movement: 'vanguard', archetype: 'REBIRTH FLAME · 重生火焰', style: 'MODERNIST & FEMINIST',
+      movement: 'vanguard', archetype: 'IRANIAN POET · 重生火焰', style: 'MODERNIST & FEMINIST',
       topCol: '#634551', accentCol: '#E68A6A', pantsCol: '#2B2228', skin: '#C18A70', hair: '#2E2525', eyeCol: '#302425',
       outfit: 'dress', hairStyle: 'bob', glasses: false, facial: 'none', prop: 'camera', companion: 'bird', pitch: 1.04,
       stats: [3, 5, 5, 5], words: ['REBIRTH! 重生', 'BIRD! 鳥', 'BODY! 身體', 'FIRE! 火'],
@@ -547,7 +547,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'constantine_cavafy', name: 'CAVAFY', fullName: 'CONSTANTINE P. CAVAFY', nameZh: '康斯坦丁・卡瓦菲斯',
       country: 'EGYPT / GREECE', flag: '🇪🇬🇬🇷', years: '1863–1933', region: 'europe', era: 'modern',
-      movement: 'european', archetype: 'HISTORICAL MIRROR · 歷史之鏡', style: 'Hellenistic & URBAN MEMORY',
+      movement: 'european', archetype: 'GREEK POET · 歷史之鏡', style: 'Hellenistic & URBAN MEMORY',
       topCol: '#3E4F58', accentCol: '#D1B36A', pantsCol: '#24272B', skin: '#C89270', hair: '#3D3430', eyeCol: '#302B26',
       outfit: 'suit', hairStyle: 'parted', glasses: true, facial: 'mustache', prop: 'book', companion: 'none', pitch: 0.84,
       stats: [3, 3, 5, 5], words: ['HISTORY! 歷史', 'CITY! 城市', 'WAIT! 等待', 'LIGHT! 光'],
@@ -566,7 +566,7 @@ window.POET_EXPANSION_26 = [
     stage: {
       id: 'constantine_cavafy_stage', name: 'ALEXANDRIA HISTORICAL WINDOW', nameZh: '亞歷山卓・歷史之窗',
       poet: 'CONSTANTINE P. CAVAFY', sky: ['#173444','#4D7180','#C8AD70'], accent: '#D1B36A', floorCol: '#69645E',
-      gimmickId: 'mirrors', gimmick: 'HISTORICAL MIRROR · 歷史之鏡 (Edge mirrors reflect shots and warp fighters.)',
+      gimmickId: 'mirrors', gimmick: 'GREEK POET · 歷史之鏡 (Edge mirrors reflect shots and warp fighters.)',
       lore: 'An Alexandria office of old maps, sunlit columns, harbor windows, and a waiting imperial gate.',
       loreZh: '亞歷山卓書房中古圖、陽光柱廊、港灣窗景與等候的帝國門。'
     }
@@ -577,7 +577,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'george_seferis', name: 'SEFERIS', fullName: 'GEORGE SEFERIS', nameZh: '喬治・塞菲里斯',
       country: 'GREECE', flag: '🇬🇷', years: '1900–1971', region: 'europe', era: 'modern',
-      movement: 'european', archetype: 'AEGEAN VOYAGER · 愛琴航行者', style: 'MYTH & EXILE',
+      movement: 'european', archetype: 'GREEK POET · 愛琴航行者', style: 'MYTH & EXILE',
       topCol: '#35607A', accentCol: '#84D7E8', pantsCol: '#232F3A', skin: '#C89370', hair: '#312A27', eyeCol: '#302B27',
       outfit: 'suit', hairStyle: 'parted', glasses: false, facial: 'none', prop: 'compass', companion: 'none', pitch: 0.88,
       stats: [4, 4, 5, 5], words: ['SEA! 海', 'MYTH! 神話', 'STONE! 石', 'RETURN! 回返'],
@@ -607,7 +607,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'philip_larkin', name: 'LARKIN', fullName: 'PHILIP LARKIN', nameZh: '菲利普・拉金',
       country: 'ENGLAND', flag: '🇬🇧', years: '1922–1985', region: 'europe', era: 'modern',
-      movement: 'european', archetype: 'MOURNING OBSERVER · 哀傷觀察者', style: 'MOVEMENT & DAILY LIFE',
+      movement: 'european', archetype: 'ENGLISH POET · 哀傷觀察者', style: 'MOVEMENT & DAILY LIFE',
       topCol: '#4A4D52', accentCol: '#CDB48B', pantsCol: '#24272B', skin: '#D1A17D', hair: '#3A332E', eyeCol: '#302C28',
       outfit: 'suit', hairStyle: 'parted', glasses: true, facial: 'none', prop: 'book', companion: 'none', pitch: 0.88,
       stats: [3, 3, 5, 5], words: ['TIME! 時間', 'TRAIN! 火車', 'LOSS! 失落', 'HOME! 家'],
@@ -667,7 +667,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'adrienne_rich', name: 'ADRIENNE RICH', fullName: 'ADRIENNE RICH', nameZh: '亞德里安・里奇',
       country: 'UNITED STATES', flag: '🇺🇸', years: '1929–2012', region: 'americas', era: 'contemporary',
-      movement: 'vanguard', archetype: 'POLITICAL MIRROR · 政治之鏡', style: 'FEMINISM & SOCIAL TRUTH',
+      movement: 'vanguard', archetype: 'AMERICAN POET · 政治之鏡', style: 'FEMINISM & SOCIAL TRUTH',
       topCol: '#4D4D65', accentCol: '#D5B4FF', pantsCol: '#252A34', skin: '#C99978', hair: '#4A3D39', eyeCol: '#302B28',
       outfit: 'academic', hairStyle: 'short', glasses: true, facial: 'none', prop: 'pen', companion: 'none', pitch: 0.92,
       stats: [3, 4, 5, 5], words: ['TRUTH! 真實', 'POWER! 權力', 'MIRROR! 鏡', 'VOICE! 聲音'],
@@ -697,7 +697,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'marina_tsvetaeva', name: 'TSVETAEVA', fullName: 'MARINA TSVETAEVA', nameZh: '瑪麗娜・茨維塔耶娃',
       country: 'RUSSIA / FRANCE', flag: '🇷🇺🇫🇷', years: '1892–1941', region: 'europe', era: 'modern',
-      movement: 'european', archetype: 'FIERY LETTER-WARRIOR · 烈焰書信', style: 'PASSION & EXILE',
+      movement: 'european', archetype: 'RUSSIAN POET · 烈焰書信', style: 'PASSION & EXILE',
       topCol: '#58404E', accentCol: '#FF6B6B', pantsCol: '#29232A', skin: '#C99677', hair: '#372C29', eyeCol: '#302625',
       outfit: 'dress', hairStyle: 'long', glasses: false, facial: 'none', prop: 'letter', companion: 'none', pitch: 1.08,
       stats: [4, 5, 5, 5], words: ['FIRE! 火', 'LETTER! 信', 'EXILE! 流亡', 'VOICE! 聲'],
@@ -727,7 +727,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'leopold_sedar_senghor', name: 'SENGHOR', fullName: 'LÉOPOLD SÉDAR SENGHOR', nameZh: '利奧波德・塞達爾・桑戈爾',
       country: 'SENEGAL', flag: '🇸🇳', years: '1906–2001', region: 'africa', era: 'modern',
-      movement: 'giants', archetype: 'NEGRITUDE DRUMMER · 黑性節拍', style: 'NEGRITUDE & RHYTHM',
+      movement: 'giants', archetype: 'SENEGALESE POET · 黑人性節拍', style: 'NEGRITUDE & RHYTHM',
       topCol: '#4A5535', accentCol: '#E7B64A', pantsCol: '#29291F', skin: '#77553E', hair: '#24201D', eyeCol: '#29221D',
       outfit: 'robes', hairStyle: 'short', glasses: false, facial: 'none', prop: 'drum', companion: 'none', pitch: 0.9,
       stats: [4, 4, 5, 5], words: ['RHYTHM! 節拍', 'BLACKNESS! 黑性', 'SEA! 海', 'LIGHT! 光'],
@@ -757,7 +757,7 @@ window.POET_EXPANSION_26 = [
     character: {
       id: 'aime_cesaire', name: 'CÉSAIRE', fullName: 'AIMÉ CÉSAIRE', nameZh: '艾梅・塞澤爾',
       country: 'MARTINIQUE / FRANCE', flag: '🇲🇶🇫🇷', years: '1913–2008', region: 'americas', era: 'modern',
-      movement: 'vanguard', archetype: 'NEGRITUDE VOLCANO · 黑人性火山', style: 'NEGRITUDE & SURREALISM',
+      movement: 'vanguard', archetype: 'MARTINICAN POET · 黑人性火山', style: 'NEGRITUDE & SURREALISM',
       topCol: '#4A3D31', accentCol: '#F7B267', pantsCol: '#26241F', skin: '#75513A', hair: '#26201C', eyeCol: '#2D241F',
       outfit: 'suit', hairStyle: 'short', glasses: false, facial: 'none', prop: 'book', companion: 'none', pitch: 0.92,
       stats: [5, 4, 5, 5], words: ['VOLCANO! 火山', 'SEA! 海', 'FREEDOM! 自由', 'WIND! 風'],

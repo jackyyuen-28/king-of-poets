@@ -553,7 +553,7 @@ window.POET_FACTIONS_IPNHK = {
   "effect": "feather_blade"
  },
  "major_jackson": {
-  "primary": "黑人藝術運動",
+  "primary": "非裔離散詩歌",
   "secondary": "口語表演詩",
   "bgm": "harlem_swing",
   "effect": "drum_beat"
@@ -794,7 +794,7 @@ window.POET_FACTIONS_IPNHK = {
  },
  "will_alexander": {
   "primary": "超現實主義",
-  "secondary": "黑人藝術運動",
+  "secondary": "非裔離散詩歌",
   "bgm": "jazzbeat",
   "effect": "atom_orbit"
  },
