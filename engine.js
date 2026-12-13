@@ -394,7 +394,49 @@
       lead: [587.3,622.3,739.9,784, 880,784,739.9,622.3, 587.3,739.9,880,932.3, 880,784,739.9,587.3],
       pad:  [293.7,370,440], bassWave:'sawtooth', leadWave:'triangle', leadCut:2100
     },
-    babel_boss: {
+        west_africa_kora: {
+      label: 'WEST AFRICA KORA & TALKING DRUM · 西非科拉琴與手鼓', bpm: 120,
+      poets: 'Soyinka · Okri · Okigbo · Senghor · Brathwaite',
+      bass: [130.8,0,196,130.8, 174.6,0,196,146.8, 130.8,196,220,174.6, 196,146.8,130.8,0],
+      lead: [523.2,587.3,659.2,784, 659.2,587.3,523.2,440, 523.2,659.2,784,880, 784,659.2,587.3,523.2],
+      pad:  [261.6,329.6,392], bassWave:'triangle', leadWave:'triangle', leadCut:2200
+    },
+    persian_oud: {
+      label: 'SHIRAZ NEY & SANTUR · 波斯桑圖爾琴與奈伊笛', bpm: 96,
+      poets: 'Rumi 魯米 · Hafiz 哈菲茲 · Forugh · Adonis',
+      bass: [146.8,0,220,146.8, 155.6,0,220,146.8, 174.6,0,220,196, 155.6,146.8,110,146.8],
+      lead: [587.3,622.3,739.9,880, 739.9,622.3,587.3,523.2, 587.3,739.9,880,932.3, 880,739.9,622.3,587.3],
+      pad:  [293.7,370,440], bassWave:'triangle', leadWave:'sine', leadCut:2100
+    },
+    irish_fiddle: {
+      label: 'DUBLIN CELTIC REEL · 愛爾蘭凱爾特提琴與哨笛', bpm: 126,
+      poets: 'Boland 博蘭 · Heaney 希尼 · Yeats 葉慈 · Thomas',
+      bass: [146.8,220,196,220, 146.8,220,164.8,196, 130.8,196,174.6,196, 146.8,196,220,146.8],
+      lead: [587.3,659.2,739.9,880, 987.8,880,739.9,659.2, 587.3,739.9,880,1174.7, 987.8,880,739.9,587.3],
+      pad:  [293.7,392,440], bassWave:'triangle', leadWave:'triangle', leadCut:2400
+    },
+    flamenco_guitar: {
+      label: 'ANDALUSIAN FLAMENCO · 西班牙佛朗明哥吉他', bpm: 120,
+      poets: 'Machado 馬查多 · Lorca 洛爾迦 · Huidobro · Paz',
+      bass: [164.8,0,246.9,164.8, 174.6,0,261.6,174.6, 196,0,293.7,196, 174.6,164.8,146.8,164.8],
+      lead: [659.2,698.5,830.6,987.8, 830.6,698.5,659.2,587.3, 659.2,830.6,987.8,1046.5, 987.8,830.6,698.5,659.2],
+      pad:  [329.6,415.3,493.9], bassWave:'triangle', leadWave:'triangle', leadCut:2500
+    },
+    jiangnan_guzheng: {
+      label: 'JIANGNAN WATER TOWN · 江南古箏與二胡竹笛', bpm: 108,
+      poets: '戴望舒 · 卞之琳 · 馮至 · 零雨 · 蘇軾 · 李清照',
+      bass: [146.8,0,220,293.7, 164.8,0,246.9,293.7, 130.8,0,196,261.6, 146.8,196,220,146.8],
+      lead: [587.3,659.2,784,880, 1046.5,880,784,659.2, 587.3,784,880,1174.7, 1046.5,880,784,587.3],
+      pad:  [293.7,392,440], bassWave:'triangle', leadWave:'sine', leadCut:2300
+    },
+    nordic_nyckelharpa: {
+      label: 'NORDIC NYCKELHARPA · 北歐斯堪地那維亞民俗提琴', bpm: 118,
+      poets: 'Christensen 克里斯滕森 · Tranströmer · Södergran',
+      bass: [146.8,0,220,146.8, 130.8,0,196,130.8, 116.5,0,174.6,116.5, 130.8,146.8,196,146.8],
+      lead: [587.3,659.2,698.5,880, 784,698.5,659.2,587.3, 523.2,587.3,698.5,880, 784,698.5,587.3,523.2],
+      pad:  [293.7,349.2,440], bassWave:'triangle', leadWave:'sine', leadCut:2200
+    },
+babel_boss: {
       label: 'THE ALEPH FINALE · DANSE MACABRE (巴別圖書館魔王終章)', bpm: 148,
       poets: '★ Jorge Luis Borges 波赫士 (Final Archon & Tower Boss)',
       bass: [130.8,261.6,196,261.6, 138.6,261.6,207.7,261.6, 116.5,233.1,174.6,233.1, 123.5,246.9,196,146.8],
@@ -429,6 +471,13 @@
   // through to a default. Fight BGM follows the 1P poet (activeThemeForScene).
   const POET_BGM = {};
   Object.entries({
+    west_africa_kora: ['soyinka', 'okri', 'okigbo', 'leopold_sedar_senghor', 'brathwaite', 'niyi_osundare'],
+    persian_oud: ['rumi', 'hafiz', 'forugh_farrokhzad', 'adonis', 'darwish'],
+    irish_fiddle: ['boland', 'heaney', 'yeats', 'thomas'],
+    flamenco_guitar: ['machado', 'lorca', 'huidobro', 'neruda', 'paz', 'dalton'],
+    jiangnan_guzheng: ['dai_wangshu', 'bian_zhilin', 'feng_zhi', 'ling_yu', 'sushi', 'liqingzhao', 'cao_yubo'],
+    nordic_nyckelharpa: ['christensen', 'transtromer', 'sodergran'],
+
     latin: ['neruda', 'paz', 'limon', 'aime_cesaire', 'pizarnik', 'dalton', 'huidobro'],
     harlem_swing: ['angelou', 'gorman', 'claudia_rankine', 'kwame_dawes', 'leopold_sedar_senghor', 'lorde', 'brathwaite', 'soyinka', 'okri'],
     levant: ['darwish', 'carson', 'adonis', 'fady_joudah', 'nazim_hikmet', 'nizar_qabbani', 'faiz_ahmed_faiz', 'forugh_farrokhzad', 'constantine_cavafy', 'george_seferis', 'amichai', 'adnan', 'sappho', 'rumi', 'hafiz', 'gibran'],
@@ -491,6 +540,12 @@
     latin:          'assets/bgm/latin.mp3',
     andes:          'assets/bgm/andes.mp3',
     levant:         'assets/bgm/levant.mp3',
+        west_africa_kora: 'assets/bgm/west_africa_kora.mp3',
+    persian_oud:    'assets/bgm/persian_oud.mp3',
+    irish_fiddle:   'assets/bgm/irish_fiddle.mp3',
+    flamenco_guitar:'assets/bgm/flamenco_guitar.mp3',
+    jiangnan_guzheng:'assets/bgm/jiangnan_guzheng.mp3',
+    nordic_nyckelharpa:'assets/bgm/nordic_nyckelharpa.mp3',
     babel_boss:     'assets/bgm/babel_boss.mp3',
     eastasia:       'assets/bgm/eastasia.mp3',
     sinophone:      'assets/bgm/sinophone.mp3',
@@ -4475,9 +4530,16 @@
     const { lon, lat } = c.geo;
     const inBounds = lon >= region.lon[0] && lon <= region.lon[1] && lat >= region.lat[0] && lat <= region.lat[1];
     if(!inBounds) return false;
-    if(region.id === 'china') return regionForChar(c) === 'eastasia' && lon <= 123;
-    if(region.id === 'eastasia') return regionForChar(c) === 'eastasia';
-    if(region.id === 'africa_oceania') return ['africa', 'oceania'].includes(regionForChar(c));
+    const txt = `${c.country || ''} ${c.nameZh || ''}`.toUpperCase();
+    if(region.id === 'china'){
+      if(/JAPAN|KOREA|TAIWAN|HONG KONG|VIETNAM|MONGOL/.test(txt)) return false;
+      return lon <= 124.5;
+    }
+    if(region.id === 'eastasia') return true;
+    if(region.id === 'africa_oceania'){
+      if(/INDIA|PAKISTAN|BANGLADESH|NEPAL|SRI LANKA|IRAN|IRAQ|TURKEY|SYRIA|LEBANON|ISRAEL|PALESTINE|SAUDI|YEMEN|OMAN|GREECE|ITALY|SPAIN|PORTUGAL/.test(txt)) return false;
+      return true;
+    }
     return true; // europe / americas / middleeast: geographic bounds decide
   }
   function renderWorldMap(){
