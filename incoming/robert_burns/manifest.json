@@ -1,0 +1,11 @@
+{
+  "slug": "robert_burns",
+  "displayName": "ROBERT BURNS · 羅伯特·伯恩斯",
+  "geo": {
+    "country": "United Kingdom (Scotland)",
+    "city": "Alloway, Ayrshire",
+    "lat": 55.4326,
+    "lng": -4.6331
+  },
+  "stage_id": "burns_alloway"
+}

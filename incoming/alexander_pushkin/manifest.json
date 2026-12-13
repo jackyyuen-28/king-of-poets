@@ -1,0 +1,11 @@
+{
+  "slug": "alexander_pushkin",
+  "displayName": "ALEXANDER PUSHKIN · 普希金",
+  "geo": {
+    "country": "Russia",
+    "city": "Saint Petersburg",
+    "lat": 59.9412,
+    "lng": 30.3208
+  },
+  "stage_id": "pushkin_petersburg"
+}

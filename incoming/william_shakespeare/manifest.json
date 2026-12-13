@@ -1,0 +1,11 @@
+{
+  "slug": "william_shakespeare",
+  "displayName": "WILLIAM SHAKESPEARE · 莎士比亞",
+  "geo": {
+    "country": "United Kingdom",
+    "city": "Stratford-upon-Avon",
+    "lat": 52.1917,
+    "lng": -1.7083
+  },
+  "stage_id": "shakespeare_globe"
+}

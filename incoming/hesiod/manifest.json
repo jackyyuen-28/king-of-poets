@@ -1,0 +1,11 @@
+{
+  "slug": "hesiod",
+  "displayName": "HESIOD · 赫西俄德",
+  "geo": {
+    "country": "Greece",
+    "city": "Ascra, Boeotia",
+    "lat": 38.33,
+    "lng": 23.06
+  },
+  "stage_id": "hesiod_helicon"
+}

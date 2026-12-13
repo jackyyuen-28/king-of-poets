@@ -1,0 +1,11 @@
+{
+  "slug": "john_keats",
+  "displayName": "JOHN KEATS · 約翰·濟慈",
+  "geo": {
+    "country": "United Kingdom",
+    "city": "Hampstead, London",
+    "lat": 51.5554,
+    "lng": -0.1683
+  },
+  "stage_id": "keats_hampstead"
+}

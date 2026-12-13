@@ -1,0 +1,11 @@
+{
+  "slug": "lucretius",
+  "displayName": "LUCRETIUS · 盧克萊修",
+  "geo": {
+    "country": "Italy",
+    "city": "Rome",
+    "lat": 41.9028,
+    "lng": 12.4964
+  },
+  "stage_id": "lucretius_forum"
+}

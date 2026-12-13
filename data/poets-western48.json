@@ -1,0 +1,3365 @@
+[
+  {
+    "slug": "pindar",
+    "name_en": "PINDAR",
+    "name_cn": "品達",
+    "era": "古代",
+    "region": "ANCIENT GREECE (c. 518–438 BCE)",
+    "years": "c. 518–438 BCE",
+    "country": "Greece",
+    "city": "Thebes",
+    "lat": 38.3209,
+    "lng": 23.3189,
+    "archetype": "OLYMPIC LAUREATE · 勝利頌詩王",
+    "mbti": "ENTJ",
+    "zodiac": "獅子座 (火)",
+    "factions": [
+      "古希臘羅馬",
+      "古典主義"
+    ],
+    "bio": "古希臘最偉大的合唱抒情詩人，生於底比斯。專為奧林匹克等泛希臘競技會勝利者創作《勝利頌》，氣勢磅礴、意象高華。",
+    "quote_orig": "ἄριστον μὲν ὕδωρ, ὁ δὲ χρυσὸς αἰθόμενον πῦρ",
+    "quote_cn": "水是最好的，而黃金猶如燃燒的烈火般閃耀。",
+    "quote_src": "《奧林匹亞頌》第一首 (Olympian I)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Olive Branch",
+        "name_cn": "橄欖枝輕刺",
+        "dmg": 5,
+        "src": "《奧林匹亞頌》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Chariot Wheel",
+        "name_cn": "戰車金輪撞",
+        "dmg": 15,
+        "src": "《皮提亞頌》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Theban Eagle",
+        "name_cn": "底比斯鷹擊",
+        "dmg": 13,
+        "src": "《奧林匹亞頌》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Blazing Gold",
+        "name_cn": "烈火黃金波",
+        "dmg": 13,
+        "src": "《奧林匹亞頌 I》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Olympian Victory Ode",
+        "name_cn": "奧林匹亞凱旋頌陣",
+        "dmg": 24,
+        "src": "《奧林匹亞頌》"
+      }
+    ],
+    "stage_id": "pindar_olympia",
+    "stage_name_cn": "奧林匹亞聖林 · 勝利神殿",
+    "stage_name_en": "OLYMPIA SANCTUARY STADIUM",
+    "stage_music": "DELPHIC CHORUS · 德爾菲合唱頌",
+    "stage_gimmick": "凱旋桂冠 · 連勝回合攻擊力 +10%"
+  },
+  {
+    "slug": "theocritus",
+    "name_en": "THEOCRITUS",
+    "name_cn": "忒奧克里托斯",
+    "era": "古代",
+    "region": "ANCIENT GREECE / SICILY (c. 300–260 BCE)",
+    "years": "c. 300–260 BCE",
+    "country": "Italy (Ancient Greece)",
+    "city": "Syracuse",
+    "lat": 37.0755,
+    "lng": 15.2866,
+    "archetype": "PASTORAL PIPER · 田園牧歌鼻祖",
+    "mbti": "ISFP",
+    "zodiac": "金牛座 (土)",
+    "factions": [
+      "古希臘羅馬",
+      "生態詩歌"
+    ],
+    "bio": "希臘化時期詩人，生於西西里敘拉古，西方「田園牧歌（Pastoral / Idyll）」體裁創始人，影響維吉爾、彌爾頓乃至後世所有田園詩。",
+    "quote_orig": "ἁδύ τι τὸ ψιθύρισμα καὶ ἡ πίτυς, αἰπόλε, τήνα",
+    "quote_cn": "牧羊人啊，那棵松樹低語的沙沙聲多麼甜美。",
+    "quote_src": "《牧歌》第一首 (Idyll I)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Syrinx Blow",
+        "name_cn": "牧笛輕吹",
+        "dmg": 5,
+        "src": "《牧歌 I》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Shepherd Crook",
+        "name_cn": "牧羊杖橫掃",
+        "dmg": 13,
+        "src": "《牧歌》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Pine Whisper",
+        "name_cn": "松風低語波",
+        "dmg": 12,
+        "src": "《牧歌 I》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Sicilian Spring",
+        "name_cn": "敘拉古清泉湧",
+        "dmg": 12,
+        "src": "《牧歌 VII》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Arcadian Idyll",
+        "name_cn": "西西里牧歌共鳴陣",
+        "dmg": 22,
+        "src": "《牧歌》"
+      }
+    ],
+    "stage_id": "theocritus_sicily",
+    "stage_name_cn": "敘拉古松林牧場 · 清泉石",
+    "stage_name_en": "SYRACUSE PINE PASTURE",
+    "stage_music": "PANPIPES OF SICILY · 牧神排簫",
+    "stage_gimmick": "松風清泉 · 緩慢回復微弱體力"
+  },
+  {
+    "slug": "hesiod",
+    "name_en": "HESIOD",
+    "name_cn": "赫西俄德",
+    "era": "古代",
+    "region": "ANCIENT GREECE (c. 750–650 BCE)",
+    "years": "c. 750–650 BCE",
+    "country": "Greece",
+    "city": "Ascra, Boeotia",
+    "lat": 38.33,
+    "lng": 23.06,
+    "archetype": "MYTHIC FARMER · 神譜耕詩人",
+    "mbti": "ISTJ",
+    "zodiac": "摩羯座 (土)",
+    "factions": [
+      "古希臘羅馬",
+      "古典主義"
+    ],
+    "bio": "與荷馬齊名的古希臘最早詩人之一，在赫利孔山放牧時獲繆斯授以月桂杖，寫下《神譜》與《工作與時日》，記錄希臘創世神話與農耕倫理。",
+    "quote_orig": "Μουσάων Ἑλικωνιάδων ἀρχώμεθ᾽ ἀείδειν",
+    "quote_cn": "讓我們從赫利孔山的繆斯女神開始歌唱。",
+    "quote_src": "《神譜》(Theogony 1)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Laurel Staff",
+        "name_cn": "月桂牧杖刺",
+        "dmg": 5,
+        "src": "《神譜》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Iron Age Plow",
+        "name_cn": "黑鐵犁重劈",
+        "dmg": 15,
+        "src": "《工作與時日》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Titanomachy Bolt",
+        "name_cn": "泰坦雷霆震",
+        "dmg": 13,
+        "src": "《神譜》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Pandora's Jar",
+        "name_cn": "潘朵拉厄盒封",
+        "dmg": 13,
+        "src": "《工作與時日》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Heliconian Theogony",
+        "name_cn": "赫利孔神譜創世陣",
+        "dmg": 24,
+        "src": "《神譜》"
+      }
+    ],
+    "stage_id": "hesiod_helicon",
+    "stage_name_cn": "赫利孔山 · 繆斯月桂坡",
+    "stage_name_en": "MOUNT HELICON · MUSES' SLOPE",
+    "stage_music": "ARCHAIC KITHARA · 古風齊特拉琴",
+    "stage_gimmick": "五時代循環 · 隨戰鬥時間切換黃金至黑鐵強化"
+  },
+  {
+    "slug": "horace",
+    "name_en": "HORACE",
+    "name_cn": "賀拉斯",
+    "era": "古代",
+    "region": "ANCIENT ROME (65–8 BCE)",
+    "years": "65–8 BCE",
+    "country": "Italy",
+    "city": "Venosa / Rome",
+    "lat": 40.9619,
+    "lng": 15.8225,
+    "archetype": "GOLDEN MEAN · 及時行樂宗師",
+    "mbti": "INTJ",
+    "zodiac": "射手座 (火)",
+    "factions": [
+      "古希臘羅馬",
+      "古典主義"
+    ],
+    "bio": "古羅馬奧古斯都時代抒情詩與諷刺詩大師，《詩藝》與《頌詩集》作者。一句「Carpe diem（把握當下）」成為西方文化最著名的格言。",
+    "quote_orig": "Carpe diem, quam minimum credula postero.",
+    "quote_cn": "把握今日，莫輕信明日。",
+    "quote_src": "《頌詩集》(Odes I.11)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Stylus Jab",
+        "name_cn": "蠟板鐵筆刺",
+        "dmg": 5,
+        "src": "《詩藝》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Sabine Oak",
+        "name_cn": "薩賓橡木劈",
+        "dmg": 14,
+        "src": "《頌詩集》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Carpe Diem",
+        "name_cn": "把握當下瞬閃",
+        "dmg": 13,
+        "src": "《Odes I.11》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Golden Mean",
+        "name_cn": "中庸金律盾",
+        "dmg": 12,
+        "src": "《Odes II.10》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Monumentum Aere Perennius",
+        "name_cn": "比青銅更永恆的詩碑",
+        "dmg": 23,
+        "src": "《Odes III.30》"
+      }
+    ],
+    "stage_id": "horace_sabine",
+    "stage_name_cn": "薩賓山莊 · 羅馬葡萄園",
+    "stage_name_en": "SABINE HILLS VILLA",
+    "stage_music": "ROMAN LYRE · 奧古斯都中庸琴曲",
+    "stage_gimmick": "黃金中庸 · 攻防數值均衡提升 8%"
+  },
+  {
+    "slug": "catullus",
+    "name_en": "CATULLUS",
+    "name_cn": "卡圖盧斯",
+    "era": "古代",
+    "region": "ANCIENT ROME (c. 84–54 BCE)",
+    "years": "c. 84–54 BCE",
+    "country": "Italy",
+    "city": "Verona",
+    "lat": 45.4384,
+    "lng": 10.9916,
+    "archetype": "PASSIONATE DUELIST · 既愛且恨",
+    "mbti": "ENFP",
+    "zodiac": "天蠍座 (水)",
+    "factions": [
+      "古希臘羅馬",
+      "浪漫主義"
+    ],
+    "bio": "羅馬共和國末期「新詩派」領袖，生於維洛納。以狂熱、坦率又尖銳的詩句書寫對萊斯比亞的愛恨交織與對政客的辛辣諷刺。",
+    "quote_orig": "Odi et amo. Quare id faciam, fortasse requiris.",
+    "quote_cn": "我恨又愛。你或許會問我為何如此。",
+    "quote_src": "《詩集 85》(Carmen 85)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Sparrow Peck",
+        "name_cn": "雀鳥連啄",
+        "dmg": 5,
+        "src": "《Carmen 2》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Hendecasyllable",
+        "name_cn": "十一音節重擊",
+        "dmg": 14,
+        "src": "《詩集》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Odi et Amo",
+        "name_cn": "愛恨雙極震",
+        "dmg": 13,
+        "src": "《Carmen 85》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Thousand Kisses",
+        "name_cn": "千吻狂風暴",
+        "dmg": 13,
+        "src": "《Carmen 5》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Verona Flame & Ice",
+        "name_cn": "既愛且恨十字撕裂",
+        "dmg": 24,
+        "src": "《Carmen 85》"
+      }
+    ],
+    "stage_id": "catullus_verona",
+    "stage_name_cn": "維洛納阿迪傑河岸 · 羅馬柱廊",
+    "stage_name_en": "VERONA ROMAN COLONNADE",
+    "stage_music": "PASSIONATE TIBIA · 維洛納雙管笛",
+    "stage_gimmick": "愛恨交織 · 攻擊與受傷同時加速必殺條累積"
+  },
+  {
+    "slug": "lucretius",
+    "name_en": "LUCRETIUS",
+    "name_cn": "盧克萊修",
+    "era": "古代",
+    "region": "ANCIENT ROME (c. 99–55 BCE)",
+    "years": "c. 99–55 BCE",
+    "country": "Italy",
+    "city": "Rome",
+    "lat": 41.9028,
+    "lng": 12.4964,
+    "archetype": "ATOMIC PHILOSOPHER · 物性論先知",
+    "mbti": "INTP",
+    "zodiac": "水瓶座 (風)",
+    "factions": [
+      "古希臘羅馬",
+      "存在主義"
+    ],
+    "bio": "古羅馬哲學詩人，以宏偉長詩《物性論》闡述伊壁鳩魯原子論與自然哲學，破除迷信恐懼，成為文藝復興科學精神的重要火種。",
+    "quote_orig": "Nil posse creari de nilo.",
+    "quote_cn": "無中不能生有。",
+    "quote_src": "《物性論》(De Rerum Natura I.155)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Atom Flick",
+        "name_cn": "微塵偏斜彈",
+        "dmg": 5,
+        "src": "《物性論》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Void Impact",
+        "name_cn": "虛空重力砸",
+        "dmg": 14,
+        "src": "《物性論》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Clinamen Swerve",
+        "name_cn": "原子偏斜閃避",
+        "dmg": 13,
+        "src": "《物性論 II》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Venus Genesis",
+        "name_cn": "維納斯生機波",
+        "dmg": 13,
+        "src": "《物性論 I》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "De Rerum Natura",
+        "name_cn": "萬物原子崩解大陣",
+        "dmg": 24,
+        "src": "《物性論》"
+      }
+    ],
+    "stage_id": "lucretius_forum",
+    "stage_name_cn": "羅馬萬神星穹 · 原子微塵壇",
+    "stage_name_en": "ROMAN COSMIC FORUM",
+    "stage_music": "ATOMS IN THE VOID · 羅馬哲思弦樂",
+    "stage_gimmick": "原子偏斜 · 有 15% 機率自動閃避飛行道具"
+  },
+  {
+    "slug": "geoffrey_chaucer",
+    "name_en": "GEOFFREY CHAUCER",
+    "name_cn": "喬叟",
+    "era": "中世紀",
+    "region": "ENGLAND (c. 1340–1400)",
+    "years": "c. 1340–1400",
+    "country": "United Kingdom",
+    "city": "London",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "archetype": "PILGRIM NARRATOR · 英國詩歌之父",
+    "mbti": "ENTP",
+    "zodiac": "天秤座 (風)",
+    "factions": [
+      "中世紀歐洲",
+      "現實主義"
+    ],
+    "bio": "中世紀英國最偉大詩人，「英國詩歌之父」。以中古英語寫成《坎特伯雷故事集》，生動刻畫朝聖路上騎士、修女與市民的百態人生。",
+    "quote_orig": "Whan that Aprill with his shoures soote / The droghte of March hath perced to the roote",
+    "quote_cn": "當四月帶著甘霖，穿透三月的乾旱直達草根。",
+    "quote_src": "《坎特伯雷故事集》總序 (c. 1387)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Pilgrim Staff",
+        "name_cn": "朝聖短杖點",
+        "dmg": 5,
+        "src": "《坎特伯雷故事集》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Knight's Lance",
+        "name_cn": "騎士長槍衝",
+        "dmg": 14,
+        "src": "《騎士的故事》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "April Shower",
+        "name_cn": "四月甘霖箭",
+        "dmg": 12,
+        "src": "《總序》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Bath Wife's Wit",
+        "name_cn": "巴斯婦人機鋒",
+        "dmg": 13,
+        "src": "《巴斯婦人的故事》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Canterbury Pilgrimage",
+        "name_cn": "坎特伯雷群像總進軍",
+        "dmg": 23,
+        "src": "《坎特伯雷故事集》"
+      }
+    ],
+    "stage_id": "chaucer_tabard",
+    "stage_name_cn": "倫敦南華克 · 戰袍客棧庭院",
+    "stage_name_en": "TABARD INN · SOUTHWARK",
+    "stage_music": "MEDIEVAL LUTE & PIPE · 英國朝聖風笛",
+    "stage_gimmick": "朝聖物語 · 每局隨機獲得一種角色故事增益"
+  },
+  {
+    "slug": "william_shakespeare",
+    "name_en": "WILLIAM SHAKESPEARE",
+    "name_cn": "莎士比亞",
+    "era": "文藝復興",
+    "region": "ENGLAND (1564–1616)",
+    "years": "1564–1616",
+    "country": "United Kingdom",
+    "city": "Stratford-upon-Avon",
+    "lat": 52.1917,
+    "lng": -1.7083,
+    "archetype": "GLOBE SOVEREIGN · 吟遊詩王",
+    "mbti": "ENFP",
+    "zodiac": "金牛座 (土)",
+    "factions": [
+      "文藝復興",
+      "古典主義",
+      "浪漫主義"
+    ],
+    "bio": "英國文藝復興時期劇作家與十四行詩宗師，「天鵝之吟」響徹英語世界四百年。創作《哈姆雷特》《暴風雨》及 154 首十四行詩，洞察人性深淵。",
+    "quote_orig": "Shall I compare thee to a summer's day? / Thou art more lovely and more temperate.",
+    "quote_cn": "我可否將你比作夏日？你卻比夏日更可愛、更溫婉。",
+    "quote_src": "《十四行詩第 18 首》(Sonnet 18)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Golden Quill Thrust",
+        "name_cn": "金羽筆刺擊",
+        "dmg": 5,
+        "src": "《十四行詩》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Hamlet's Rapier",
+        "name_cn": "丹麥王子劍斬",
+        "dmg": 15,
+        "src": "《哈姆雷特》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Prospero's Tempest",
+        "name_cn": "暴風雨雷雲",
+        "dmg": 13,
+        "src": "《暴風雨》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Macbeth Dagger",
+        "name_cn": "幻影匕首閃",
+        "dmg": 13,
+        "src": "《馬克白》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "All the World's a Stage",
+        "name_cn": "環球劇院永恆詩幕",
+        "dmg": 25,
+        "src": "《皆大歡喜》"
+      }
+    ],
+    "stage_id": "shakespeare_globe",
+    "stage_name_cn": "倫敦環球劇院 · 黃金星穹舞台",
+    "stage_name_en": "THE GLOBE THEATRE · LONDON",
+    "stage_music": "ELIZABETHAN BRASS · 伊莉莎白劇院號角",
+    "stage_gimmick": "世界即舞台 · 所有必殺技華麗度與連段補正 +15%"
+  },
+  {
+    "slug": "john_milton",
+    "name_en": "JOHN MILTON",
+    "name_cn": "約翰·彌爾頓",
+    "era": "文藝復興",
+    "region": "ENGLAND (1608–1674)",
+    "years": "1608–1674",
+    "country": "United Kingdom",
+    "city": "London",
+    "lat": 51.5136,
+    "lng": -0.0983,
+    "archetype": "BLIND PROPHET · 失樂園史詩師",
+    "mbti": "INTJ",
+    "zodiac": "射手座 (火)",
+    "factions": [
+      "文藝復興",
+      "古典主義"
+    ],
+    "bio": "英國十七世紀清教徒革命思想家與史詩巨匠。雙目失明後口述完成《失樂園》，以壯麗無韻詩描繪墮天使的反叛與人類的自由意志。",
+    "quote_orig": "The mind is its own place, and in itself / Can make a Heav'n of Hell, a Hell of Heav'n.",
+    "quote_cn": "心靈自有其居所，它自身便能把地獄化為天堂，把天堂化為地獄。",
+    "quote_src": "《失樂園》(Paradise Lost I.254)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Blind Sight Strike",
+        "name_cn": "心眼直刺",
+        "dmg": 5,
+        "src": "《論失明》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Seraphic Sword",
+        "name_cn": "熾天使烈焰劍",
+        "dmg": 15,
+        "src": "《失樂園》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Pandemonium Pillar",
+        "name_cn": "萬魔殿火柱",
+        "dmg": 13,
+        "src": "《失樂園 I》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Areopagitica Shield",
+        "name_cn": "出版自由聖盾",
+        "dmg": 13,
+        "src": "《論出版自由》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Paradise Lost Fall",
+        "name_cn": "失樂園九日墜落破",
+        "dmg": 25,
+        "src": "《失樂園》"
+      }
+    ],
+    "stage_id": "milton_eden",
+    "stage_name_cn": "倫敦布雷德街 · 失樂園火海門",
+    "stage_name_en": "PARADISE LOST GATES",
+    "stage_music": "BAROQUE PIPE ORGAN · 英國巴洛克管風琴",
+    "stage_gimmick": "心靈居所 · 血量低於 35% 時免疫致盲與擊暈"
+  },
+  {
+    "slug": "william_blake",
+    "name_en": "WILLIAM BLAKE",
+    "name_cn": "威廉·布萊克",
+    "era": "浪漫主義",
+    "region": "ENGLAND (1757–1827)",
+    "years": "1757–1827",
+    "country": "United Kingdom",
+    "city": "Soho, London",
+    "lat": 51.513,
+    "lng": -0.135,
+    "archetype": "VISIONARY ENGRAVER · 猛虎靈視者",
+    "mbti": "INFJ",
+    "zodiac": "射手座 (火)",
+    "factions": [
+      "浪漫主義",
+      "象徵主義"
+    ],
+    "bio": "英國浪漫主義先驅、詩人與銅版畫家。自幼宣稱能見天使異象，手工刻版印製《天真與經驗之歌》，以〈猛虎〉與「一沙一世界」震撼後世。",
+    "quote_orig": "Tyger Tyger, burning bright, / In the forests of the night",
+    "quote_cn": "猛虎啊猛虎，在黑夜的森林裡耀眼燃燒。",
+    "quote_src": "《經驗之歌·猛虎》(The Tyger, 1794)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Copper Burin",
+        "name_cn": "銅版刻刀刺",
+        "dmg": 6,
+        "src": "《天真與經驗之歌》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Hammer of Los",
+        "name_cn": "先知洛斯神錘",
+        "dmg": 15,
+        "src": "《耶路撒冷》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Burning Tyger",
+        "name_cn": "夜林烈焰虎撲",
+        "dmg": 14,
+        "src": "《猛虎》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Grain of Sand",
+        "name_cn": "一沙一世界震",
+        "dmg": 12,
+        "src": "《天真預言》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Chariot of Fire",
+        "name_cn": "新耶路撒冷烈火戰車",
+        "dmg": 25,
+        "src": "《米爾頓》"
+      }
+    ],
+    "stage_id": "blake_soho",
+    "stage_name_cn": "倫敦蘇活銅版工坊 · 靈視夜林",
+    "stage_name_en": "SOHO ENGRAVING WORKSHOP",
+    "stage_music": "JERUSALEM HYMN · 靈視聖歌管弦",
+    "stage_gimmick": "恐怖對稱 · 猛虎火焰招式附帶雙倍灼燒"
+  },
+  {
+    "slug": "john_keats",
+    "name_en": "JOHN KEATS",
+    "name_cn": "約翰·濟慈",
+    "era": "浪漫主義",
+    "region": "ENGLAND (1795–1821)",
+    "years": "1795–1821",
+    "country": "United Kingdom",
+    "city": "Hampstead, London",
+    "lat": 51.5554,
+    "lng": -0.1683,
+    "archetype": "NIGHTINGALE LYRIST · 夜鶯頌少年",
+    "mbti": "INFP",
+    "zodiac": "天蠍座 (水)",
+    "factions": [
+      "浪漫主義",
+      "生態詩歌"
+    ],
+    "bio": "英國浪漫主義三大抒情詩人之一，年僅二十五歲病逝羅馬。在短暫生命最後一年寫出〈夜鶯頌〉〈希臘古甕頌〉〈秋頌〉，提出「消極能力」美學。",
+    "quote_orig": "Beauty is truth, truth beauty,—that is all / Ye know on earth, and all ye need to know.",
+    "quote_cn": "美即是真，真即是美——這便是你們在世上所知與所需知的一切。",
+    "quote_src": "《希臘古甕頌》(Ode on a Grecian Urn, 1819)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Autumn Leaf",
+        "name_cn": "秋頌金葉掠",
+        "dmg": 5,
+        "src": "《秋頌》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Grecian Urn Spin",
+        "name_cn": "希臘古甕旋擊",
+        "dmg": 14,
+        "src": "《希臘古甕頌》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Nightingale Song",
+        "name_cn": "夜鶯林間音波",
+        "dmg": 13,
+        "src": "《夜鶯頌》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Bright Star",
+        "name_cn": "燦爛星辰鎖",
+        "dmg": 13,
+        "src": "《燦爛的星》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Beauty is Truth",
+        "name_cn": "真美永恆古甕封印",
+        "dmg": 23,
+        "src": "《希臘古甕頌》"
+      }
+    ],
+    "stage_id": "keats_hampstead",
+    "stage_name_cn": "漢普斯特德梅樹林 · 夜鶯月夜",
+    "stage_name_en": "HAMPSTEAD PLUM TREE NIGHT",
+    "stage_music": "NIGHTINGALE CELLO · 夜鶯大提琴曲",
+    "stage_gimmick": "消極能力 · 受擊後瞬間反擊傷害 +18%"
+  },
+  {
+    "slug": "robert_burns",
+    "name_en": "ROBERT BURNS",
+    "name_cn": "羅伯特·伯恩斯",
+    "era": "浪漫主義",
+    "region": "SCOTLAND (1759–1796)",
+    "years": "1759–1796",
+    "country": "United Kingdom (Scotland)",
+    "city": "Alloway, Ayrshire",
+    "lat": 55.4326,
+    "lng": -4.6331,
+    "archetype": "PLOUGHMAN BARD · 蘇格蘭民族詩魂",
+    "mbti": "ESFP",
+    "zodiac": "水瓶座 (風)",
+    "factions": [
+      "浪漫主義",
+      "鄉土"
+    ],
+    "bio": "蘇格蘭民族詩人，人稱「農夫詩人」，以蘇格蘭語創作〈友誼萬歲 (Auld Lang Syne)〉與〈一朵紅紅的玫瑰〉，傳唱全球至今。",
+    "quote_orig": "O my Luve is like a red, red rose / That's newly sprung in June",
+    "quote_cn": "啊，我的愛人像一朵紅紅的玫瑰，在六月裡剛剛綻放。",
+    "quote_src": "《一朵紅紅的玫瑰》(A Red, Red Rose, 1794)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Thistle Jab",
+        "name_cn": "薊花輕刺",
+        "dmg": 5,
+        "src": "《蘇格蘭詩集》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Highland Claymore",
+        "name_cn": "高地闊劍斬",
+        "dmg": 15,
+        "src": "《羅伯特·布魯斯》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Red Red Rose",
+        "name_cn": "六月紅玫瑰旋風",
+        "dmg": 13,
+        "src": "《一朵紅紅的玫瑰》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Tam o' Shanter",
+        "name_cn": "高地飛馬躍",
+        "dmg": 13,
+        "src": "《塔姆·奧桑特》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Auld Lang Syne",
+        "name_cn": "友誼萬歲高地風笛破",
+        "dmg": 24,
+        "src": "《友誼萬歲》"
+      }
+    ],
+    "stage_id": "burns_alloway",
+    "stage_name_cn": "艾爾郡阿洛韋 · 布里格·奧·杜恩石橋",
+    "stage_name_en": "ALLOWAY BRIG O' DOON",
+    "stage_music": "HIGHLAND BAGPIPES · 蘇格蘭友誼風笛",
+    "stage_gimmick": "友誼舉杯 · 援護角色登場冷卻時間縮短 20%"
+  },
+  {
+    "slug": "dafydd_ap_gwilym",
+    "name_en": "DAFYDD AP GWILYM",
+    "name_cn": "達菲德·阿普·格威利姆",
+    "era": "中世紀",
+    "region": "WALES (c. 1315–1370)",
+    "years": "c. 1315–1370",
+    "country": "United Kingdom (Wales)",
+    "city": "Aberystwyth, Ceredigion",
+    "lat": 52.4153,
+    "lng": -4.0829,
+    "archetype": "CYWYDD BARD · 威爾斯吟遊詩聖",
+    "mbti": "ENFP",
+    "zodiac": "雙子座 (風)",
+    "factions": [
+      "中世紀歐洲",
+      "生態詩歌"
+    ],
+    "bio": "中世紀威爾斯最偉大的吟遊詩人，精研「Cywydd」七音節偶韻詩體，常以風、海鷗、畫眉鳥為愛情信使，將自然景物寫得靈動幽默。",
+    "quote_orig": "Yr wylan deg ar lanw dioer",
+    "quote_cn": "寒潮之上飛翔的潔白海鷗啊。",
+    "quote_src": "《致海鷗》(Yr Wylan)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Harp Pluck",
+        "name_cn": "凱爾特豎琴刺",
+        "dmg": 5,
+        "src": "《Cywyddau》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Birchwood Staff",
+        "name_cn": "樺木林杖劈",
+        "dmg": 14,
+        "src": "《五月林間》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Seagull Messenger",
+        "name_cn": "白鷗急襲",
+        "dmg": 12,
+        "src": "《致海鷗》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "North Wind Envoy",
+        "name_cn": "北風信使渦",
+        "dmg": 13,
+        "src": "《致風》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "May Woodland Chorus",
+        "name_cn": "威爾斯綠林畫眉狂響",
+        "dmg": 22,
+        "src": "《畫眉鳥彌撒》"
+      }
+    ],
+    "stage_id": "dafydd_cymru",
+    "stage_name_cn": "阿伯里斯特威斯海崖 · 樺木聖林",
+    "stage_name_en": "ABERYSTWYTH BIRCH CLIFFS",
+    "stage_music": "WELSH TRIPLE HARP · 威爾斯三重豎琴",
+    "stage_gimmick": "飛鳥信使 · 空中移動速度 +15%"
+  },
+  {
+    "slug": "thomas_moore",
+    "name_en": "THOMAS MOORE",
+    "name_cn": "湯瑪斯·摩爾",
+    "era": "浪漫主義",
+    "region": "IRELAND (1779–1852)",
+    "years": "1779–1852",
+    "country": "Ireland",
+    "city": "Dublin",
+    "lat": 53.3498,
+    "lng": -6.2603,
+    "archetype": "IRISH HARPER · 愛爾蘭旋律詩人",
+    "mbti": "ENFJ",
+    "zodiac": "雙子座 (風)",
+    "factions": [
+      "浪漫主義",
+      "鄉土"
+    ],
+    "bio": "愛爾蘭民族詩人與詞曲家，出生於都柏林。其《愛爾蘭旋律》為傳統凱爾特民謠填詞，〈夏日最後的玫瑰〉與〈泰拉廳的豎琴〉成為愛爾蘭精神象徵。",
+    "quote_orig": "'Tis the last rose of summer, / Left blooming alone",
+    "quote_cn": "那是夏日最後一朵玫瑰，孤獨地留下綻放。",
+    "quote_src": "《愛爾蘭旋律·夏日最後的玫瑰》(1813)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Emerald Chord",
+        "name_cn": "翡翠琴弦擊",
+        "dmg": 5,
+        "src": "《愛爾蘭旋律》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Tara Harp Slam",
+        "name_cn": "泰拉古琴重掃",
+        "dmg": 14,
+        "src": "《泰拉廳的豎琴》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Last Rose of Summer",
+        "name_cn": "末夏孤玫散華",
+        "dmg": 13,
+        "src": "《夏日最後的玫瑰》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Minstrel Boy",
+        "name_cn": "吟遊少年劍歌",
+        "dmg": 13,
+        "src": "《吟遊少年》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Harp That Once Through Tara",
+        "name_cn": "泰拉王廳自由豎琴陣",
+        "dmg": 23,
+        "src": "《愛爾蘭旋律》"
+      }
+    ],
+    "stage_id": "moore_dublin",
+    "stage_name_cn": "都柏林泰拉古丘 · 翡翠暮色",
+    "stage_name_en": "HILL OF TARA · DUBLIN",
+    "stage_music": "IRISH MELODIES HARP · 愛爾蘭金色豎琴",
+    "stage_gimmick": "泰拉古弦 · 音樂類音波技能傷害 +15%"
+  },
+  {
+    "slug": "francois_villon",
+    "name_en": "FRANCOIS VILLON",
+    "name_cn": "弗朗索瓦·維庸",
+    "era": "中世紀",
+    "region": "FRANCE (c. 1431–1463)",
+    "years": "c. 1431–1463",
+    "country": "France",
+    "city": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "archetype": "GALLOWS ROGUE · 絞刑架詩盜",
+    "mbti": "ESTP",
+    "zodiac": "白羊座 (火)",
+    "factions": [
+      "中世紀歐洲",
+      "現實主義"
+    ],
+    "bio": "法國中世紀末期最富傳奇色彩的詩人，兼具巴黎大學碩士與竊盜、流亡犯身分。在死囚牢房寫下《遺言集》，以「昔日雪花今安在」詠嘆時間與死亡。",
+    "quote_orig": "Mais où sont les neiges d'antan ?",
+    "quote_cn": "可是，往年的雪如今都在哪裡呢？",
+    "quote_src": "《往日美人歌》(Ballade des dames du temps jadis, 1461)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Alley Dirk",
+        "name_cn": "巴黎暗巷匕刺",
+        "dmg": 6,
+        "src": "《大遺言集》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Tavern Tankard",
+        "name_cn": "酒館鐵杯砸",
+        "dmg": 14,
+        "src": "《小遺言集》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Yesteryear Snow",
+        "name_cn": "往年雪花亂舞",
+        "dmg": 13,
+        "src": "《往日美人歌》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Gallows Escape",
+        "name_cn": "絞索斷繩反殺",
+        "dmg": 13,
+        "src": "《絞刑架墓誌銘》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Le Grand Testament",
+        "name_cn": "死囚大遺言寒冬破",
+        "dmg": 24,
+        "src": "《大遺言集》"
+      }
+    ],
+    "stage_id": "villon_paris_alley",
+    "stage_name_cn": "中世紀巴黎拉丁區 · 雪夜絞刑臺",
+    "stage_name_en": "MEDIEVAL PARIS LATIN QUARTER",
+    "stage_music": "TAVERN HURDY-GURDY · 巴黎酒館手搖琴",
+    "stage_gimmick": "死囚逆襲 · 血量低於 25% 時暴擊傷害 +30%"
+  },
+  {
+    "slug": "pierre_de_ronsard",
+    "name_en": "PIERRE DE RONSARD",
+    "name_cn": "龍薩",
+    "era": "文藝復興",
+    "region": "FRANCE (1524–1585)",
+    "years": "1524–1585",
+    "country": "France",
+    "city": "Vendôme, Loire",
+    "lat": 47.7928,
+    "lng": 1.0664,
+    "archetype": "PRINCE OF POETS · 七星詩社領袖",
+    "mbti": "ENFJ",
+    "zodiac": "處女座 (土)",
+    "factions": [
+      "文藝復興",
+      "古典主義"
+    ],
+    "bio": "法國文藝復興時期「七星詩社（La Pléiade）」領袖，被尊為「詩人親王」。將古典頌詩與十四行詩引入法語，寫下〈致卡珊德拉〉等不朽戀歌。",
+    "quote_orig": "Cueillez dès aujourd'hui les roses de la vie.",
+    "quote_cn": "就從今日起，採摘生命中的玫瑰吧。",
+    "quote_src": "《致海倫十四行詩》(Sonnets pour Hélène II.43, 1578)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Rose Thorn",
+        "name_cn": "薔薇刺劍點",
+        "dmg": 5,
+        "src": "《致卡珊德拉》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Pleiade Thrust",
+        "name_cn": "七星突刺斬",
+        "dmg": 14,
+        "src": "《法蘭西頌》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Roses of Life",
+        "name_cn": "生命玫瑰綻放",
+        "dmg": 13,
+        "src": "《致海倫》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Loire Forest",
+        "name_cn": "羅亞爾林木陣",
+        "dmg": 12,
+        "src": "《林木挽歌》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "La Pleiade Constellation",
+        "name_cn": "七星詩社星辰玫瑰破",
+        "dmg": 23,
+        "src": "《愛情詩集》"
+      }
+    ],
+    "stage_id": "ronsard_loire",
+    "stage_name_cn": "羅亞爾河旺多姆城堡 · 薔薇園",
+    "stage_name_en": "VENDOME CHATEAU ROSE GARDEN",
+    "stage_music": "RENAISSANCE CHANSON · 法蘭西宮廷香頌",
+    "stage_gimmick": "七星連珠 · 7 連段達成時回復 5% 體力"
+  },
+  {
+    "slug": "victor_hugo",
+    "name_en": "VICTOR HUGO",
+    "name_cn": "維克多·雨果",
+    "era": "1800s",
+    "region": "FRANCE (1802–1885)",
+    "years": "1802–1885",
+    "country": "France",
+    "city": "Besançon / Paris",
+    "lat": 47.2378,
+    "lng": 6.0241,
+    "archetype": "ROMANTIC TITAN · 法蘭西詩魂巨人",
+    "mbti": "ENFJ",
+    "zodiac": "雙魚座 (水)",
+    "factions": [
+      "浪漫主義",
+      "現實主義"
+    ],
+    "bio": "十九世紀法國浪漫主義運動領袖，集詩人、劇作家與小說家於一身。《沉思集》《歷代傳說》與《悲慘世界》構築起捍衛自由與弱者的宏偉史詩。",
+    "quote_orig": "Demain, dès l'aube, à l'heure où blanchit la campagne, / Je partirai.",
+    "quote_cn": "明日，拂曉時分，當原野泛起微白，我便將啟程。",
+    "quote_src": "《明日，拂曉時分》(Demain, dès l'aube, 1847)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Tricolor Banner",
+        "name_cn": "自由旗桿擊",
+        "dmg": 6,
+        "src": "《懲罰集》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Notre-Dame Bell",
+        "name_cn": "聖母院巨鐘震",
+        "dmg": 15,
+        "src": "《巴黎聖母院》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Dawn Departure",
+        "name_cn": "拂曉前行波",
+        "dmg": 13,
+        "src": "《沉思集》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Barricade Volley",
+        "name_cn": "街壘烈焰彈",
+        "dmg": 13,
+        "src": "《悲慘世界》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Legend of the Ages",
+        "name_cn": "歷代傳說法蘭西巨浪",
+        "dmg": 25,
+        "src": "《歷代傳說》"
+      }
+    ],
+    "stage_id": "hugo_notredame",
+    "stage_name_cn": "巴黎聖母院鐘樓 · 塞納河拂曉",
+    "stage_name_en": "NOTRE-DAME BELFRY · PARIS",
+    "stage_music": "ROMANTIC SYMPHONY · 法蘭西浪漫交響",
+    "stage_gimmick": "黎明鐘鳴 · 每 15 秒鐘聲響起震退近身敵人"
+  },
+  {
+    "slug": "stephane_mallarme",
+    "name_en": "STEPHANE MALLARME",
+    "name_cn": "馬拉美",
+    "era": "1800s",
+    "region": "FRANCE (1842–1898)",
+    "years": "1842–1898",
+    "country": "France",
+    "city": "Paris",
+    "lat": 48.878,
+    "lng": 2.323,
+    "archetype": "SYMBOLIST ALCHEMIST · 純詩骰子師",
+    "mbti": "INTJ",
+    "zodiac": "雙魚座 (水)",
+    "factions": [
+      "象徵主義",
+      "現代主義"
+    ],
+    "bio": "十九世紀末法國象徵主義核心導師，在羅馬街主持著名的「星期二沙龍」。《牧神的午後》與實驗排版長詩《骰子一擲》徹底重塑現代詩語言。",
+    "quote_orig": "Un coup de dés jamais n'abolira le hasard.",
+    "quote_cn": "骰子一擲，永遠無法取消偶然。",
+    "quote_src": "《骰子一擲》(Un coup de dés, 1897)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "White Page",
+        "name_cn": "空白詩頁斬",
+        "dmg": 5,
+        "src": "《海風》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Faun's Flute",
+        "name_cn": "牧神長笛擊",
+        "dmg": 14,
+        "src": "《牧神的午後》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Throw of the Dice",
+        "name_cn": "命運骰子爆",
+        "dmg": 14,
+        "src": "《骰子一擲》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Frozen Swan",
+        "name_cn": "冰湖天鵝封",
+        "dmg": 12,
+        "src": "《處女地》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Constellation of Chance",
+        "name_cn": "純詩星空偶然大陣",
+        "dmg": 23,
+        "src": "《骰子一擲》"
+      }
+    ],
+    "stage_id": "mallarme_salon",
+    "stage_name_cn": "巴黎羅馬街沙龍 · 空白書頁空間",
+    "stage_name_en": "RUE DE ROME TUESDAY SALON",
+    "stage_music": "DEBUSSY FAUN FLUTE · 牧神午後印象笛",
+    "stage_gimmick": "骰子偶然 · 必殺技傷害在 90%–130% 間隨機浮動"
+  },
+  {
+    "slug": "walther_von_der_vogelweide",
+    "name_en": "WALTHER VON DER VOGELWEIDE",
+    "name_cn": "瓦爾特·馮·德·福格爾魏德",
+    "era": "中世紀",
+    "region": "GERMANY / AUSTRIA (c. 1170–1230)",
+    "years": "c. 1170–1230",
+    "country": "Germany",
+    "city": "Würzburg",
+    "lat": 49.7913,
+    "lng": 9.9534,
+    "archetype": "MINNESANGER · 德語戀歌吟遊者",
+    "mbti": "ENFP",
+    "zodiac": "雙子座 (風)",
+    "factions": [
+      "中世紀歐洲",
+      "浪漫主義"
+    ],
+    "bio": "中世紀德語「戀歌騎士（Minnesang）」最偉大的抒情與政治詩人，晚年安葬於維爾茨堡新教堂。名作〈菩提樹下〉以清新民歌風格唱出純真愛戀。",
+    "quote_orig": "Under der linden / an der heide, / dâ unser zweier bette was",
+    "quote_cn": "在荒野的菩提樹下，那兒曾是我們兩人的花床。",
+    "quote_src": "《菩提樹下》(Under der linden, c. 1200)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Fiddle Bow",
+        "name_cn": "中世紀琴弓刺",
+        "dmg": 5,
+        "src": "《戀歌集》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Knight's Pommel",
+        "name_cn": "騎士劍柄擊",
+        "dmg": 14,
+        "src": "《帝國箴言》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Linden Blossom",
+        "name_cn": "菩提花瓣雨",
+        "dmg": 12,
+        "src": "《菩提樹下》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Tandaradei Echo",
+        "name_cn": "夜鶯和鳴波",
+        "dmg": 13,
+        "src": "《菩提樹下》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Wartburg Minnesang",
+        "name_cn": "瓦特堡詩歌競技場",
+        "dmg": 23,
+        "src": "《中世紀戀歌》"
+      }
+    ],
+    "stage_id": "walther_wurzburg",
+    "stage_name_cn": "維爾茨堡菩提樹丘 · 萊茵暮色",
+    "stage_name_en": "WURZBURG LINDEN HILL",
+    "stage_music": "MINNESANG VIELLE · 德意志騎士吟唱",
+    "stage_gimmick": "菩提花床 · 場地中央站立回復少量能量"
+  },
+  {
+    "slug": "goethe",
+    "name_en": "JOHANN WOLFGANG VON GOETHE",
+    "name_cn": "歌德",
+    "era": "浪漫主義",
+    "region": "GERMANY (1749–1832)",
+    "years": "1749–1832",
+    "country": "Germany",
+    "city": "Weimar",
+    "lat": 50.9795,
+    "lng": 11.3235,
+    "archetype": "WEIMAR POLYMATH · 浮士德宗師",
+    "mbti": "INFJ",
+    "zodiac": "處女座 (土)",
+    "factions": [
+      "浪漫主義",
+      "古典主義"
+    ],
+    "bio": "德意志文學最高峰與博學通才，定居威瑪領導狂飆突進與威瑪古典主義。著《浮士德》《少年維特的煩惱》與融合波斯哈菲茲的《西東詩集》。",
+    "quote_orig": "Verweile doch! du bist so schön!",
+    "quote_cn": "請停留一下吧！你真是太美了！",
+    "quote_src": "《浮士德》(Faust I, 1808)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Weimar Cane",
+        "name_cn": "威瑪手杖點",
+        "dmg": 5,
+        "src": "《威瑪詩集》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Erlking Gallop",
+        "name_cn": "魔王夜馬斬",
+        "dmg": 15,
+        "src": "《魔王》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Mephisto Pact",
+        "name_cn": "墨菲斯托暗火",
+        "dmg": 13,
+        "src": "《浮士德》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "West-Eastern Divan",
+        "name_cn": "西東雙翼旋風",
+        "dmg": 13,
+        "src": "《西東詩集》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Eternal Feminine Ascent",
+        "name_cn": "浮士德永恆之光破",
+        "dmg": 25,
+        "src": "《浮士德 II》"
+      }
+    ],
+    "stage_id": "goethe_weimar",
+    "stage_name_cn": "威瑪歌德書齋 · 瓦爾普吉斯之夜",
+    "stage_name_en": "WEIMAR STUDY · WALPURGIS",
+    "stage_music": "SCHUBERT ERLKING · 魔王交響詩",
+    "stage_gimmick": "惡魔契約 · 主動消耗 5% 體力可強化下次必殺技 +25%"
+  },
+  {
+    "slug": "friedrich_holderlin",
+    "name_en": "FRIEDRICH HOLDERLIN",
+    "name_cn": "荷爾德林",
+    "era": "浪漫主義",
+    "region": "GERMANY (1770–1843)",
+    "years": "1770–1843",
+    "country": "Germany",
+    "city": "Tübingen",
+    "lat": 48.5216,
+    "lng": 9.0576,
+    "archetype": "SOLAR HYMNIST · 詩意棲居先知",
+    "mbti": "INFP",
+    "zodiac": "雙魚座 (水)",
+    "factions": [
+      "浪漫主義",
+      "存在主義"
+    ],
+    "bio": "德國浪漫主義與古典主義之間的孤高靈視詩人，後半生棲居圖賓根內卡河畔高塔。海德格稱其為「詩人的詩人」，名句「人，詩意地棲居」傳世。",
+    "quote_orig": "Voll Verdienst, doch dichterisch, wohnet / Der Mensch auf dieser Erde.",
+    "quote_cn": "人充滿勞績，但仍詩意地棲居在這片大地上。",
+    "quote_src": "《在柔美的湛藍中》(In lieblicher Bläue)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Neckar Ripple",
+        "name_cn": "內卡河水刺",
+        "dmg": 5,
+        "src": "《海珀里翁》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Hyperion Cleave",
+        "name_cn": "太陽神刃劈",
+        "dmg": 14,
+        "src": "《海珀里翁》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Bread and Wine",
+        "name_cn": "麵包與酒聖光",
+        "dmg": 13,
+        "src": "《麵包與酒》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Patmos Thunder",
+        "name_cn": "帕特莫斯閃電",
+        "dmg": 13,
+        "src": "《帕特莫斯》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Poetically Man Dwells",
+        "name_cn": "詩意棲居諸神歸來",
+        "dmg": 24,
+        "src": "《在柔美的湛藍中》"
+      }
+    ],
+    "stage_id": "holderlin_tubingen",
+    "stage_name_cn": "圖賓根內卡河高塔 · 湛藍暮天",
+    "stage_name_en": "TUBINGEN TOWER · NECKAR",
+    "stage_music": "ROMANTIC HARP & CELLO · 圖賓根黃昏琴",
+    "stage_gimmick": "諸神欠席 · 絕境時閃電技能傷害 +20%"
+  },
+  {
+    "slug": "heinrich_heine",
+    "name_en": "HEINRICH HEINE",
+    "name_cn": "海涅",
+    "era": "1800s",
+    "region": "GERMANY (1797–1856)",
+    "years": "1797–1856",
+    "country": "Germany",
+    "city": "Düsseldorf",
+    "lat": 51.2277,
+    "lng": 6.7735,
+    "archetype": "RHINE IRONIST · 羅蕾萊歌者",
+    "mbti": "ENTP",
+    "zodiac": "射手座 (火)",
+    "factions": [
+      "浪漫主義",
+      "現實主義"
+    ],
+    "bio": "十九世紀德國最著名的抒情與政治諷刺詩人，流亡巴黎二十餘年。舒伯特與舒曼為其《歌集》譜曲無數，〈羅蕾萊〉成為萊茵河畔永恆傳說。",
+    "quote_orig": "Ich weiß nicht, was soll es bedeuten, / Daß ich so traurig bin",
+    "quote_cn": "我不知這究竟意味著什麼，為何我竟如此憂傷。",
+    "quote_src": "《羅蕾萊》(Die Lorelei, 1824)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Satire Quill",
+        "name_cn": "諷刺銳筆刺",
+        "dmg": 5,
+        "src": "《德國，一個冬天的童話》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Golden Comb Slash",
+        "name_cn": "金梳萊茵浪斬",
+        "dmg": 14,
+        "src": "《羅蕾萊》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Lorelei Song",
+        "name_cn": "羅蕾萊魅惑波",
+        "dmg": 13,
+        "src": "《羅蕾萊》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Silesian Weaver",
+        "name_cn": "西里西亞織布震",
+        "dmg": 13,
+        "src": "《西里西亞的織工》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Buch der Lieder",
+        "name_cn": "歌集雙蓮花萊茵漩渦",
+        "dmg": 23,
+        "src": "《歌集》"
+      }
+    ],
+    "stage_id": "heine_lorelei",
+    "stage_name_cn": "萊茵河羅蕾萊巨岩 · 金髮夕照",
+    "stage_name_en": "RHINE LORELEI ROCK",
+    "stage_music": "SCHUMANN DICHTERLIEBE · 詩人之戀鋼琴",
+    "stage_gimmick": "萊茵暗礁 · 水波技命中可將對手拉近"
+  },
+  {
+    "slug": "ludovico_ariosto",
+    "name_en": "LUDOVICO ARIOSTO",
+    "name_cn": "阿里奧斯托",
+    "era": "文藝復興",
+    "region": "ITALY (1474–1533)",
+    "years": "1474–1533",
+    "country": "Italy",
+    "city": "Ferrara",
+    "lat": 44.8381,
+    "lng": 11.6198,
+    "archetype": "HIPPOGRIFF KNIGHT · 瘋狂羅蘭騎士",
+    "mbti": "ENFP",
+    "zodiac": "處女座 (土)",
+    "factions": [
+      "文藝復興",
+      "浪漫主義"
+    ],
+    "bio": "義大利文藝復興盛期史詩巨匠，服務於費拉拉埃斯特宮廷。代表作《瘋狂的羅蘭》融合騎士冒險、魔幻鷹獅與機智反諷，影響塞萬提斯與拜倫。",
+    "quote_orig": "Le donne, i cavallier, l'arme, gli amori, / le cortesie, l'audaci imprese io canto",
+    "quote_cn": "我歌唱佳人、騎士、兵刃、愛情、禮儀與英勇壯舉。",
+    "quote_src": "《瘋狂的羅蘭》(Orlando Furioso I.1, 1516)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Paladin Jab",
+        "name_cn": "聖騎士刺擊",
+        "dmg": 5,
+        "src": "《瘋狂的羅蘭》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Durandal Cleave",
+        "name_cn": "羅蘭聖劍劈",
+        "dmg": 15,
+        "src": "《瘋狂的羅蘭》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Hippogriff Dive",
+        "name_cn": "鷹獅俯衝襲",
+        "dmg": 13,
+        "src": "《瘋狂的羅蘭》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Lunar Vial",
+        "name_cn": "月球理性瓶波",
+        "dmg": 12,
+        "src": "《瘋狂的羅蘭 XXXIV》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Orlando Furioso",
+        "name_cn": "瘋狂羅蘭月宮凱旋",
+        "dmg": 24,
+        "src": "《瘋狂的羅蘭》"
+      }
+    ],
+    "stage_id": "ariosto_ferrara",
+    "stage_name_cn": "費拉拉埃斯特城堡 · 騎士比武場",
+    "stage_name_en": "FERRARA ESTENSE CASTLE",
+    "stage_music": "ITALIAN FANFARE · 文藝復興騎士號角",
+    "stage_gimmick": "鷹獅翔空 · 空中突進速度 +20%"
+  },
+  {
+    "slug": "torquato_tasso",
+    "name_en": "TORQUATO TASSO",
+    "name_cn": "塔索",
+    "era": "文藝復興",
+    "region": "ITALY (1544–1595)",
+    "years": "1544–1595",
+    "country": "Italy",
+    "city": "Sorrento",
+    "lat": 40.6263,
+    "lng": 14.3758,
+    "archetype": "TRAGIC EPICIST · 被解放的耶路撒冷",
+    "mbti": "INFJ",
+    "zodiac": "雙魚座 (水)",
+    "factions": [
+      "文藝復興",
+      "古典主義"
+    ],
+    "bio": "義大利文藝復興晚期最後一位大史詩詩人，生於索倫托。以《被解放的耶路撒冷》描寫十字軍與女戰士克洛琳達的悲戀，其坎坷生平啟發歌德與拜倫。",
+    "quote_orig": "Canto l'arme pietose e 'l capitano / che 'l gran sepolcro liberò di Cristo.",
+    "quote_cn": "我歌唱虔誠的武器與那位解放基督聖墓的統帥。",
+    "quote_src": "《被解放的耶路撒冷》(Gerusalemme liberata I.1, 1581)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Crusader Thrust",
+        "name_cn": "聖戰短劍刺",
+        "dmg": 5,
+        "src": "《被解放的耶路撒冷》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Clorinda Duel",
+        "name_cn": "夜戰雙劍斬",
+        "dmg": 14,
+        "src": "《被解放的耶路撒冷 XII》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Armida Enchantment",
+        "name_cn": "阿米達幻林陣",
+        "dmg": 13,
+        "src": "《被解放的耶路撒冷》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Sorrento Wave",
+        "name_cn": "索倫托海崖波",
+        "dmg": 12,
+        "src": "《阿敏塔》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Jerusalem Delivered",
+        "name_cn": "耶路撒冷聖光黎明",
+        "dmg": 23,
+        "src": "《被解放的耶路撒冷》"
+      }
+    ],
+    "stage_id": "tasso_sorrento",
+    "stage_name_cn": "索倫托懸崖 · 那不勒斯灣暮光",
+    "stage_name_en": "SORRENTO CLIFFS · NAPLES BAY",
+    "stage_music": "MADRIGAL STRINGS · 義大利牧歌弦樂",
+    "stage_gimmick": "幻林迷陣 · 防禦反擊附帶短暫致盲"
+  },
+  {
+    "slug": "giacomo_leopardi",
+    "name_en": "GIACOMO LEOPARDI",
+    "name_cn": "萊奧帕爾迪",
+    "era": "1800s",
+    "region": "ITALY (1798–1837)",
+    "years": "1798–1837",
+    "country": "Italy",
+    "city": "Recanati",
+    "lat": 43.4036,
+    "lng": 13.5489,
+    "archetype": "COSMIC PESSIMIST · 無限山丘孤哲",
+    "mbti": "INTJ",
+    "zodiac": "巨蟹座 (水)",
+    "factions": [
+      "浪漫主義",
+      "存在主義"
+    ],
+    "bio": "十九世紀義大利最偉大的抒情詩人與哲學思想家，生於雷卡納蒂。代表作〈無限〉與〈金雀花〉直面宇宙的冷漠與人類的尊嚴，被譽為現代義大利抒情詩之魂。",
+    "quote_orig": "E il naufragar m'è dolce in questo mare.",
+    "quote_cn": "在這片無限之海中沉沒，對我而言如此甘美。",
+    "quote_src": "《無限》(L'infinito, 1819)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Hedge Glance",
+        "name_cn": "樹籬遙望刺",
+        "dmg": 5,
+        "src": "《無限》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Vesuvius Broom",
+        "name_cn": "金雀花抗命劈",
+        "dmg": 14,
+        "src": "《金雀花》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Infinite Sea",
+        "name_cn": "無限幽海吞噬",
+        "dmg": 13,
+        "src": "《無限》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Silent Moon",
+        "name_cn": "牧人問月波",
+        "dmg": 13,
+        "src": "《亞細亞遊牧人的夜歌》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Shipwreck in Eternity",
+        "name_cn": "甘美沉沒無限宇宙陣",
+        "dmg": 23,
+        "src": "《無限》"
+      }
+    ],
+    "stage_id": "leopardi_recanati",
+    "stage_name_cn": "雷卡納蒂塔博爾山丘 · 無限樹籬",
+    "stage_name_en": "MONTE TABOR · RECANATI",
+    "stage_music": "NOCTURNE PIANO · 義大利夜曲鋼琴",
+    "stage_gimmick": "無限沉默 · 距離對手越遠，飛行道具傷害越高"
+  },
+  {
+    "slug": "garcilaso_de_la_vega",
+    "name_en": "GARCILASO DE LA VEGA",
+    "name_cn": "加爾西拉索·德·拉·維加",
+    "era": "文藝復興",
+    "region": "SPAIN (c. 1501–1536)",
+    "years": "c. 1501–1536",
+    "country": "Spain",
+    "city": "Toledo",
+    "lat": 39.8628,
+    "lng": -4.0273,
+    "archetype": "SOLDIER POET · 托萊多劍筆騎士",
+    "mbti": "ISFP",
+    "zodiac": "雙子座 (風)",
+    "factions": [
+      "文藝復興",
+      "古典主義"
+    ],
+    "bio": "西班牙黃金時代文藝復興詩歌開創者，出生托萊多貴族，文武雙全、陣亡沙場。他將義大利十一音節十四行詩與牧歌形式完美融入西班牙語。",
+    "quote_orig": "Coged de vuestra alegre primavera / el dulce fruto",
+    "quote_cn": "趁你們歡欣的春天，採擷那甜美的果實吧。",
+    "quote_src": "《十四行詩第 23 首》(Soneto XXIII)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Toledo Rapier",
+        "name_cn": "托萊多細劍刺",
+        "dmg": 6,
+        "src": "《牧歌》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Imperial Lance",
+        "name_cn": "騎士雙刃斬",
+        "dmg": 14,
+        "src": "《牧歌 I》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Tagus Nymph",
+        "name_cn": "塔霍河水柱",
+        "dmg": 12,
+        "src": "《牧歌 III》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Spring Fruit",
+        "name_cn": "青春花雪閃",
+        "dmg": 13,
+        "src": "《Soneto XXIII》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Sword and Pen of Toledo",
+        "name_cn": "劍筆合一黃金世紀破",
+        "dmg": 23,
+        "src": "《牧歌 I》"
+      }
+    ],
+    "stage_id": "garcilaso_toledo",
+    "stage_name_cn": "托萊多塔霍河畔 · 阿爾卡薩石橋",
+    "stage_name_en": "TOLEDO TAGUS RIVER",
+    "stage_music": "SPANISH RENAISSANCE LUTE · 托萊多古琴",
+    "stage_gimmick": "劍筆雙全 · 近戰擊中後可瞬接必殺技"
+  },
+  {
+    "slug": "rosalia_de_castro",
+    "name_en": "ROSALIA DE CASTRO",
+    "name_cn": "羅莎莉亞·德·卡斯特羅",
+    "era": "1800s",
+    "region": "GALICIA / SPAIN (1837–1885)",
+    "years": "1837–1885",
+    "country": "Spain (Galicia)",
+    "city": "Santiago de Compostela",
+    "lat": 42.8782,
+    "lng": -8.5448,
+    "archetype": "ATLANTIC MOURNER · 加利西亞詩母",
+    "mbti": "INFP",
+    "zodiac": "雙魚座 (水)",
+    "factions": [
+      "浪漫主義",
+      "女性主義",
+      "鄉土"
+    ],
+    "bio": "加利西亞民族文藝復興（Rexurdimento）奠基人與西班牙現代詩先驅。以加利西亞語寫《加利西亞之歌》，又以《薩爾河岸》哀悼流亡與女性苦難。",
+    "quote_orig": "Adiós ríos, adiós fontes, / adiós regatos pequenos",
+    "quote_cn": "再見了河流，再見了泉水，再見了細小的溪澗。",
+    "quote_src": "《加利西亞之歌》(Cantares gallegos, 1863)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Sar River Mist",
+        "name_cn": "薩爾霧氣擊",
+        "dmg": 5,
+        "src": "《薩爾河岸》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Black Shadow",
+        "name_cn": "黑影纏身斬",
+        "dmg": 14,
+        "src": "《新葉》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Farewell Rivers",
+        "name_cn": "別離故土浪",
+        "dmg": 13,
+        "src": "《加利西亞之歌》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Atlantic Rain",
+        "name_cn": "大西洋細雨箭",
+        "dmg": 12,
+        "src": "《新葉》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Rexurdimento Bell",
+        "name_cn": "聖地牙哥鐘聲覺醒陣",
+        "dmg": 23,
+        "src": "《加利西亞之歌》"
+      }
+    ],
+    "stage_id": "rosalia_santiago",
+    "stage_name_cn": "聖地牙哥-德孔波斯特拉雨夜 · 薩爾河",
+    "stage_name_en": "SANTIAGO DE COMPOSTELA RAIN",
+    "stage_music": "GALICIAN GAITA · 加利西亞風笛",
+    "stage_gimmick": "鄉愁之雨 · 場地雨水強化水系攻擊 +15%"
+  },
+  {
+    "slug": "luis_de_camoes",
+    "name_en": "LUIS DE CAMOES",
+    "name_cn": "賈梅士",
+    "era": "文藝復興",
+    "region": "PORTUGAL (c. 1524–1580)",
+    "years": "c. 1524–1580",
+    "country": "Portugal",
+    "city": "Lisbon",
+    "lat": 38.7223,
+    "lng": -9.1393,
+    "archetype": "ONE-EYED NAVIGATOR · 葡國史詩海盜",
+    "mbti": "ENTP",
+    "zodiac": "摩羯座 (土)",
+    "factions": [
+      "文藝復興",
+      "古典主義"
+    ],
+    "bio": "葡萄牙民族詩魂，獨眼戰士與航海冒險家，曾遠赴果阿與澳門。於湄公河海難中單手高舉《葡國魂 (Os Lusíadas)》手稿游上岸，奠定葡語文學巔峰。",
+    "quote_orig": "As armas e os barões assinalados / Que da ocidental praia Lusitana",
+    "quote_cn": "我歌唱武器與英名遠播的豪傑，他們從西方盧西塔尼亞海岸啟航。",
+    "quote_src": "《葡國魂》(Os Lusíadas I.1, 1572)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Cutlass Slash",
+        "name_cn": "航海彎刀刺",
+        "dmg": 6,
+        "src": "《葡國魂》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Astrolabe Crush",
+        "name_cn": "大航海舵輪撞",
+        "dmg": 15,
+        "src": "《葡國魂》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Adamastor Storm",
+        "name_cn": "好望角巨人風暴",
+        "dmg": 14,
+        "src": "《葡國魂 V》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Manuscript Rescue",
+        "name_cn": "斷浪護稿躍",
+        "dmg": 12,
+        "src": "《傳記傳說》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Os Lusiadas Armada",
+        "name_cn": "葡國魂萬里遠洋艦砲",
+        "dmg": 25,
+        "src": "《葡國魂》"
+      }
+    ],
+    "stage_id": "camoes_lisbon",
+    "stage_name_cn": "里斯本貝倫塔 · 大西洋航港",
+    "stage_name_en": "BELEM TOWER · LISBON HARBOR",
+    "stage_music": "PORTUGUESE GUITARRA · 里斯本古典航海琴",
+    "stage_gimmick": "巨浪不屈 · 受擊倒地起身獲得短暫霸體"
+  },
+  {
+    "slug": "alexander_pushkin",
+    "name_en": "ALEXANDER PUSHKIN",
+    "name_cn": "普希金",
+    "era": "1800s",
+    "region": "RUSSIA (1799–1837)",
+    "years": "1799–1837",
+    "country": "Russia",
+    "city": "Saint Petersburg",
+    "lat": 59.9412,
+    "lng": 30.3208,
+    "archetype": "DUELIST SUN · 俄羅斯詩歌太陽",
+    "mbti": "ENFP",
+    "zodiac": "雙子座 (風)",
+    "factions": [
+      "浪漫主義",
+      "現實主義",
+      "非裔離散詩歌"
+    ],
+    "bio": "現代俄語文學奠基人，「俄羅斯詩歌的太陽」，外曾祖父為衣索比亞裔將軍阿布拉姆·甘尼巴爾。寫下《葉甫蓋尼·奧涅金》與《青銅騎士》，三十七歲決鬥傷重逝世。",
+    "quote_orig": "Я помню чудное мгновенье: / Передо мной явилась ты",
+    "quote_cn": "我記得那美妙的瞬間：你出現在我的面前。",
+    "quote_src": "《致凱恩》(К***, 1825)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Cane Jab",
+        "name_cn": "鐵手杖快刺",
+        "dmg": 5,
+        "src": "《奧涅金》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Duelist Pistol",
+        "name_cn": "決鬥燧發槍擊",
+        "dmg": 15,
+        "src": "《奧涅金 VI》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Neva Flood",
+        "name_cn": "涅瓦河冬潮",
+        "dmg": 13,
+        "src": "《青銅騎士》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Wondrous Moment",
+        "name_cn": "奇蹟瞬間閃步",
+        "dmg": 13,
+        "src": "《致凱恩》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "The Bronze Horseman",
+        "name_cn": "青銅騎士踏雪破",
+        "dmg": 25,
+        "src": "《青銅騎士》"
+      }
+    ],
+    "stage_id": "pushkin_petersburg",
+    "stage_name_cn": "聖彼得堡樞密院廣場 · 青銅騎士冬夜",
+    "stage_name_en": "SENATE SQUARE · ST. PETERSBURG",
+    "stage_music": "RUSSIAN ROMANCE STRINGS · 聖彼得堡冬夜弦樂",
+    "stage_gimmick": "決鬥者的太陽 · 先制首擊傷害 +20%"
+  },
+  {
+    "slug": "mikhail_lermontov",
+    "name_en": "MIKHAIL LERMONTOV",
+    "name_cn": "萊蒙托夫",
+    "era": "1800s",
+    "region": "RUSSIA (1814–1841)",
+    "years": "1814–1841",
+    "country": "Russia",
+    "city": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173,
+    "archetype": "CAUCASUS REBEL · 孤帆魔鬼詩人",
+    "mbti": "INTJ",
+    "zodiac": "天秤座 (風)",
+    "factions": [
+      "浪漫主義",
+      "存在主義"
+    ],
+    "bio": "普希金之後俄羅斯最偉大的浪漫主義詩人，因寫〈詩人之死〉怒斥沙皇宮廷而被流放高加索，二十六歲亦死於決鬥。〈孤帆〉與《惡魔》成為叛逆孤寂的象徵。",
+    "quote_orig": "Белеет парус одинокой / В тумане моря голубом!..",
+    "quote_cn": "蔚藍大海的迷霧之中，閃爍著一葉孤帆的白影！",
+    "quote_src": "《孤帆》(Парус, 1832)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Hussar Sabre",
+        "name_cn": "驃騎軍刀刺",
+        "dmg": 6,
+        "src": "《詩人之死》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Caucasus Slash",
+        "name_cn": "高加索峭壁斬",
+        "dmg": 15,
+        "src": "《惡魔》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Lonely Sail",
+        "name_cn": "暴風孤帆衝",
+        "dmg": 13,
+        "src": "《孤帆》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Daemon Wing",
+        "name_cn": "墮落惡魔黑翼",
+        "dmg": 13,
+        "src": "《惡魔》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Tempest Seekers",
+        "name_cn": "高加索暴風雪大破",
+        "dmg": 24,
+        "src": "《孤帆》"
+      }
+    ],
+    "stage_id": "lermontov_caucasus",
+    "stage_name_cn": "高加索卡茲別克雪峰 · 峽谷雲海",
+    "stage_name_en": "CAUCASUS PEAKS · KAZBEK",
+    "stage_music": "CAUCASUS BALALAIKA & HORNS · 高加索號角",
+    "stage_gimmick": "渴求風暴 · 雙方同時進攻時自身獲得 10% 減傷"
+  },
+  {
+    "slug": "fyodor_tyutchev",
+    "name_en": "FYODOR TYUTCHEV",
+    "name_cn": "丘特切夫",
+    "era": "1800s",
+    "region": "RUSSIA (1803–1873)",
+    "years": "1803–1873",
+    "country": "Russia",
+    "city": "Ovstug, Bryansk",
+    "lat": 53.3964,
+    "lng": 33.9169,
+    "archetype": "COSMIC SILENTIUM · 沉默與雷暴詩哲",
+    "mbti": "INTP",
+    "zodiac": "射手座 (火)",
+    "factions": [
+      "浪漫主義",
+      "象徵主義"
+    ],
+    "bio": "俄羅斯十九世紀最重要的哲理與自然詩人。名作〈沉默〉寫出「說出的思想即是謊言」，並以對比鮮明的晝夜、混沌與秩序意象預告象徵主義。",
+    "quote_orig": "Мысль изреченная есть ложь.",
+    "quote_cn": "說出口的思想，便是謊言。",
+    "quote_src": "《沉默》(Silentium!, 1830)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Spring Thunder",
+        "name_cn": "五月春雷點",
+        "dmg": 5,
+        "src": "《春雷》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Chaos Abyss",
+        "name_cn": "太古混沌劈",
+        "dmg": 14,
+        "src": "《夜風啊》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Silentium Seal",
+        "name_cn": "沉默領域封",
+        "dmg": 13,
+        "src": "《沉默》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Autumn Crystal",
+        "name_cn": "秋日水晶光",
+        "dmg": 12,
+        "src": "《初秋》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Primeval Chaos",
+        "name_cn": "沉默星海與春雷破",
+        "dmg": 23,
+        "src": "《沉默》"
+      }
+    ],
+    "stage_id": "tyutchev_ovstug",
+    "stage_name_cn": "奧夫斯圖格白樺林 · 靜謐星夜",
+    "stage_name_en": "OVSTUG BIRCH ESTATE",
+    "stage_music": "RACHMANINOFF PRELUDE · 俄式深沉前奏曲",
+    "stage_gimmick": "沉默之泉 · 成功格擋後對手短暫無法使用必殺技 2 秒"
+  },
+  {
+    "slug": "taras_shevchenko",
+    "name_en": "TARAS SHEVCHENKO",
+    "name_cn": "塔拉斯·謝甫琴科",
+    "era": "1800s",
+    "region": "UKRAINE (1814–1861)",
+    "years": "1814–1861",
+    "country": "Ukraine",
+    "city": "Moryntsi / Kyiv",
+    "lat": 49.2439,
+    "lng": 30.9964,
+    "archetype": "KOBZAR BARD · 烏克蘭詩魂",
+    "mbti": "INFJ",
+    "zodiac": "雙魚座 (水)",
+    "factions": [
+      "浪漫主義",
+      "現實主義"
+    ],
+    "bio": "烏克蘭民族詩人、畫家與現代烏克蘭語文學奠基人，原為農奴，獲贖身後出版詩集《科布札爾 (Kobzar)》，因爭取民族解放遭沙俄流放十年仍不屈。",
+    "quote_orig": "Поховайте та вставайте, / Кайдани порвіте",
+    "quote_cn": "埋葬我，然後站起來，把鎖鏈徹底扯斷！",
+    "quote_src": "《遺囑》(Заповіт, 1845)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Bandura String",
+        "name_cn": "科布札爾琴刺",
+        "dmg": 5,
+        "src": "《科布札爾》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Broken Shackles",
+        "name_cn": "斷裂鐵鏈劈",
+        "dmg": 15,
+        "src": "《遺囑》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Dnipro Roar",
+        "name_cn": "第聶伯河怒濤",
+        "dmg": 13,
+        "src": "《第聶伯河的咆哮》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Cherry Orchard",
+        "name_cn": "櫻桃園家園盾",
+        "dmg": 12,
+        "src": "《茅屋旁櫻桃園》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Testament of Freedom",
+        "name_cn": "扯斷鐵鏈第聶伯破",
+        "dmg": 24,
+        "src": "《遺囑》"
+      }
+    ],
+    "stage_id": "shevchenko_dnipro",
+    "stage_name_cn": "基輔第聶伯河懸崖 · 卡尼夫麥浪",
+    "stage_name_en": "DNIPRO CLIFFS · KYIV",
+    "stage_music": "UKRAINIAN KOBZA · 烏克蘭科布札琴",
+    "stage_gimmick": "扯斷枷鎖 · 掙脫擒拿與定身速度 +30%"
+  },
+  {
+    "slug": "adam_mickiewicz",
+    "name_en": "ADAM MICKIEWICZ",
+    "name_cn": "密茨凱維奇",
+    "era": "1800s",
+    "region": "POLAND / LITHUANIA (1798–1855)",
+    "years": "1798–1855",
+    "country": "Poland",
+    "city": "Nowogródek / Vilnius",
+    "lat": 53.5978,
+    "lng": 25.8264,
+    "archetype": "PILGRIM PROPHET · 波蘭民族先知",
+    "mbti": "ENFJ",
+    "zodiac": "摩羯座 (土)",
+    "factions": [
+      "浪漫主義",
+      "現實主義"
+    ],
+    "bio": "波蘭「三大詩聖」之首，流亡巴黎仍以史詩《塔德烏什先生》與詩劇《先人祭》凝聚亡國波蘭與立陶宛的民族靈魂。",
+    "quote_orig": "Litwo! Ojczyzno moja! ty jesteś jak zdrowie.",
+    "quote_cn": "立陶宛啊！我的祖國！你就像健康一樣珍貴。",
+    "quote_src": "《塔德烏什先生》(Pan Tadeusz I.1, 1834)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Youth Ode",
+        "name_cn": "青春頌突刺",
+        "dmg": 5,
+        "src": "《青春頌》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Szlachta Sabre",
+        "name_cn": "波蘭貴族刀斬",
+        "dmg": 15,
+        "src": "《塔德烏什先生》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Crimean Steppe",
+        "name_cn": "克里米亞沙暴",
+        "dmg": 13,
+        "src": "《克里米亞十四行詩》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Forefathers' Eve",
+        "name_cn": "先人祭幽火陣",
+        "dmg": 13,
+        "src": "《先人祭》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Pan Tadeusz Polonaise",
+        "name_cn": "塔德烏什波蘭舞曲破",
+        "dmg": 24,
+        "src": "《塔德烏什先生》"
+      }
+    ],
+    "stage_id": "mickiewicz_vilnius",
+    "stage_name_cn": "維爾紐斯黎明門 · 立陶宛森林",
+    "stage_name_en": "VILNIUS GATE OF DAWN",
+    "stage_music": "CHOPIN POLONAISE · 波蘭莊嚴波洛涅茲",
+    "stage_gimmick": "先人喚靈 · 援護攻擊傷害 +20%"
+  },
+  {
+    "slug": "sandor_petofi",
+    "name_en": "SANDOR PETOFI",
+    "name_cn": "裴多菲",
+    "era": "1800s",
+    "region": "HUNGARY (1823–1849)",
+    "years": "1823–1849",
+    "country": "Hungary",
+    "city": "Kiskőrös / Budapest",
+    "lat": 46.6203,
+    "lng": 19.2853,
+    "archetype": "FREEDOM FLAME · 自由與愛情戰士",
+    "mbti": "ENFP",
+    "zodiac": "摩羯座 (土)",
+    "factions": [
+      "浪漫主義",
+      "現實主義"
+    ],
+    "bio": "匈牙利革命詩人與民族英雄，1848 年布達佩斯起義領袖，年僅二十六歲戰死於沙俄軍隊圍攻之下。「生命誠可貴，愛情價更高，若為自由故，二者皆可拋」傳頌全球。",
+    "quote_orig": "Szabadság, szerelem! / E kettő kell nekem.",
+    "quote_cn": "自由與愛情！這兩樣我都想要；為愛情我願獻生命，為自由我願獻愛情。",
+    "quote_src": "《自由與愛情》(Szabadság, szerelem!, 1847)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Hussar Thrust",
+        "name_cn": "驃騎短劍刺",
+        "dmg": 6,
+        "src": "《民族之歌》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Alfold Whip",
+        "name_cn": "匈牙利大平原鞭",
+        "dmg": 14,
+        "src": "《大平原》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "National Song",
+        "name_cn": "起來匈牙利炎波",
+        "dmg": 13,
+        "src": "《民族之歌》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "John the Valiant",
+        "name_cn": "勇士亞諾什突擊",
+        "dmg": 13,
+        "src": "《勇士亞諾什》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Liberty and Love",
+        "name_cn": "自由與愛情烈焰犧牲",
+        "dmg": 25,
+        "src": "《自由與愛情》"
+      }
+    ],
+    "stage_id": "petofi_pest",
+    "stage_name_cn": "佩斯多瑙河階梯 · 1848 起義火炬",
+    "stage_name_en": "BUDAPEST NATIONAL MUSEUM STEPS",
+    "stage_music": "HUNGARIAN CSARDAS · 匈牙利狂想提琴",
+    "stage_gimmick": "若為自由故 · 瀕死時全攻擊力提升 25%"
+  },
+  {
+    "slug": "karel_hynek_macha",
+    "name_en": "KAREL HYNEK MACHA",
+    "name_cn": "卡雷爾·希內克·馬哈",
+    "era": "1800s",
+    "region": "CZECHIA / BOHEMIA (1810–1836)",
+    "years": "1810–1836",
+    "country": "Czechia",
+    "city": "Prague",
+    "lat": 50.0755,
+    "lng": 14.4378,
+    "archetype": "MAY WANDERER · 波希米亞五月詩人",
+    "mbti": "INFP",
+    "zodiac": "天蠍座 (水)",
+    "factions": [
+      "浪漫主義",
+      "存在主義"
+    ],
+    "bio": "捷克浪漫主義詩歌創始人，被譽為捷克現代詩之父。二十五歲英年早逝，代表作長詩《五月 (Máj)》以囚徒的眼光寫盡春夜湖光與存在虛無。",
+    "quote_orig": "Byl pozdní večer – první máj – / večerní máj – byl lásky čas.",
+    "quote_cn": "那是暮色已深的傍晚——五月一日——五月的黃昏，正是愛的時刻。",
+    "quote_src": "《五月》(Máj, 1836)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "May Twilight",
+        "name_cn": "五月暮光刺",
+        "dmg": 5,
+        "src": "《五月》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Bezdez Castle",
+        "name_cn": "貝茲傑茲石輪劈",
+        "dmg": 14,
+        "src": "《五月》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Turtledove Cry",
+        "name_cn": "斑鳩喚愛波",
+        "dmg": 12,
+        "src": "《五月》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Bohemian Lake",
+        "name_cn": "馬哈湖月影閃",
+        "dmg": 13,
+        "src": "《五月》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Maj First of May",
+        "name_cn": "波希米亞五月暮星陣",
+        "dmg": 23,
+        "src": "《五月》"
+      }
+    ],
+    "stage_id": "macha_doksy",
+    "stage_name_cn": "波希米亞馬哈湖 · 貝茲傑茲古堡",
+    "stage_name_en": "MACHA LAKE · BEZDEZ CASTLE",
+    "stage_music": "BOHEMIAN CLARINET · 波希米亞五月夜曲",
+    "stage_gimmick": "愛的時刻 · 連段中最後一擊額外附加 12% 傷害"
+  },
+  {
+    "slug": "snorri_sturluson",
+    "name_en": "SNORRI STURLUSON",
+    "name_cn": "斯諾里·斯圖魯松",
+    "era": "中世紀",
+    "region": "ICELAND (1179–1241)",
+    "years": "1179–1241",
+    "country": "Iceland",
+    "city": "Reykholt",
+    "lat": 64.6644,
+    "lng": -21.2925,
+    "archetype": "SKALDIC ARCHON · 北歐艾達詩宗",
+    "mbti": "INTJ",
+    "zodiac": "摩羯座 (土)",
+    "factions": [
+      "中世紀歐洲",
+      "古典主義"
+    ],
+    "bio": "冰島中世紀政治家、歷史學家與斯卡爾德（Skald）詩人。編纂《散文艾達》保存了北歐神話與古諾斯語「隱喻修辭（Kenning）」詩學體系。",
+    "quote_orig": "Hljóðs bið ek allar helgar kindir",
+    "quote_cn": "我請求所有神聖的生靈靜聽。",
+    "quote_src": "《散文艾達》引《女先知的預言》",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Rune Carving",
+        "name_cn": "盧恩符文刺",
+        "dmg": 5,
+        "src": "《散文艾達》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Mjolnir Kenning",
+        "name_cn": "雷神隱喻重錘",
+        "dmg": 15,
+        "src": "《詩語法》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Bifrost Arc",
+        "name_cn": "彩虹橋光束",
+        "dmg": 13,
+        "src": "《欺騙古魯菲》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Mead of Poetry",
+        "name_cn": "詩之蜜酒湧",
+        "dmg": 12,
+        "src": "《詩語法》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Ragnarok Edda",
+        "name_cn": "散文艾達諸神黃昏陣",
+        "dmg": 24,
+        "src": "《散文艾達》"
+      }
+    ],
+    "stage_id": "snorri_reykholt",
+    "stage_name_cn": "冰島雷克霍特溫泉 · 極光玄武岩",
+    "stage_name_en": "REYKHOLT GEOTHERMAL POOL",
+    "stage_music": "NORDIC TAGELHARPA · 北歐古弓弦琴",
+    "stage_gimmick": "詩之蜜酒 · 能量值上限提升並加速回復"
+  },
+  {
+    "slug": "henrik_wergeland",
+    "name_en": "HENRIK WERGELAND",
+    "name_cn": "韋格蘭",
+    "era": "1800s",
+    "region": "NORWAY (1808–1845)",
+    "years": "1808–1845",
+    "country": "Norway",
+    "city": "Oslo (Christiania)",
+    "lat": 59.9139,
+    "lng": 10.7522,
+    "archetype": "FJORD COSMIST · 挪威自由詩父",
+    "mbti": "ENFP",
+    "zodiac": "雙子座 (風)",
+    "factions": [
+      "浪漫主義",
+      "生態詩歌"
+    ],
+    "bio": "挪威浪漫主義最偉大詩人，獨立憲法的熱情捍衛者與人民教育先驅。〈給我的紫羅蘭〉與長詩《創世、人類與彌賽亞》洋溢狂放生命力。",
+    "quote_orig": "Jeg i mit Fængsel af Smerter seer / Himlen aaben over mig!",
+    "quote_cn": "我在痛苦的牢獄之中，仍看見蒼天為我敞開！",
+    "quote_src": "《臨終病榻詩集》(1845)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Gyldenlak Flick",
+        "name_cn": "紫羅蘭輕拂",
+        "dmg": 5,
+        "src": "《給我的紫羅蘭》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Fjord Breaker",
+        "name_cn": "峽灣破浪劈",
+        "dmg": 14,
+        "src": "《挪威憲法頌》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Open Heaven",
+        "name_cn": "天門敞開光柱",
+        "dmg": 13,
+        "src": "《創世與人類》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Wergeland Eagle",
+        "name_cn": "自由雄鷹衝",
+        "dmg": 13,
+        "src": "《自由頌》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Constitution Day Dawn",
+        "name_cn": "五月十七日挪威破曉",
+        "dmg": 23,
+        "src": "《挪威自由詩篇》"
+      }
+    ],
+    "stage_id": "wergeland_oslo",
+    "stage_name_cn": "奧斯陸峽灣 · 陽光松林崖",
+    "stage_name_en": "OSLOFJORD SUNLIT CLIFFS",
+    "stage_music": "HARDANGER FIDDLE · 挪威哈丹格提琴",
+    "stage_gimmick": "自由蒼天 · 跳躍高度與滯空時間 +15%"
+  },
+  {
+    "slug": "esaias_tegner",
+    "name_en": "ESAIAS TEGNER",
+    "name_cn": "泰格納爾",
+    "era": "1800s",
+    "region": "SWEDEN (1782–1846)",
+    "years": "1782–1846",
+    "country": "Sweden",
+    "city": "Lund",
+    "lat": 55.7047,
+    "lng": 13.191,
+    "archetype": "NORTHERN LIGHT · 弗里喬夫史詩宗",
+    "mbti": "ESTJ",
+    "zodiac": "天蠍座 (水)",
+    "factions": [
+      "浪漫主義",
+      "古典主義"
+    ],
+    "bio": "十九世紀瑞典國寶級詩人、隆德大學希臘語教授。其史詩《弗里喬夫傳奇 (Frithiofs saga)》風靡全歐，將北歐薩迦重塑為光明優雅的浪漫史詩。",
+    "quote_orig": "Det dunkelt sagda är det dunkelt tänkta.",
+    "quote_cn": "說得含糊不清的東西，往往也是想得含糊不清的。",
+    "quote_src": "《隆德演說》(Epilog 1820)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Silver Spear",
+        "name_cn": "瑞典銀槍刺",
+        "dmg": 5,
+        "src": "《弗里喬夫傳奇》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Angurvadel Blade",
+        "name_cn": "神劍安古爾瓦德斬",
+        "dmg": 15,
+        "src": "《弗里喬夫傳奇》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Ellida Dragonship",
+        "name_cn": "龍船破冰衝",
+        "dmg": 13,
+        "src": "《弗里喬夫傳奇》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Baldr's Grove",
+        "name_cn": "巴德爾聖火輪",
+        "dmg": 13,
+        "src": "《弗里喬夫傳奇》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Frithiofs Saga",
+        "name_cn": "弗里喬夫北國太陽破",
+        "dmg": 24,
+        "src": "《弗里喬夫傳奇》"
+      }
+    ],
+    "stage_id": "tegner_lund",
+    "stage_name_cn": "隆德大教堂廣場 · 北歐金秋",
+    "stage_name_en": "LUND CATHEDRAL SQUARE",
+    "stage_music": "SWEDISH NYCKELHARPA · 瑞典鍵盤提琴",
+    "stage_gimmick": "明晰思想 · 破防攻擊額外造成 15% 暈眩值"
+  },
+  {
+    "slug": "nikolaj_grundtvig",
+    "name_en": "N.F.S. GRUNDTVIG",
+    "name_cn": "格龍維",
+    "era": "1800s",
+    "region": "DENMARK (1783–1872)",
+    "years": "1783–1872",
+    "country": "Denmark",
+    "city": "Copenhagen",
+    "lat": 55.6761,
+    "lng": 12.5683,
+    "archetype": "LIVING WORD · 丹麥民眾詩哲",
+    "mbti": "ENFJ",
+    "zodiac": "處女座 (土)",
+    "factions": [
+      "浪漫主義",
+      "現實主義"
+    ],
+    "bio": "丹麥浪漫主義詩人、神學家與現代民眾高等學校創始人。「先做人，再談其他」與「活的語言」理念徹底塑造現代丹麥文化與教育。",
+    "quote_orig": "Menneske først, og kristen så.",
+    "quote_cn": "先成為真正的人，然後才是信徒。",
+    "quote_src": "《丹麥詩選》(1837)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Living Word",
+        "name_cn": "活言短擊",
+        "dmg": 5,
+        "src": "《民眾詩集》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Folk High Hammer",
+        "name_cn": "北歐橡木槌",
+        "dmg": 14,
+        "src": "《北歐神話》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Morning Sun",
+        "name_cn": "東方晨光波",
+        "dmg": 13,
+        "src": "《聖詩集》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Zealand Breeze",
+        "name_cn": "西蘭海風盾",
+        "dmg": 12,
+        "src": "《丹麥歌謠》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Light Over Denmark",
+        "name_cn": "活言曙光萬民共鳴",
+        "dmg": 23,
+        "src": "《民眾頌歌》"
+      }
+    ],
+    "stage_id": "grundtvig_copenhagen",
+    "stage_name_cn": "哥本哈根港岸 · 北歐晨光鐘樓",
+    "stage_name_en": "COPENHAGEN HARBOR DAWN",
+    "stage_music": "DANISH CHORAL HYMN · 丹麥晨光合唱",
+    "stage_gimmick": "活的語言 · 每次防禦成功回復 2% HP"
+  },
+  {
+    "slug": "joost_van_den_vondel",
+    "name_en": "JOOST VAN DEN VONDEL",
+    "name_cn": "馮德爾",
+    "era": "文藝復興",
+    "region": "NETHERLANDS (1587–1679)",
+    "years": "1587–1679",
+    "country": "Netherlands",
+    "city": "Amsterdam",
+    "lat": 52.3676,
+    "lng": 4.9041,
+    "archetype": "DUTCH GOLDEN BARD · 荷蘭詩王",
+    "mbti": "INTJ",
+    "zodiac": "天蠍座 (水)",
+    "factions": [
+      "文藝復興",
+      "古典主義"
+    ],
+    "bio": "荷蘭黃金時代最偉大的詩人與劇作家，被稱為「荷蘭的莎士比亞」。代表詩劇《路西法》比彌爾頓《失樂園》早十三年問世，阿姆斯特丹馮德爾公園即以其命名。",
+    "quote_orig": "Al wat gij ziet, dat vergaat; / De deugd alleen blijft staan.",
+    "quote_cn": "凡你所見之物皆會消逝，唯有美德屹立長存。",
+    "quote_src": "《荷蘭詩劇選》(Gijsbrecht van Aemstel)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Tulip Rapier",
+        "name_cn": "黃金細劍刺",
+        "dmg": 5,
+        "src": "《Gijsbrecht》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Amsterdam Dyke",
+        "name_cn": "水閘巨浪劈",
+        "dmg": 14,
+        "src": "《荷蘭詩集》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Lucifer Wing",
+        "name_cn": "路西法墮天羽",
+        "dmg": 13,
+        "src": "《路西法》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Rhine Chorus",
+        "name_cn": "萊茵合唱波動",
+        "dmg": 12,
+        "src": "《合唱頌》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Lucifer Celestial Fall",
+        "name_cn": "路西法天界雷火戰",
+        "dmg": 24,
+        "src": "《路西法》(1654)"
+      }
+    ],
+    "stage_id": "vondel_amsterdam",
+    "stage_name_cn": "阿姆斯特丹運河劇場 · 黃金時代夜",
+    "stage_name_en": "AMSTERDAM CANAL THEATRE",
+    "stage_music": "DUTCH HARPSICHORD · 荷蘭黃金時代羽管鍵琴",
+    "stage_gimmick": "美德屹立 · 連續防禦 3 次後獲得霸體反擊"
+  },
+  {
+    "slug": "mihai_eminescu",
+    "name_en": "MIHAI EMINESCU",
+    "name_cn": "艾米內斯庫",
+    "era": "1800s",
+    "region": "ROMANIA (1850–1889)",
+    "years": "1850–1889",
+    "country": "Romania",
+    "city": "Botoșani / Bucharest",
+    "lat": 47.7487,
+    "lng": 26.6695,
+    "archetype": "EVENING STAR · 羅馬尼亞啟明星",
+    "mbti": "INFJ",
+    "zodiac": "摩羯座 (土)",
+    "factions": [
+      "浪漫主義",
+      "象徵主義"
+    ],
+    "bio": "羅馬尼亞與摩爾多瓦最偉大的浪漫主義詩人，被尊為民族詩聖。代表長詩《長庚星 (Luceafărul)》以宇宙星辰愛上凡間公主的悲劇，寫盡天才的永恆孤寂。",
+    "quote_orig": "Cobori în jos, luceafăr blând, / Alunecând pe-o rază",
+    "quote_cn": "降落吧，溫柔的長庚星，沿著一縷星光滑落。",
+    "quote_src": "《長庚星》(Luceafărul, 1883)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Starlight Ray",
+        "name_cn": "星光滑落刺",
+        "dmg": 5,
+        "src": "《長庚星》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Carpathian Linden",
+        "name_cn": "喀爾巴阡椴樹斬",
+        "dmg": 14,
+        "src": "《森林沙沙》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Hyperion Descent",
+        "name_cn": "海珀里翁降臨",
+        "dmg": 13,
+        "src": "《長庚星》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Blue Flower",
+        "name_cn": "藍花幽夢波",
+        "dmg": 12,
+        "src": "《藍花》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Luceafarul Immortal",
+        "name_cn": "長庚星永恆冷光破",
+        "dmg": 24,
+        "src": "《長庚星》"
+      }
+    ],
+    "stage_id": "eminescu_botosani",
+    "stage_name_cn": "喀爾巴阡椴樹林 · 長庚星夜海",
+    "stage_name_en": "CARPATHIAN LINDEN FOREST",
+    "stage_music": "ROMANIAN PAN FLUTE · 羅馬尼亞排簫夜曲",
+    "stage_gimmick": "不朽冷光 · 遠程星光技穿透護盾 25%"
+  },
+  {
+    "slug": "dionysios_solomos",
+    "name_en": "DIONYSIOS SOLOMOS",
+    "name_cn": "索洛莫斯",
+    "era": "1800s",
+    "region": "GREECE (1798–1857)",
+    "years": "1798–1857",
+    "country": "Greece",
+    "city": "Zakynthos",
+    "lat": 37.787,
+    "lng": 20.8979,
+    "archetype": "LIBERTY HYMNIST · 現代希臘詩父",
+    "mbti": "INFJ",
+    "zodiac": "白羊座 (火)",
+    "factions": [
+      "浪漫主義",
+      "現實主義"
+    ],
+    "bio": "現代希臘國歌《自由頌》作者，以口語現代希臘語（Demotic）寫作，為希臘獨立戰爭注入靈魂，與《自由的圍城》並列現代希臘文學基石。",
+    "quote_orig": "Σε γνωρίζω από την κόψη / του σπαθιού την τρομερή",
+    "quote_cn": "我認得你，憑那劍鋒可畏的寒光。",
+    "quote_src": "《自由頌》(Hymn to Liberty, 1823)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Ionian Blade",
+        "name_cn": "愛奧尼亞短劍",
+        "dmg": 6,
+        "src": "《自由頌》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Liberty Sword",
+        "name_cn": "自由之劍寒光斬",
+        "dmg": 15,
+        "src": "《自由頌》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Missolonghi Wall",
+        "name_cn": "圍城聖火壁",
+        "dmg": 13,
+        "src": "《自由的圍城》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Aegean Dawn",
+        "name_cn": "愛琴黎明波",
+        "dmg": 13,
+        "src": "《自由頌》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Hymn to Liberty",
+        "name_cn": "自由頌希臘凱旋陣",
+        "dmg": 24,
+        "src": "《自由頌》"
+      }
+    ],
+    "stage_id": "solomos_zakynthos",
+    "stage_name_cn": "扎金索斯白崖 · 愛奧尼亞海曙光",
+    "stage_name_en": "ZAKYNTHOS IONIAN CLIFFS",
+    "stage_music": "GREEK LIBERTY MARCH · 希臘自由進行曲",
+    "stage_gimmick": "劍鋒寒光 · 劍系攻擊暴擊率 +15%"
+  },
+  {
+    "slug": "edgar_allan_poe",
+    "name_en": "EDGAR ALLAN POE",
+    "name_cn": "愛倫·坡",
+    "era": "1800s",
+    "region": "USA (1809–1849)",
+    "years": "1809–1849",
+    "country": "United States",
+    "city": "Baltimore, MD",
+    "lat": 39.2904,
+    "lng": -76.6122,
+    "archetype": "RAVEN GOTHIC · 永不復焉暗夜師",
+    "mbti": "INTP",
+    "zodiac": "摩羯座 (土)",
+    "factions": [
+      "浪漫主義",
+      "象徵主義"
+    ],
+    "bio": "美國浪漫主義與哥德文學宗師，波德萊爾與馬拉美最推崇的美國詩人。以〈烏鴉〉〈安娜貝爾·李〉與《鐘聲》的催眠音律開創象徵主義先聲。",
+    "quote_orig": "Quoth the Raven \"Nevermore.\"",
+    "quote_cn": "烏鴉答道：「永不復焉。」",
+    "quote_src": "《烏鴉》(The Raven, 1845)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Raven Feather",
+        "name_cn": "黑羽暗襲",
+        "dmg": 5,
+        "src": "《烏鴉》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Tell-Tale Heartbeat",
+        "name_cn": "洩密之心重震",
+        "dmg": 14,
+        "src": "《洩密的心》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Nevermore Flock",
+        "name_cn": "永不復焉鴉群",
+        "dmg": 13,
+        "src": "《烏鴉》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Crimson Pendulum",
+        "name_cn": "深紅鐘擺斬",
+        "dmg": 14,
+        "src": "《陷坑與鐘擺》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Midnight Nevermore",
+        "name_cn": "帕拉斯胸像烏鴉絕陣",
+        "dmg": 25,
+        "src": "《烏鴉》(1845)"
+      }
+    ],
+    "stage_id": "poe_baltimore",
+    "stage_name_cn": "巴爾的摩哥德書房 · 帕拉斯烏鴉夜",
+    "stage_name_en": "BALTIMORE GOTHIC STUDY",
+    "stage_music": "TOLLING BELLS · 暗夜鐘聲管風琴",
+    "stage_gimmick": "永不復焉 · 連擊中第 3 擊必觸發烏鴉追擊"
+  },
+  {
+    "slug": "henry_wadsworth_longfellow",
+    "name_en": "HENRY WADSWORTH LONGFELLOW",
+    "name_cn": "朗費羅",
+    "era": "1800s",
+    "region": "USA (1807–1882)",
+    "years": "1807–1882",
+    "country": "United States",
+    "city": "Cambridge, MA",
+    "lat": 42.3769,
+    "lng": -71.1264,
+    "archetype": "FIRESIDE EPICIST · 人生頌先驅",
+    "mbti": "ISFJ",
+    "zodiac": "雙魚座 (水)",
+    "factions": [
+      "浪漫主義",
+      "古典主義"
+    ],
+    "bio": "十九世紀美國最受歡迎的「爐邊詩人」與哈佛大學教授，首位入祀西敏寺詩人角的美國作家。著〈人生頌〉《海華沙之歌》與《保羅·里維爾的夜騎》。",
+    "quote_orig": "Footprints on the sands of time",
+    "quote_cn": "在時間的沙灘上留下足跡。",
+    "quote_src": "《人生頌》(A Psalm of Life, 1838)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Lantern Signal",
+        "name_cn": "鐘樓燈號刺",
+        "dmg": 5,
+        "src": "《保羅·里維爾的夜騎》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Blacksmith Hammer",
+        "name_cn": "村莊鐵匠重錘",
+        "dmg": 15,
+        "src": "《村莊鐵匠》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Midnight Ride",
+        "name_cn": "午夜快馬衝",
+        "dmg": 13,
+        "src": "《保羅·里維爾》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Hiawatha Arrow",
+        "name_cn": "海華沙長弓矢",
+        "dmg": 13,
+        "src": "《海華沙之歌》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Psalm of Life",
+        "name_cn": "時間沙跡不朽浪潮",
+        "dmg": 23,
+        "src": "《人生頌》"
+      }
+    ],
+    "stage_id": "longfellow_cambridge",
+    "stage_name_cn": "劍橋老北教堂 · 新英格蘭秋林",
+    "stage_name_en": "CAMBRIDGE OLD NORTH CHURCH",
+    "stage_music": "NEW ENGLAND FIDDLE · 新英格蘭民謠弦樂",
+    "stage_gimmick": "鐵匠之錘 · 重攻擊命中時削盾效果 +20%"
+  },
+  {
+    "slug": "emma_lazarus",
+    "name_en": "EMMA LAZARUS",
+    "name_cn": "艾瑪·拉扎魯斯",
+    "era": "1800s",
+    "region": "USA (1849–1887)",
+    "years": "1849–1887",
+    "country": "United States",
+    "city": "New York City, NY",
+    "lat": 40.7128,
+    "lng": -74.006,
+    "archetype": "TORCH BEARER · 自由女神十四行",
+    "mbti": "ENFJ",
+    "zodiac": "巨蟹座 (水)",
+    "factions": [
+      "浪漫主義",
+      "女性主義"
+    ],
+    "bio": "十九世紀紐約猶太裔女詩人與人道主義者。十四行詩〈新巨像 (The New Colossus)〉鐫刻於自由女神像基座，成為美國接納世界流亡者的永恆誓言。",
+    "quote_orig": "Give me your tired, your poor, / Your huddled masses yearning to breathe free",
+    "quote_cn": "把你們疲憊、貧窮、渴望自由呼吸的群眾交給我吧。",
+    "quote_src": "《新巨像》(The New Colossus, 1883)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Torch Spark",
+        "name_cn": "金色火炬點",
+        "dmg": 5,
+        "src": "《新巨像》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Copper Tablet",
+        "name_cn": "青銅銘牌重擊",
+        "dmg": 14,
+        "src": "《新巨像》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Harbor Beacon",
+        "name_cn": "紐約港燈塔光",
+        "dmg": 13,
+        "src": "《新巨像》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Golden Door",
+        "name_cn": "自由金門開啟",
+        "dmg": 13,
+        "src": "《新巨像》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "The New Colossus",
+        "name_cn": "新巨像母愛火炬破",
+        "dmg": 24,
+        "src": "《新巨像》(1883)"
+      }
+    ],
+    "stage_id": "lazarus_nyharbor",
+    "stage_name_cn": "紐約貝德洛島 · 自由巨像火炬台",
+    "stage_name_en": "NEW YORK HARBOR · GOLDEN DOOR",
+    "stage_music": "HARBOR BRASS · 紐約港凱旋銅管",
+    "stage_gimmick": "金色大門 · 光系必殺技附帶全場閃光干擾"
+  },
+  {
+    "slug": "archibald_lampman",
+    "name_en": "ARCHIBALD LAMPMAN",
+    "name_cn": "蘭普曼",
+    "era": "1800s",
+    "region": "CANADA (1861–1899)",
+    "years": "1861–1899",
+    "country": "Canada",
+    "city": "Ottawa",
+    "lat": 45.4215,
+    "lng": -75.6972,
+    "archetype": "MAPLE NATURALIST · 加拿大聯邦詩宗",
+    "mbti": "INFP",
+    "zodiac": "天蠍座 (水)",
+    "factions": [
+      "生態詩歌",
+      "浪漫主義"
+    ],
+    "bio": "十九世紀加拿大「聯邦詩人（Confederation Poets）」中最傑出的自然抒情詩人，定居渥太華。擅以細膩感官寫出加拿大嚴冬、盛夏熱浪與北方荒野之美。",
+    "quote_orig": "From plains that reel to south and east, / The heat is like a crimson sea.",
+    "quote_cn": "在向南與向東延伸的原野上，熱浪宛如一片深紅色的海。",
+    "quote_src": "《熱》(Heat, 1888)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Maple Flick",
+        "name_cn": "紅楓疾葉",
+        "dmg": 5,
+        "src": "《野櫻桃樹下》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Ottawa Canoe",
+        "name_cn": "渥太華獨木槳劈",
+        "dmg": 14,
+        "src": "《獨木舟》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Crimson Heat",
+        "name_cn": "原野赤熱浪",
+        "dmg": 13,
+        "src": "《熱》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Winter Evening",
+        "name_cn": "北方寒星雪",
+        "dmg": 12,
+        "src": "《冬夜》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Among the Millet",
+        "name_cn": "北方荒野四季交響",
+        "dmg": 23,
+        "src": "《小米之間》"
+      }
+    ],
+    "stage_id": "lampman_ottawa",
+    "stage_name_cn": "渥太華河谷 · 北方紅楓林",
+    "stage_name_en": "OTTAWA RIVER VALLEY",
+    "stage_music": "NORTHERN WOODWIND · 加拿大林間木管",
+    "stage_gimmick": "冷熱交替 · 冰系與火系招式輪流使用傷害 +15%"
+  },
+  {
+    "slug": "ruben_dario",
+    "name_en": "RUBEN DARIO",
+    "name_cn": "魯本·達里奧",
+    "era": "1800s",
+    "region": "NICARAGUA (1867–1916)",
+    "years": "1867–1916",
+    "country": "Nicaragua",
+    "city": "León",
+    "lat": 12.4379,
+    "lng": -86.878,
+    "archetype": "MODERNISMO PRINCE · 西語現代主義之父",
+    "mbti": "ENFP",
+    "zodiac": "摩羯座 (土)",
+    "factions": [
+      "現代主義",
+      "象徵主義"
+    ],
+    "bio": "尼加拉瓜詩人，西語文學「現代主義（Modernismo）」創始人與「卡斯蒂利亞語親王」。以《蔚藍 (Azul...)》與《凡俗的聖詠》徹底革新西班牙語詩歌節奏與意象。",
+    "quote_orig": "Juventud, divino tesoro, / ¡ya te vas para no volver!",
+    "quote_cn": "青春，神聖的珍寶，你已離去而不再復返！",
+    "quote_src": "《秋日春天之歌》(Cantos de vida y esperanza, 1905)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "Azure Quill",
+        "name_cn": "蔚藍羽筆刺",
+        "dmg": 5,
+        "src": "《蔚藍》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Swan Wing",
+        "name_cn": "純白天鵝羽斬",
+        "dmg": 14,
+        "src": "《天鵝》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Divine Youth",
+        "name_cn": "青春珍寶光波",
+        "dmg": 13,
+        "src": "《秋日春天之歌》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Sonatina Waltz",
+        "name_cn": "小奏鳴曲旋舞",
+        "dmg": 13,
+        "src": "《小奏鳴曲》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "Azul Modernismo",
+        "name_cn": "蔚藍天鵝西語現代破",
+        "dmg": 24,
+        "src": "《蔚藍》(1888)"
+      }
+    ],
+    "stage_id": "dario_leon",
+    "stage_name_cn": "尼加拉瓜萊昂大教堂 · 蔚藍火山暮色",
+    "stage_name_en": "LEON CATHEDRAL · NICARAGUA",
+    "stage_music": "MODERNISMO MARIMBA · 中美洲馬林巴琴",
+    "stage_gimmick": "蔚藍韻律 · 移動中釋放遠程技無硬直"
+  },
+  {
+    "slug": "jose_marti",
+    "name_en": "JOSE MARTI",
+    "name_cn": "何塞·馬蒂",
+    "era": "1800s",
+    "region": "CUBA (1853–1895)",
+    "years": "1853–1895",
+    "country": "Cuba",
+    "city": "Havana",
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "archetype": "WHITE ROSE PATRIOT · 古巴自由使徒",
+    "mbti": "ENFJ",
+    "zodiac": "水瓶座 (風)",
+    "factions": [
+      "現代主義",
+      "現實主義"
+    ],
+    "bio": "古巴民族英雄、思想家與現代主義詩歌先驅，年少流亡卻始終心繫祖國獨立，終身兼戰死於獨立前線。〈簡樸的詩〉譜成名曲《關塔那美拉》傳唱世界。",
+    "quote_orig": "Cultivo una rosa blanca, / en julio como en enero",
+    "quote_cn": "我栽種一朵白玫瑰，七月如是，一月亦然。",
+    "quote_src": "《簡樸的詩》(Versos sencillos XXXIX, 1891)",
+    "moves": [
+      {
+        "key": "J",
+        "type": "LIGHT",
+        "name_en": "White Rose",
+        "name_cn": "白玫瑰花刺",
+        "dmg": 5,
+        "src": "《簡樸的詩》"
+      },
+      {
+        "key": "K",
+        "type": "HEAVY",
+        "name_en": "Machete Charge",
+        "name_cn": "古巴獨立騎斬",
+        "dmg": 15,
+        "src": "《Dos Ríos》"
+      },
+      {
+        "key": "L",
+        "type": "SPECIAL 1",
+        "name_en": "Sincere Man",
+        "name_cn": "棕櫚誠摯波",
+        "dmg": 13,
+        "src": "《簡樸的詩 I》"
+      },
+      {
+        "key": ";",
+        "type": "SPECIAL 2",
+        "name_en": "Guantanamera",
+        "name_cn": "關塔那美拉和弦",
+        "dmg": 12,
+        "src": "《簡樸的詩》"
+      },
+      {
+        "key": "SPACE",
+        "type": "MAX",
+        "name_en": "White Rose of Havana",
+        "name_cn": "哈瓦那白玫瑰自由破",
+        "dmg": 24,
+        "src": "《簡樸的詩》"
+      }
+    ],
+    "stage_id": "marti_havana",
+    "stage_name_cn": "哈瓦那馬萊孔海堤 · 棕櫚暮色",
+    "stage_name_en": "HAVANA MALECON PALMS",
+    "stage_music": "CUBAN TROVA GUITAR · 古巴特羅瓦吉他",
+    "stage_gimmick": "白玫瑰之約 · 友方或援護登場時回復 4% 體力"
+  }
+]

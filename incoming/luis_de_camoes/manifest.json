@@ -1,0 +1,11 @@
+{
+  "slug": "luis_de_camoes",
+  "displayName": "LUIS DE CAMOES · 賈梅士",
+  "geo": {
+    "country": "Portugal",
+    "city": "Lisbon",
+    "lat": 38.7223,
+    "lng": -9.1393
+  },
+  "stage_id": "camoes_lisbon"
+}

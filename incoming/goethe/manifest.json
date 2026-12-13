@@ -1,0 +1,11 @@
+{
+  "slug": "goethe",
+  "displayName": "JOHANN WOLFGANG VON GOETHE · 歌德",
+  "geo": {
+    "country": "Germany",
+    "city": "Weimar",
+    "lat": 50.9795,
+    "lng": 11.3235
+  },
+  "stage_id": "goethe_weimar"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "edgar_allan_poe",
+  "displayName": "EDGAR ALLAN POE · 愛倫·坡",
+  "geo": {
+    "country": "United States",
+    "city": "Baltimore, MD",
+    "lat": 39.2904,
+    "lng": -76.6122
+  },
+  "stage_id": "poe_baltimore"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "horace",
+  "displayName": "HORACE · 賀拉斯",
+  "geo": {
+    "country": "Italy",
+    "city": "Venosa / Rome",
+    "lat": 40.9619,
+    "lng": 15.8225
+  },
+  "stage_id": "horace_sabine"
+}

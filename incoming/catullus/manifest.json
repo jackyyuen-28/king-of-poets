@@ -1,0 +1,11 @@
+{
+  "slug": "catullus",
+  "displayName": "CATULLUS · 卡圖盧斯",
+  "geo": {
+    "country": "Italy",
+    "city": "Verona",
+    "lat": 45.4384,
+    "lng": 10.9916
+  },
+  "stage_id": "catullus_verona"
+}

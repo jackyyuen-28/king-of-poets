@@ -1,0 +1,11 @@
+{
+  "slug": "heinrich_heine",
+  "displayName": "HEINRICH HEINE · 海涅",
+  "geo": {
+    "country": "Germany",
+    "city": "Düsseldorf",
+    "lat": 51.2277,
+    "lng": 6.7735
+  },
+  "stage_id": "heine_lorelei"
+}

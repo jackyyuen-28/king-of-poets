@@ -1,0 +1,11 @@
+{
+  "slug": "pindar",
+  "displayName": "PINDAR · 品達",
+  "geo": {
+    "country": "Greece",
+    "city": "Thebes",
+    "lat": 38.3209,
+    "lng": 23.3189
+  },
+  "stage_id": "pindar_olympia"
+}
