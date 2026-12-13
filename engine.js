@@ -471,13 +471,6 @@ babel_boss: {
   // through to a default. Fight BGM follows the 1P poet (activeThemeForScene).
   const POET_BGM = {};
   Object.entries({
-    west_africa_kora: ['soyinka', 'okri', 'okigbo', 'leopold_sedar_senghor', 'brathwaite', 'niyi_osundare'],
-    persian_oud: ['rumi', 'hafiz', 'forugh_farrokhzad', 'adonis', 'darwish'],
-    irish_fiddle: ['boland', 'heaney', 'yeats', 'thomas'],
-    flamenco_guitar: ['machado', 'lorca', 'huidobro', 'neruda', 'paz', 'dalton'],
-    jiangnan_guzheng: ['dai_wangshu', 'bian_zhilin', 'feng_zhi', 'ling_yu', 'sushi', 'liqingzhao', 'cao_yubo'],
-    nordic_nyckelharpa: ['christensen', 'transtromer', 'sodergran'],
-
     latin: ['neruda', 'paz', 'limon', 'aime_cesaire', 'pizarnik', 'dalton', 'huidobro'],
     harlem_swing: ['angelou', 'gorman', 'claudia_rankine', 'kwame_dawes', 'leopold_sedar_senghor', 'lorde', 'brathwaite', 'soyinka', 'okri'],
     levant: ['darwish', 'carson', 'adonis', 'fady_joudah', 'nazim_hikmet', 'nizar_qabbani', 'faiz_ahmed_faiz', 'forugh_farrokhzad', 'constantine_cavafy', 'george_seferis', 'amichai', 'adnan', 'sappho', 'rumi', 'hafiz', 'gibran'],
@@ -502,7 +495,13 @@ babel_boss: {
     india_lotus: ['tagore', 'tishani_doshi', 'rupi_kaur', 'kamala_das', 'okigbo', 'krog'],
     tang_epic: ['sushi', 'libai'],
     eastasia: ['dufu', 'baijuyi', 'wangwei', 'lishangyin', 'liqzhao', 'xinqiji', 'quyuan', 'taoyuanming', 'nalan_xingde'],
-    sinophone: ['yang_mu', 'xu_zhimo', 'li_jinfa', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'dai_wangshu', 'ai_qing', 'bian_zhilin', 'feng_zhi'],
+    sinophone: ['yang_mu', 'xu_zhimo', 'li_jinfa', 'zhai_yongming', 'yu_jian', 'zheng_xiaoqiong', 'yu_xiuhua', 'ai_qing'],
+    west_africa_kora: ['soyinka', 'okri', 'okigbo', 'leopold_sedar_senghor', 'brathwaite', 'niyi_osundare', 'ijeoma_umebinyuo', 'gabeba_baderoon'],
+    persian_oud: ['rumi', 'hafiz', 'forugh_farrokhzad', 'adonis', 'darwish', 'nizar_qabbani', 'maram_al_masri'],
+    irish_fiddle: ['boland', 'heaney', 'yeats', 'thomas', 'muldoon'],
+    flamenco_guitar: ['machado', 'lorca', 'huidobro', 'neruda', 'paz', 'dalton', 'olvido_garcia_valdes', 'gemma_gorga'],
+    jiangnan_guzheng: ['dai_wangshu', 'bian_zhilin', 'feng_zhi', 'ling_yu', 'liqzhao', 'cao_yubo', 'zhang_ruoxu', 'wen_tingyun', 'liu_yong', 'jiang_kui', 'gao_qi', 'yang_wanli'],
+    nordic_nyckelharpa: ['christensen', 'transtromer', 'edith_sodergran', 'aase_berg'],
   }).forEach(([theme, poetIds]) => poetIds.forEach(id => { POET_BGM[id] = theme; }));
   Object.entries(window.POET_BGM_EXTRA || {}).forEach(([id, theme]) => { POET_BGM[id] = theme; });
 
@@ -1324,7 +1323,7 @@ babel_boss: {
     });
     html += `</div>
       <div style="margin-top:12px; font-size:15px; line-height:1.55; color:#8ea0bf;">
-        BGM Credits (28 Copyright-Free Tracks): Kevin MacLeod (incompetech.com — <i>Heroic Age, Cool Vibes, Bossa Antigua, Ishikari Lore, Touching Moments Two, Eastern Thought, Water Lily, Gymnopédie No. 1, Desert City, Parisian, Laid Back Guitars, Sardana, Pippin the Hunchback, Suonatore di Liuto, Undaunted, Barroom Ballet, Moonlight Hall, Porch Swing Days, Hot Swing, Faster Does It, Celtic Impulse, No Frills Salsa, Tango de Manzana, Ibn Al-Noor, Danse Macabre, Shenyang, Eastminster, Sinfonia Number 5</i>) Licensed under CC-BY 4.0 · SFX &amp; Voiceovers: Independent.nu, artisticdude, &amp; Kenney (OpenGameArt.org, CC0 Public Domain).
+        BGM Credits (34 Tracks · Incl. 6 World Folk Themes): Kevin MacLeod (incompetech.com — <i>Heroic Age, Cool Vibes, Bossa Antigua, Ishikari Lore, Touching Moments Two, Eastern Thought, Water Lily, Gymnopédie No. 1, Desert City, Parisian, Laid Back Guitars, Sardana, Pippin the Hunchback, Suonatore di Liuto, Undaunted, Barroom Ballet, Moonlight Hall, Porch Swing Days, Hot Swing, Faster Does It, Celtic Impulse, No Frills Salsa, Tango de Manzana, Ibn Al-Noor, Danse Macabre, Shenyang, Eastminster, Sinfonia Number 5</i>) Licensed under CC-BY 4.0 · SFX &amp; Voiceovers: Independent.nu, artisticdude, &amp; Kenney (OpenGameArt.org, CC0 Public Domain).
       </div>`;
 
     modalBody.innerHTML = html;
