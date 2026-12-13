@@ -747,8 +747,38 @@ window.POET_SPRITES = (function(){
         else if(f.attack.kind === 'special' || f.attack.kind === 'special2' || f.attack.kind === 'super'){ pushX = 16; bobY = -10; sx = 1.10; sy = 1.06; }
       }
       else if(!f.onGround){ bobY = -6; sy = 1.04; sx = 0.96; }
-      else if(f.state === 'walk'){ bobY = -Math.abs(Math.sin(f.anim*13))*10; sx = 1 + Math.sin(f.anim*13)*0.03; }
-      else if(f.state === 'idle'){ sy = 1 + Math.sin(f.anim*5.5)*0.025; }
+      else if(f.state === 'walk'){
+        // Anti-glide: step-cycle bob + footfall squash + lean into travel
+        // direction, so the sprite reads as stepping, not floating/sliding.
+        const step = f.anim * 11;
+        const lift = Math.abs(Math.sin(step));
+        bobY = -lift * 9;
+        sy = 1 - (1 - lift) * 0.045;          // squash on footfall
+        sx = 1 + (1 - lift) * 0.035;
+        const travel = Math.sign(f.vx || 0) * (f.facing || 1); // +1 forward, -1 backward
+        ctx.translate(0, -150);
+        ctx.rotate(0.055 * travel + Math.sin(step) * 0.018);
+        ctx.translate(0, 150);
+        // Dust puffs at each footfall (phase near step extremes)
+        const footPhase = Math.abs(Math.sin(step));
+        if(footPhase < 0.35){
+          ctx.save();
+          ctx.fillStyle = 'rgba(210,200,180,0.35)';
+          const side = Math.sin(step) >= 0 ? 34 : -34;
+          for(let d = 0; d < 3; d++){
+            ctx.beginPath();
+            ctx.ellipse(side - travel * d * 14, -4 - d * 3, 10 + d * 5, 4 + d * 2, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      else if(f.state === 'idle'){
+        // Subtle breathing: gentle vertical bob + chest-scale, feet planted.
+        bobY = Math.sin(f.anim * 3.2) * 2.5;
+        sy = 1 + Math.sin(f.anim * 3.2) * 0.018;
+        sx = 1 - Math.sin(f.anim * 3.2) * 0.008;
+      }
       if(f.dashT > 0){ ctx.rotate(0.24); }
 
       // Active Buff / Counter / Enjambment Aura around raster fighters too
