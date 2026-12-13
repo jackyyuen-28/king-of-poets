@@ -1,0 +1,10 @@
+{
+  "slug": "yun_dongju",
+  "displayName": "YUN DONG-JU · 尹東柱",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/yun_seoul_stars.jpg)"
+  },
+  "stage_id": "yun_seoul_stars"
+}

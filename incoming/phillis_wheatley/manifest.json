@@ -1,0 +1,10 @@
+{
+  "slug": "phillis_wheatley",
+  "displayName": "PHILLIS WHEATLEY · 菲莉絲·惠特利",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/wheatley_boston.jpg)"
+  },
+  "stage_id": "wheatley_boston"
+}

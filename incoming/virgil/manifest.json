@@ -1,0 +1,10 @@
+{
+  "slug": "virgil",
+  "displayName": "VIRGIL · 維吉爾",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/virgil_rome.jpg)"
+  },
+  "stage_id": "virgil_rome"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "al_khansa",
+  "displayName": "AL-KHANSA · 漢薩",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/khansa_najd.jpg)"
+  },
+  "stage_id": "khansa_najd"
+}

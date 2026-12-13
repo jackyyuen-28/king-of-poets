@@ -1,0 +1,10 @@
+{
+  "slug": "omar_khayyam",
+  "displayName": "OMAR KHAYYAM · 奧瑪·海亞姆",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/khayyam_nishapur.jpg)"
+  },
+  "stage_id": "khayyam_nishapur"
+}

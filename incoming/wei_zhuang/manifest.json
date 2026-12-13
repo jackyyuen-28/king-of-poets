@@ -1,0 +1,10 @@
+{
+  "slug": "wei_zhuang",
+  "displayName": "WEI ZHUANG · 韋莊",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/wei_jiangnan.jpg)"
+  },
+  "stage_id": "wei_jiangnan"
+}

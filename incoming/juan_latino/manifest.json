@@ -1,0 +1,10 @@
+{
+  "slug": "juan_latino",
+  "displayName": "JUAN LATINO · 胡安·拉蒂諾",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/latino_granada.jpg)"
+  },
+  "stage_id": "latino_granada"
+}

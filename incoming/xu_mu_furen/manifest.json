@@ -1,0 +1,10 @@
+{
+  "slug": "xu_mu_furen",
+  "displayName": "LADY XU MU · 許穆夫人",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/xu_mu_road.jpg)"
+  },
+  "stage_id": "xu_mu_road"
+}

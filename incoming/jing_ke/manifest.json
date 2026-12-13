@@ -1,0 +1,10 @@
+{
+  "slug": "jing_ke",
+  "displayName": "JING KE · 荊軻",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/jing_ke_yishui.jpg)"
+  },
+  "stage_id": "jing_ke_yishui"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "ovid",
+  "displayName": "OVID · 奧維德",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/ovid_tiber.jpg)"
+  },
+  "stage_id": "ovid_tiber"
+}

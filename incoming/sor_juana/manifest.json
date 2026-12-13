@@ -1,0 +1,10 @@
+{
+  "slug": "sor_juana",
+  "displayName": "SOR JUANA INES DE LA CRUZ · 胡安娜修女",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/sor_juana_convent.jpg)"
+  },
+  "stage_id": "sor_juana_convent"
+}

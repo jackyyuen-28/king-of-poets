@@ -1,0 +1,10 @@
+{
+  "slug": "qiao_ji",
+  "displayName": "QIAO JI · 喬吉",
+  "expected_raw_files": {
+    "portrait": "portrait_raw.* (1:1 -> assets/portraits/<slug>.jpg)",
+    "sprite": "sprite_raw.* (2x2 #FF00FF -> assets/sprites/<slug>.png)",
+    "stage": "stage_raw.* (16:9 -> assets/stages/qiao_westlake.jpg)"
+  },
+  "stage_id": "qiao_westlake"
+}
