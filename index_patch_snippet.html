@@ -1,7 +1,13 @@
-<!-- King of Poets (詩人之王) — 48 Ancient-to-Modern Poets Expansion -->
-<!-- 請將以下 <script> 標籤貼入 index.html 中原有 data/*.js 載入區塊的後方（core data.js / stages.js 之前或之後皆可，視您的初始化順序而定） -->
+<!-- 1. 先載入線上版原有的資料檔，接著執行去重腳本移除較差的重複角色 -->
+<script src="scripts/dedup_existing_game.js"></script>
 
-<script src="data/poets-ancient4.js?v=20261213"></script>
-<script src="data/quotes-ancient4.js?v=20261213"></script>
-<script src="data/detail-ancient4.js?v=20261213"></script>
-<script src="data/stages-ancient4.js?v=20261213"></script>
+<!-- 2. （若使用第一、二批）改用已清理重疊的乾淨版本 -->
+<!-- <script src="data/poets-ancient4-clean.js"></script> -->
+<!-- <script src="data/poets-western48-clean.js"></script> -->
+
+<!-- 3. 載入第三批 63 位零重疊新詩人（48 + 15） -->
+<script src="data/poets-pack3-63.js"></script>
+<script src="data/quotes-pack3-63.js"></script>
+<script src="data/detail-pack3-63.js"></script>
+<script src="data/stages-pack3-63.js"></script>
+<script src="data/geo-pack3-63.js"></script>
