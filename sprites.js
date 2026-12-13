@@ -132,6 +132,66 @@ window.POET_SPRITES = (function(){
     'qu_yuan', 'yin_jifu', 'xu_mu_furen', 'jing_ke', 'xiang_yu', 'sima_xiangru', 'tao_yuanming', 'yu_xuanji', 'wei_zhuang', 'qiao_ji', 'ono_no_komachi', 'matsuo_basho', 'nakahara_chuya', 'hwang_jini', 'ho_xuan_huong', 'virgil', 'ovid', 'petrarch', 'christine_de_pizan', 'al_mutanabbi', 'al_khansa', 'omar_khayyam', 'hafez', 'kalidasa', 'mirabai', 'phillis_wheatley', 'paul_laurence_dunbar', 'juan_latino', 'sor_juana', 'luis_de_gongora', 'gregorio_de_matos', 'pindar', 'theocritus', 'hesiod', 'horace', 'catullus', 'lucretius', 'geoffrey_chaucer', 'william_shakespeare', 'john_milton', 'william_blake', 'john_keats', 'robert_burns', 'dafydd_ap_gwilym', 'thomas_moore', 'francois_villon', 'pierre_de_ronsard', 'victor_hugo', 'stephane_mallarme', 'walther_von_der_vogelweide', 'friedrich_holderlin', 'heinrich_heine', 'ludovico_ariosto', 'torquato_tasso', 'giacomo_leopardi', 'garcilaso_de_la_vega', 'rosalia_de_castro', 'luis_de_camoes', 'alexander_pushkin', 'mikhail_lermontov', 'fyodor_tyutchev', 'taras_shevchenko', 'adam_mickiewicz', 'sandor_petofi', 'karel_hynek_macha', 'snorri_sturluson', 'henrik_wergeland', 'esaias_tegner', 'nikolaj_grundtvig', 'joost_van_den_vondel', 'mihai_eminescu', 'dionysios_solomos', 'edgar_allan_poe', 'henry_wadsworth_longfellow', 'emma_lazarus', 'archibald_lampman', 'ruben_dario', 'jose_marti', 'zhuangzi', 'tang_xianzu', 'kakinomoto_no_hitomaro', 'murasaki_shikibu', 'saigyo', 'yosa_buson', 'yosano_akiko', 'ishikawa_takuboku', 'jeong_cheol', 'heo_nanseolheon', 'nguyen_du', 'jose_rizal', 'aeschylus', 'sophocles', 'euripides', 'martial', 'bertrand_de_born', 'edmund_spenser', 'john_donne', 'alexander_pope', 'alfred_tennyson', 'robert_browning', 'christina_rossetti', 'alphonse_de_lamartine', 'alfred_de_musset', 'theophile_gautier', 'friedrich_schiller', 'novalis', 'annette_von_droste', 'ugo_foscolo', 'lope_de_vega', 'gustavo_adolfo_becquer', 'cesario_verde', 'nikolay_nekrasov', 'lesya_ukrainka', 'juliusz_slowacki', 'cyprian_norwid', 'france_preseren', 'janis_rainis', 'johan_ludvig_runeberg', 'ferdowsi', 'saadi', 'nizami_ganjavi', 'abu_nuwas', 'ibn_arabi', 'yunus_emre', 'kabir', 'amir_khusrau', 'alisher_navoi', 'anne_bradstreet', 'frances_harper', 'jose_hernandez', 'olavo_bilac', 'equiano', 'gabriel_placido', 'jacob_van_maerlant',
   ];
   const POSE_MAP_STD = { idle:0, walk:0, light:1, heavy:2, sweep:2, special:3, special2:2, super:3, throw:1, block:0, hit:0, ko:0 };
+  const TARGET_WORLD_H = 290;
+  let _spriteScanCanvas = null;
+  function calibrateSpriteMetrics(rs){
+    const img = rs.img;
+    const nw = img.naturalWidth || 0, nh = img.naturalHeight || 0;
+    if(!nw || !nh) return;
+    const isGrid2x2 = (nw === nh) || (Math.abs(nw / nh - 1) < 0.25);
+    const cols = isGrid2x2 ? 2 : 4;
+    const rows = isGrid2x2 ? 2 : 1;
+    const cellW = Math.floor(nw / cols);
+    const cellH = Math.floor(nh / rows);
+    rs.cols = cols;
+    rs.cellW = cellW;
+    rs.cellH = cellH;
+    let drawW = 324, drawH = 324;
+    const frameFootRatio = [0.958, 0.958, 0.958, 0.958];
+    try {
+      if(!_spriteScanCanvas) _spriteScanCanvas = document.createElement('canvas');
+      const scale = Math.min(1, 256 / Math.max(cellW, cellH));
+      const sw = Math.max(1, Math.round(cellW * scale));
+      const sh = Math.max(1, Math.round(cellH * scale));
+      _spriteScanCanvas.width = sw;
+      _spriteScanCanvas.height = sh;
+      const sctx = _spriteScanCanvas.getContext('2d', { willReadFrequently: true });
+      let idleMinY = sh, idleMaxY = 0;
+      for(let fi = 0; fi < 4; fi++){
+        const sx = (fi % cols) * cellW;
+        const sy = Math.floor(fi / cols) * cellH;
+        sctx.clearRect(0, 0, sw, sh);
+        sctx.drawImage(img, sx, sy, cellW, cellH, 0, 0, sw, sh);
+        const data = sctx.getImageData(0, 0, sw, sh).data;
+        let minY = sh, maxY = -1;
+        for(let y = 0; y < sh; y++){
+          const rowOff = y * sw * 4;
+          for(let x = 0; x < sw; x++){
+            if(data[rowOff + x * 4 + 3] > 32){
+              if(y < minY) minY = y;
+              if(y > maxY) maxY = y;
+            }
+          }
+        }
+        if(maxY >= minY){
+          frameFootRatio[fi] = (maxY + 1) / sh;
+          if(fi === 0){ idleMinY = minY; idleMaxY = maxY; }
+        }
+      }
+      if(idleMaxY > idleMinY){
+        const idleRatio = (idleMaxY - idleMinY + 1) / sh;
+        drawH = Math.max(275, Math.min(430, TARGET_WORLD_H / idleRatio));
+        drawW = drawH * (cellW / cellH);
+      }
+    } catch(e) {
+      drawW = 324;
+      drawH = 324;
+    }
+    rs.drawW = drawW;
+    rs.drawH = drawH;
+    rs.frameFootRatio = frameFootRatio;
+    rs.calibrated = true;
+  }
   function ensureSprite(id){
     if(!RASTER_SPRITE_IDS.includes(id)) return null;
     let rs = RASTER_SPRITES[id];
@@ -139,8 +199,9 @@ window.POET_SPRITES = (function(){
       const img = new Image();
       img.decoding = 'async';
       img.fetchPriority = 'high';
-      img.src = `assets/sprites/${id}.png?v=20261213`;
-      rs = { img, cellW: 340, cellH: 340, map: POSE_MAP_STD };
+      img.src = `assets/sprites/${id}.png?v=20261214`;
+      rs = { img, cols: 4, cellW: 340, cellH: 340, drawW: 324, drawH: 324, frameFootRatio: [0.958, 0.958, 0.958, 0.958], calibrated: false, map: POSE_MAP_STD };
+      img.addEventListener('load', () => calibrateSpriteMetrics(rs));
       RASTER_SPRITES[id] = rs;
     }
     return rs;
@@ -709,13 +770,22 @@ window.POET_SPRITES = (function(){
       } else if(f.hitstun > 0) frameIdx = rs.map.hit;
       else if(f.blocking) frameIdx = rs.map.block;
 
+      if(!rs.calibrated) calibrateSpriteMetrics(rs);
+      const spCols = rs.cols || 4;
+      const srcX = (frameIdx % spCols) * rs.cellW;
+      const srcY = Math.floor(frameIdx / spCols) * rs.cellH;
+      const dw = rs.drawW || 324;
+      const dh = rs.drawH || 324;
+      const footRatio = (rs.frameFootRatio && rs.frameFootRatio[frameIdx]) || 0.958;
+      const dyBase = 6 - dh * footRatio;
+
       // Afterimage trails for dashes/EX/evade
       for(const tr of f.trail){
         ctx.save();
         ctx.globalAlpha = tr.t * 1.4;
         ctx.translate(tr.x, tr.y);
         ctx.scale(f.facing, 1);
-        ctx.drawImage(rs.img, frameIdx*rs.cellW, 0, rs.cellW, rs.cellH, -155, -295, 310, 310);
+        ctx.drawImage(rs.img, srcX, srcY, rs.cellW, rs.cellH, -dw*0.48, dyBase + 9, dw*0.96, dh*0.96);
         ctx.restore();
       }
       if(f.rollT > 0){
@@ -727,7 +797,7 @@ window.POET_SPRITES = (function(){
           ctx.translate(x - Math.sign(f.vx || f.facing) * g * 26, y - 4 * g);
           ctx.scale(f.facing, 1);
           ctx.rotate(0.14);
-          ctx.drawImage(rs.img, frameIdx*rs.cellW, 0, rs.cellW, rs.cellH, -162, -304, 324, 324);
+          ctx.drawImage(rs.img, srcX, srcY, rs.cellW, rs.cellH, -dw/2, dyBase, dw, dh);
           ctx.restore();
         }
         ctx.restore();
@@ -796,7 +866,7 @@ window.POET_SPRITES = (function(){
       }
 
       ctx.scale(sx, sy);
-      ctx.drawImage(rs.img, frameIdx*rs.cellW, 0, rs.cellW, rs.cellH, -162 + pushX, -304 + bobY, 324, 324);
+      ctx.drawImage(rs.img, srcX, srcY, rs.cellW, rs.cellH, -dw/2 + pushX, dyBase + bobY, dw, dh);
 
       // Stylized KOF attack slash smear for energetic attacks
       if(f.attack && f.attack.t >= (f.attack.startup || 0.06) && f.attack.t <= (f.attack.startup || 0.06) + 0.16){
