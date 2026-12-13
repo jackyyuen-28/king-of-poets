@@ -180,7 +180,7 @@ window.POET_SPRITES = (function(){
       }
       if(idleMaxY > idleMinY){
         const idleRatio = (idleMaxY - idleMinY + 1) / sh;
-        drawH = Math.max(275, Math.min(430, TARGET_WORLD_H / idleRatio));
+        drawH = Math.max(275, Math.min(480, TARGET_WORLD_H / idleRatio));
         drawW = drawH * (cellW / cellH);
       }
     } catch(e) {

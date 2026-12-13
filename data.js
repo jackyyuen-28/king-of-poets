@@ -3831,16 +3831,35 @@ window.POET_DATA = (function(){
 
         if(d.mbti || d.zodiac){
           const cleanZodiac = String(d.zodiac || '不詳').replace(/\s*\([^)]*\)\s*/g, '').trim() || '不詳';
+          const facStr = factionsArr.join('・');
           extraPersonality[id] = {
             mbti: d.mbti || 'INFJ',
             zodiac: cleanZodiac,
             zodiacBasis: p.years || '',
-            mbtiNoteZh: d.bio || '',
-            relationZh: d.bio || ''
+            mbtiNoteZh: `${d.mbti || 'INFJ'} 型詩人，以「${d.archetype || facStr}」為詩學核心（${facStr}）。`,
+            relationZh: ''
           };
         }
         if(q) extraQuotes[id] = q;
-        if(g) extraGeo[id] = g;
+        if(g && typeof (g.lon !== undefined ? g.lon : g.lng) === 'number' && typeof g.lat === 'number'){
+          const yrStr = String(p.years || '');
+          const isBCE = /BCE|BC|前/i.test(yrStr);
+          const nums = yrStr.match(/\d{1,4}/g) || [];
+          let birth = null, death = null;
+          if(nums.length >= 1){
+            birth = parseInt(nums[0], 10) * (isBCE ? -1 : 1);
+            if(nums.length >= 2) death = parseInt(nums[1], 10) * (isBCE ? -1 : 1);
+          }
+          const normGeo = {
+            country: g.country || '',
+            city: g.city || '',
+            lat: g.lat,
+            lon: g.lon !== undefined ? g.lon : g.lng
+          };
+          if(birth !== null && !Number.isNaN(birth)) normGeo.birth = birth;
+          if(death !== null && !Number.isNaN(death)) normGeo.death = death;
+          extraGeo[id] = normGeo;
+        }
 
         const firstGlyph = (p.nameCn && p.nameCn[0]) ? p.nameCn[0] : '詩';
         const regionCode = inferRegion(p, pack.defaultRegion);
@@ -3879,7 +3898,7 @@ window.POET_DATA = (function(){
           moves: buildMoves(d.moves, accentCol, firstGlyph),
           homeStage: stageIdx
         };
-        if(g) charObj.geo = g;
+        if(extraGeo[id]) charObj.geo = extraGeo[id];
         CHARS.push(charObj);
       });
     });
