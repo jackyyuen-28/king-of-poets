@@ -809,7 +809,87 @@
   let shakeT = 0, shakeMag = 0, hitStop = 0;
   let paused = false;
 
-  const keys = {}, pressed = {}, tapTimes = {};
+  const keys = {};
+  const pressed = {};
+  const tapTimes = {};
+
+  // === 1P & 2P CUSTOMIZABLE KEYBOARD BINDINGS (Laptop + Numpad + Keyboard 2 friendly) ===
+  const KEYBIND_KEY = 'kop_keybinds_v1';
+  const KEY_ACTIONS = [
+    ['left', 'Move Left · 向左'],
+    ['right', 'Move Right · 向右'],
+    ['jump', 'Jump · 跳躍'],
+    ['down', 'Crouch / Block · 蹲下防禦'],
+    ['light', 'Light Attack · 輕攻擊'],
+    ['heavy', 'Heavy Attack · 重攻擊'],
+    ['special', 'Special 1 · 必殺技 1'],
+    ['special2', 'Special 2 · 必殺技 2'],
+    ['throw', 'Throw · 破防摔'],
+    ['roll', 'Roll / Break · 幻影閃避'],
+    ['striker', 'Striker / EX · 援護爆氣'],
+    ['super', 'MAX Super · 超必殺']
+  ];
+  const DEFAULT_KEYBINDS = {
+    p1: {
+      left: 'KeyA', right: 'KeyD', jump: 'KeyW', down: 'KeyS',
+      light: 'KeyJ', heavy: 'KeyK', special: 'KeyL', special2: 'Semicolon',
+      throw: 'KeyU', roll: 'KeyI', striker: 'KeyO', super: 'Space'
+    },
+    p2: {
+      left: 'ArrowLeft', right: 'ArrowRight', jump: 'ArrowUp', down: 'ArrowDown',
+      light: 'Comma', heavy: 'Period', special: 'Slash', special2: 'Quote',
+      throw: 'BracketLeft', roll: 'BracketRight', striker: 'Backslash', super: 'Enter'
+    }
+  };
+  const NUMPAD_P2_PRESET = {
+    left: 'ArrowLeft', right: 'ArrowRight', jump: 'ArrowUp', down: 'ArrowDown',
+    light: 'Numpad1', heavy: 'Numpad2', special: 'Numpad3', special2: 'Numpad4',
+    throw: 'Numpad5', roll: 'Numpad6', striker: 'NumpadDecimal', super: 'Numpad0'
+  };
+  const P2_ALT_CODES = {
+    light: 'Numpad1', heavy: 'Numpad2', special: 'Numpad3', special2: 'Numpad4',
+    throw: 'Numpad5', roll: 'Numpad6', striker: 'NumpadDecimal', super: 'Numpad0'
+  };
+  function loadKeybinds(){
+    try {
+      const raw = localStorage.getItem(KEYBIND_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        return {
+          p1: Object.assign({}, DEFAULT_KEYBINDS.p1, parsed.p1 || {}),
+          p2: Object.assign({}, DEFAULT_KEYBINDS.p2, parsed.p2 || {})
+        };
+      }
+    } catch(_){}
+    return { p1: Object.assign({}, DEFAULT_KEYBINDS.p1), p2: Object.assign({}, DEFAULT_KEYBINDS.p2) };
+  }
+  let KEYBINDS = loadKeybinds();
+  let listeningBind = null; // { player: 'p1'|'p2', action: string }
+  function saveKeybinds(){
+    try { localStorage.setItem(KEYBIND_KEY, JSON.stringify(KEYBINDS)); } catch(_){}
+  }
+  function formatKeyCode(code){
+    if(!code) return '—';
+    const map = {
+      Space:'SPACE', Enter:'ENTER', Semicolon:';', Quote:"'", Comma:',', Period:'.', Slash:'/',
+      BracketLeft:'[', BracketRight:']', Backslash:'\\', Backquote:'`', Minus:'-', Equal:'=',
+      ArrowLeft:'←', ArrowRight:'→', ArrowUp:'↑', ArrowDown:'↓',
+      NumpadDecimal:'Num.', ShiftLeft:'L-Shift', ShiftRight:'R-Shift', ControlLeft:'L-Ctrl', ControlRight:'R-Ctrl'
+    };
+    if(map[code]) return map[code];
+    if(code.startsWith('Key')) return code.slice(3);
+    if(code.startsWith('Digit')) return code.slice(5);
+    if(code.startsWith('Numpad')) return 'Num' + code.slice(6);
+    return code;
+  }
+  function p2Down(act){
+    const c = KEYBINDS.p2[act];
+    return !!(keys[c] || (P2_ALT_CODES[act] && keys[P2_ALT_CODES[act]]));
+  }
+  function p2Pressed(act){
+    const c = KEYBINDS.p2[act];
+    return !!(pressed[c] || (P2_ALT_CODES[act] && pressed[P2_ALT_CODES[act]]));
+  }
   let mouseX = -1, mouseY = -1;
   let hitBoxes = [];
 
@@ -1036,6 +1116,7 @@
   const btnBgm  = document.getElementById('btn-bgm');
   const btnSfx  = document.getElementById('btn-sfx');
   const btnMoves = document.getElementById('btn-moves');
+  const btnKeys = document.getElementById('btn-keys');
   const btnJukebox = document.getElementById('btn-jukebox');
   const btnTouch = document.getElementById('btn-touch');
   const touchPad = document.getElementById('touch-pad');
@@ -1050,6 +1131,61 @@
     if(btnSfx)  btnSfx.textContent = SND.muted ? 'SFX: OFF' : 'SFX: ON';
   }
 
+  function openKeyConfigModal(){
+    listeningBind = null;
+    const renderRows = (player) => KEY_ACTIONS.map(([act, label]) => `
+      <div class="move-row" style="align-items:center;">
+        <span>${label}</span>
+        <button class="keycfg-btn" data-player="${player}" data-act="${act}">${formatKeyCode(KEYBINDS[player][act])}</button>
+      </div>
+    `).join('');
+    modalBody.innerHTML = `
+      <p class="keycfg-note">
+        <b>單鍵盤雙人／外接第二副鍵盤（Keyboard 2）設定：</b>瀏覽器安全限制無法區分兩副鍵盤按下「同一個字元鍵」，因此外接第二副鍵盤時，請將該鍵盤或右側按鍵綁定為與 1P 不重疊的按鍵（例如右側標點鍵或 Numpad 數字鍵）。點按下方任一按鍵鈕，再按下想綁定的按鍵即可生效。
+      </p>
+      <div class="keycfg-presets">
+        <button id="preset-laptop" class="ui-btn accent">💻 筆記本雙人預設 (2P 用 , . / ' [ ] \ Enter)</button>
+        <button id="preset-numpad" class="ui-btn">🔢 數字鍵區預設 (2P 用 Numpad 1-6/./0)</button>
+        <button id="preset-reset-keys" class="ui-btn">↺ 全部重設</button>
+      </div>
+      <div class="keycfg-cols">
+        <div class="guide-box">
+          <h3>PLAYER 1 (1P 按鍵)</h3>
+          ${renderRows('p1')}
+        </div>
+        <div class="guide-box">
+          <h3>PLAYER 2 (2P 按鍵 · 雙人對戰)</h3>
+          ${renderRows('p2')}
+        </div>
+      </div>
+    `;
+    modalOverlay.classList.remove('hidden');
+    modalBody.querySelectorAll('.keycfg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modalBody.querySelectorAll('.keycfg-btn').forEach(b => b.classList.remove('is-listening'));
+        listeningBind = { player: btn.dataset.player, action: btn.dataset.act };
+        btn.classList.add('is-listening');
+        btn.textContent = '請按任意鍵...';
+      });
+    });
+    const pLap = document.getElementById('preset-laptop');
+    const pNum = document.getElementById('preset-numpad');
+    const pRes = document.getElementById('preset-reset-keys');
+    if(pLap) pLap.onclick = () => {
+      KEYBINDS = { p1: Object.assign({}, DEFAULT_KEYBINDS.p1), p2: Object.assign({}, DEFAULT_KEYBINDS.p2) };
+      saveKeybinds(); openKeyConfigModal();
+    };
+    if(pNum) pNum.onclick = () => {
+      KEYBINDS = { p1: Object.assign({}, DEFAULT_KEYBINDS.p1), p2: Object.assign({}, NUMPAD_P2_PRESET) };
+      saveKeybinds(); openKeyConfigModal();
+    };
+    if(pRes) pRes.onclick = () => {
+      KEYBINDS = { p1: Object.assign({}, DEFAULT_KEYBINDS.p1), p2: Object.assign({}, DEFAULT_KEYBINDS.p2) };
+      saveKeybinds(); openKeyConfigModal();
+    };
+  }
+  if(btnKeys) btnKeys.addEventListener('click', ()=>{ sfx.select(); openKeyConfigModal(); });
+
   function openMoveModal(){
     const c1 = (scene === 'fight' && p1) ? p1.char : D.CHARS[coverIdx];
     const c2 = (scene === 'fight' && p2) ? p2.char : null;
@@ -1057,12 +1193,13 @@
       <div class="guide-grid">
         <div class="guide-box">
           <h3>CONTROLS · 街機操作指南</h3>
-          <div class="move-row"><span class="move-key">A / D · W · S</span><span>Move, Jump, Block (按住後方向或S防禦 / 2P方向鍵)</span></div>
+          <div class="move-row"><span class="move-key">${formatKeyCode(KEYBINDS.p1.left)}/${formatKeyCode(KEYBINDS.p1.right)} · ${formatKeyCode(KEYBINDS.p1.jump)} · ${formatKeyCode(KEYBINDS.p1.down)}</span><span>1P Move, Jump, Block (2P: ${formatKeyCode(KEYBINDS.p2.left)}/${formatKeyCode(KEYBINDS.p2.right)} · ${formatKeyCode(KEYBINDS.p2.jump)} · ${formatKeyCode(KEYBINDS.p2.down)})</span></div>
           <div class="move-row"><span class="move-key">J · K · S+K</span><span>Light · Heavy · Low Sweep Launcher (輕攻擊 / 重擊 / 下段掃腿)</span></div>
           <div class="move-row"><span class="move-key">L · ; (or S+L)</span><span>Signature Special 1 &amp; Special 2 (兩大代表詩作必殺技)</span></div>
           <div class="move-row"><span class="move-key">U · I</span><span>Guard-Break Throw · Phantom Step (破防詩摔 / 無敵幻影步閃避)</span></div>
           <div class="move-row"><span class="move-key">O</span><span>3v3 Striker Assist / 1v1 EX Burst (隊友援護或爆氣強化，消耗33%氣)；同流派援護：攻擊 +5%、分數 ×1.25（主副流派交叉 +2.5%／×1.10）；同流派對手開場雙方儲氣 +8%</span></div>
-          <div class="move-row"><span class="move-key">SPACE</span><span>Unique MAX Desperation Super (每位詩人專屬大絕招，100%氣)</span></div>
+          <div class="move-row"><span class="move-key">${formatKeyCode(KEYBINDS.p1.super)} / 2P:${formatKeyCode(KEYBINDS.p2.super)}</span><span>Unique MAX Desperation Super (每位詩人專屬大絕招，100%氣)</span></div>
+          <div class="move-row"><span class="move-key">2P 攻擊預設 (可按 F2 自訂)</span><span>輕 <b>${formatKeyCode(KEYBINDS.p2.light)}</b> · 重 <b>${formatKeyCode(KEYBINDS.p2.heavy)}</b> · 技1 <b>${formatKeyCode(KEYBINDS.p2.special)}</b> · 技2 <b>${formatKeyCode(KEYBINDS.p2.special2)}</b> · 摔 <b>${formatKeyCode(KEYBINDS.p2.throw)}</b> · 閃 <b>${formatKeyCode(KEYBINDS.p2.roll)}</b> · 援 <b>${formatKeyCode(KEYBINDS.p2.striker)}</b></span></div>
         </div>
         <div class="guide-box">
           <h3>POETIC COMBAT GIMMICKS · 詩意戰鬥機制</h3>
@@ -1243,22 +1380,32 @@
   });
 
   window.addEventListener('keydown', e=>{
-    if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'].includes(e.code)) e.preventDefault();
+    if(listeningBind && !modalOverlay.classList.contains('hidden')){
+      e.preventDefault();
+      if(e.code !== 'Escape'){
+        KEYBINDS[listeningBind.player][listeningBind.action] = e.code;
+        saveKeybinds();
+      }
+      listeningBind = null;
+      openKeyConfigModal();
+      return;
+    }
+    if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Slash','Quote'].includes(e.code)) e.preventDefault();
     if(e.repeat) return;
     keys[e.code] = true;
     pressed[e.code] = true;
     const nowMs = performance.now();
     if(scene === 'fight' && fightPhase === 'fight'){
-      if(e.code === 'KeyD' || e.code === 'KeyA'){
+      if(e.code === KEYBINDS.p1.right || e.code === KEYBINDS.p1.left){
         if(nowMs - (tapTimes[e.code] || 0) < 250 && p1 && p1.onGround && !p1.attack && p1.hitstun <= 0){
-          p1.dashT = 0.20; p1.dashDir = (e.code === 'KeyD' ? 1 : -1); sfx.roll();
+          p1.dashT = 0.20; p1.dashDir = (e.code === KEYBINDS.p1.right ? 1 : -1); sfx.roll();
           spawnParticles(p1.x, FLOOR - 6, 8, '#e8dfd1', 160, 0.3);
         }
         tapTimes[e.code] = nowMs;
       }
-      if(vsHuman && (e.code === 'ArrowRight' || e.code === 'ArrowLeft')){
+      if(vsHuman && (e.code === KEYBINDS.p2.right || e.code === KEYBINDS.p2.left)){
         if(nowMs - (tapTimes[e.code] || 0) < 250 && p2 && p2.onGround && !p2.attack && p2.hitstun <= 0){
-          p2.dashT = 0.20; p2.dashDir = (e.code === 'ArrowRight' ? 1 : -1); sfx.roll();
+          p2.dashT = 0.20; p2.dashDir = (e.code === KEYBINDS.p2.right ? 1 : -1); sfx.roll();
           spawnParticles(p2.x, FLOOR - 6, 8, '#e8dfd1', 160, 0.3);
         }
         tapTimes[e.code] = nowMs;
@@ -1269,6 +1416,7 @@
     if(e.code === 'KeyM'){ SND.muted = !SND.muted; if(SND.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); syncTopBar(); }
     if(e.code === 'KeyB'){ SND.bgmOn = !SND.bgmOn; syncTopBar(); }
     if(e.code === 'KeyT' && scene !== 'fight'){ vsHuman = !vsHuman; sfx.select(); syncTopBar(); }
+    if(e.code === 'F2'){ e.preventDefault(); if(modalOverlay.classList.contains('hidden')) openKeyConfigModal(); else closeMoveModal(); }
     if(e.code === 'KeyH'){
       if(modalOverlay.classList.contains('hidden')) openMoveModal(); else closeMoveModal();
     }
@@ -3476,7 +3624,17 @@
       if(pressed['ArrowLeft']  || pressed['KeyA']){ cursor = (cursor + list.length - 1) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
       if(pressed['ArrowDown']  || pressed['KeyS']){ cursor = (cursor + COLS) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
       if(pressed['ArrowUp']    || pressed['KeyW']){ cursor = (cursor + list.length - COLS) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
-      if(pressed['KeyF']) cycleFilter('faction');
+      if(pressed['KeyF']){ cycleFilter('faction'); }
+      if(pressed['KeyR']){
+        const pool = list.filter(c => isPoetUnlocked(c) && !(gameMode === 'team3v3' && p1Team.length < 3 && p1Team.includes(c.id)) && !(gameMode === 'team3v3' && p1Team.length === 3 && p2Team.includes(c.id)));
+        const pickPool = pool.length ? pool : D.CHARS.filter(c => isPoetUnlocked(c));
+        if(pickPool.length){
+          const rnd = pickPool[Math.floor(Math.random() * pickPool.length)];
+          const idxR = list.indexOf(rnd);
+          if(idxR >= 0){ cursor = idxR; selectPage = Math.floor(idxR / 24); }
+          pickPoetFromSelect(rnd);
+        }
+      }
       if((pressed['Enter'] || pressed['Space'] || pressed['KeyJ']) && list[cursor]) pickPoetFromSelect(list[cursor]);
       if(pressed['Escape']){
         if(p1Team.length > 0){ p1Team.pop(); sfx.deny(); }
@@ -3608,35 +3766,36 @@
       const sdt = cine ? dt*0.16 : dt;
 
       if(fightPhase === 'fight' && p1.state !== 'ko'){
-        p1.in.left  = !!keys['KeyA'];
-        p1.in.right = !!keys['KeyD'];
-        p1.in.down  = !!keys['KeyS'];
-        p1.in.block = !!keys['KeyS'];
-        if(pressed['KeyW']) p1.act.jump = true;
-        if(pressed['KeyJ']) p1.act.light = true;
-        if(pressed['KeyK']) p1.act.heavy = true;
-        if(pressed['KeyL']) p1.act.special = true;
-        if(pressed['Semicolon']) p1.act.special2 = true;
-        if(pressed['KeyU']) p1.act.throw = true;
-        if(pressed['KeyI']) p1.act.roll = true;
-        if(pressed['KeyO']) p1.act.striker = true;
-        if(pressed['Space']) p1.act.super = true;
+        p1.in.left  = !!keys[KEYBINDS.p1.left];
+        p1.in.right = !!keys[KEYBINDS.p1.right];
+        p1.in.down  = !!keys[KEYBINDS.p1.down];
+        p1.in.block = !!keys[KEYBINDS.p1.down];
+        if(pressed[KEYBINDS.p1.jump]) p1.act.jump = true;
+        if(pressed[KEYBINDS.p1.light]) p1.act.light = true;
+        if(pressed[KEYBINDS.p1.heavy]) p1.act.heavy = true;
+        if(pressed[KEYBINDS.p1.special]) p1.act.special = true;
+        if(pressed[KEYBINDS.p1.special2]) p1.act.special2 = true;
+        if(pressed[KEYBINDS.p1.throw]) p1.act.throw = true;
+        if(pressed[KEYBINDS.p1.roll]) p1.act.roll = true;
+        if(pressed[KEYBINDS.p1.striker]) p1.act.striker = true;
+        if(pressed[KEYBINDS.p1.super]) p1.act.super = true;
       } else { p1.in.left = p1.in.right = p1.in.down = p1.in.block = false; }
 
       if(fightPhase === 'fight' && p2.state !== 'ko'){
         if(vsHuman){
-          p2.in.left  = !!keys['ArrowLeft'];
-          p2.in.right = !!keys['ArrowRight'];
-          p2.in.down  = !!keys['ArrowDown'];
-          p2.in.block = !!keys['ArrowDown'];
-          if(pressed['ArrowUp']) p2.act.jump = true;
-          if(pressed['Digit1'] || pressed['Numpad1']) p2.act.light = true;
-          if(pressed['Digit2'] || pressed['Numpad2']) p2.act.heavy = true;
-          if(pressed['Digit3'] || pressed['Numpad3']) p2.act.special = true;
-          if(pressed['Digit4'] || pressed['Numpad4']) p2.act.special2 = true;
-          if(pressed['Digit5'] || pressed['Numpad5']) p2.act.throw = true;
-          if(pressed['Digit6'] || pressed['Numpad6']) p2.act.striker = true;
-          if(pressed['Digit0'] || pressed['Numpad0'] || pressed['Enter']) p2.act.super = true;
+          p2.in.left  = p2Down('left');
+          p2.in.right = p2Down('right');
+          p2.in.down  = p2Down('down');
+          p2.in.block = p2Down('down');
+          if(p2Pressed('jump')) p2.act.jump = true;
+          if(p2Pressed('light')) p2.act.light = true;
+          if(p2Pressed('heavy')) p2.act.heavy = true;
+          if(p2Pressed('special')) p2.act.special = true;
+          if(p2Pressed('special2')) p2.act.special2 = true;
+          if(p2Pressed('throw')) p2.act.throw = true;
+          if(p2Pressed('roll')) p2.act.roll = true;
+          if(p2Pressed('striker')) p2.act.striker = true;
+          if(p2Pressed('super')) p2.act.super = true;
         } else {
           updateAI(p2, p1, sdt);
         }
@@ -3678,19 +3837,30 @@
     if(!chosen) return;
     if(!isPoetUnlocked(chosen)){ sfx.deny(); return; }
     if(gameMode === 'team3v3'){
-      if(p1Team.includes(chosen.id)){ sfx.deny(); return; }
-      p1Team.push(chosen.id);
-      sfx.select(); say(chosen.fullName);
-      if(p1Team.length === 3){
-        p2Team = [];
-        const pool = D.CHARS.map(c=>c.id).filter(id=>!p1Team.includes(id) && id !== 'borges' && id !== 'libai');
-        while(p2Team.length < 2 && pool.length > 0){
-          p2Team.push(pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
+      if(p1Team.length < 3){
+        if(p1Team.includes(chosen.id)){ sfx.deny(); return; }
+        p1Team.push(chosen.id);
+        sfx.select(); say(chosen.fullName);
+        if(p1Team.length === 3 && !vsHuman){
+          // Fully random 3-poet CPU team across all unlocked poets (no hardcoded Borges!)
+          p2Team = [];
+          const pool = D.CHARS.filter(c => isPoetUnlocked(c) && !p1Team.includes(c.id)).map(c => c.id);
+          while(p2Team.length < 3 && pool.length > 0){
+            p2Team.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+          }
+          stageCursor = D.charById(p1Team[0]).homeStage || 0;
+          stagePage = Math.floor(stageCursor / 12);
+          scene = 'stageSelect';
         }
-        p2Team.push(p1Team.includes('borges') ? 'libai' : 'borges');
-        stageCursor = D.charById(p1Team[0]).homeStage || 0;
-        stagePage = Math.floor(stageCursor / 12);
-        scene = 'stageSelect';
+      } else if(vsHuman && p2Team.length < 3){
+        if(p2Team.includes(chosen.id)){ sfx.deny(); return; }
+        p2Team.push(chosen.id);
+        sfx.select(); say(chosen.fullName);
+        if(p2Team.length === 3){
+          stageCursor = D.charById(p1Team[0]).homeStage || 0;
+          stagePage = Math.floor(stageCursor / 12);
+          scene = 'stageSelect';
+        }
       }
     } else if(gameMode === 'arcade1v1'){
       p1Team = [chosen.id];
@@ -3978,8 +4148,15 @@
     // 2P / CPU 3-Slot Team Boxes (Bottom Right)
     for(let s=0; s<3; s++){
       const sx = W - 364 + s*112, sy = 526;
-      drawPanel(sx, sy, 102, 104, '#09182e', s < slotCount ? '#00b4d8' : '#24293d');
-      drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#5ce1e6' : '#3a425c', '#000', 'center');
+      const filled2 = p2Team[s] ? D.charById(p2Team[s]) : null;
+      drawPanel(sx, sy, 102, 104, '#09182e', filled2 ? '#ffd166' : (s < slotCount ? '#00b4d8' : '#24293d'));
+      if(filled2){
+        SPRITES.drawPortrait(ctx, filled2, sx+4, sy+4, 94, 78, true, 'idle');
+        ctx.fillStyle = '#5ce1e6'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(shortNameZh(filled2), sx+51, sy+96);
+      } else {
+        drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#5ce1e6' : '#3a425c', '#000', 'center');
+      }
     }
     const pas = MOV_PASSIVES[sel.movement];
     drawFittedText(`CPU 流派：${factionLabel(rightC.id)}`, W - 36, 646, 328, 'bold 13.5px "Noto Sans TC", sans-serif', '#80ed99', 'right', 10);
@@ -4089,9 +4266,20 @@
       addBtn(gx + 24, 502, gridW - 48, 32, `🔒 UNLOCK ${shortNameZh(sel)} · 消耗 ${cost} 墨韻解鎖`,
         `或達成: ${sel.unlockReq.label}`, '#d5b8ff', ()=>unlockWithInk(sel), SAVE.ink >= cost);
     } else {
-      addBtn(gx + 24, 500, gridW - 48, 36, `▶ SELECT [ENTER] · 選取 ${shortNameZh(sel)}`,
-        gameMode === 'team3v3' ? `還需挑選 Select ${3 - p1Team.length} more poet(s)` : (gameMode === 'tower' ? '進入無盡詩塔 Tower Floor 1' : '前往選擇舞台 Stage Select'),
-        '#ffd166', ()=>pickPoetFromSelect(sel), true);
+      const pickSub = gameMode === 'team3v3'
+        ? (p1Team.length < 3 ? `1P 還需挑選 ${3 - p1Team.length} 位` : `2P 還需挑選 ${3 - p2Team.length} 位`)
+        : (gameMode === 'tower' ? '進入無盡詩塔 Tower Floor 1' : '前往選擇舞台 Stage Select');
+      addBtn(gx, 500, gridW - 144, 36, `▶ SELECT [ENTER] · 選取 ${shortNameZh(sel)}`, pickSub, '#ffd166', ()=>pickPoetFromSelect(sel), true);
+      addBtn(gx + gridW - 138, 500, 138, 36, '🎲 隨機 [R]', 'RANDOM PICK', '#5ce1e6', ()=>{
+        const pool = list.filter(c => isPoetUnlocked(c) && !(gameMode === 'team3v3' && p1Team.length < 3 && p1Team.includes(c.id)) && !(gameMode === 'team3v3' && p1Team.length === 3 && p2Team.includes(c.id)));
+        const pickPool = pool.length ? pool : D.CHARS.filter(c => isPoetUnlocked(c));
+        if(pickPool.length){
+          const rnd = pickPool[Math.floor(Math.random() * pickPool.length)];
+          const idxR = list.indexOf(rnd);
+          if(idxR >= 0){ cursor = idxR; selectPage = Math.floor(idxR / 24); }
+          pickPoetFromSelect(rnd);
+        }
+      });
     }
 
     drawPanel(gx, 540, gridW, 162, 'rgba(6, 12, 32, 0.90)', 'rgba(92,225,230,0.45)');
@@ -4237,7 +4425,8 @@
         ink: modern ? '#1d3557' : '#d9f2ff', accent: modern ? '#e63946' : '#5ce1e6',
         dark: !modern
       };
-    })
+    }),
+    { id:'all_eras', label:'全時代', range:'古今全部', from:-1000, to:2100, img:'era_contemporary', ocean:'#0b2a4a', land:'#1d5c4d', ink:'#d9f2ff', accent:'#ffd166', dark:true }
   ];
   const MAP_REGIONS = [
     { id:'global',       label:'全球',       img:null,                            lon:[-180, 180], lat:[-58, 82] },
@@ -4450,6 +4639,25 @@
       if(isHover && !isSel) ctx.fillStyle = '#1d3557';
       ctx.fillText(m.label, rect.x + rect.w / 2, rect.y + 12.5);
       ctx.restore();
+    }
+
+    // City Cluster Roster Sidebar when selected poet shares a city with >= 2 others
+    if(mapSel && mapSel.geo){
+      const sameCity = alive.filter(o => Math.abs(o.geo.lon - mapSel.geo.lon) < 0.25 && Math.abs(o.geo.lat - mapSel.geo.lat) < 0.25);
+      if(sameCity.length > 1){
+        const sx = mx + mw - 238, sy = my + 10, sw = 228, sh = Math.min(mh - 20, 44 + sameCity.length * 22);
+        drawPanel(sx, sy, sw, sh, 'rgba(6, 12, 28, 0.90)', '#ffd166');
+        ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(`📍 ${mapSel.geo.placeZh || '同城詩人'}（${sameCity.length} 位）`, sx + 10, sy + 20);
+        const maxShow = Math.floor((sh - 34) / 22);
+        sameCity.slice(0, maxShow).forEach((po, idx) => {
+          const ry = sy + 30 + idx * 22;
+          const active = po.id === mapSel.id;
+          addBtn(sx + 8, ry, sw - 16, 20, `${shortNameZh(po)} (${po.years || ''})`, '', active ? '#ffd166' : '#5ce1e6', ()=>{
+            if(active) chooseFromMap(po); else { mapSel = po; sfx.move(); }
+          }, active);
+        });
+      }
     }
 
     // Timeline stepper: ◀ era/decade ticks ▶ (1900s–2020s + earlier eras)
