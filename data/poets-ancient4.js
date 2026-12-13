@@ -160,23 +160,7 @@ window.POETS_ANCIENT4 = [
     "sprite": "assets/sprites/ruan_ji.png",
     "stageId": "ruan_ji_bamboo"
   },
-  {
-    "slug": "tao_yuanming",
-    "nameEn": "TAO YUANMING",
-    "nameCn": "陶淵明",
-    "displayName": "TAO YUANMING · 陶淵明",
-    "era": "中世紀",
-    "region": "CHINA (c. 365–427)",
-    "years": "c. 365–427",
-    "factions": [
-      "田園詩派",
-      "生態詩歌"
-    ],
-    "portrait": "assets/portraits/tao_yuanming.jpg",
-    "sprite": "assets/sprites/tao_yuanming.png",
-    "stageId": "tao_nanshan"
-  },
-  {
+    {
     "slug": "xie_lingyun",
     "nameEn": "XIE LINGYUN",
     "nameCn": "謝靈運",
@@ -406,23 +390,7 @@ window.POETS_ANCIENT4 = [
     "sprite": "assets/sprites/ono_no_komachi.png",
     "stageId": "komachi_heian"
   },
-  {
-    "slug": "matsuo_basho",
-    "nameEn": "MATSUO BASHO",
-    "nameCn": "松尾芭蕉",
-    "displayName": "MATSUO BASHO · 松尾芭蕉",
-    "era": "文藝復興",
-    "region": "JAPAN (1644–1694)",
-    "years": "1644–1694",
-    "factions": [
-      "日本古典",
-      "生態詩歌"
-    ],
-    "portrait": "assets/portraits/matsuo_basho.jpg",
-    "sprite": "assets/sprites/matsuo_basho.png",
-    "stageId": "basho_oldpond"
-  },
-  {
+    {
     "slug": "nakahara_chuya",
     "nameEn": "NAKAHARA CHUYA",
     "nameCn": "中原中也",

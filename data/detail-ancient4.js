@@ -530,60 +530,7 @@ window.DETAIL_ANCIENT4 = {
     ],
     "stageId": "ruan_ji_bamboo"
   },
-  "tao_yuanming": {
-    "archetype": "HERMIT FARMER · 採菊東籬",
-    "mbti": "ISFP",
-    "zodiac": "處女座 (土)",
-    "factions": [
-      "田園詩派",
-      "生態詩歌"
-    ],
-    "bio": "東晉末至南朝宋初大詩人，「不為五斗米折腰」掛印歸田，開創中國田園詩派，以平淡自然之筆寫出桃花源與南山理想。",
-    "moves": [
-      {
-        "key": "J",
-        "type": "LIGHT",
-        "name_en": "Chrysanthemum Flick",
-        "name_cn": "東籬飛菊",
-        "dmg": 5,
-        "src": "《飲酒》"
-      },
-      {
-        "key": "K",
-        "type": "HEAVY",
-        "name_en": "Wooden Hoe",
-        "name_cn": "帶月荷鋤斬",
-        "dmg": 14,
-        "src": "《歸園田居》"
-      },
-      {
-        "key": "L",
-        "type": "SPECIAL 1",
-        "name_en": "Peach Blossom Mist",
-        "name_cn": "桃花源幻霧",
-        "dmg": 12,
-        "src": "《桃花源記》"
-      },
-      {
-        "key": ";",
-        "type": "SPECIAL 2",
-        "name_en": "Stringless Lute",
-        "name_cn": "無弦琴意波",
-        "dmg": 12,
-        "src": "《宋書·陶潛傳》"
-      },
-      {
-        "key": "SPACE",
-        "type": "MAX",
-        "name_en": "Southern Mountain Serenity",
-        "name_cn": "歸去來兮南山鎮",
-        "dmg": 22,
-        "src": "《歸去來兮辭》"
-      }
-    ],
-    "stageId": "tao_nanshan"
-  },
-  "xie_lingyun": {
+    "xie_lingyun": {
     "archetype": "MOUNTAIN CLIMBER · 謝公屐宗",
     "mbti": "ENTJ",
     "zodiac": "射手座 (火)",
@@ -1331,60 +1278,7 @@ window.DETAIL_ANCIENT4 = {
     ],
     "stageId": "komachi_heian"
   },
-  "matsuo_basho": {
-    "archetype": "HAIKU WANDERER · 俳聖風雅",
-    "mbti": "INFJ",
-    "zodiac": "處女座 (土)",
-    "factions": [
-      "日本古典",
-      "生態詩歌"
-    ],
-    "bio": "日本江戶時代「俳聖」，將俳諧從滑稽文字昇華為深具禪意與「寂（Sabi）」美學的藝術。《奧之細道》記錄其徒步千里的風雅行旅。",
-    "moves": [
-      {
-        "key": "J",
-        "type": "LIGHT",
-        "name_en": "Bamboo Staff",
-        "name_cn": "行腳竹杖",
-        "dmg": 5,
-        "src": "《奧之細道》"
-      },
-      {
-        "key": "K",
-        "type": "HEAVY",
-        "name_en": "Straw Hat Sweep",
-        "name_cn": "斗笠旋風斬",
-        "dmg": 13,
-        "src": "《奧之細道》"
-      },
-      {
-        "key": "L",
-        "type": "SPECIAL 1",
-        "name_en": "Old Pond Ripple",
-        "name_cn": "古池水音震",
-        "dmg": 13,
-        "src": "《蛙合》"
-      },
-      {
-        "key": ";",
-        "type": "SPECIAL 2",
-        "name_en": "Cicada Rock",
-        "name_cn": "蟬聲滲巖波",
-        "dmg": 12,
-        "src": "《奧之細道》"
-      },
-      {
-        "key": "SPACE",
-        "type": "MAX",
-        "name_en": "Narrow Road to North",
-        "name_cn": "奧之細道俳禪寂滅",
-        "dmg": 22,
-        "src": "《奧之細道》"
-      }
-    ],
-    "stageId": "basho_oldpond"
-  },
-  "nakahara_chuya": {
+    "nakahara_chuya": {
     "archetype": "TRAGIC DANDY · 汚れつちまつた",
     "mbti": "INFP",
     "zodiac": "金牛座 (土)",

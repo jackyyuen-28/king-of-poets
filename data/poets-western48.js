@@ -145,39 +145,7 @@ window.POETS_WESTERN48 = [
     "sprite": "assets/sprites/john_milton.png",
     "stageId": "milton_eden"
   },
-  {
-    "slug": "william_blake",
-    "nameEn": "WILLIAM BLAKE",
-    "nameCn": "威廉·布萊克",
-    "displayName": "WILLIAM BLAKE · 威廉·布萊克",
-    "era": "浪漫主義",
-    "region": "ENGLAND (1757–1827)",
-    "years": "1757–1827",
-    "factions": [
-      "浪漫主義",
-      "象徵主義"
-    ],
-    "portrait": "assets/portraits/william_blake.jpg",
-    "sprite": "assets/sprites/william_blake.png",
-    "stageId": "blake_soho"
-  },
-  {
-    "slug": "john_keats",
-    "nameEn": "JOHN KEATS",
-    "nameCn": "約翰·濟慈",
-    "displayName": "JOHN KEATS · 約翰·濟慈",
-    "era": "浪漫主義",
-    "region": "ENGLAND (1795–1821)",
-    "years": "1795–1821",
-    "factions": [
-      "浪漫主義",
-      "生態詩歌"
-    ],
-    "portrait": "assets/portraits/john_keats.jpg",
-    "sprite": "assets/sprites/john_keats.png",
-    "stageId": "keats_hampstead"
-  },
-  {
+      {
     "slug": "robert_burns",
     "nameEn": "ROBERT BURNS",
     "nameCn": "羅伯特·伯恩斯",
@@ -257,23 +225,7 @@ window.POETS_WESTERN48 = [
     "sprite": "assets/sprites/pierre_de_ronsard.png",
     "stageId": "ronsard_loire"
   },
-  {
-    "slug": "victor_hugo",
-    "nameEn": "VICTOR HUGO",
-    "nameCn": "維克多·雨果",
-    "displayName": "VICTOR HUGO · 維克多·雨果",
-    "era": "1800s",
-    "region": "FRANCE (1802–1885)",
-    "years": "1802–1885",
-    "factions": [
-      "浪漫主義",
-      "現實主義"
-    ],
-    "portrait": "assets/portraits/victor_hugo.jpg",
-    "sprite": "assets/sprites/victor_hugo.png",
-    "stageId": "hugo_notredame"
-  },
-  {
+    {
     "slug": "stephane_mallarme",
     "nameEn": "STEPHANE MALLARME",
     "nameCn": "馬拉美",

@@ -54,19 +54,7 @@ window.GEO_WESTERN48 = {
     "lat": 51.5136,
     "lng": -0.0983
   },
-  "william_blake": {
-    "country": "United Kingdom",
-    "city": "Soho, London",
-    "lat": 51.513,
-    "lng": -0.135
-  },
-  "john_keats": {
-    "country": "United Kingdom",
-    "city": "Hampstead, London",
-    "lat": 51.5554,
-    "lng": -0.1683
-  },
-  "robert_burns": {
+      "robert_burns": {
     "country": "United Kingdom (Scotland)",
     "city": "Alloway, Ayrshire",
     "lat": 55.4326,
@@ -96,13 +84,7 @@ window.GEO_WESTERN48 = {
     "lat": 47.7928,
     "lng": 1.0664
   },
-  "victor_hugo": {
-    "country": "France",
-    "city": "Besançon / Paris",
-    "lat": 47.2378,
-    "lng": 6.0241
-  },
-  "stephane_mallarme": {
+    "stephane_mallarme": {
     "country": "France",
     "city": "Paris",
     "lat": 48.878,

@@ -45,17 +45,7 @@ window.QUOTES_WESTERN48 = {
     "cn": "心靈自有其居所，它自身便能把地獄化為天堂，把天堂化為地獄。",
     "src": "《失樂園》(Paradise Lost I.254)"
   },
-  "william_blake": {
-    "orig": "Tyger Tyger, burning bright, / In the forests of the night",
-    "cn": "猛虎啊猛虎，在黑夜的森林裡耀眼燃燒。",
-    "src": "《經驗之歌·猛虎》(The Tyger, 1794)"
-  },
-  "john_keats": {
-    "orig": "Beauty is truth, truth beauty,—that is all / Ye know on earth, and all ye need to know.",
-    "cn": "美即是真，真即是美——這便是你們在世上所知與所需知的一切。",
-    "src": "《希臘古甕頌》(Ode on a Grecian Urn, 1819)"
-  },
-  "robert_burns": {
+      "robert_burns": {
     "orig": "O my Luve is like a red, red rose / That's newly sprung in June",
     "cn": "啊，我的愛人像一朵紅紅的玫瑰，在六月裡剛剛綻放。",
     "src": "《一朵紅紅的玫瑰》(A Red, Red Rose, 1794)"
@@ -80,12 +70,7 @@ window.QUOTES_WESTERN48 = {
     "cn": "就從今日起，採摘生命中的玫瑰吧。",
     "src": "《致海倫十四行詩》(Sonnets pour Hélène II.43, 1578)"
   },
-  "victor_hugo": {
-    "orig": "Demain, dès l'aube, à l'heure où blanchit la campagne, / Je partirai.",
-    "cn": "明日，拂曉時分，當原野泛起微白，我便將啟程。",
-    "src": "《明日，拂曉時分》(Demain, dès l'aube, 1847)"
-  },
-  "stephane_mallarme": {
+    "stephane_mallarme": {
     "orig": "Un coup de dés jamais n'abolira le hasard.",
     "cn": "骰子一擲，永遠無法取消偶然。",
     "src": "《骰子一擲》(Un coup de dés, 1897)"

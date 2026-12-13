@@ -81,25 +81,7 @@ window.STAGES_WESTERN48 = {
     "gimmick": "心靈居所 · 血量低於 35% 時免疫致盲與擊暈",
     "bg": "assets/stages/milton_eden.jpg"
   },
-  "blake_soho": {
-    "id": "blake_soho",
-    "poetSlug": "william_blake",
-    "nameCn": "倫敦蘇活銅版工坊 · 靈視夜林",
-    "nameEn": "SOHO ENGRAVING WORKSHOP",
-    "music": "JERUSALEM HYMN · 靈視聖歌管弦",
-    "gimmick": "恐怖對稱 · 猛虎火焰招式附帶雙倍灼燒",
-    "bg": "assets/stages/blake_soho.jpg"
-  },
-  "keats_hampstead": {
-    "id": "keats_hampstead",
-    "poetSlug": "john_keats",
-    "nameCn": "漢普斯特德梅樹林 · 夜鶯月夜",
-    "nameEn": "HAMPSTEAD PLUM TREE NIGHT",
-    "music": "NIGHTINGALE CELLO · 夜鶯大提琴曲",
-    "gimmick": "消極能力 · 受擊後瞬間反擊傷害 +18%",
-    "bg": "assets/stages/keats_hampstead.jpg"
-  },
-  "burns_alloway": {
+  "blake_soho":   "keats_hampstead":   "burns_alloway": {
     "id": "burns_alloway",
     "poetSlug": "robert_burns",
     "nameCn": "艾爾郡阿洛韋 · 布里格·奧·杜恩石橋",
@@ -144,16 +126,7 @@ window.STAGES_WESTERN48 = {
     "gimmick": "七星連珠 · 7 連段達成時回復 5% 體力",
     "bg": "assets/stages/ronsard_loire.jpg"
   },
-  "hugo_notredame": {
-    "id": "hugo_notredame",
-    "poetSlug": "victor_hugo",
-    "nameCn": "巴黎聖母院鐘樓 · 塞納河拂曉",
-    "nameEn": "NOTRE-DAME BELFRY · PARIS",
-    "music": "ROMANTIC SYMPHONY · 法蘭西浪漫交響",
-    "gimmick": "黎明鐘鳴 · 每 15 秒鐘聲響起震退近身敵人",
-    "bg": "assets/stages/hugo_notredame.jpg"
-  },
-  "mallarme_salon": {
+  "hugo_notredame":   "mallarme_salon": {
     "id": "mallarme_salon",
     "poetSlug": "stephane_mallarme",
     "nameCn": "巴黎羅馬街沙龍 · 空白書頁空間",

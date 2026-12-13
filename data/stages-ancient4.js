@@ -90,16 +90,7 @@ window.STAGES_ANCIENT4 = {
     "gimmick": "窮途痛哭 · 場地邊緣反彈傷害 +15%",
     "bg": "assets/stages/ruan_ji_bamboo.jpg"
   },
-  "tao_nanshan": {
-    "id": "tao_nanshan",
-    "poetSlug": "tao_yuanming",
-    "nameCn": "柴桑東籬 · 遠望南山",
-    "nameEn": "CHAISANG EASTERN FENCE",
-    "music": "PEACH BLOSSOM STREAM · 歸田弦歌",
-    "gimmick": "悠然自得 · 靜止站立 2 秒每秒回復 1% HP",
-    "bg": "assets/stages/tao_nanshan.jpg"
-  },
-  "xie_yongjia": {
+  "tao_nanshan":   "xie_yongjia": {
     "id": "xie_yongjia",
     "poetSlug": "xie_lingyun",
     "nameCn": "永嘉石門山 · 雲崖飛瀑",
@@ -225,16 +216,7 @@ window.STAGES_ANCIENT4 = {
     "gimmick": "夢路幽玄 · 瞬步閃避後留下櫻花殘影反擊",
     "bg": "assets/stages/komachi_heian.jpg"
   },
-  "basho_oldpond": {
-    "id": "basho_oldpond",
-    "poetSlug": "matsuo_basho",
-    "nameCn": "深川芭蕉庵 · 古池青苔",
-    "nameEn": "FUKAGAWA OLD POND",
-    "music": "SHAKUHACHI ZEN · 尺八古池音",
-    "gimmick": "閑寂禪心 · 格擋成功時回復 3% 能量值",
-    "bg": "assets/stages/basho_oldpond.jpg"
-  },
-  "chuya_tokyo_snow": {
+  "basho_oldpond":   "chuya_tokyo_snow": {
     "id": "chuya_tokyo_snow",
     "poetSlug": "nakahara_chuya",
     "nameCn": "昭和東京 · 細雪馬戲團空地",
