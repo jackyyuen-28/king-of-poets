@@ -3661,6 +3661,235 @@ window.POET_DATA = (function(){
     CHARS.push(entry.character);
   });
 
+
+  // Merge POETS_ANCIENT4, POETS_WESTERN48, and POETS_PACK3 (skipping duplicate IDs)
+  (function mergeSlugPacks(){
+    const packDefs = [
+      {
+        poets: window.POETS_ANCIENT4,
+        stages: window.STAGES_ANCIENT4,
+        quotes: window.QUOTES_ANCIENT4,
+        detail: window.DETAIL_ANCIENT4,
+        geo: null,
+        defaultRegion: 'classics',
+        defaultMovement: 'timeless'
+      },
+      {
+        poets: window.POETS_WESTERN48,
+        stages: window.STAGES_WESTERN48,
+        quotes: window.QUOTES_WESTERN48,
+        detail: window.DETAIL_WESTERN48,
+        geo: window.GEO_WESTERN48,
+        defaultRegion: 'europe',
+        defaultMovement: 'european'
+      },
+      {
+        poets: window.POETS_PACK3,
+        stages: window.STAGES_PACK3,
+        quotes: window.QUOTES_PACK3,
+        detail: window.DETAIL_PACK3,
+        geo: window.GEO_PACK3,
+        defaultRegion: 'classics',
+        defaultMovement: 'timeless'
+      }
+    ];
+
+    const extraQuotes = {};
+    const extraFactions = {};
+    const extraPersonality = {};
+    const extraGeo = {};
+
+    function inferRegion(p, fallback){
+      const era = String(p.era || '');
+      const reg = String(p.region || '').toUpperCase();
+      if(/古代|中世紀|文藝復興/.test(era)) return 'classics';
+      if(/CHINA|TAIWAN|HONG KONG|JAPAN|KOREA/.test(reg)) return 'eastasia';
+      if(/INDIA|PAKISTAN|BANGLADESH|SRI LANKA|NEPAL/.test(reg)) return 'southasia';
+      if(/IRAN|PERSIA|TURKEY|SYRIA|LEBANON|IRAQ|ISRAEL|PALESTINE|ARAB|EGYPT/.test(reg)) return 'middleeast';
+      if(/AFRICA|NIGERIA|SENEGAL|GHANA|KENYA|SOUTH AFRICA|ETHIOPIA|MALI/.test(reg)) return 'africa';
+      if(/USA|UNITED STATES|CANADA|MEXICO|CHILE|ARGENTINA|BRAZIL|PERU|COLOMBIA|CUBA|JAMAICA|URUGUAY|VENEZUELA/.test(reg)) return 'americas';
+      if(/ENGLAND|BRITAIN|UK|FRANCE|GERMANY|ITALY|SPAIN|PORTUGAL|RUSSIA|POLAND|GREECE|ROMANIA|HUNGARY|CZECH|SERBIA|CROATIA|BULGARIA|SWEDEN|NORWAY|DENMARK|FINLAND|ICELAND|IRELAND|SCOTLAND|AUSTRIA|SWITZERLAND|BELGIUM|NETHERLANDS|UKRAINE/.test(reg)) return 'europe';
+      return fallback || 'classics';
+    }
+
+    function inferFlag(regStr){
+      const r = String(regStr || '').toUpperCase();
+      if(/CHINA/.test(r)) return '🇨🇳';
+      if(/TAIWAN/.test(r)) return '🇹🇼';
+      if(/HONG KONG/.test(r)) return '🇭🇰';
+      if(/JAPAN/.test(r)) return '🇯🇵';
+      if(/KOREA/.test(r)) return '🇰🇷';
+      if(/GREECE/.test(r)) return '🇬🇷';
+      if(/ROME|ITALY/.test(r)) return '🇮🇹';
+      if(/FRANCE/.test(r)) return '🇫🇷';
+      if(/ENGLAND|BRITAIN|UK|SCOTLAND|WALES/.test(r)) return '🇬🇧';
+      if(/GERMANY/.test(r)) return '🇩🇪';
+      if(/SPAIN/.test(r)) return '🇪🇸';
+      if(/PORTUGAL/.test(r)) return '🇵🇹';
+      if(/RUSSIA/.test(r)) return '🇷🇺';
+      if(/USA|UNITED STATES/.test(r)) return '🇺🇸';
+      if(/BRAZIL/.test(r)) return '🇧🇷';
+      if(/MEXICO/.test(r)) return '🇲🇽';
+      if(/CHILE/.test(r)) return '🇨🇱';
+      if(/ARGENTINA/.test(r)) return '🇦🇷';
+      if(/IRAN|PERSIA/.test(r)) return '🇮🇷';
+      if(/INDIA/.test(r)) return '🇮🇳';
+      if(/EGYPT/.test(r)) return '🇪🇬';
+      if(/IRELAND/.test(r)) return '🇮🇪';
+      if(/POLAND/.test(r)) return '🇵🇱';
+      return '🌐';
+    }
+
+    function buildMoves(rawMoves, accentCol, glyphChar){
+      const arr = Array.isArray(rawMoves) ? rawMoves : [];
+      const byType = {};
+      arr.forEach(m => {
+        const t = String(m.type || '').toUpperCase();
+        if(t.includes('LIGHT')) byType.light = m;
+        else if(t.includes('HEAVY')) byType.heavy = m;
+        else if(t.includes('SPECIAL 1') || t === 'SPECIAL') byType.special = m;
+        else if(t.includes('SPECIAL 2')) byType.special2 = m;
+        else if(t.includes('MAX') || t.includes('SUPER')) byType.super = m;
+      });
+      const mL = byType.light || arr[0] || {};
+      const mH = byType.heavy || arr[1] || {};
+      const mS1 = byType.special || arr[2] || {};
+      const mS2 = byType.special2 || arr[3] || {};
+      const mU = byType.super || arr[4] || {};
+      return {
+        light: {
+          name: mL.name_en || 'Verse Jab', nameZh: mL.name_cn || '詩鋒輕擊',
+          src: mL.src || '', poem: '', poemZh: '',
+          dmg: mL.dmg || 6, range: 108, startup: 0.06, active: 0.08, recovery: 0.12, kb: 78
+        },
+        heavy: {
+          name: mH.name_en || 'Stanza Sweep', nameZh: mH.name_cn || '重章橫掃',
+          src: mH.src || '', poem: '', poemZh: '',
+          dmg: mH.dmg || 14, range: 130, startup: 0.16, active: 0.11, recovery: 0.24, kb: 230
+        },
+        special: {
+          name: mS1.name_en || 'Poetic Wave', nameZh: mS1.name_cn || '詩浪破',
+          src: mS1.src || '', poem: '', poemZh: '',
+          spType: 'text_wave', dmg: mS1.dmg || 13, color: accentCol, glyph: glyphChar
+        },
+        special2: {
+          name: mS2.name_en || 'Verse Surge', nameZh: mS2.name_cn || '韻律湧動',
+          src: mS2.src || '', poem: '', poemZh: '',
+          spType: 'homing_flock', dmg: mS2.dmg || 13, color: accentCol, glyph: glyphChar
+        },
+        super: {
+          name: mU.name_en || 'Grand Finale', nameZh: mU.name_cn || '詩魂超必殺',
+          src: mU.src || '', poem: '', poemZh: '',
+          superType: 'paper_universe', dmg: mU.dmg || 24, color: accentCol,
+          effectDesc: `${mU.name_en || 'Grand Finale'} unleashes signature poetic energy across the arena.`,
+          effectDescZh: `施展「${mU.name_cn || '詩魂超必殺'}」席捲全場！`
+        }
+      };
+    }
+
+    const palette = ['#d4af37', '#5ce1e6', '#ff9f43', '#80ed99', '#d5b8ff', '#ff6b6b', '#70d6ff'];
+
+    packDefs.forEach(pack => {
+      const list = Array.isArray(pack.poets) ? pack.poets : [];
+      const stagesMap = pack.stages || {};
+      const quotesMap = pack.quotes || {};
+      const detailMap = pack.detail || {};
+      const geoMap = pack.geo || {};
+
+      list.forEach((p, idx) => {
+        const id = p && p.slug;
+        if(!id) return;
+        if(CHARS.some(c => c.id === id)) return;
+
+        const d = detailMap[id] || {};
+        const q = quotesMap[id] || null;
+        const g = geoMap[id] || null;
+        const accentCol = palette[(CHARS.length + idx) % palette.length];
+        const sid = p.stageId || `${id}_stage`;
+        const stRaw = stagesMap[sid] || {};
+
+        let stageIdx = STAGES.findIndex(s => s.id === sid);
+        if(stageIdx < 0){
+          stageIdx = STAGES.length;
+          STAGES.push({
+            id: sid,
+            name: stRaw.nameEn || `${p.nameEn || id.toUpperCase()} ARENA`,
+            nameZh: stRaw.nameCn || `${p.nameCn || id} · 詩壇擂台`,
+            poet: `${p.nameEn || id.toUpperCase()} ${p.nameCn || ''}`.trim(),
+            sky: ['#162338', '#2f4b6e', '#7898b8'],
+            accent: accentCol,
+            floorCol: '#696259',
+            gimmickId: 'echo',
+            gimmick: stRaw.gimmick || 'POETIC RESONANCE · 詩魂共鳴',
+            lore: stRaw.music ? `Theme: ${stRaw.music}` : `Home arena of ${p.nameEn || id}.`,
+            loreZh: stRaw.gimmick || `${p.nameCn || id} 的專屬詩壇決戰舞台。`
+          });
+        }
+
+        const factionsArr = Array.isArray(d.factions) && d.factions.length ? d.factions : (Array.isArray(p.factions) ? p.factions : ['古典詩詞', '世界文學']);
+        extraFactions[id] = { primary: factionsArr[0] || '世界文學', secondary: factionsArr[1] || factionsArr[0] || '抒情詩' };
+
+        if(d.mbti || d.zodiac){
+          const cleanZodiac = String(d.zodiac || '不詳').replace(/\s*\([^)]*\)\s*/g, '').trim() || '不詳';
+          extraPersonality[id] = {
+            mbti: d.mbti || 'INFJ',
+            zodiac: cleanZodiac,
+            zodiacBasis: p.years || '',
+            mbtiNoteZh: d.bio || '',
+            relationZh: d.bio || ''
+          };
+        }
+        if(q) extraQuotes[id] = q;
+        if(g) extraGeo[id] = g;
+
+        const firstGlyph = (p.nameCn && p.nameCn[0]) ? p.nameCn[0] : '詩';
+        const regionCode = inferRegion(p, pack.defaultRegion);
+        const charObj = {
+          id,
+          name: p.nameEn || id.toUpperCase(),
+          fullName: `${p.nameEn || id.toUpperCase()} ${p.nameCn || ''}`.trim(),
+          nameZh: p.nameCn || p.nameEn || id,
+          country: p.region || 'WORLD',
+          flag: inferFlag(p.region),
+          years: p.years || '',
+          region: regionCode,
+          era: p.era || 'modern',
+          movement: regionCode === 'classics' ? 'timeless' : (regionCode === 'eastasia' ? 'eastasia' : pack.defaultMovement),
+          archetype: d.archetype || 'POETIC DUELIST · 詩壇豪傑',
+          style: factionsArr.join(' · '),
+          topCol: '#242c3c',
+          accentCol,
+          pantsCol: '#161a24',
+          skin: '#e0bfa0',
+          hair: '#22242c',
+          eyeCol: '#1a1818',
+          outfit: 'longcoat',
+          hairStyle: 'parted',
+          glasses: false,
+          facial: 'none',
+          prop: 'scroll',
+          companion: 'none',
+          pitch: 1.0,
+          stats: [4, 4, 4, 4],
+          words: [p.nameCn || p.nameEn || 'VERSE!', factionsArr[0] || 'POETRY!'],
+          bio: d.bio || `${p.nameEn || id} (${p.years || ''}).`,
+          bioZh: d.bio || `${p.nameCn || id}（${p.years || ''}）。`,
+          knowledge: q && q.src ? `Representative work: ${q.src}` : '',
+          knowledgeZh: q && q.src ? `代表作：${q.src}` : '',
+          moves: buildMoves(d.moves, accentCol, firstGlyph),
+          homeStage: stageIdx
+        };
+        if(g) charObj.geo = g;
+        CHARS.push(charObj);
+      });
+    });
+
+    window.__EXTRA_PACK_QUOTES = extraQuotes;
+    window.__EXTRA_PACK_FACTIONS = extraFactions;
+    window.__EXTRA_PACK_PERSONALITY = extraPersonality;
+    window.__EXTRA_PACK_GEO = extraGeo;
+  })();
+
   // 26 dedicated stages: every poet now has a home stage of their own
   // (70 shared arenas + 26 new = 96 stages for 96 poets).
   const dedicated26 = Array.isArray(window.POET_STAGES_26) ? window.POET_STAGES_26 : [];
@@ -3693,7 +3922,7 @@ window.POET_DATA = (function(){
 
   // One authentic quotation per poet (data/quotes.js), kept separate from the
   // original battle captions attached to moves below.
-  const quoteBook = Object.assign({}, window.POET_QUOTES || {}, window.POET_QUOTES_24C || {}, window.POET_QUOTES_IPNHK || {}, window.POET_QUOTES_ANCIENT3 || {}, window.POET_QUOTES_CHINA48 || {});
+  const quoteBook = Object.assign({}, window.POET_QUOTES || {}, window.POET_QUOTES_24C || {}, window.POET_QUOTES_IPNHK || {}, window.POET_QUOTES_ANCIENT3 || {}, window.POET_QUOTES_CHINA48 || {}, window.__EXTRA_PACK_QUOTES || {});
   CHARS.forEach(character => {
     character.quote = quoteBook[character.id] || null;
     if (!character.quote && typeof console !== 'undefined') {
@@ -3703,7 +3932,7 @@ window.POET_DATA = (function(){
 
   // Detailed bios / geo-era / poet-specific move lines (data/poet-detail.js)
   const detailBook = Object.assign({}, window.POET_DETAIL || {}, window.POET_DETAIL_24C || {}, window.POET_DETAIL_IPNHK || {}, window.POET_DETAIL_ANCIENT3 || {}, window.POET_DETAIL_CHINA48 || {});
-  const geoBook24c = window.POET_GEO_24C || {};
+  const geoBook24c = Object.assign({}, window.POET_GEO_24C || {}, window.__EXTRA_PACK_GEO || {});
   CHARS.forEach(character => {
     const d = detailBook[character.id];
     if(!d){ if(geoBook24c[character.id]) character.geo = geoBook24c[character.id]; return; }
@@ -3733,14 +3962,14 @@ window.POET_DATA = (function(){
   // way so engine/validator see one complete book per system.
   const factionBook = Object.assign({}, window.POET_FACTIONS || {});
   window.POET_BGM_EXTRA = {};
-  Object.entries({...(window.POET_FACTIONS_24C || {}), ...(window.POET_FACTIONS_IPNHK || {}), ...(window.POET_FACTIONS_ANCIENT3 || {}), ...(window.POET_FACTIONS_CHINA48 || {})}).forEach(([id, f]) => {
+  Object.entries({...(window.POET_FACTIONS_24C || {}), ...(window.POET_FACTIONS_IPNHK || {}), ...(window.POET_FACTIONS_ANCIENT3 || {}), ...(window.POET_FACTIONS_CHINA48 || {}), ...(window.__EXTRA_PACK_FACTIONS || {})}).forEach(([id, f]) => {
     if(f.bgm) window.POET_BGM_EXTRA[id] = f.bgm;
     factionBook[id] = { primary: f.primary, secondary: f.secondary };
     if(f.effect && window.POET_EFFECT && !window.POET_EFFECT[id]) window.POET_EFFECT[id] = f.effect;
   });
   window.POET_FACTIONS = factionBook;
   if(window.POET_PERSONALITY){
-    Object.assign(window.POET_PERSONALITY, window.POET_PERSONALITY_24C || {}, window.POET_PERSONALITY_IPNHK || {}, window.POET_PERSONALITY_ANCIENT3 || {}, window.POET_PERSONALITY_CHINA48 || {});
+    Object.assign(window.POET_PERSONALITY, window.POET_PERSONALITY_24C || {}, window.POET_PERSONALITY_IPNHK || {}, window.POET_PERSONALITY_ANCIENT3 || {}, window.POET_PERSONALITY_CHINA48 || {}, window.__EXTRA_PACK_PERSONALITY || {});
   }
   CHARS.forEach(character => {
     character.faction = factionBook[character.id] || null;
