@@ -1,0 +1,11 @@
+{
+  "slug": "martial",
+  "displayName": "MARTIAL · 馬提亞爾",
+  "geo": {
+    "country": "Spain (Ancient Rome)",
+    "city": "Bilbilis (Calatayud)",
+    "lat": 41.3536,
+    "lng": -1.6372
+  },
+  "stage_id": "martial_bilbilis"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "novalis",
+  "displayName": "NOVALIS · 諾瓦利斯",
+  "geo": {
+    "country": "Germany",
+    "city": "Oberwiederstedt / Freiberg",
+    "lat": 51.6744,
+    "lng": 11.4667
+  },
+  "stage_id": "novalis_jena"
+}

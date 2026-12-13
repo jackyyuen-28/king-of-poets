@@ -1,0 +1,11 @@
+{
+  "slug": "lu_you",
+  "displayName": "LU YOU · 陸游",
+  "geo": {
+    "country": "China",
+    "city": "Shaoxing",
+    "lat": 30.0024,
+    "lng": 120.5821
+  },
+  "stage_id": "lu_you_shen"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "saigyo",
+  "displayName": "SAIGYO · 西行法師",
+  "geo": {
+    "country": "Japan",
+    "city": "Mount Yoshino, Nara",
+    "lat": 34.3653,
+    "lng": 135.8594
+  },
+  "stage_id": "saigyo_yoshino"
+}

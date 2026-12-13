@@ -1,0 +1,11 @@
+{
+  "slug": "alfred_de_musset",
+  "displayName": "ALFRED DE MUSSET · 繆塞",
+  "geo": {
+    "country": "France",
+    "city": "Paris",
+    "lat": 48.8534,
+    "lng": 2.3488
+  },
+  "stage_id": "musset_paris"
+}

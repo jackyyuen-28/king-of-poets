@@ -1,0 +1,11 @@
+{
+  "slug": "olavo_bilac",
+  "displayName": "OLAVO BILAC · 奧拉沃·比拉克",
+  "geo": {
+    "country": "Brazil",
+    "city": "Rio de Janeiro",
+    "lat": -22.9068,
+    "lng": -43.1729
+  },
+  "stage_id": "bilac_rio"
+}

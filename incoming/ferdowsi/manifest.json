@@ -1,0 +1,11 @@
+{
+  "slug": "ferdowsi",
+  "displayName": "FERDOWSI · 菲爾多西",
+  "geo": {
+    "country": "Iran",
+    "city": "Tus, Khorasan",
+    "lat": 36.4731,
+    "lng": 59.5142
+  },
+  "stage_id": "ferdowsi_tus"
+}

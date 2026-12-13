@@ -1,0 +1,11 @@
+{
+  "slug": "zhuangzi",
+  "displayName": "ZHUANGZI · 莊子",
+  "geo": {
+    "country": "China",
+    "city": "Meng (Shangqiu)",
+    "lat": 34.4142,
+    "lng": 115.6564
+  },
+  "stage_id": "zhuangzi_meng"
+}
