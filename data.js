@@ -4391,6 +4391,104 @@ window.POET_DATA = (function(){
     });
   });
 
+// === STEP-6 HALL OF FAME 24 BATCH 2 BESPOKE MOVES ===
+  const HOF_BATCH2_MOVES = {
+    dufu: {
+      light:    { nameZh: '春望', name: 'Spring View' },
+      heavy:    { nameZh: '聞官軍收河南河北', name: 'Recovering the Central Plain' },
+      special:  { nameZh: '茅屋為秋風所破歌', name: 'Thatched Cottage in the Autumn Gale', spType: 'dufu_thatched_gale', glyph: '茅' },
+      special2: { nameZh: '望岳', name: 'Gazing at Mount Tai', spType: 'dufu_mount_tai', glyph: '岳' },
+      super:    { nameZh: '登高・落木長江', name: 'Climbing High · Boundless Yangtze', superType: 'dufu_autumn_gale' }
+    },
+    basho: {
+      light:    { nameZh: '奧之細道', name: 'Oku no Hosomichi' },
+      heavy:    { nameZh: '夏草呀', name: 'Summer Grasses' },
+      special:  { nameZh: '古池呀・青蛙躍入', name: 'The Old Pond', spType: 'basho_old_pond_ripple', glyph: '池' },
+      special2: { nameZh: '猿蓑', name: 'Monkey’s Raincoat (Sarumino)', spType: 'basho_cicada_stillness', glyph: '蟬' },
+      super:    { nameZh: '古池・水之音', name: 'Old Pond · Sound of Water', superType: 'basho_old_pond_satori' }
+    },
+    rumi: {
+      light:    { nameZh: '蘆笛之歌', name: 'Song of the Reed' },
+      heavy:    { nameZh: '客棧', name: 'The Guest House' },
+      special:  { nameZh: '沙姆斯詩集', name: 'Divan-e Shams', spType: 'rumi_sema_whirl', glyph: '旋' },
+      special2: { nameZh: '瑪斯納維', name: 'Masnavi', spType: 'rumi_reed_flute_arc', glyph: '笛' },
+      super:    { nameZh: '瑪斯納維・太陽迴旋', name: 'Masnavi · Whirling Sun', superType: 'rumi_whirling_sun' }
+    },
+    hafiz: {
+      light:    { nameZh: '設拉子詩集', name: 'Divan of Hafiz' },
+      heavy:    { nameZh: '加扎勒', name: 'Ghazal' },
+      special:  { nameZh: '夜鶯與玫瑰', name: 'Nightingale and Rose', spType: 'hafiz_rose_petals', glyph: '玫' },
+      special2:  { nameZh: '酒杯倒影', name: 'Cup of Jamshid', spType: 'hafiz_wine_mirror', glyph: '盞' },
+      super:    { nameZh: '設拉子詩集・夜鶯玫瑰', name: 'Divan of Shiraz · Rose Garden', superType: 'hafiz_shiraz_divan' }
+    },
+    tagore: {
+      light:    { nameZh: '新月集', name: 'The Crescent Moon' },
+      heavy:    { nameZh: '園丁集', name: 'The Gardener' },
+      special:  { nameZh: '飛鳥集', name: 'Stray Birds', spType: 'tagore_stray_birds', glyph: '鳥' },
+      special2: { nameZh: '泰戈爾金蓮', name: 'Gitanjali · Golden Lotus', spType: 'tagore_lotus_beam', glyph: '蓮' },
+      super:    { nameZh: '吉檀迦利・天國之光', name: 'Gitanjali · Heaven of Freedom', superType: 'tagore_gitanjali_lotus' }
+    },
+    baudelaire: {
+      light:    { nameZh: '巴黎的憂鬱', name: 'Paris Spleen' },
+      heavy:    { nameZh: '應和', name: 'Correspondences' },
+      special:  { nameZh: '信天翁', name: 'The Albatross', spType: 'baudelaire_albatross_wing', glyph: '鷗' },
+      special2:  { nameZh: '遠行', name: 'The Voyage', spType: 'baudelaire_spleen_mist', glyph: '霧' },
+      super:    { nameZh: '惡之華・深淵之花', name: 'Les Fleurs du mal', superType: 'baudelaire_fleurs_du_mal' }
+    },
+    whitman: {
+      light:    { nameZh: '自我之歌', name: 'Song of Myself' },
+      heavy:    { nameZh: '大路之歌', name: 'Song of the Open Road' },
+      special:  { nameZh: '草葉集', name: 'Leaves of Grass', spType: 'whitman_grass_blades', glyph: '草' },
+      special2:  { nameZh: '渡布魯克林渡口', name: 'Crossing Brooklyn Ferry', spType: 'whitman_ferry_tide', glyph: '渡' },
+      super:    { nameZh: '草葉集・宇宙浩歌', name: 'Leaves of Grass · Cosmos', superType: 'whitman_leaves_of_grass' }
+    },
+    dickinson: {
+      light:    { nameZh: '我為美而死', name: 'I died for Beauty' },
+      heavy:    { nameZh: '靈魂選擇自己的伴侶', name: 'The Soul selects her own Society' },
+      special:  { nameZh: '我聽見蒼蠅嗡鳴', name: 'I heard a Fly buzz' },
+      special2: { nameZh: '這是我寫給世界的信', name: 'This is my letter to the World', spType: 'dickinson_letter_folio', glyph: '信' },
+      super:    { nameZh: '希望是有羽毛的東西', name: 'Hope is the thing with feathers', superType: 'dickinson_hope_feathers' }
+    },
+    rilke: {
+      light:    { nameZh: '時辰之書', name: 'The Book of Hours' },
+      heavy:    { nameZh: '豹', name: 'The Panther' },
+      special:  { nameZh: '致奧爾甫斯的十四行詩', name: 'Sonnets to Orpheus', spType: 'rilke_orpheus_lyre', glyph: '琴' },
+      special2: { nameZh: '阿波羅古軀', name: 'Archaic Torso of Apollo', spType: 'rilke_apollo_light', glyph: '光' },
+      super:    { nameZh: '杜伊諾哀歌・天使降臨', name: 'Duino Elegies · Every Angel', superType: 'rilke_duino_angels' }
+    },
+    eliot: {
+      light:    { nameZh: '普魯弗洛克的情歌', name: 'The Love Song of J. Alfred Prufrock' },
+      heavy:    { nameZh: '空心人', name: 'The Hollow Men' },
+      special:  { nameZh: '四首四重奏', name: 'Four Quartets', spType: 'eliot_quartet_rings', glyph: '時' },
+      special2: { nameZh: '荒原・水之死', name: 'The Waste Land · Death by Water', spType: 'eliot_thames_mist', glyph: '霧' },
+      super:    { nameZh: '荒原・雷霆所言', name: 'The Waste Land · What the Thunder Said', superType: 'eliot_waste_land_thunder' }
+    },
+    neruda: {
+      light:    { nameZh: '二十首情詩和一首絕望的歌', name: 'Twenty Love Poems' },
+      heavy:    { nameZh: '大地上的居所', name: 'Residence on Earth' },
+      special:  { nameZh: '元素頌', name: 'Elemental Odes', spType: 'neruda_pacific_swell', glyph: '海' },
+      special2: { nameZh: '馬丘比丘之巔', name: 'The Heights of Macchu Picchu', spType: 'neruda_andes_stone', glyph: '峰' },
+      super:    { nameZh: '漫歌・美洲潮汐', name: 'Canto General · Pacific Tide', superType: 'neruda_canto_general' }
+    },
+    celan: {
+      light:    { nameZh: '罌粟與記憶', name: 'Poppy and Memory' },
+      heavy:    { nameZh: '語言柵欄', name: 'Speech-Grille' },
+      special:  { nameZh: '呼吸轉折', name: 'Breathturn', spType: 'celan_breathturn_ice', glyph: '息' },
+      special2: { nameZh: '子午線', name: 'The Meridian', spType: 'celan_meridian_arc', glyph: '線' },
+      super:    { nameZh: '死亡賦格・子午線', name: 'Todesfuge · The Meridian', superType: 'celan_todesfuge_meridian' }
+    }
+  };
+  // Set dickinson special spType cleanly
+  HOF_BATCH2_MOVES.dickinson.special = { nameZh: '我聽見蒼蠅嗡鳴', name: 'I heard a Fly buzz', spType: 'dickinson_dash_quill', glyph: '羽' };
+
+  CHARS.forEach(c => {
+    const patch = HOF_BATCH2_MOVES[c.id];
+    if (!patch || !c.moves) return;
+    ['light', 'heavy', 'special', 'special2', 'super'].forEach(k => {
+      if (patch[k] && c.moves[k]) Object.assign(c.moves[k], patch[k]);
+    });
+  });
+
   return {
     MOVEMENTS,
     STAGES,
