@@ -1,8 +1,8 @@
 'use strict';
 window.POET_DETAIL_IPNHK = {
  "song_zijiang": {
-  "bioLong": "Chris Song 宋子江 (born in Guangdong in 1985, long based in Hong Kong and now teaching linguistics in Toronto) writes bilingually and translates as a second act of composition. From Wiping the Dim Sky and Strolling to Mirror Me and Whisky Effusions, his poems test how a self survives being carried across languages, cities and other poets' voices; editing Voice & Verse and directing International Poetry Nights in Hong Kong made that crossing an institution as well as a poetics. The 2017 Hong Kong Arts Development Award for Young Artist and the 2019 Haizi Poetry Prize mark a career built between Guangdong, Macao, Hong Kong and the wider Sinophone world.",
-  "bioLongZh": "宋子江1985年生於廣東，長居香港，現於多倫多大學任教語言學；他的寫作本身就是雙語的，翻譯則是第二次創作。由早期雙語詩集、《千行》到《自噬之花》《格物尋人》，他反覆追問：一個自我被語言、城市與他人詩句搬運之後，還剩下甚麼。主編《聲韻詩刊》、出任香港國際詩歌之夜執行總監，把這種跨界由詩學變成制度；2017年香港藝術發展獎藝術新秀獎與2019年海子詩歌獎，正是這條廣東—澳門—香港—華語世界路線的路標。",
+  "bioLong": "Chris Song (born in Guangdong in 1985, long based in Hong Kong, and now Assistant Professor of English and Chinese Translation at the University of Toronto Scarborough) writes bilingually and treats translation as a second act of composition. From early bilingual collections and Strolling to Mirror Me and Whisky Effusions, his poems test how a self survives being carried across languages and cities. Chief editor of Voice & Verse Poetry Magazine and Babel, and co-curator of International Poetry Nights in Hong Kong, he won the 2017 Hong Kong Arts Development Award for Young Artist and the 2019 Haizi Poetry Prize.",
+  "bioLongZh": "宋子江（Chris Song）1985年生於廣東，長居香港，現任多倫多大學士嘉堡分校英漢翻譯助理教授；他的寫作本身就是雙語的，翻譯則是第二次創作。由早期雙語詩集、《千行》到《自噬之花》《格物尋人》，他反覆追問：一個自我被語言、城市與他人詩句搬運之後，還剩下甚麼。他主編《聲韻詩刊》與國際翻譯期刊《Babel》，並與北島共同策劃香港國際詩歌之夜；曾獲2017年香港藝術發展獎藝術新秀獎及2019年海子詩歌獎。",
   "knowZh": "《自噬之花》的英文書名不用 suicide flower 而用 Mirror Me：譯詩是映出本然，譯文也是我之鏡像。",
   "geo": {
    "lat": 22.319,
@@ -14,8 +14,8 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "chen_tszhim": {
-  "bioLong": "Chan Tsz Him, who says he caught the first train of the 1980s, took his PhD in Chinese language and literature at CUHK and teaches at Hong Kong Baptist University's Language Centre. The poetry of Fertile Shadow and Ghost Fire and Human Forms grows in dim places — shadows that turn out fertile, ghost-fires that take human shape — while the prose of Describing Monsters and Learning to Smile watches the same strangeness by daylight. Editing the sound anthology Ear Nest and working for years on 字花 and writing education, he treats listening as a literary method.",
-  "bioLongZh": "陳子謙自言趕上八十年代頭班車，香港中文大學中國語言及文學系哲學博士，任教浸會大學語文中心。詩集《豐饒的陰影》《鬼火與人形》專寫暗處：陰影原來豐饒，鬼火漸漸長出人形；散文集《怪物描寫》《學習微笑》則在日光下端詳同一種怪異。他編聲音文集《耳窩》，長年參與《字花》編務與寫作教育，把聆聽當作文學方法。",
+  "bioLong": "Chan Tsz-him, born in Hong Kong in the early 1980s, holds a PhD in Chinese Language and Literature from the Chinese University of Hong Kong and teaches at Hong Kong Baptist University's Language Centre. His poetry collections Rich Shadows and Will-o'-the-Wisp and Human Form (2021) probe the dark corners of everyday life, while prose books Describing Monsters and Learning to Smile examine the same strangeness in daylight. An editor of Fleurs des Lettres and the sound anthology Ear Nest, he treats attentive listening as a literary method.",
+  "bioLongZh": "陳子謙八十年代初生於香港，香港中文大學中國語言及文學系哲學博士，任教香港浸會大學語文中心。詩集《豐饒的陰影》（2016）與《鬼火與人形》（2021）專注書寫日常暗處的幽光與記憶餘燼；散文集《怪物描寫》《學習微笑》則在日光下端詳同一種怪異。他編有聲音文集《耳窩》，長期參與《字花》編務與寫作教育。",
   "knowZh": "他自述「覬覦詩，天性卻親近散文」，並在《明報》時代版寫專欄「飄流窗口」。",
   "geo": {
    "lat": 22.319,
@@ -27,8 +27,8 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "zheng_zhengheng": {
-  "bioLong": "Matthew Cheng (born 1981) is a Hong Kong poet who thinks like a film editor. The First Book of Recollection (2007) already spliced poems with his own photographs; The Book After Recollection and Recollections kept cutting between trams, old streets, cinemas and journeys, while the prose of A Walk Down Recollection Road walks the same city at street level. President of the Hong Kong Film Critics Society from 2022 to 2025, editor of more than thirty volumes including an anthology of 1950s Hong Kong poetry, and an Iowa International Writing Program participant in 2015, he has archived Hong Kong by montage rather than monument.",
-  "bioLongZh": "鄭政恆1981年生，是以剪接師思維寫詩的香港詩人。《記憶前書》（2007）已把詩與自己拍的照片並置；《記憶後書》《記憶之中》繼續在電車、舊街、戲院與遠遊之間跳切，散文集《記憶散步》則以步行速度重走同一座城。他2022至2025年任香港電影評論學會會長，編書三十餘種，包括《五○年代香港詩選》，2015年參加愛荷華國際寫作計劃——他存檔香港的方式是蒙太奇，不是紀念碑。",
+  "bioLong": "Matthew Cheng Ching-hang (born 1981) graduated from the Hong Kong Institute of Education and is a Research Officer at Lingnan University's Institute for Advanced Studies in Chinese Culture. A poet, film critic, and host of RTHK's Book Club, he juxtaposes verse with his own photography in Notes Before Memory (2007), followed by Notes After Memory (2016) and Recollections (2018). Winner of the Hong Kong Arts Development Award for Artist of the Year (2013, 2025) and President of the Hong Kong Film Critics Society (2022–2025), he has edited over thirty books, including An Anthology of Hong Kong Poetry in the 1950s.",
+  "bioLongZh": "鄭政恆1981年生，香港培正中學及香港教育學院畢業，現任嶺南大學環球中國文化高等研究院研究主任及香港電台《開卷樂》主持。他以剪接師思維寫詩，《記憶前書》（2007）將詩與攝影並置，續作《記憶後書》（2016）、《記憶之中》（2018）與散文集《記憶散步》（2018）穿梭電車、舊街與域外行旅。他於2013及2025年兩度獲香港藝術發展獎年度最佳藝術家獎，2022至2025年任香港電影評論學會會長，編書逾三十種，包括《五○年代香港詩選》。",
   "knowZh": "《記憶前書》是詩與攝影合集，攝影分「異城志」「無聲戲」「安魂曲」三輯。",
   "geo": {
    "lat": 22.319,
@@ -40,8 +40,8 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "zhou_hanhui": {
-  "bioLong": "Chow Hon-fai (born 26 November 1979), raised in Lower Ngau Tau Kok Estate and later living in Sheung Shui, built his reputation estate by estate. Long Take, Light Hidden in Dust and Earth Held in the Heart follow residents the city overlooks — the sex worker, the young mother, the boy who stole his father's wallet — in plain lines that keep a Christian attention to rescue without preaching. His Hong Kong public-housing sequence, street gazetteers and food poems together form a ground-level census of the city; the Iowa International Writing Program invited him in 2018, and Taipei Poetry Festival featured him in 2023.",
-  "bioLongZh": "周漢輝1979年11月26日生，在牛頭角下邨成長，後遷上水，名聲是一邨一邨寫出來的。《長鏡頭》《光隱於塵》《地納於心》跟隨城市視而不見的人：死於嫖客之手的妓女、丟棄嬰孩的年輕母親、偷父親錢包的少年；筆法樸素，內裡有宗教的拯救之思，卻不說教。公屋詩系、街道地誌詩與飲食詩系合起來，是這座城的一次地面人口普查；2018年他受邀愛荷華國際寫作計劃，2023年為臺北詩歌節重點詩人。",
+  "bioLong": "Chow Hon-fai (born November 26, 1979) grew up in Lower Ngau Tau Kok Estate, moved to Sheung Shui, and graduated from the Open University of Hong Kong (now Hong Kong Metropolitan University). Across Long Take (2010), Light Hidden in Dust (2019), and Earth Held in Heart (2023), he follows people overlooked by the city with unadorned precision and quiet moral gravity. His public-housing, street-topography, and food poems form a ground-level census of Hong Kong; he attended the 2018 Iowa International Writing Program and was a featured poet at the 2023 Taipei Poetry Festival.",
+  "bioLongZh": "周漢輝1979年11月26日生，在牛頭角下邨成長、後遷上水，畢業於香港公開大學（現香港都會大學）。詩集《長鏡頭》（2010）、《光隱於塵》（2019）與《地納於心》（2023）專注凝視城市邊緣的基層人物，筆法樸素綿密，在日常轉折中流露人文關懷。他的「公屋詩系」、街道地誌詩與飲食詩系合起來是一部香港地面群像；2018年受邀美國愛荷華國際寫作計劃，2023年為臺北詩歌節重點詩人。",
   "knowZh": "《光隱於塵》曾捲入2021年香港文學雙年獎獎項消失事件，他以《地納於心》再次歸來。",
   "geo": {
    "lat": 22.494,
@@ -53,8 +53,8 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "tsang_wingchung": {
-  "bioLong": "Tsang Wing-chung, born in Hong Kong in October 1990, teaches, lectures and judges literary prizes, and was a founding member of the poetry society 煩惱詩社. In Precept, Harmony, Co-cultivation refusal becomes an ethic: not wanting an embrace while someone outside is busy ending their life. The prose collections Thousand Bird Tracks and Boat Across the Floating World — named for a Tokyo station between Ukima and Funado — extend that care into kayaking, classrooms and crossing over. He has won the Chinese Literature Creation Award, University Literary Award and Youth Literary Award in poetry.",
-  "bioLongZh": "曾詠聰1990年10月生於香港，任教師、講者與文學獎評審，是煩惱詩社創社成員。詩集《戒和同修》把拒絕寫成倫理：不想擁抱的此刻，外面有人忙著輕生。散文集《千鳥足》與《浮間舟渡》——書名取自東京浮間與舟渡之間的車站——把這份照顧延伸到獨木舟、課室與跨越。他曾獲中文文學創作獎、大學文學獎與青年文學獎詩組冠軍。",
+  "bioLong": "Tsang Wing-chung, born in Hong Kong in October 1990 and a graduate of Hong Kong Baptist University's Department of Chinese Language and Literature, teaches, lectures, judges literary prizes, and was a founding member of the Worry Poetry Society. In Precept, Harmony, Co-cultivation (2019), refusal becomes an ethic: \"I do not want, while we embrace, someone outside busy ending their life.\" His prose collections Thousand Bird Tracks and Ukima-Funado (2025)—named after a Tokyo station straddling Ukima and Funado—extend that care into kayaking, classrooms, and crossing over. He has won first prizes in poetry at the Chinese Literature Creation Award, University Literary Award, and Youth Literary Award.",
+  "bioLongZh": "曾詠聰1990年10月生於香港，香港浸會大學中國語言文學系畢業，現任教師、講者與文學獎評審，亦為煩惱詩社創社成員。詩集《戒和同修》（2019）把「拒絕」寫成倫理，代表作〈拒絕〉寫道：「我不想我們擁抱的此刻／外面有人忙著輕生」。散文集《千鳥足》與《浮間舟渡》（2025）——書名取自東京北區與板橋區之間的浮間舟渡站——把這份關懷延伸到獨木舟、課室與生命渡口。他曾獲中文文學創作獎、大學文學獎與青年文學獎詩組冠軍。",
   "knowZh": "《浮間舟渡》後記寫他在西貢學獨木舟，由一星星章考至最高級別，差少許當上教練。",
   "geo": {
    "lat": 22.319,
@@ -66,8 +66,8 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "yim_honyam": {
-  "bioLong": "Yim Hon-yam, a post-1990 Hong Kong poet, graduated in Chinese from Lingnan University, took a master's at CUHK, and teaches secondary school and creative-writing classes. His collection Between Breaking and Beating (2022) watches waves break and strike; his criticism Illusion and Reconciliation pursues the same motion in other poets, reading Hong Kong and Taiwan contemporaries poem by poem before closing with the aphoristic Game of Loneliness. Creation, criticism and popular appreciation are, for him, three stances of one swordsmanship, and his Ming Pao column introduced new poems to general readers.",
-  "bioLongZh": "嚴瀚欽是九十後香港詩人，嶺南大學中文系畢業，中大中文系碩士，現為中學教師與文學創作班導師。詩集《碎與拍打之間》（2022）看浪如何碎、如何拍打；評論集《錯覺與和解》在其他詩人身上追蹤同一動作，逐首細讀港台同代詩作，最後以札記式的「寂寞的遊戲」收束。創作、論述、賞析在他是同一套劍術的三種身法，他亦曾在《明報》撰寫新詩推介專欄。",
+  "bioLong": "Yim Hon-yam is a post-1990s Hong Kong poet who graduated in Chinese from Lingnan University and earned an MA in Chinese Language and Literature from CUHK. A secondary school teacher, writing tutor, and podcast co-host of 'See Poetry Tonight', he observes waves breaking in his debut poetry collection Between Shatter and Breaking (2022) and reads contemporary Hong Kong and Taiwan poets closely in his critical volume Illusion and Reconciliation.",
+  "bioLongZh": "嚴瀚欽是九十後香港詩人，嶺南大學中文系畢業，香港中文大學中國語言及文學系文學碩士，現任中學教師、文學創作班導師及 podcast「今晚See詩先」主持之一。詩集《碎與拍打之間》（2022）細寫浪與城市的錯位；評論集《錯覺與和解》則逐首細讀港台同代詩作，並曾於《明報》撰寫新詩推介專欄。",
   "knowZh": "他的〈偶遇〉獲2023年大學文學獎新詩組冠軍，評論則獲同年青年文學獎評論組冠軍。",
   "geo": {
    "lat": 22.319,
@@ -79,8 +79,8 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "lo_chunyu": {
-  "bioLong": "Lo Chun-yu, a post-1990 Hong Kong writer and lecturer at the Education University of Hong Kong's Centre for Language in Education, researches Hong Kong literature, travel writing and Ming–Qing poetics. Her collection Ground of No Retreat (2024) is built in six movements — colourless sleep, ground of no turning back, lightless sea, nightless forest, touchless dream, and the title ground itself — crossing night, dream, sea and trees toward family history and death. Writing, she says, is a reverent knocking; she has taken Buddhist refuge, and the poems keep that posture of asking without grasping.",
-  "bioLongZh": "盧真瑜是九十後香港寫作者，任教香港教育大學語文教育中心，研究香港文學、旅遊文學及明清詩學。詩集《入不退地》（2024）分六輯——無色之眠、無退轉地、無光之海、無夜之森、無觸之夢、入不退地——以夜、夢、海、樹穿梭成長、家族史與死亡。她自言寫作像虔誠叩問，現已皈依；詩也保持這種只叩問、不攫取的姿態。",
+  "bioLong": "Lo Chun-yu is a post-1990s Hong Kong writer and poet who graduated from the Education University of Hong Kong, earned an MPhil/MA at CUHK, and lectures at EdUHK's Centre for Language in Education, researching Hong Kong literature, travel writing, and Ming–Qing poetics. Her debut poetry collection Entering the Stage of Non-Retrogression (2024) weaves night, dreams, sea, and trees through growth, family history, and mortality.",
+  "bioLongZh": "盧真瑜是九十後香港寫作者與詩人，香港教育大學畢業、香港中文大學碩士，現任香港教育大學語文中心講師，研究香港文學、文化旅遊及明清詩學。首本詩集《入不退地》（2024）分「無色之眠」「無退轉地」「無光之海」「無夜之森」「無觸之夢」「入不退地」六輯，以夜、夢、海、樹穿梭成長、家族史與生死體悟。",
   "knowZh": "詩集《入不退地》（2024）分六輯書寫夜、夢、海與家族史，並研究香港文學、旅遊文學與明清詩學。",
   "geo": {
    "lat": 22.319,
@@ -157,7 +157,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "yang_qingxiang": {
-  "bioLong": "Yang Qingxiang, born in 1980, is a poet-critic and professor at Renmin University whose essay collection Post-80s, What to Do named a generation's predicament. The poetry runs on a parallel track: These Years, in the Human World compresses daily fragments into截句, I Choose to Cry and Love You declares a 'new scar' poetics that answers nothingness with crying and love, and The World Equals Zero pushes speculation to its limit. Winner of the Lu Xun Literature Prize, Feng Mu Prize and Mao Dun Newcomer Prize, he writes as both the generation's diagnostician and its patient.",
+  "bioLong": "Yang Qingxiang (born 1980) is a poet, critic, and professor at the School of Liberal Arts, Renmin University of China, whose essay collection What Should the Post-80s Do? named a generation's predicament. His poetry—from These Years in the Human World to I Choose to Weep and Love You and The World Equals Zero—forges 'New Scar Poetry' against nihilism. Winner of the Lu Xun Literary Prize, Feng Mu Literary Prize, and Mao Dun Newcomer Prize, he is both his generation's diagnostician and its witness.",
   "bioLongZh": "楊慶祥1980年生，詩人兼批評家，中國人民大學文學院教授，隨筆集《80後，怎麼辦》為一個世代的困境命名。詩走另一條軌道：《這些年，在人間》把日常碎片壓成截句，《我選擇哭泣和愛你》宣告「新傷痕詩歌」，以哭泣與愛對抗虛無，《世界等於零》把思辨推向極限。他曾獲魯迅文學獎、馮牧文學獎、茅盾文學新人獎，既是這個世代的診斷者，也是它的病人。",
   "knowZh": "《我選擇哭泣和愛你》已有英尼雙語版，譯者為 Yuyutsu R. D. Sharma 與劉曉丹。",
   "geo": {
@@ -266,7 +266,7 @@ window.POET_DETAIL_IPNHK = {
   "knowZh": "〈檸檬籃〉裏少年黎明離鄉，二十個檸檬只賣一皮阿斯特。",
   "geo": {
    "lat": 30.59,
-   "lon": 31.0,
+   "lon": 31,
    "placeZh": "埃及米努夫省",
    "birth": 1935,
    "death": null
@@ -484,7 +484,7 @@ window.POET_DETAIL_IPNHK = {
  "vivek_narayanan": {
   "bioLong": "Indian poet (b.1972) raised in Zambia, trained in anthropology at Stanford and creative writing at Boston University, co-editor of Almost Island. Universal Beach moves between India, southern Africa and the digital Anglophone world — Silk Smitha on a beach, car horns, cement, a line of Auden beside the Powerpuff Girls. Life and Times of Mr S compresses a life into one-line poems; After (2022), a decade's writing-through of Valmiki's Ramayana first called The Jewelled Deer, lets Ahalya the stone, Shiva and Dasaratha speak to contemporary violence.",
   "bioLongZh": "印度詩人（1972年生），在贊比亞長大，史丹福人類學、波士頓大學創意寫作訓練，《幾乎島嶼》合編者。《普遍海灘》在印度、南部非洲與數碼英語世界之間移動——海灘上的絲克·史密莎、汽車喇叭、水泥、奧登半行旁邊的飛天小女警。《S先生生平》把一生壓成一行詩；2022年《之後》是十年「寫穿」瓦爾米基《羅摩衍那》的成果，初名《寶石鹿》，讓石頭阿訶利耶、濕婆與十車王向當代暴力說話。",
-  "knowZh": "《之後》曾以《寶石鹿》為工作標題，獲哈佛拉德克利夫與紐約公共圖書館 fellowship 支持寫作。",
+  "knowZh": "詩集《之後》獲哈佛拉德克利夫高等研究院與紐約公共圖書館獎助金支持寫作。",
   "geo": {
    "lat": 13.08,
    "lon": 80.27,
@@ -521,7 +521,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "tian_yuan": {
-  "bioLong": "Chinese poet and scholar (b.1965, Luohe, Henan) who went to Japan in the early 1990s and writes in both Chinese and Japanese. Selected Poems of Tian Yuan gathers the Chinese work; the Japanese collections And So the Shore Was Born (2004) and Memory of Stones (2009, H氏 Poetry Prize) make a life between two countries into shore and stone. As translator and critic he is a bridge for Tanikawa Shuntaro — editing his Japanese selected poems, translating him into Chinese, and writing On Tanikawa Shuntaro (2010).",
+  "bioLong": "Chinese poet and scholar (born 1965, Luohe, Henan) who moved to Japan in the early 1990s and writes in both Chinese and Japanese. Selected Poems of Tian Yuan gathers his Chinese work, while his Japanese collections And So the Shore Was Born (2004) and Memory of Stones (2009, H-shi Poetry Prize) turn a life between two countries into shore and stone. As a translator and critic, he is a major bridge for Shuntarō Tanikawa—editing his selected Japanese poems, translating him into Chinese, and writing On Tanikawa Shuntaro (2010).",
   "bioLongZh": "中國詩人與學者（1965年生於河南漯河），九十年代初赴日，以中文與日語雙語寫作。《田原詩選》收中文作品；日語詩集《岸的誕生》（2004）與獲H氏詩歌大獎的《石頭的記憶》（2009），把兩國之間的人生寫成岸與石。作為譯者與批評家，他是谷川俊太郎的橋樑——編日文版谷川詩選、把谷川譯成中文，並著《谷川俊太郎論》（2010）。",
   "knowZh": "他以日語三首詩獲日本第一屆留學生文學獎，後來高橋睦郎曾向他提出36個問題。",
   "geo": {
@@ -887,7 +887,7 @@ window.POET_DETAIL_IPNHK = {
  "gleb_shulpyakov": {
   "bioLong": "Gleb Shulpyakov (born 28 January 1971 in Moscow), a Moscow State University journalism graduate and Novaya Yunost editor, writes poems, novels, travel essays and a play, Pushkin in America. The Flick (2001) won the Triumph Prize; Acorn (2007) and Letters to Yakub (2012) followed. Christopher Mattison's A Fireproof Box (2011), drawn from the first two books and shortlisted for the Best Translated Book Award, carries his neo-formal music and traveller's eye — Bosphorus blizzards, dacha cherries, Istanbul tulips — into English. He has translated Hughes, Hass and Auden into Russian.",
   "bioLongZh": "戈列博·舒普雅科夫（1971年1月28日生於莫斯科）畢業於莫斯科國立大學新聞系，任《新青年》編輯，寫詩、小說、遊記與戲劇《普希金在美國》。《彈指》（2001）獲勝利獎，其後有《橡實》（2007）與《給雅庫布的信》（2012）。英譯《防火箱》（2011）選自前兩集，入選最佳翻譯書獎決選，把博斯普魯斯的暴風雪、別墅的櫻桃與伊斯坦堡鬱金香帶入英語；他亦譯休斯、哈斯與奧登。",
-  "knowZh": "《防火箱》並非單一詩集，而是《彈指》與《橡實》等作的英譯選集。",
+  "knowZh": "英譯選集《防火箱》收錄了他自《彈指》與《橡實》等俄語詩集選出的代表作。",
   "geo": {
    "lat": 55.756,
    "lon": 37.617,
@@ -900,7 +900,7 @@ window.POET_DETAIL_IPNHK = {
  "jean_michel_espitallier": {
   "bioLong": "Jean-Michel Espitallier (born 4 October 1957 in Barcelonnette) is a French poet, editor and punk-rock drummer who co-founded the journal Java (1989–2006) and mapped a generation in the anthology Pièces détachées (2000) and panorama Caisse à outils (2006). His sampling and cut-up method remixes other people's texts: Gasoil (2000) reworks a 1902 manual on oil refining, Fantaisie bouchère (2001) turns butchery grotesque, Le théorème d'Espitallier (2003) parodies proof itself, En Guerre (2004) declares war on war, and Tueurs (2022) won the SGDL Grand Prize for Poetry.",
   "bioLongZh": "揚-米歇爾·埃斯比達列（1957年10月4日生於巴爾瑟洛內特）是法國詩人、編輯與朋克鼓手，共同創辦《Java》雜誌（1989–2006），並以詩選《碎片》（2000）與全景《工具箱》（2006）為一代法詩繪圖。他的取樣剪貼重混他人文本：《燃油》（2000）改寫1902年煉油手冊，《屠夫夢幻》（2001）把屠宰寫成怪誕劇，《埃斯比達列理論》（2003）戲仿證明本身，《在戰爭中》（2004）向戰爭宣戰，《殺手》（2022）獲法國文人協會詩歌大獎。",
-  "knowZh": "《燃油》的原料不是靈感，而是一本1902年的煉油與摻假技術手冊。",
+  "knowZh": "《燃油》以一本1902年的煉油與摻假技術手冊為素材，展現法國當代概念詩歌的拼貼實驗。",
   "geo": {
    "lat": 44.387,
    "lon": 6.65,
@@ -1418,7 +1418,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "derek_chung": {
-  "bioLong": "Derek Chung Kwok-keung (born 1961, Hong Kong), a University of Hong Kong arts graduate who studied under Lo Hong-lit, has worked as teacher, journalist and advertising creative director while writing poetry, essays, fiction, translation and criticism. His collections trace the city through ordinary objects: 圈定 Delineation (1997), 門窗風雨 Doors and Windows, Wind and Rain (2000), 生長的房子 A Growing House (2004, Hong Kong Biennial Award first prize), 只道尋常 Nothing Unusual (2012, first prize again), 開在馬路上的雨傘 Umbrellas Open on the Roads (2015), answering the Umbrella Movement, and 雨餘中一座明亮的房子 A Bright House in Residual Rain (2018), sixty-three poems remembering his mother. He received the Hong Kong Arts Development Award for Artist of the Year (Literary Arts) in 2015 and writes fiction as Chung Yik.",
+  "bioLong": "Derek Chung Kwok-keung (born 1961, Hong Kong), a University of Hong Kong arts graduate who studied under Lo Hong-lit, has worked as a teacher, journalist, and advertising creative director while writing poetry, essays, fiction, translation, and criticism. His collections trace Hong Kong through everyday objects: Delineation (1997), Doors and Windows, Wind and Rain (2000), A Growing House (2004, Hong Kong Biennial Award first prize), Nothing Unusual (2012, Biennial Award first prize), Umbrellas Open on the Roads (2015), and A Bright House in Residual Rain (2018), sixty-three poems remembering his mother. He received the Hong Kong Arts Development Award for Artist of the Year (Literary Arts) in 2015.",
   "bioLongZh": "鍾國強（1961年生於香港）畢業於香港大學文學院，師從羅忼烈，曾任教師、記者與廣告創作總監，兼寫詩、散文、小說、翻譯與評論。詩集以日常物件追蹤城市：《圈定》（1997）《門窗風雨》（2000）《生長的房子》（2004，香港中文文學雙年獎新詩組首獎）《只道尋常》（2012，再獲首獎）《開在馬路上的雨傘》（2015，回應雨傘運動）《雨餘中一座明亮的房子》（2018，六十三首懷念母親）。2015年獲香港藝術發展獎藝術家年獎（文學藝術），小說以筆名鍾逆發表。",
   "knowZh": "他被稱為香港的「街坊詩人」，以日常物件寫城市變遷與個人史。",
   "geo": {
@@ -1470,7 +1470,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "maozi": {
-  "bioLong": "Maozi, pen name of Yu Qing (born 3 January 1965 in Yidu, Hubei; living in Yichang), is a male poet who worked as a worker, salesman, freelancer and editor, and was sent down to the countryside as a child when his father was labelled a rightist. The Difficulties of Time, My Homesickness Is Different from Yours and Life Lessons (生活课) write small-city labour, ageing and a homesickness that points away from home, toward Prague or Istanbul. He has won the Yangtze River Poet of the Year, Wen Yiduo and Li Du prizes.",
+  "bioLong": "Maozi, pen name of Yu Qing (born 3 January 1965 in Yidu, Hubei; based in Yichang), worked as a factory worker, salesman, freelancer, and editor, and was sent to the countryside as a child during the Cultural Revolution. The Difficulties of Time, My Homesickness Is Different from Yours, and Life Lessons chronicle small-city labour, ageing, and a restless homesickness. He has won the Yangtze River Poet of the Year, Wen Yiduo, and Li Du poetry prizes.",
   "bioLongZh": "毛子本名余慶，1965年1月3日生於湖北宜都，現居宜昌，男性詩人。幼年因父親被打成右派隨家下放農村，做過工人、推銷員、個體戶與編輯。詩集《時間的難處》《我的鄉愁和你們不同》《生活課》寫小城勞動、衰老，以及一種背向故鄉、望向布拉格與伊斯坦布爾的鄉愁。曾獲揚子江詩刊年度詩人、聞一多詩歌獎與李杜詩歌獎。其詩痛感隱隱。",
   "knowZh": "五歲隨家下放農村，1978年父親落實政策後才回城；這段經歷是他鄉愁「和你們不同」的根源。",
   "geo": {
@@ -1639,7 +1639,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "yang_chiahsien": {
-  "bioLong": "Yang Chia-hsien (born 15 June 1978 in Kaohsiung) took her doctorate in Chinese literature at National Taiwan University and teaches at National Tsing Hua University, long curating the Taipei Poetry Festival. The Civilization of Holding One's Breath (2003), Your Voice Fills Time (2006), Werther the Maid (2010) and Golden Crow (2013) — named for the three-legged crow in the sun — fuse classical diction with a sharp modern perception, under Lu Xun, Eileen Chang and Yang Mu's influence. Token (信物, 2020) and essays from Sea Breeze and Sparks (2004) to Cat Asura extend the same precise, unsentimental lyric.",
+  "bioLong": "Yang Chia-hsien (born 15 June 1978 in Kaohsiung) earned her PhD in Chinese literature from National Taiwan University, teaches at National Tsing Hua University, and has long curated the Taipei Poetry Festival. The Civilization of Holding One's Breath (2003), Your Voice Fills Time (2006), Werther the Maid (2010), and Golden Crow (2013) fuse classical diction with sharp modern perception under the influence of Lu Xun, Eileen Chang, and Yang Mu. Token (2020) and essays from Sea Breeze and Sparks (2004) to Cat Asura extend the same precise, unsentimental lyric.",
   "bioLongZh": "楊佳嫻（1978年6月15日生於高雄）於國立台灣大學取得中國文學博士，任教國立清華大學，長期策展台北詩歌節。《屏息的文明》（2003）、《你的聲音充滿時間》（2006）、《少女維特》（2010）與以日中三足烏為名的《金烏》（2013），在魯迅、張愛玲與楊牧的影響下，把古典語彙與尖新的現代感知熔鑄一體。詩集《信物》（2020）與自《海風野火花》（2004）至《貓修羅》的散文，延續同一種精確而不煽情的抒情。",
   "knowZh": "《金烏》以太陽精魂三足烏為統攝意象；唐捐評其詩為「古典與尖新的結合」。",
   "geo": {
@@ -1758,7 +1758,7 @@ window.POET_DETAIL_IPNHK = {
  "koike_masayo": {
   "bioLong": "Masayo Koike (born 17 July 1959 in Tokyo) graduated from Tsuda University in international relations. I Began to Walk from the Water Town (1988), Fruit and Vegetable Festival (1991), The Bus That Never Comes (1997, Modern Poetry Camellia Prize), The Most Sensuous Room (1999, Takami Jun Prize), Ten Minutes before Dawn and Kolkata (2010, Hagiwara Sakutaro Award) explore everyday life and the self in quiet, luminous language. With Yasuhiro Yotsumoto she co-wrote the linked poems Poetry and Life; Leith Morton's Selected Poems introduced her in English.",
   "bioLongZh": "小池昌代（1959年7月17日生於東京）畢業於津田塾大學國際關係學系。《自水之町出發》（1988）、《蔬果節》（1991）、獲現代詩花椿獎的《永遠不來的巴士》（1997）、獲高見順獎的《最官能的房間》（1999）、《黎明前十分鐘》與獲萩原朔太郎獎的《加爾各答》（2010），以安靜明亮的語言探索日常與自我。她與四元康祐合著對詩《詩與生活》；萊斯·莫頓的英譯選集把她介紹給英語讀者。",
-  "knowZh": "她與四元康祐合著對詩《詩與生活》（2005），同批入選，是本批最直接的搭檔。",
+  "knowZh": "她與四元康祐合著對詩集《詩與生活》（2005），呈現兩位當代日本詩人的書信與詩歌對話。",
   "geo": {
    "lat": 35.68,
    "lon": 139.69,
@@ -1795,7 +1795,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "lu_yating": {
-  "bioLong": "Lu Yating is a Beijing-based poet, author of I Wish You Better (祝你太太好) and Asian Tiger Mosquito Solo (發揚亞洲虎蚊精神). Her poems move through rented rooms, food stalls, rain-soaked avenues and the body itself in a colloquial, streetwise voice that turns abruptly from comedy to exposure. In 〈這次別再像上次那樣〉 her hard natural curls become an emblem of disobedience that strangers can recognise across a street; in 〈水性〉 and 〈松林〉 the same directness opens onto drowning, snow and desire.",
+  "bioLong": "Lu Yating is a Beijing-based poet, author of I Wish You Better and Asian Tiger Mosquito Solo. Her poems move through rented rooms, street stalls, rain-soaked avenues, and the body in a colloquial, streetwise voice that turns abruptly from comedy to stark exposure. In poems such as 'Not Like Last Time Again', 'Water Nature', and 'Pine Forest', her directness opens onto disobedience, snow, and desire.",
   "bioLongZh": "路雅婷現居北京，著有詩集《祝你太太好》與《發揚亞洲虎蚊精神》。她的詩穿行於出租房、食攤、雨中的大街與身體本身，口語而市井，常由喜劇陡然轉向袒露。〈這次別再像上次那樣〉把天生硬捲髮寫成不服管束的標誌，陌生人隔街也能認出；〈水性〉〈松林〉則以同樣的直接，寫溺水、雪與慾望。她的句子常以日常物件與身體經驗為支點，幽默之下保留鋒利的自我審視。",
   "knowZh": "其詩〈發揚亞洲虎蚊精神〉寫虎蚊披黑白盔甲、專咬肉厚處，還開口請她「活活拍死我」。",
   "geo": {
@@ -1808,7 +1808,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "jiang_tao": {
-  "bioLong": "Jiang Tao, born in Tianjin in 1970, entered Tsinghua to study biomedical engineering, abandoned it for literature, and took his PhD in Chinese literature at Peking University, where he now teaches and edits New Poetry Review. He won the Liu Li'an Poetry Prize in 1997. The collections Bird Sutra and Good News are gathered with later work in A Day in the Cave (2017), whose four sections — 廂白營， 鳥經， 好消息， 郊區作風 — track a wry, cerebral lowering of rhetoric density: masks change, tones are weighed, and everyday life is cross-examined rather than sung.",
+  "bioLong": "Jiang Tao (born 1970, Tianjin) studied biomedical engineering at Tsinghua University before earning his PhD in Chinese literature at Peking University, where he now teaches and edits New Poetry Review. Winner of the 1997 Liu Li'an Poetry Prize, his collections Bird Sutra and Good News are gathered with later work in A Day in the Cave (2017), whose four sections track a wry, cerebral lowering of rhetorical density where everyday life is cross-examined rather than sung.",
   "bioLongZh": "姜濤1970年生於天津，考入清華修讀生物醫學工程，後棄工從文，於北京大學中文系獲博士學位，現任教於該系並主編《新詩評論》，1997年獲劉麗安詩歌獎。詩集《鳥經》《好消息》與後作合為《洞中一日》（2017），分「廂白營」「鳥經」「好消息」「郊區作風」四輯，呈現他自覺降低修辭密度的軌跡：不斷變換面具、拿捏語氣，盤問而非歌唱日常生活。",
   "knowZh": "《洞中一日》收1994年以來近百首詩，〈我們共同的美好生活〉為其中節選長詩。",
   "geo": {
@@ -1873,7 +1873,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "bai_hua": {
-  "bioLong": "Bai Hua, born in Chongqing in 1956, teaches Chinese at Southwest Jiaotong University and is counted among the Five Gentlemen of Sichuan, the lyric wing of China's Third Generation. Expression (1981) asked how a white emotion that cannot speak can be expressed; The Man Who Watches for Qi gathers 〈唯有舊日子帶給我們幸福〉 (1984) and 〈在清朝〉 (1986), where an imagined Qing dynasty mirrors Chengdu. Later came the narrative verse histories Shiji: 1950-1976 and Shiji: Late Qing to Republic, and the memoir Left: A Lyric Poet in Mao's Era.",
+  "bioLong": "Bai Hua (born 1956, Chongqing) teaches Chinese at Southwest Jiaotong University and is counted among the 'Five Gentlemen of Sichuan', the lyric wing of China's Third Generation. Expression (1981) asked how a silent emotion can be voiced; The Man Who Watches for Qi gathers 'Only the Old Days Bring Us Happiness' (1984) and 'In the Qing Dynasty' (1986), where an imagined Qing mirrors Chengdu. Later came the narrative verse histories Shiji: 1950–1976 and Shiji: Late Qing to Republic, and the memoir Left: A Lyric Poet in Mao's Era.",
   "bioLongZh": "柏樺1956年生於重慶，任教於西南交通大學人文學院中文系，位列「四川五君」，是第三代詩人中的抒情一翼。〈表達〉（1981）追問一種不會說話的白色情緒如何表達；《望氣的人》收〈唯有舊日子帶給我們幸福〉（1984）與〈在清朝〉（1986），後者以想像的清朝鏡照成都。其後有敘事詩史《史記：1950-1976》《史記：晚清至民國》與回憶錄《左邊：毛澤東時代的抒情詩人》。",
   "knowZh": "他自述好詩應有百分之三十獨創、百分之七十傳統——並自承這是反語。",
   "geo": {
@@ -1938,7 +1938,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "wang_xiaolong": {
-  "bioLong": "Wang Xiaolong, born in Qionghai, Hainan in August 1954 and long based in Shanghai, is a poet and documentary filmmaker regarded as a founder of China's colloquial, living-language poetry. Writing from the early 1980s between Misty Poetry and the Third Generation, he turned spoken urban language, irony and scene-setting into verse. Collections include 男人也要生一次孩子， 每個年代都有它的表情， 我的老吉普 and 每一首都是情歌 (2016), gathering work from 1981 to 2015 including 〈紀念〉 and 〈永恆的時刻〉; 〈所有人〉 (2023) shows the voice still at work.",
+  "bioLong": "Wang Xiaolong (born August 1954 in Qionghai, Hainan; long based in Shanghai) is a poet and documentary filmmaker regarded as a pioneer of China's colloquial, living-language poetry. Writing from the early 1980s between Misty Poetry and the Third Generation, he turned spoken urban diction, irony, and everyday scenes into verse. His collections include Men Should Give Birth Once Too, Every Era Has Its Own Expression, My Old Jeep, and Every Poem Is a Love Song (2016).",
   "bioLongZh": "王小龍1954年8月生於海南瓊海，久居上海，詩人兼紀錄片工作者，被視為中國口語詩的源頭人物之一。八十年代初在朦朧詩與第三代之間，他把口語、反諷與現場感寫成詩。詩集有《男人也要生一次孩子》《每個年代都有它的表情》《我的老吉普》與《每一首都是情歌》（2016，收1981至2015年作品，包括〈紀念〉〈永恆的時刻〉）；〈所有人〉（2023）顯示這聲音仍在運作。",
   "knowZh": "《每一首都是情歌》被評為他三十五年詩作的精選，〈紀念〉寫兒子對亡父由怨懟到和解。",
   "geo": {
@@ -2003,9 +2003,9 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "yu_fan": {
-  "bioLong": "Yu Fan, real name Chan Kwok-ping (曾國平）, born in 1964, is a Singapore poet and accountant, vice-president of the Singapore Literary Association and editor of Singapore Literary News. His collections include 草地裏的男生， 我們不知道的歸類 (2020), winner of the Singapore Literature Prize for Chinese poetry, and 查無此人 (2022), a sequence mourning his father and tracing the southward migration of Chinese families, published under his real name. 給自己和孤獨的星球， his ninth poetry collection, and the prose collection 致陌生人 appeared together in 2024.",
+  "bioLong": "Yu Fan, pen name of Chan Kwok-ping (born 1964), is a Singaporean poet and accountant, vice-president of the Singapore Literary Association, and editor of Singapore Literary News. His collections include Boys on the Grass, Classifications We Do Not Know (2020, winner of the Singapore Literature Prize for Chinese poetry), and Person Unknown (2022), a sequence mourning his father and tracing the southward migration of Chinese families. To Myself and the Lonely Planet and the prose collection To Strangers appeared in 2024.",
   "bioLongZh": "語凡原名曾國平，1964年生，新加坡詩人兼會計師，新加坡文藝協會副會長、《新加坡文藝報》主編。詩集包括《草地裏的男生》、獲新加坡文學獎華文詩歌獎的《我們不知道的歸類》（2020），以及以原名出版、悼念父親並追溯華人南遷的組詩《查無此人》（2022）。第九部詩集《給自己和孤獨的星球》與散文集《致陌生人》於2024年同時發佈。",
-  "knowZh": "他曾與同仁合編《赤道風》第101期，負責「赤道詩選」徵集——《赤道風》是刊物而非其詩集。",
+  "knowZh": "他曾與同仁合編新加坡文學刊物《赤道風》第101期，負責「赤道詩選」徵集工作。",
   "geo": {
    "lat": 1.35,
    "lon": 103.82,
@@ -2016,7 +2016,7 @@ window.POET_DETAIL_IPNHK = {
   "moveLines": {}
  },
  "zhou_yu": {
-  "bioLong": "Zhou Yu, born in 1986, lives in Mawei, Fuzhou, and is author of the poetry collections Two Kinds of Lives and Clearing Away Practices. She won the fourth Benteng Poetry Prize, the fifth Yangzi River Young Poet Award and journal prizes from Poetry Monthly and Guangxi Literature; her sequence Eternity and a Day later won a Jiangnan Poetry Award, praised for restrained, inward writing on women and family. Poems such as 〈兩種生活〉, 〈隱居〉 and 〈奇景〉 hold two lives — the essential light and the earthly daughter — in exact balance.",
+  "bioLong": "Zhou Yu (born 1986) lives in Mawei, Fuzhou, and is the author of the poetry collections Two Kinds of Lives and Clearing Away Practices. She has won the Benteng Poetry Prize, the Yangzi River Young Poet Award, and the Jiangnan Poetry Award for her sequence Eternity and a Day, praised for restrained, inward writing on women and family. Poems such as 'Two Kinds of Lives', 'Seclusion', and 'Marvel' hold spiritual light and earthly family life in quiet balance.",
   "bioLongZh": "周魚1986年生，居福州馬尾，著有詩集《兩種生活》與《清空練習》。她獲第四屆奔騰詩歌獎、第五屆揚子江青年詩人獎及《詩歌月刊》《廣西文學》刊物獎；組詩《永恆與一日》其後獲江南詩歌獎，評語稱其克制內斂，寫女性與家庭。〈兩種生活〉〈隱居〉〈奇景〉等詩把兩種生活——本質之光與塵世的女兒——精確地保持平衡。家庭、母親與日常空間在她筆下既具體又帶哲思。",
   "knowZh": "她的個人公眾號名為「白色之上的白色」，亦發表隨筆與攝影。",
   "geo": {

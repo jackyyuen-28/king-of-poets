@@ -4029,8 +4029,8 @@ window.POET_DATA = (function(){
       trail,
       label: `${shape}-${trail}`
     };
-    character.education = character.bio;
-    character.educationZh = `${character.bioZh} ${character.knowledgeZh}`;
+    character.education = character.knowledge || character.bio;
+    character.educationZh = character.knowledgeZh || character.bioZh;
     if(!character.knowledgeZh && character.quote && character.quote.source){
       character.knowledgeZh = `代表作：${character.quote.source}`;
     }
@@ -4056,16 +4056,16 @@ window.POET_DATA = (function(){
           move.poemZh = `「${move.nameZh || keyLabelZh}」——${srcStr}`;
         }
       }
-      move.quoteStatus = 'original-battle-caption';
+      if(!move.quoteStatus) move.quoteStatus = 'original-battle-caption';
       move.quoteStatusZh = '';
-      move.explanation = `${move.poem} (${keyLabel}, ${move.dmg} dmg, after ${move.src})`;
-      move.explanationZh = `${move.poemZh}（${keyLabelZh}，傷害 ${move.dmg}，取材自${move.src}）`;
+      move.explanation = `${move.poem} (${keyLabel}, ${move.dmg} dmg)`;
+      move.explanationZh = `${move.poemZh}（${keyLabelZh} · 傷害 ${move.dmg}）`;
     });
   });
 
   STAGES.forEach(stage => {
-    stage.education = `${stage.lore} The arena mechanic (${stage.gimmick}) is a play-focused interpretation of the location's atmosphere and literary associations; it does not claim to be a historical reconstruction.`;
-    stage.educationZh = `${stage.loreZh} 舞台機關（${stage.gimmick}）以場景氣氛與文學聯想為基礎設計，並非歷史重現或史實考證。`;
+    stage.education = stage.lore;
+    stage.educationZh = stage.loreZh;
   });
 
   return {

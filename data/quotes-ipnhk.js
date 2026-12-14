@@ -4,91 +4,91 @@ window.POET_QUOTES_IPNHK = {
   "quoteEn": "Wordless makes you uneasy.",
   "quoteZh": "失語使你難受",
   "source": "〈自噬之花〉，《自噬之花 Mirror Me》",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "chen_tszhim": {
   "quoteEn": "Open the door and see the mountain; close it, still the mountain.",
   "quoteZh": "開門見山，關門仍見山。",
   "source": "〈晚安，書店〉（見山書店一節）",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "zheng_zhengheng": {
   "quoteEn": "Everyone has their own unique garden of memory.",
   "quoteZh": "每個人都有自己獨特的記憶花園。",
   "source": "《記憶散步》作者自述",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "zhou_hanhui": {
   "quoteEn": "Our lives can bear dirt, but we love what is beautiful.",
   "quoteZh": "我們的生命耐髒，但我們喜歡美好。",
   "source": "《地納於心》書介引句",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "tsang_wingchung": {
   "quoteEn": "I do not want, while we embrace, someone outside busy ending their life.",
   "quoteZh": "我不想我們擁抱的此刻，外面有人忙著輕生。",
   "source": "〈拒絕〉（2021）",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "yim_honyam": {
   "quoteEn": "Illusions interlock to form the world; the world reconciles with illusion to form poetry.",
   "quoteZh": "錯覺環環相扣，形成了世界；世界與錯覺和解，形成了詩。",
   "source": "《錯覺與和解》札記（書名出處）",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "lo_chunyu": {
   "quoteEn": "I saw the world gently lifted and surrounded, vaster than hell.",
   "quoteZh": "我看見世界被溫柔掀起，包圍，而比地獄更遼闊。",
   "source": "〈觀海三首：藍海石白〉",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "xu_lizhi": {
   "quoteEn": "A screw fell to the ground / on this night of overtime.",
   "quoteZh": "一顆螺絲掉在地上／在這個加班的夜晚",
   "source": "〈一顆螺絲掉在地上〉（2014）",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "yang_biwei": {
   "quoteEn": "Endless Southeast Asia, endless Laos, endless Vientiane at dusk.",
   "quoteZh": "無盡東南亞，無盡老撾，無盡萬象黃昏此時。",
   "source": "〈下南洋：無盡〉",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "cao_shuying": {
   "quoteEn": "All things that flash past must be fairies.",
   "quoteZh": "所有一閃而過的事物，一定是妖精。",
   "source": "〈妖精〉，《金雪》",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "wang_erdong": {
   "quoteEn": "I must run faster, through Chu River and Han Street / in an emptiness never seen before.",
   "quoteZh": "我必須加速奔跑，在楚河漢街／從未有過的空曠中",
   "source": "〈母親，我在武漢送快遞〉",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "hu_sang": {
   "quoteEn": "An instant as eternity is the ideal way of remembering.",
   "quoteZh": "一瞬即永恆，是理想的記憶方式。",
   "source": "澎湃新聞訪談《對話胡桑：「一瞬即永恆」是理想的記憶方式》",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "high"
  },
  "yang_qingxiang": {
   "quoteEn": "Give your tears to the one they belong to, and then you can die.",
   "quoteZh": "把眼淚給了該給的人，就可以死了。",
   "source": "《我選擇哭泣和愛你》所收詩句（書評引述）",
-  "langNote": "原文／譯文",
+  "langNote": "中文原作／英譯",
   "confidence": "medium"
  },
  "saihate_tahi": {
@@ -890,12 +890,12 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "medium"
  },
  "yasuhiro_yotsumoto": {
-      "quoteEn": "a family is constituted; its members gather in a living room littered with fish bones and bird feathers",
-      "quoteZh": "他們構成家庭，聚集在散落著骨頭和羽毛的客廳，以和睦和爭吵結界短暫的永生。",
-      "source": "〈團圓〉（The Family Room, 2009），田原、劉沐晹譯（IPNHK專訪）",
-      "langNote": "原文／譯文",
-      "confidence": "high"
-  },
+  "quoteEn": "a family is constituted; its members gather in a living room littered with fish bones and bird feathers",
+  "quoteZh": "他們構成家庭，聚集在散落著骨頭和羽毛的客廳，以和睦和爭吵結界短暫的永生。",
+  "source": "〈團圓〉（The Family Room, 2009），田原、劉沐晹譯（IPNHK專訪）",
+  "langNote": "原文／譯文",
+  "confidence": "high"
+ },
  "yu_youyou": {
   "quoteEn": "at three o'clock in the morning you put your arms around a tree because there's no-one to put their arms around you",
   "quoteZh": "凌晨三點你抱住一棵樹，因為沒有人抱你",
@@ -1121,12 +1121,12 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "medium"
  },
  "you_yipiao": {
-      "quoteEn": "The tongue that bound us whole can no longer be found, / those nouns, verbs, adjectives, prepositions, and structures.",
-      "quoteZh": "我們分行，但不分開／不返回原地，不打回原形。",
-      "source": "〈祖先〉（Ancestors），《海圖：離散之書》／IPNHK 2026「讓石頭開花」",
-      "langNote": "原文／譯文",
-      "confidence": "high"
-  },
+  "quoteEn": "The tongue that bound us whole can no longer be found, / those nouns, verbs, adjectives, prepositions, and structures.",
+  "quoteZh": "我們分行，但不分開／不返回原地，不打回原形。",
+  "source": "〈祖先〉（Ancestors），《海圖：離散之書》／IPNHK 2026「讓石頭開花」",
+  "langNote": "原文／譯文",
+  "confidence": "high"
+ },
  "alvin_pang": {
   "quoteEn": "I want a bedroom so capacious I can park a Jaguar in it. Two Jaguars.",
   "quoteZh": "我想要一間大得能停進一輛積架的睡房。兩輛。",
@@ -1177,26 +1177,26 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "high"
  },
  "jiang_libo": {
-      "quoteEn": "No one knows those nail marks have yet to scab over on us, just as no one knows everyone is a nail, hammered inch by inch into that innocent body.",
-      "quoteZh": "沒有人知道那釘痕，至今尚未在我們身上獲得結痂，如同無人知曉，每個人都是一枚釘子，被一寸一寸釘入那無罪的身體。",
-      "source": "〈釘痕學〉（The Study of Nail Traces），IPNHK 2026「讓石頭開花」",
-      "langNote": "原文／譯文",
-      "confidence": "high"
-  },
+  "quoteEn": "No one knows those nail marks have yet to scab over on us, just as no one knows everyone is a nail, hammered inch by inch into that innocent body.",
+  "quoteZh": "沒有人知道那釘痕，至今尚未在我們身上獲得結痂，如同無人知曉，每個人都是一枚釘子，被一寸一寸釘入那無罪的身體。",
+  "source": "〈釘痕學〉（The Study of Nail Traces），IPNHK 2026「讓石頭開花」",
+  "langNote": "原文／譯文",
+  "confidence": "high"
+ },
  "li_nan": {
-      "quoteEn": "No one remembers this day / and no one needs to remember this day— / life has mountains and rivers, miraculous love.",
-      "quoteZh": "沒有人記得這一天了／也不需有人記得這一天了──／生命中有山有水，有神的愛。",
-      "source": "〈生日有感〉（Birthday Sentiments），IPNHK 2026「讓石頭開花」",
-      "langNote": "原文／譯文",
-      "confidence": "high"
-  },
+  "quoteEn": "No one remembers this day / and no one needs to remember this day— / life has mountains and rivers, miraculous love.",
+  "quoteZh": "沒有人記得這一天了／也不需有人記得這一天了──／生命中有山有水，有神的愛。",
+  "source": "〈生日有感〉（Birthday Sentiments），IPNHK 2026「讓石頭開花」",
+  "langNote": "原文／譯文",
+  "confidence": "high"
+ },
  "du_lulu": {
-      "quoteEn": "Even as the teeth of words gnaw again and again at my palm, / the golden syllables sifted from the water / shall belong to you.",
-      "quoteZh": "即使詞語的牙齒在我手心反覆咬噬，／從水裏篩出的金色音節／必將屬於你。",
-      "source": "〈祝辭〉（A Dedication），何麗明（Tammy Lai-Ming Ho）英譯，IPNHK 2026「讓石頭開花」",
-      "langNote": "原文／譯文",
-      "confidence": "high"
-  },
+  "quoteEn": "Even as the teeth of words gnaw again and again at my palm, / the golden syllables sifted from the water / shall belong to you.",
+  "quoteZh": "即使詞語的牙齒在我手心反覆咬噬，／從水裏篩出的金色音節／必將屬於你。",
+  "source": "〈祝辭〉（A Dedication），何麗明（Tammy Lai-Ming Ho）英譯，IPNHK 2026「讓石頭開花」",
+  "langNote": "原文／譯文",
+  "confidence": "high"
+ },
  "marin_sorescu": {
   "quoteEn": "the spoken word is a crossed frontier. By the act of saying something, I fail to say many other things",
   "quoteZh": "說出的話是一道被越過的邊界；我一開口說某件事，便沒能說出許多別的事",

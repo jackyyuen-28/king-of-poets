@@ -1,4 +1,4 @@
-/* Poetics Hub (Educational Modules) */
+/* Poetics Hub — Scholarly Educational Modules */
 .edu-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -11,7 +11,7 @@
   background: rgba(255, 255, 255, 0.06);
   color: #e6dcc6;
   border: 1px solid rgba(255, 215, 100, 0.28);
-  padding: 7px 14px;
+  padding: 7px 13px;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
@@ -34,32 +34,69 @@
   margin-bottom: 12px;
 }
 .edu-input, .edu-select {
-  background: rgba(12, 14, 22, 0.9);
+  background: rgba(12, 14, 22, 0.92);
   color: #f4ebd9;
-  border: 1px solid rgba(255, 215, 100, 0.3);
+  border: 1px solid rgba(255, 215, 100, 0.32);
   border-radius: 6px;
   padding: 6px 10px;
   font-size: 13px;
 }
 .edu-input { flex: 1; min-width: 180px; }
+.edu-count {
+  font-size: 12px;
+  color: #a8b3cf;
+  white-space: nowrap;
+}
 .edu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
   gap: 10px;
-  max-height: 55vh;
+  max-height: 54vh;
   overflow-y: auto;
   padding-right: 4px;
 }
 .edu-card {
-  background: rgba(20, 22, 34, 0.85);
+  background: rgba(20, 22, 34, 0.88);
   border: 1px solid rgba(255, 215, 100, 0.22);
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.edu-card.clickable {
+  cursor: pointer;
+}
+.edu-card.clickable:hover {
+  border-color: #ffd86b;
+  background: rgba(34, 38, 58, 0.94);
+}
+.edu-card-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.edu-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 215, 100, 0.35);
+  background: #101320;
+  flex-shrink: 0;
+}
+.edu-stage-thumb {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255, 215, 100, 0.28);
+  background: #101320;
 }
 .edu-card h4 {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   color: #ffd86b;
   font-size: 14px;
 }
@@ -71,24 +108,90 @@
 .edu-verse {
   background: rgba(255, 215, 100, 0.08);
   border-left: 3px solid #ffd86b;
-  padding: 6px 8px;
+  padding: 7px 10px;
   margin: 6px 0;
-  font-style: italic;
   color: #f9f2e3;
+  line-height: 1.55;
+}
+.edu-verse-en {
+  display: block;
+  margin-top: 3px;
+  color: #b8c4df;
+  font-style: italic;
+  font-size: 12px;
 }
 .edu-pill {
   display: inline-block;
   background: rgba(255, 215, 100, 0.14);
   color: #ffd86b;
-  border: 1px solid rgba(255, 215, 100, 0.3);
+  border: 1px solid rgba(255, 215, 100, 0.32);
   border-radius: 999px;
-  padding: 2px 8px;
-  font-size: 11px;
+  padding: 2px 9px;
+  font-size: 11.5px;
   margin: 2px 4px 2px 0;
   cursor: pointer;
 }
+.edu-pill:hover {
+  background: rgba(255, 215, 100, 0.3);
+}
+.edu-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #d8e1f5;
+}
+.edu-pager button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffd86b;
+  border: 1px solid rgba(255, 215, 100, 0.32);
+  border-radius: 5px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+.edu-pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.edu-detail {
+  background: rgba(16, 19, 32, 0.96);
+  border: 1px solid rgba(255, 215, 100, 0.35);
+  border-radius: 10px;
+  padding: 16px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.edu-detail-top {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.edu-detail-portrait {
+  width: 92px;
+  height: 92px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid #ffd86b;
+  flex-shrink: 0;
+}
+.edu-detail-section {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.edu-detail-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5ce1e6;
+  margin-bottom: 4px;
+  letter-spacing: 0.4px;
+}
 .edu-quiz-box {
-  background: rgba(20, 22, 34, 0.9);
+  background: rgba(20, 22, 34, 0.92);
   border: 1px solid rgba(255, 215, 100, 0.3);
   border-radius: 10px;
   padding: 16px;
@@ -107,8 +210,16 @@
   padding: 10px 12px;
   text-align: left;
   cursor: pointer;
-  font-size: 13px;
+  transition: all 0.15s ease;
 }
-.edu-quiz-opt:hover { background: rgba(255, 215, 100, 0.16); }
-.edu-quiz-opt.correct { background: rgba(46, 160, 67, 0.35); border-color: #3fb950; }
-.edu-quiz-opt.wrong { background: rgba(248, 81, 73, 0.3); border-color: #f85149; }
+.edu-quiz-opt:hover {
+  background: rgba(255, 215, 100, 0.16);
+}
+.edu-quiz-opt.correct {
+  background: rgba(46, 160, 67, 0.28);
+  border-color: #3fb950;
+}
+.edu-quiz-opt.wrong {
+  background: rgba(248, 81, 73, 0.25);
+  border-color: #f85149;
+}

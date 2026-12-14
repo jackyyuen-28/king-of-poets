@@ -826,6 +826,7 @@ babel_boss: {
   let loadingBypass = false; // true when re-entering startMatch after gate/timeout
   let gameMode = 'team3v3'; // arcade1v1 | tower | team3v3 | quick1v1
   let vsHuman = false;
+  let cpuPickMode = 'random'; // 'random' | 'manual'
   let aiDiff = 'NORMAL'; // EASY | NORMAL | HARD
   let time = 0;
 
@@ -913,7 +914,7 @@ babel_boss: {
   const tapTimes = {};
 
   // === 1P & 2P CUSTOMIZABLE KEYBOARD BINDINGS (Laptop + Numpad + Keyboard 2 friendly) ===
-  const KEYBIND_KEY = 'kop_keybinds_v1';
+  const KEYBIND_KEY = 'kop_keybinds_v2';
   const KEY_ACTIONS = [
     ['left', 'Move Left · 向左'],
     ['right', 'Move Right · 向右'],
@@ -928,7 +929,20 @@ babel_boss: {
     ['striker', 'Striker / EX · 援護爆氣'],
     ['super', 'MAX Super · 超必殺']
   ];
+  // Default: Left/Right Split so 1P & 2P can play comfortably on ANY single keyboard without overlap
   const DEFAULT_KEYBINDS = {
+    p1: {
+      left: 'KeyA', right: 'KeyD', jump: 'KeyW', down: 'KeyS',
+      light: 'KeyF', heavy: 'KeyG', special: 'KeyR', special2: 'KeyT',
+      throw: 'KeyQ', roll: 'KeyE', striker: 'KeyV', super: 'KeyC'
+    },
+    p2: {
+      left: 'ArrowLeft', right: 'ArrowRight', jump: 'ArrowUp', down: 'ArrowDown',
+      light: 'KeyJ', heavy: 'KeyK', special: 'KeyL', special2: 'Semicolon',
+      throw: 'KeyU', roll: 'KeyI', striker: 'KeyO', super: 'Enter'
+    }
+  };
+  const SOLO_CLASSIC_PRESET = {
     p1: {
       left: 'KeyA', right: 'KeyD', jump: 'KeyW', down: 'KeyS',
       light: 'KeyJ', heavy: 'KeyK', special: 'KeyL', special2: 'Semicolon',
@@ -936,8 +950,8 @@ babel_boss: {
     },
     p2: {
       left: 'ArrowLeft', right: 'ArrowRight', jump: 'ArrowUp', down: 'ArrowDown',
-      light: 'Comma', heavy: 'Period', special: 'Slash', special2: 'Quote',
-      throw: 'BracketLeft', roll: 'BracketRight', striker: 'Backslash', super: 'Enter'
+      light: 'Numpad1', heavy: 'Numpad2', special: 'Numpad3', special2: 'Numpad4',
+      throw: 'Numpad5', roll: 'Numpad6', striker: 'NumpadDecimal', super: 'Numpad0'
     }
   };
   const NUMPAD_P2_PRESET = {
@@ -1209,12 +1223,16 @@ babel_boss: {
   }
   // Deterministic CPU preview: chosen once per selection session so the
   // select-screen rival matches the actual fight opponent.
-  function previewOpponent(sel){
+  function rerollPreviewOpponent(excludeIds){
+    const ex = new Set(excludeIds || []);
+    const pool = D.CHARS.filter(c => isPoetUnlocked(c) && !ex.has(c.id));
+    const usePool = pool.length ? pool : D.CHARS;
+    previewOppId = usePool[Math.floor(Math.random() * usePool.length)].id;
+    return D.charById(previewOppId);
+  }
+  function previewOpponent(){
     if(p2Team.length) return D.charById(p2Team[0]);
-    if(!previewOppId || previewOppId === sel.id){
-      const pool = D.CHARS.filter(c => c.id !== sel.id);
-      previewOppId = pool[Math.floor(Math.random() * pool.length)].id;
-    }
+    if(!previewOppId) return rerollPreviewOpponent(p1Team);
     return D.charById(previewOppId);
   }
 
@@ -1243,20 +1261,27 @@ babel_boss: {
 
   function openKeyConfigModal(){
     listeningBind = null;
-    const renderRows = (player) => KEY_ACTIONS.map(([act, label]) => `
+    const p1Codes = new Set(Object.values(KEYBINDS.p1));
+    const p2Codes = new Set(Object.values(KEYBINDS.p2));
+    const conflicts = new Set([...p1Codes].filter(c => p2Codes.has(c)));
+    const renderRows = (player) => KEY_ACTIONS.map(([act, label]) => {
+      const code = KEYBINDS[player][act];
+      const clash = conflicts.has(code);
+      return `
       <div class="move-row" style="align-items:center;">
         <span>${label}</span>
-        <button class="keycfg-btn" data-player="${player}" data-act="${act}">${formatKeyCode(KEYBINDS[player][act])}</button>
-      </div>
-    `).join('');
+        <button class="keycfg-btn" style="${clash ? 'border-color:#ff4d6d;color:#ff8fa3;' : ''}" data-player="${player}" data-act="${act}">${formatKeyCode(code)}${clash ? ' ⚠' : ''}</button>
+      </div>`;
+    }).join('');
     modalBody.innerHTML = `
       <p class="keycfg-note">
-        <b>單鍵盤雙人／外接第二副鍵盤（Keyboard 2）設定：</b>瀏覽器安全限制無法區分兩副鍵盤按下「同一個字元鍵」，因此外接第二副鍵盤時，請將該鍵盤或右側按鍵綁定為與 1P 不重疊的按鍵（例如右側標點鍵或 Numpad 數字鍵）。點按下方任一按鍵鈕，再按下想綁定的按鍵即可生效。
+        <b>雙人同鍵盤分區預設（無衝突）：</b>1P 使用鍵盤左半部（<b>WASD</b> 移動 + <b>F / G / R / T / Q / E / V / C</b> 攻擊），2P 使用鍵盤右半部（<b>方向鍵</b> 移動 + <b>J / K / L / ; / U / I / O / Enter</b> 或 <b>Numpad</b> 攻擊）。點按任一按鍵鈕即可自訂；<code>H</code> 鍵已移除，不會再誤觸彈窗。
+        ${conflicts.size ? '<br><span style="color:#ff8fa3;font-weight:700;">⚠ 偵測到 1P 與 2P 按鍵重疊，請重新綁定標記 ⚠ 的按鍵或套用預設。</span>' : ''}
       </p>
       <div class="keycfg-presets">
-        <button id="preset-laptop" class="ui-btn accent">💻 筆記本雙人預設 (2P 用 , . / ' [ ] \ Enter)</button>
-        <button id="preset-numpad" class="ui-btn">🔢 數字鍵區預設 (2P 用 Numpad 1-6/./0)</button>
-        <button id="preset-reset-keys" class="ui-btn">↺ 全部重設</button>
+        <button id="preset-split" class="ui-btn accent">🎮 雙人左右分區預設 (1P: WASD+FGRT · 2P: 方向+JKL;)</button>
+        <button id="preset-solo" class="ui-btn">🕹️ 單人經典預設 (1P: WASD+JKL;Space · 2P: Numpad)</button>
+        <button id="preset-numpad" class="ui-btn">🔢 數字鍵雙人 (1P: WASD+FGRT · 2P: Numpad 1-6/0)</button>
       </div>
       <div class="keycfg-cols">
         <div class="guide-box">
@@ -1278,19 +1303,19 @@ babel_boss: {
         btn.textContent = '請按任意鍵...';
       });
     });
-    const pLap = document.getElementById('preset-laptop');
+    const pSplit = document.getElementById('preset-split');
+    const pSolo = document.getElementById('preset-solo');
     const pNum = document.getElementById('preset-numpad');
-    const pRes = document.getElementById('preset-reset-keys');
-    if(pLap) pLap.onclick = () => {
+    if(pSplit) pSplit.onclick = () => {
       KEYBINDS = { p1: Object.assign({}, DEFAULT_KEYBINDS.p1), p2: Object.assign({}, DEFAULT_KEYBINDS.p2) };
+      saveKeybinds(); openKeyConfigModal();
+    };
+    if(pSolo) pSolo.onclick = () => {
+      KEYBINDS = { p1: Object.assign({}, SOLO_CLASSIC_PRESET.p1), p2: Object.assign({}, SOLO_CLASSIC_PRESET.p2) };
       saveKeybinds(); openKeyConfigModal();
     };
     if(pNum) pNum.onclick = () => {
       KEYBINDS = { p1: Object.assign({}, DEFAULT_KEYBINDS.p1), p2: Object.assign({}, NUMPAD_P2_PRESET) };
-      saveKeybinds(); openKeyConfigModal();
-    };
-    if(pRes) pRes.onclick = () => {
-      KEYBINDS = { p1: Object.assign({}, DEFAULT_KEYBINDS.p1), p2: Object.assign({}, DEFAULT_KEYBINDS.p2) };
       saveKeybinds(); openKeyConfigModal();
     };
   }
@@ -1304,10 +1329,10 @@ babel_boss: {
         <div class="guide-box">
           <h3>CONTROLS · 街機操作指南</h3>
           <div class="move-row"><span class="move-key">${formatKeyCode(KEYBINDS.p1.left)}/${formatKeyCode(KEYBINDS.p1.right)} · ${formatKeyCode(KEYBINDS.p1.jump)} · ${formatKeyCode(KEYBINDS.p1.down)}</span><span>1P Move, Jump, Block (2P: ${formatKeyCode(KEYBINDS.p2.left)}/${formatKeyCode(KEYBINDS.p2.right)} · ${formatKeyCode(KEYBINDS.p2.jump)} · ${formatKeyCode(KEYBINDS.p2.down)})</span></div>
-          <div class="move-row"><span class="move-key">J · K · S+K</span><span>Light · Heavy · Low Sweep Launcher (輕攻擊 / 重擊 / 下段掃腿)</span></div>
-          <div class="move-row"><span class="move-key">L · ; (or S+L)</span><span>Signature Special 1 &amp; Special 2 (兩大代表詩作必殺技)</span></div>
-          <div class="move-row"><span class="move-key">U · I</span><span>Guard-Break Throw · Phantom Step (破防詩摔 / 無敵幻影步閃避)</span></div>
-          <div class="move-row"><span class="move-key">O</span><span>3v3 Striker Assist / 1v1 EX Burst (隊友援護或爆氣強化，消耗33%氣)；同流派援護：攻擊 +5%、分數 ×1.25（主副流派交叉 +2.5%／×1.10）；同流派對手開場雙方儲氣 +8%</span></div>
+          <div class="move-row"><span class="move-key">${formatKeyCode(KEYBINDS.p1.light)} · ${formatKeyCode(KEYBINDS.p1.heavy)} · ${formatKeyCode(KEYBINDS.p1.down)}+${formatKeyCode(KEYBINDS.p1.heavy)}</span><span>Light · Heavy · Low Sweep Launcher (輕攻擊 / 重擊 / 下段掃腿)</span></div>
+          <div class="move-row"><span class="move-key">${formatKeyCode(KEYBINDS.p1.special)} · ${formatKeyCode(KEYBINDS.p1.special2)}</span><span>Signature Special 1 &amp; Special 2 (兩大代表詩作必殺技)</span></div>
+          <div class="move-row"><span class="move-key">${formatKeyCode(KEYBINDS.p1.throw)} · ${formatKeyCode(KEYBINDS.p1.roll)}</span><span>Guard-Break Throw · Phantom Step (破防詩摔 / 無敵幻影步閃避)</span></div>
+          <div class="move-row"><span class="move-key">${formatKeyCode(KEYBINDS.p1.striker)}</span><span>3v3 Striker Assist / 1v1 EX Burst (隊友援護或爆氣強化，消耗33%氣)；同流派援護：攻擊 +5%、分數 ×1.25（主副流派交叉 +2.5%／×1.10）；同流派對手開場雙方儲氣 +8%</span></div>
           <div class="move-row"><span class="move-key">${formatKeyCode(KEYBINDS.p1.super)} / 2P:${formatKeyCode(KEYBINDS.p2.super)}</span><span>Unique MAX Desperation Super (每位詩人專屬大絕招，100%氣)</span></div>
           <div class="move-row"><span class="move-key">2P 攻擊預設 (可按 F2 自訂)</span><span>輕 <b>${formatKeyCode(KEYBINDS.p2.light)}</b> · 重 <b>${formatKeyCode(KEYBINDS.p2.heavy)}</b> · 技1 <b>${formatKeyCode(KEYBINDS.p2.special)}</b> · 技2 <b>${formatKeyCode(KEYBINDS.p2.special2)}</b> · 摔 <b>${formatKeyCode(KEYBINDS.p2.throw)}</b> · 閃 <b>${formatKeyCode(KEYBINDS.p2.roll)}</b> · 援 <b>${formatKeyCode(KEYBINDS.p2.striker)}</b></span></div>
         </div>
@@ -1500,6 +1525,11 @@ babel_boss: {
       openKeyConfigModal();
       return;
     }
+    const tag = e.target && e.target.tagName;
+    if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'){
+      if(e.code === 'Escape' && !modalOverlay.classList.contains('hidden')) closeMoveModal();
+      return;
+    }
     if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Slash','Quote'].includes(e.code)) e.preventDefault();
     if(e.repeat) return;
     keys[e.code] = true;
@@ -1523,13 +1553,10 @@ babel_boss: {
     }
     SND.init(); SND.resume();
 
-    if(e.code === 'KeyM'){ SND.muted = !SND.muted; if(SND.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); syncTopBar(); }
-    if(e.code === 'KeyB'){ SND.bgmOn = !SND.bgmOn; syncTopBar(); }
-    if(e.code === 'KeyT' && scene !== 'fight'){ vsHuman = !vsHuman; sfx.select(); syncTopBar(); }
+    if(e.code === 'KeyM' && scene !== 'fight'){ SND.muted = !SND.muted; if(SND.muted && 'speechSynthesis' in window) speechSynthesis.cancel(); syncTopBar(); }
+    if(e.code === 'KeyB' && scene !== 'fight'){ SND.bgmOn = !SND.bgmOn; syncTopBar(); }
     if(e.code === 'F2'){ e.preventDefault(); if(modalOverlay.classList.contains('hidden')) openKeyConfigModal(); else closeMoveModal(); }
-    if(e.code === 'KeyH'){
-      if(modalOverlay.classList.contains('hidden')) openMoveModal(); else closeMoveModal();
-    }
+    if(e.code === 'F1'){ e.preventDefault(); if(modalOverlay.classList.contains('hidden')) openMoveModal(); else closeMoveModal(); }
     if(e.code === 'Escape'){
       if(!modalOverlay.classList.contains('hidden')) closeMoveModal();
       else if(scene === 'fight') paused = !paused;
@@ -3734,20 +3761,10 @@ babel_boss: {
       if(pressed['ArrowLeft']  || pressed['KeyA']){ cursor = (cursor + list.length - 1) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
       if(pressed['ArrowDown']  || pressed['KeyS']){ cursor = (cursor + COLS) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
       if(pressed['ArrowUp']    || pressed['KeyW']){ cursor = (cursor + list.length - COLS) % list.length; selectPage = Math.floor(cursor / 24); sfx.move(); }
-      if(pressed['KeyF']){ cycleFilter('faction'); }
-      if(pressed['KeyR']){
-        const pool = list.filter(c => isPoetUnlocked(c) && !(gameMode === 'team3v3' && p1Team.length < 3 && p1Team.includes(c.id)) && !(gameMode === 'team3v3' && p1Team.length === 3 && p2Team.includes(c.id)));
-        const pickPool = pool.length ? pool : D.CHARS.filter(c => isPoetUnlocked(c));
-        if(pickPool.length){
-          const rnd = pickPool[Math.floor(Math.random() * pickPool.length)];
-          const idxR = list.indexOf(rnd);
-          if(idxR >= 0){ cursor = idxR; selectPage = Math.floor(idxR / 24); }
-          pickPoetFromSelect(rnd);
-        }
-      }
-      if((pressed['Enter'] || pressed['Space'] || pressed['KeyJ']) && list[cursor]) pickPoetFromSelect(list[cursor]);
+      if((pressed['Enter'] || pressed['Space'] || pressed[KEYBINDS.p1.light] || pressed[KEYBINDS.p2.light]) && list[cursor]) pickPoetFromSelect(list[cursor]);
       if(pressed['Escape']){
-        if(p1Team.length > 0){ p1Team.pop(); sfx.deny(); }
+        if(p2Team.length > 0){ p2Team.pop(); sfx.deny(); }
+        else if(p1Team.length > 0){ p1Team.pop(); sfx.deny(); }
         else { scene = 'title'; sfx.select(); }
       }
       for(const k in pressed) delete pressed[k];
@@ -3946,15 +3963,17 @@ babel_boss: {
   function pickPoetFromSelect(chosen){
     if(!chosen) return;
     if(!isPoetUnlocked(chosen)){ sfx.deny(); return; }
+    const manualP2 = vsHuman || cpuPickMode === 'manual';
     if(gameMode === 'team3v3'){
       if(p1Team.length < 3){
         if(p1Team.includes(chosen.id)){ sfx.deny(); return; }
         p1Team.push(chosen.id);
         sfx.select(); say(chosen.fullName);
-        if(p1Team.length === 3 && !vsHuman){
-          // Fully random 3-poet CPU team across all unlocked poets (no hardcoded Borges!)
+        if(p1Team.length === 3 && !manualP2){
           p2Team = [];
-          const pool = D.CHARS.filter(c => isPoetUnlocked(c) && !p1Team.includes(c.id)).map(c => c.id);
+          const leadOpp = previewOpponent();
+          if(leadOpp && !p1Team.includes(leadOpp.id)) p2Team.push(leadOpp.id);
+          const pool = D.CHARS.filter(c => isPoetUnlocked(c) && !p1Team.includes(c.id) && !p2Team.includes(c.id)).map(c => c.id);
           while(p2Team.length < 3 && pool.length > 0){
             p2Team.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
           }
@@ -3962,7 +3981,7 @@ babel_boss: {
           stagePage = Math.floor(stageCursor / 12);
           scene = 'stageSelect';
         }
-      } else if(vsHuman && p2Team.length < 3){
+      } else if(manualP2 && p2Team.length < 3){
         if(p2Team.includes(chosen.id)){ sfx.deny(); return; }
         p2Team.push(chosen.id);
         sfx.select(); say(chosen.fullName);
@@ -3973,10 +3992,20 @@ babel_boss: {
         }
       }
     } else if(gameMode === 'arcade1v1'){
-      p1Team = [chosen.id];
-      arcadeStageNum = 0;
-      sfx.select(); say(chosen.fullName);
-      buildArcadeOpponent(0);
+      if(p1Team.length === 0){
+        p1Team = [chosen.id];
+        arcadeStageNum = 0;
+        sfx.select(); say(chosen.fullName);
+        if(!manualP2){
+          buildArcadeOpponent(0);
+        }
+      } else if(manualP2){
+        p2Team = [chosen.id];
+        sfx.select(); say(chosen.fullName);
+        stageCursor = D.charById(p1Team[0]).homeStage || 0;
+        stagePage = Math.floor(stageCursor / 12);
+        scene = 'stageSelect';
+      }
     } else if(gameMode === 'tower'){
       p1Team = [chosen.id];
       const rank = getMasteryRank(chosen.id);
@@ -3989,15 +4018,17 @@ babel_boss: {
       // Quick 1v1
       if(p1Team.length === 0){
         p1Team = [chosen.id]; sfx.select(); say(chosen.fullName);
-        if(!vsHuman){
-          p2Team = [previewOpponent(chosen).id];
+        if(!manualP2){
+          let opp = previewOpponent();
+          if(opp.id === chosen.id) opp = rerollPreviewOpponent([chosen.id]);
+          p2Team = [opp.id];
           stageCursor = chosen.homeStage || 0;
           stagePage = Math.floor(stageCursor / 12);
           scene = 'stageSelect';
         }
       } else {
-        p2Team = [chosen.id]; sfx.select();
-        stageCursor = chosen.homeStage || 0;
+        p2Team = [chosen.id]; sfx.select(); say(chosen.fullName);
+        stageCursor = D.charById(p1Team[0]).homeStage || 0;
         stagePage = Math.floor(stageCursor / 12);
         scene = 'stageSelect';
       }
@@ -4178,13 +4209,20 @@ babel_boss: {
     p2G.addColorStop(0, '#00b4d8'); p2G.addColorStop(1, '#00509e');
     ctx.fillStyle = p2G; ctx.fillRect(W - 430, 22, 310, 32);
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.strokeRect(W - 430, 22, 310, 32);
-    drawOutlinedText(vsHuman ? 'PLAYER 2' : (gameMode === 'tower' ? 'TOWER GAUNTLET' : 'CPU RIVAL · 已定對手'), W - 275, 45, 'bold 20px Georgia, serif', '#ffffff', '#000', 'center');
+    const needSlots = gameMode === 'team3v3' ? 3 : 1;
+    const manualP2 = vsHuman || (cpuPickMode === 'manual' && gameMode !== 'tower');
+    const pickingP2 = manualP2 && p1Team.length >= needSlots;
+    const leftC = (pickingP2 && p1Team[0]) ? D.charById(p1Team[0]) : sel;
+    const rightHeader = vsHuman
+      ? (pickingP2 ? 'PLAYER 2 · 請 2P 選角' : 'PLAYER 2')
+      : (gameMode === 'tower' ? 'TOWER GAUNTLET' : (pickingP2 ? '手動選擇 AI 對手' : (cpuPickMode === 'manual' ? 'CPU · 1P 選完後自選 AI' : 'CPU · 隨機對手（已鎖定）')));
+    drawOutlinedText(rightHeader, W - 275, 45, 'bold 18px Georgia, "Noto Sans TC", serif', '#ffffff', '#000', 'center', 298);
 
-    drawOutlinedText('MEMBER SELECT', W/2, 54, '900 40px Georgia, "Times New Roman", serif', '#f5f2eb', '#001233', 'center');
+    drawOutlinedText(pickingP2 ? (vsHuman ? '2P SELECT' : 'AI SELECT') : 'MEMBER SELECT', W/2, 54, '900 38px Georgia, "Times New Roman", serif', pickingP2 ? '#5ce1e6' : '#f5f2eb', '#001233', 'center');
 
     // LEFT HUGE KOF XIII 1P PORTRAIT + MASTERY BADGE
     drawPanel(36, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', selUnlocked ? '#ff4d6d' : '#ffd166');
-    if(hasSel) SPRITES.drawPortrait(ctx, sel, 42, 78, 316, 340, false, 'attack');
+    if(hasSel) SPRITES.drawPortrait(ctx, leftC, 42, 78, 316, 340, false, 'attack');
     else {
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
       wrapText('無符合篩選的詩人', 200, 240, 280, 22, 2);
@@ -4215,7 +4253,7 @@ babel_boss: {
       wrapText(sel.unlockReq.label, 200, 290, 280, 17, 2);
     }
     drawPanel(36, 474, 328, 44, '#140818', '#ffffff');
-    drawOutlinedText(hasSel ? displayTitle(sel) : '— 無符合詩人 —', 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center', 312);
+    drawOutlinedText(hasSel ? displayTitle(leftC) : '— 無符合詩人 —', 200, 502, 'bold 17px Georgia, "Noto Sans TC", sans-serif', '#ffffff', '#000', 'center', 312);
 
     // 1P 3-Slot Team Boxes (Bottom Left)
     const slotCount = gameMode === 'team3v3' ? 3 : 1;
@@ -4232,8 +4270,8 @@ babel_boss: {
       }
     }
     if(hasSel){
-      drawFittedText(`[L] ${sel.moves.special.nameZh} · [;] ${sel.moves.special2.nameZh}`, 36, 648, 328, 'bold 13px "Noto Sans TC", sans-serif', '#80ed99', 'left', 10);
-      drawFittedText(`[SPACE] ${sel.moves.super.nameZh}  |  Lv.${selRank.lv} ${selRank.zh}`, 36, 667, 328, 'bold 13px "Noto Sans TC", sans-serif', '#ffd166', 'left', 10);
+      drawFittedText(`[${formatKeyCode(KEYBINDS.p1.special)}] ${leftC.moves.special.nameZh} · [${formatKeyCode(KEYBINDS.p1.special2)}] ${leftC.moves.special2.nameZh}`, 36, 648, 328, 'bold 13px "Noto Sans TC", sans-serif', '#80ed99', 'left', 10);
+      drawFittedText(`[${formatKeyCode(KEYBINDS.p1.super)}] ${leftC.moves.super.nameZh}  |  Lv.${selRank.lv} ${selRank.zh}`, 36, 667, 328, 'bold 13px "Noto Sans TC", sans-serif', '#ffd166', 'left', 10);
     }
     if(hasSel && selUnlocked){
       addBtn(36, 676, 196, 26, `TRAIN +120 EXP (100墨)`, '', '#80ed99', ()=>{ trainPoetWithInk(sel); });
@@ -4242,7 +4280,7 @@ babel_boss: {
     }
 
     // RIGHT HUGE KOF XIII 2P / RIVAL PORTRAIT
-    const rightC = vsHuman ? D.charById(D.CHARS[(cursor+1)%D.CHARS.length].id) : previewOpponent(sel);
+    const rightC = pickingP2 ? sel : (p2Team[0] ? D.charById(p2Team[0]) : previewOpponent());
     drawPanel(W - 364, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', '#5ce1e6');
     SPRITES.drawPortrait(ctx, rightC, W - 358, 78, 316, 340, true, 'idle');
     const cpuPers = personalityOf(rightC.id);
@@ -4268,11 +4306,34 @@ babel_boss: {
         drawOutlinedText(s < slotCount ? `I${'I'.repeat(s)}` : '—', sx+51, sy+64, 'bold 34px Georgia, serif', s < slotCount ? '#5ce1e6' : '#3a425c', '#000', 'center');
       }
     }
-    const pas = MOV_PASSIVES[sel.movement];
-    drawFittedText(`CPU 流派：${factionLabel(rightC.id)}`, W - 36, 646, 328, 'bold 13.5px "Noto Sans TC", sans-serif', '#80ed99', 'right', 10);
-    drawFittedText(D.getSynergy(p1Team).name, W - 36, 664, 328, 'bold 13.5px "Noto Sans TC", sans-serif', '#a8b8d0', 'right', 10);
-    drawFittedText(pas ? pas.name : sel.archetype, W - 36, 682, 328, 'bold 13px "Noto Sans TC", sans-serif', '#5ce1e6', 'right', 10);
-    drawFittedText(`♫ ${BGM_THEMES[themeForChar(sel.id)].label}`, W - 36, 700, 328, '13px "Noto Sans TC", sans-serif', '#ffe8a3', 'right', 10);
+    if(!vsHuman && gameMode !== 'tower'){
+      addBtn(W - 364, 636, 158, 26, '🎲 AI 隨機選角', '', '#5ce1e6', ()=>{
+        cpuPickMode = 'random';
+        p2Team = [];
+        sfx.select();
+      }, cpuPickMode === 'random');
+      addBtn(W - 196, 636, 160, 26, '👆 手動選 AI 角色', '', '#ffd166', ()=>{
+        cpuPickMode = 'manual';
+        p2Team = [];
+        sfx.select();
+      }, cpuPickMode === 'manual');
+      if(cpuPickMode === 'random'){
+        addBtn(W - 364, 668, 158, 24, '🔄 換隨機對手', '', '#80ed99', ()=>{
+          rerollPreviewOpponent(p1Team);
+          sfx.move();
+        });
+        drawFittedText(`流派：${factionLabel(rightC.id)}`, W - 36, 684, 162, 'bold 12.5px "Noto Sans TC", sans-serif', '#80ed99', 'right', 10);
+      } else {
+        drawFittedText(pickingP2 ? '請點選 AI 角色（ESC 退回）' : '1P 選完後即由你挑選 AI', W - 36, 684, 328, 'bold 13px "Noto Sans TC", sans-serif', '#ffd166', 'right', 10);
+      }
+      drawFittedText(`♫ ${BGM_THEMES[themeForChar(leftC.id)].label}`, W - 36, 704, 328, '12.5px "Noto Sans TC", sans-serif', '#ffe8a3', 'right', 10);
+    } else {
+      const pas = MOV_PASSIVES[leftC.movement];
+      drawFittedText(`2P 流派：${factionLabel(rightC.id)}`, W - 36, 646, 328, 'bold 13.5px "Noto Sans TC", sans-serif', '#80ed99', 'right', 10);
+      drawFittedText(D.getSynergy(p1Team).name, W - 36, 664, 328, 'bold 13.5px "Noto Sans TC", sans-serif', '#a8b8d0', 'right', 10);
+      drawFittedText(pas ? pas.name : leftC.archetype, W - 36, 682, 328, 'bold 13px "Noto Sans TC", sans-serif', '#5ce1e6', 'right', 10);
+      drawFittedText(`♫ ${BGM_THEMES[themeForChar(leftC.id)].label}`, W - 36, 700, 328, '13px "Noto Sans TC", sans-serif', '#ffe8a3', 'right', 10);
+    }
 
     // CENTRAL ICON GRID (6x4 per page, y=100..363; y=66..94 reserved for dropdown bar)
     const cols = 6, cw = 74, ch = 62, gap = 5;
@@ -4306,8 +4367,10 @@ babel_boss: {
         'bold 11.5px "Noto Sans TC", sans-serif', isCur ? '#ffd166' : (unlocked ? '#ffffff' : '#d5b8ff'), 'center', 8);
       ctx.restore();
       if(isCur){
-        ctx.fillStyle = '#c90016'; ctx.fillRect(x, y, 26, 15);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 11.5px monospace'; ctx.fillText('P-1', x+13, y+11);
+        ctx.fillStyle = pickingP2 ? (vsHuman ? '#0077b6' : '#d4a024') : '#c90016';
+        ctx.fillRect(x, y, 26, 15);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11.5px monospace';
+        ctx.fillText(pickingP2 ? (vsHuman ? 'P-2' : 'AI') : 'P-1', x+13, y+11);
       }
       if(pickedIdx >= 0){
         ctx.fillStyle = '#80ed99'; ctx.fillRect(x + cw - 22, y, 22, 15);
@@ -4412,11 +4475,9 @@ babel_boss: {
           gx + 14, sy, gridW - 28, 'bold 14.5px "Noto Sans TC", sans-serif', '#80ed99', 'left', 10.5);
         sy += 20;
       }
-      if(selPers){
-        const el2 = ZODIAC_ELEMENT[selPers.zodiac];
-        drawFittedText(personalityBigLabel(sel.id), gx + 14, sy, gridW - 28, '900 18px "Noto Sans TC", sans-serif', el2 ? ELEMENT_COLOR[el2] : '#d5b8ff', 'left', 13);
+      if(selPers && selPers.relationZh && selPers.relationZh.trim()){
         ctx.fillStyle = '#f2e9ff'; ctx.font = '13.5px "Noto Sans TC", sans-serif';
-        sy = wrapText(selPers.relationZh || selPers.mbtiNoteZh, gx + 14, sy + 17, gridW - 28, 16, 2);
+        sy = wrapText(selPers.relationZh, gx + 14, sy + 2, gridW - 28, 16, 2);
       }
       ctx.fillStyle = '#ffe8a3'; ctx.font = '13px "Noto Sans TC", sans-serif';
       sy = wrapText(firstSentenceZh(sel.bioZh), gx + 14, sy + 2, gridW - 28, 15, 2);
@@ -4860,16 +4921,26 @@ babel_boss: {
     const resident = s.poetId ? D.charById(s.poetId) : null;
     return resident ? regionForChar(resident) : 'europe';
   }
+  function isHkNostalgiaStage(s){
+    return !!(s && (s.id.startsWith('hk_') || s.id === 'hongkong_1950' || s.id === 'hongkong_1980'));
+  }
   function filteredStageIndices(){
     const p1c = p1Team.length ? D.charById(p1Team[0]) : null;
     return D.STAGES.map((s, i) => i).filter(i => {
       const s = D.STAGES[i];
-      if(stageRegionFilter !== 'all' && stageRegionId(s) !== stageRegionFilter) return false;
+      if(stageRegionFilter === 'hk_nostalgia'){
+        if(!isHkNostalgiaStage(s)) return false;
+      } else if(stageRegionFilter !== 'all' && stageRegionId(s) !== stageRegionFilter){
+        return false;
+      }
       if(stageFilter === 'all') return true;
-      if(s.hidden) return false;
-      const resident = D.charById(s.poetId);
-      if(!resident || !p1c) return true;
-      if(stageFilter === 'region') return regionForChar(resident) === regionForChar(p1c);
+      if(s.hidden && stageRegionFilter !== 'hk_nostalgia' && stageRegionFilter !== 'hidden') return false;
+      if(stageFilter === 'region'){
+        if(!p1c) return true;
+        return stageRegionId(s) === regionForChar(p1c) || (regionForChar(p1c) === 'eastasia' && isHkNostalgiaStage(s));
+      }
+      const resident = s.poetId ? D.charById(s.poetId) : null;
+      if(!resident || !p1c) return stageFilter !== 'poet';
       if(stageFilter === 'era'){
         // 同年代: lifetimes overlap, or birth years within 60 years.
         // (e.g. Goethe 1749–1832 excludes Borges/Eliot/Lorca.)
@@ -5032,9 +5103,9 @@ babel_boss: {
           568, cy + 10, 654, 'bold 14.5px "Noto Sans TC", sans-serif', '#80ed99', 'left', 10);
         cy += 18;
       }
-      if(pers){
-        ctx.fillStyle = '#f2e9ff'; ctx.font = '14.5px "Noto Sans TC", sans-serif';
-        cy = wrapText(pers.relationZh || pers.mbtiNoteZh, 568, cy + 12, 654, 18, 2);
+      if(pers && pers.relationZh && pers.relationZh.trim()){
+        ctx.fillStyle = '#f2e9ff'; ctx.font = '14px "Noto Sans TC", sans-serif';
+        cy = wrapText(pers.relationZh, 568, cy + 8, 654, 18, 2);
       }
       // Full bilingual bios: line budgets + wrapText font-shrink keep the
       // complete text above the quote box (no ellipsis truncation).
@@ -6142,8 +6213,10 @@ babel_boss: {
           const key = `${stageRegionFilter}|${stageFilter}|${sList.length}|${revealedHidden.size}`;
           if(key !== _lastStageKey){
             _lastStageKey = key;
+            const hkCount = D.STAGES.filter(s => isHkNostalgiaStage(s)).length;
             const regOpts = [
               { id:'all', labelZh:`全部地區 (${D.STAGES.length})` },
+              { id:'hk_nostalgia', labelZh:`香港懷舊與隱藏舞台 (${hkCount})` },
               ...REGION_FILTERS.filter(r => r.id !== 'all').map(r => {
                 const cnt = D.STAGES.filter(s => stageRegionId(s) === r.id).length;
                 return { id:r.id, labelZh:`${r.labelZh} (${cnt})` };

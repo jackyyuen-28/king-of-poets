@@ -25,7 +25,7 @@ window.POET_STAGES_HIDDEN = [
   },
   {
     id: 'hk_shatin_center', name: 'SHA TIN TOWN CENTRE · 80s–90s', nameZh: '香港懷舊・沙田市中心與城門河',
-    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'east_asia',
+    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'eastasia',
     sky: ['#4a2e28', '#c87d52', '#f7cf86'], accent: '#f0b860', floorCol: '#9b5944',
     gimmickId: 'tide',
     gimmick: 'MUSICAL FOUNTAIN · 新城市音樂噴泉 (Periodic water-pulse surges boost meter gain 音樂噴泉節拍加快詩氣回復)',
@@ -34,7 +34,7 @@ window.POET_STAGES_HIDDEN = [
   },
   {
     id: 'hk_mtr_80s', name: 'MTR CHOI HUNG PLATFORM · 80s–90s', nameZh: '香港懷舊・地鐵彩虹紙皮石月台',
-    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'east_asia',
+    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'eastasia',
     sky: ['#1d2b38', '#2f4b5e', '#6ea4bf'], accent: '#f5c542', floorCol: '#596b68',
     gimmickId: 'clockwork',
     gimmick: 'M-TRAIN ARRIVAL · 白頭地鐵進站 (Rhythmic train rumble accelerates dash and meter 列車進站節拍加速衝刺與回氣)',
@@ -43,7 +43,7 @@ window.POET_STAGES_HIDDEN = [
   },
   {
     id: 'hk_kcr_yellowhead', name: 'KCR YELLOW HEAD · UNIVERSITY STN', nameZh: '香港懷舊・九廣鐵路黃頭火車',
-    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'east_asia',
+    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'eastasia',
     sky: ['#344e6c', '#c9935b', '#f9dfa2'], accent: '#f2c230', floorCol: '#707478',
     gimmickId: 'typhoon',
     gimmick: 'TOLO HARBOUR WIND · 吐露港鐵路微風 (Open-air gusts propel projectiles across the platform 露天月台海風助推飛行道具)',
@@ -52,7 +52,7 @@ window.POET_STAGES_HIDDEN = [
   },
   {
     id: 'hk_cuhk_80s', name: 'CUHK UNIVERSITY MALL · 80s–90s', nameZh: '香港懷舊・香港中文大學百萬大道',
-    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'east_asia',
+    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'eastasia',
     sky: ['#2b4c73', '#8fb1c9', '#f5d293'], accent: '#d9a441', floorCol: '#9e8e78',
     gimmickId: 'echo',
     gimmick: 'BEACON FORUM ECHO · 烽火台迴響 (Verse echoes amplify special strikes across the Mall 百萬大道迴聲強化招式威力)',
@@ -61,7 +61,7 @@ window.POET_STAGES_HIDDEN = [
   },
   {
     id: 'hk_hku_80s', name: 'HKU MAIN BUILDING · 80s–90s', nameZh: '香港懷舊・香港大學本部大樓',
-    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'east_asia',
+    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'eastasia',
     sky: ['#3d4a5d', '#b88c6a', '#f4d9a6'], accent: '#d46a4c', floorCol: '#8f8474',
     gimmickId: 'lotusmonsoon',
     gimmick: 'LOTUS POND BREEZE · 荷花池清風 (Gentle courtyard gusts drift petals and restore poise 荷花池微風飄落花瓣並穩固架勢)',
@@ -70,7 +70,7 @@ window.POET_STAGES_HIDDEN = [
   },
   {
     id: 'hk_hkust_90s', name: 'HKUST RED BIRD SUNDIAL · 90s', nameZh: '香港懷舊・香港科技大學紅鳥日晷',
-    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'east_asia',
+    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'eastasia',
     sky: ['#1e66a8', '#5fa8de', '#d8eefc'], accent: '#e0352b', floorCol: '#b5ab98',
     gimmickId: 'spotlight',
     gimmick: 'CLEAR WATER BAY SUN · 清水灣日晷光束 (Sunlit sundial focus boosts precision damage 日晷聚焦光束提升命中爆發)',
@@ -79,7 +79,7 @@ window.POET_STAGES_HIDDEN = [
   },
   {
     id: 'hk_starferry_80s', name: 'TST STAR FERRY & CLOCK TOWER · 80s', nameZh: '香港懷舊・尖沙咀天星碼頭與鐘樓',
-    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'east_asia',
+    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'eastasia',
     sky: ['#261d42', '#9c4c63', '#f5aa6c'], accent: '#f2b857', floorCol: '#736d68',
     gimmickId: 'tide',
     gimmick: 'VICTORIA HARBOUR TIDE · 維港渡輪潮汐 (Harbour swells lift jump arcs and speed recovery 維港晚潮助推跳躍與回氣)',
@@ -88,7 +88,7 @@ window.POET_STAGES_HIDDEN = [
   },
   {
     id: 'hk_estate_80s', name: 'PUBLIC ESTATE & DONG GU TING · 80s', nameZh: '香港懷舊・公共屋邨冬菇亭與球場',
-    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'east_asia',
+    poet: 'HONG KONG 80s–90s · 香港懷舊舞台', hidden: false, region: 'eastasia',
     sky: ['#28244a', '#a85a64', '#f4b183'], accent: '#ff9b54', floorCol: '#3f6e5c',
     gimmickId: 'teasteam',
     gimmick: 'DAI PAI DONG WOK HEI · 冬菇亭鑊氣 (Warm evening steam grants bursts of vigour 冬菇亭熱氣騰騰激發連擊氣勢)',
