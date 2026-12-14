@@ -915,7 +915,7 @@ babel_boss: {
   const tapTimes = {};
 
   // === 1P & 2P CUSTOMIZABLE KEYBOARD BINDINGS (Laptop + Numpad + Keyboard 2 friendly) ===
-  const KEYBIND_KEY = 'kop_keybinds_v3';
+  const KEYBIND_KEY = 'kop_keybinds_v4';
   const KEY_ACTIONS = [
     ['left', 'Move Left · 向左'],
     ['right', 'Move Right · 向右'],
@@ -930,17 +930,17 @@ babel_boss: {
     ['striker', 'Striker / EX · 援護爆氣'],
     ['super', 'MAX Super · 超必殺']
   ];
-  // Default: Left/Right Split so 1P & 2P can play comfortably on ANY single keyboard without overlap
+  // Default: Ergonomic Left/Right Split (1P on left cluster WASD+QERFZXCV, 2P on right arrows+JKL;UIO+Enter)
   const DEFAULT_KEYBINDS = {
     p1: {
       left: 'KeyA', right: 'KeyD', jump: 'KeyW', down: 'KeyS',
-      light: 'KeyJ', heavy: 'KeyK', special: 'KeyL', special2: 'Semicolon',
-      throw: 'KeyU', roll: 'KeyI', striker: 'KeyO', super: 'Space'
+      light: 'KeyE', heavy: 'KeyR', special: 'KeyF', special2: 'KeyC',
+      throw: 'KeyQ', roll: 'KeyX', striker: 'KeyZ', super: 'KeyV'
     },
     p2: {
       left: 'ArrowLeft', right: 'ArrowRight', jump: 'ArrowUp', down: 'ArrowDown',
-      light: 'Comma', heavy: 'Period', special: 'Slash', special2: 'Quote',
-      throw: 'BracketLeft', roll: 'BracketRight', striker: 'Backslash', super: 'Enter'
+      light: 'KeyJ', heavy: 'KeyK', special: 'KeyL', special2: 'Semicolon',
+      throw: 'KeyU', roll: 'KeyI', striker: 'KeyO', super: 'Enter'
     }
   };
   const SOLO_CLASSIC_PRESET = {
@@ -1277,13 +1277,13 @@ babel_boss: {
     }).join('');
     modalBody.innerHTML = `
       <p class="keycfg-note">
-        <b>雙人同鍵盤分區預設（無衝突）：</b>1P 使用鍵盤左半部（<b>WASD</b> 移動 + <b>F / G / R / T / Q / E / V / C</b> 攻擊），2P 使用鍵盤右半部（<b>方向鍵</b> 移動 + <b>J / K / L / ; / U / I / O / Enter</b> 或 <b>Numpad</b> 攻擊）。點按任一按鍵鈕即可自訂；<code>H</code> 鍵已移除，不會再誤觸彈窗。
+        <b>雙人同鍵盤左右分區預設（無衝突）：</b>1P 集中於鍵盤左半部（<b>WASD</b> 移動 + <b>E / R / F / C / Q / X / Z / V</b> 攻擊，單手或雙手放左側即可操作），2P 集中於鍵盤右半部（<b>方向鍵</b> 移動 + <b>J / K / L / ; / U / I / O / Enter</b> 或 <b>Numpad</b> 攻擊），中間保留空隙不撞手。點按任一按鍵鈕即可自訂。
         ${conflicts.size ? '<br><span style="color:#ff8fa3;font-weight:700;">⚠ 偵測到 1P 與 2P 按鍵重疊，請重新綁定標記 ⚠ 的按鍵或套用預設。</span>' : ''}
       </p>
       <div class="keycfg-presets">
-        <button id="preset-split" class="ui-btn accent">🎮 雙人左右分區預設 (1P: WASD+FGRT · 2P: 方向+JKL;)</button>
-        <button id="preset-solo" class="ui-btn">🕹️ 單人經典預設 (1P: WASD+JKL;Space · 2P: Numpad)</button>
-        <button id="preset-numpad" class="ui-btn">🔢 數字鍵雙人 (1P: WASD+FGRT · 2P: Numpad 1-6/0)</button>
+        <button id="preset-split" class="ui-btn accent">🎮 雙人左右分區預設 (1P: WASD+QERFZXCV · 2P: 方向+JKL;UIO)</button>
+        <button id="preset-solo" class="ui-btn">🕹️ 單人經典預設 (1P: WASD+JKL;UIO+Space · 2P: Numpad)</button>
+        <button id="preset-numpad" class="ui-btn">🔢 數字鍵雙人 (1P: WASD+QERFZXCV · 2P: Numpad 1-6/0)</button>
       </div>
       <div class="keycfg-cols">
         <div class="guide-box">
@@ -4222,7 +4222,7 @@ babel_boss: {
       if(pressed['ArrowUp']    || pressed['KeyW']){ sPos = (sPos + sList.length - COLS) % sList.length; sfx.move(); }
       if(sList[sPos] !== undefined) stageCursor = sList[sPos];
       stagePage = Math.floor(sPos / 12);
-      if(pressed['Enter'] || pressed['Space'] || pressed['KeyJ']){
+      if(pressed['Enter'] || pressed['Space'] || pressed[KEYBINDS.p1.light] || pressed[KEYBINDS.p2.light]){
         sfx.select(); revealStage(D.STAGES[stageCursor]);
         startMatch(p1Team, p2Team, stageCursor, gameMode);
       }
