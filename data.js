@@ -3891,10 +3891,10 @@ window.POET_DATA = (function(){
           pitch: 1.0,
           stats: [4, 4, 4, 4],
           words: [p.nameCn || p.nameEn || 'VERSE!', factionsArr[0] || 'POETRY!'],
-          bio: d.bio || `${p.nameEn || id} (${p.years || ''}).`,
+          bio: d.bioEn || d.bio || `${p.nameEn || id} (${p.years || ''}).`,
           bioZh: d.bio || `${p.nameCn || id}（${p.years || ''}）。`,
-          knowledge: q && q.src ? `Representative work: ${q.src}` : '',
-          knowledgeZh: q && q.src ? `代表作：${q.src}` : '',
+          knowledge: d.knowledgeEn || (q && q.src ? `Representative work: ${q.src}` : ''),
+          knowledgeZh: d.knowledgeZh || (q && q.src ? `代表作：${q.src}` : ''),
           moves: buildMoves(d.moves, accentCol, firstGlyph),
           homeStage: stageIdx
         };

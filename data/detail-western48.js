@@ -51,7 +51,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《奧林匹亞頌》"
       }
     ],
-    "stageId": "pindar_olympia"
+    "stageId": "pindar_olympia",
+    "bioEn": "Greatest choral lyric poet of ancient Greece, born near Thebes. His surviving Victory Odes (Epinikia) celebrate victors of the Olympic, Pythian, Nemean, and Isthmian Games with soaring myth and intricate metre.",
+    "knowledgeZh": "相傳亞歷山大大帝攻破底比斯城時，下令全城夷為平地，唯獨下旨保全神廟與品達故居。",
+    "knowledgeEn": "When Alexander the Great razed Thebes in 335 BCE, he famously ordered only the temples and Pindar's house to be spared."
   },
   "theocritus": {
     "archetype": "PASTORAL PIPER · 田園牧歌鼻祖",
@@ -104,7 +107,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《牧歌》"
       }
     ],
-    "stageId": "theocritus_sicily"
+    "stageId": "theocritus_sicily",
+    "bioEn": "Hellenistic Greek poet born in Syracuse, Sicily, and founder of the pastoral (bucolic) tradition. His Idylls—vivid vignettes of shepherds, songs, and city life—directly inspired Virgil's Eclogues and centuries of European pastoral poetry.",
+    "knowledgeZh": "英文「Idyll（田園詩）」一詞即源於他的作品集《Eidyllia》，原意為「小幅風景畫」。",
+    "knowledgeEn": "The English word 'idyll' derives from his Eidyllia ('little pictures'), which invented the Western pastoral genre."
   },
   "hesiod": {
     "archetype": "MYTHIC FARMER · 神譜耕詩人",
@@ -157,7 +163,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《神譜》"
       }
     ],
-    "stageId": "hesiod_helicon"
+    "stageId": "hesiod_helicon",
+    "bioEn": "One of the earliest named Greek poets alongside Homer, who recounted receiving a laurel staff from the Muses on Mount Helicon. His Theogony maps the origins of the Greek gods, while Works and Days champions honest labour and justice.",
+    "knowledgeZh": "《神譜》與《工作與時日》至今仍是研究古希臘神話系譜與古風時期農村社會最重要的文獻。",
+    "knowledgeEn": "Theogony and Works and Days remain our primary sources for Greek cosmogony and archaic Greek agrarian life."
   },
   "horace": {
     "archetype": "GOLDEN MEAN · 及時行樂宗師",
@@ -210,7 +219,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《Odes III.30》"
       }
     ],
-    "stageId": "horace_sabine"
+    "stageId": "horace_sabine",
+    "bioEn": "Leading Roman lyric poet and satirist of the Augustan age, author of the Odes, Satires, and Ars Poetica. His celebrated phrase 'Carpe diem' ('Seize the day') remains one of Western literature's most quoted maxims.",
+    "knowledgeZh": "除了「把握當下（Carpe diem）」，他在《詩藝》提出的「寓教於樂」亦成為西方文論基石。",
+    "knowledgeEn": "Alongside 'Carpe diem', his Ars Poetica coined the enduring principle that poetry should both 'instruct and delight'."
   },
   "catullus": {
     "archetype": "PASSIONATE DUELIST · 既愛且恨",
@@ -263,7 +275,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《Carmen 85》"
       }
     ],
-    "stageId": "catullus_verona"
+    "stageId": "catullus_verona",
+    "bioEn": "Leader of the Roman neoteric ('new') poets, born in Verona. His intensely personal, witty, and incandescent lyrics—chronicling his turbulent passion for 'Lesbia' alongside fierce political lampoons—transformed Latin poetry.",
+    "knowledgeZh": "他的詩集險些在中世紀失傳，直到十四世紀初才在故鄉維洛納的一座酒窖中發現唯一孤本手稿。",
+    "knowledgeEn": "His poems survived only through a single rediscovered manuscript found in his native Verona around 1300."
   },
   "lucretius": {
     "archetype": "ATOMIC PHILOSOPHER · 物性論先知",
@@ -316,7 +331,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《物性論》"
       }
     ],
-    "stageId": "lucretius_forum"
+    "stageId": "lucretius_forum",
+    "bioEn": "Roman philosophical poet whose monumental six-book De Rerum Natura ('On the Nature of Things') expounds Epicurean atomism and natural philosophy in majestic hexameters, seeking to free humanity from fear of death and superstition.",
+    "knowledgeZh": "1417 年人文主義者波焦於德國修道院重新發現《物性論》抄本，對文藝復興與近代科學思想產生深遠衝擊。",
+    "knowledgeEn": "Poggio Bracciolini's 1417 rediscovery of De Rerum Natura in a German monastery helped spark Renaissance humanism and early modern science."
   },
   "geoffrey_chaucer": {
     "archetype": "PILGRIM NARRATOR · 英國詩歌之父",
@@ -369,7 +387,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《坎特伯雷故事集》"
       }
     ],
-    "stageId": "chaucer_tabard"
+    "stageId": "chaucer_tabard",
+    "bioEn": "Greatest English poet of the Middle Ages, widely known as the 'Father of English Literature'. Writing in vibrant Middle English, his Canterbury Tales captures a vivid cross-section of medieval society on pilgrimage.",
+    "knowledgeZh": "他是第一位安葬於倫敦西敏寺「詩人角（Poets' Corner）」的作家，開啟了英國紀念文豪的傳統。",
+    "knowledgeEn": "He was the first writer buried in what became Poets' Corner in Westminster Abbey."
   },
   "william_shakespeare": {
     "archetype": "GLOBE SOVEREIGN · 吟遊詩王",
@@ -423,7 +444,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《皆大歡喜》"
       }
     ],
-    "stageId": "shakespeare_globe"
+    "stageId": "shakespeare_globe",
+    "bioEn": "English Renaissance playwright and sonneteer, widely regarded as the foremost writer in the English language. Author of Hamlet, King Lear, The Tempest, and 154 Sonnets, his verse explores every register of human passion and mortality.",
+    "knowledgeZh": "他的劇作與十四行詩為現代英語貢獻了數百個常用詞彙與成語，並於 1616 年與明代劇作家湯顯祖同年辭世。",
+    "knowledgeEn": "His plays and sonnets enriched English with hundreds of everyday expressions; he died in 1616, the same year as Ming dramatist Tang Xianzu."
   },
   "john_milton": {
     "archetype": "BLIND PROPHET · 失樂園史詩師",
@@ -476,9 +500,12 @@ window.DETAIL_WESTERN48 = {
         "src": "《失樂園》"
       }
     ],
-    "stageId": "milton_eden"
+    "stageId": "milton_eden",
+    "bioEn": "Seventeenth-century English poet, polemicist, and defender of press freedom in Areopagitica. After losing his sight completely, he dictated his blank-verse epic Paradise Lost, exploring rebellion, temptation, and free will.",
+    "knowledgeZh": "雙目全盲後，彌爾頓每天清晨口述數十行詩句，由女兒與助手筆錄，歷時數年完成一萬餘行的《失樂園》。",
+    "knowledgeEn": "Completely blind, Milton composed Paradise Lost by dictating dozens of lines each morning to his daughters and scribes."
   },
-      "robert_burns": {
+  "robert_burns": {
     "archetype": "PLOUGHMAN BARD · 蘇格蘭民族詩魂",
     "mbti": "ESFP",
     "zodiac": "水瓶座 (風)",
@@ -529,7 +556,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《友誼萬歲》"
       }
     ],
-    "stageId": "burns_alloway"
+    "stageId": "burns_alloway",
+    "bioEn": "National poet of Scotland, celebrated as the 'Ploughman Poet'. Writing in Scots and English, he penned beloved songs including 'Auld Lang Syne' and 'A Red, Red Rose', sung across the world on New Year's Eve.",
+    "knowledgeZh": "每年 1 月 25 日，蘇格蘭與世界各地均會舉辦「伯恩斯之夜（Burns Night）」晚宴，朗誦他的詩歌並享用哈吉斯。",
+    "knowledgeEn": "Every January 25, Burns Night suppers worldwide celebrate his birthday with recitations of his Scots poetry."
   },
   "dafydd_ap_gwilym": {
     "archetype": "CYWYDD BARD · 威爾斯吟遊詩聖",
@@ -582,7 +612,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《畫眉鳥彌撒》"
       }
     ],
-    "stageId": "dafydd_cymru"
+    "stageId": "dafydd_cymru",
+    "bioEn": "Greatest medieval Welsh poet and master of the seven-syllable cywydd metre. Blending courtly love with playful wit, he frequently dispatched the wind, seagulls, or thrushes as poetic messengers (llatai).",
+    "knowledgeZh": "他是威爾斯古典詩體「Cywydd」的集大成者，打破中世紀貴族頌詩傳統，把自然與愛情寫得生機勃勃。",
+    "knowledgeEn": "He revolutionized Welsh poetry by turning the cywydd from praise of noble patrons into lively lyrics of nature and love."
   },
   "thomas_moore": {
     "archetype": "IRISH HARPER · 愛爾蘭旋律詩人",
@@ -635,7 +668,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《愛爾蘭旋律》"
       }
     ],
-    "stageId": "moore_dublin"
+    "stageId": "moore_dublin",
+    "bioEn": "Dublin-born Irish poet, satirist, and songwriter whose Irish Melodies set traditional Celtic airs to lyric verse. Songs such as 'The Last Rose of Summer' and 'The Harp That Once Through Tara's Halls' became emblems of Irish identity.",
+    "knowledgeZh": "他的摯友拜倫曾將私人回憶錄託付給他；〈夏日最後的玫瑰〉至今仍是古典聲樂與民謠必唱曲目。",
+    "knowledgeEn": "A close friend of Lord Byron, Moore's 'The Last Rose of Summer' became one of the most widely performed songs of the 19th century."
   },
   "francois_villon": {
     "archetype": "GALLOWS ROGUE · 絞刑架詩盜",
@@ -688,7 +724,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《大遺言集》"
       }
     ],
-    "stageId": "villon_paris_alley"
+    "stageId": "villon_paris_alley",
+    "bioEn": "Late medieval French poet of Paris—at once a University of Paris Master of Arts, fugitive, and condemned prisoner. His Testament and 'Ballade of the Ladies of Times Past' ('Where are the snows of yesteryear?') haunt modern poetry.",
+    "knowledgeZh": "1463 年遭巴黎高等法院改判流放十年後，維庸從此音訊全無，成為法國文學史上最神秘的傳奇。",
+    "knowledgeEn": "After his death sentence was commuted to ten years' banishment from Paris in 1463, Villon vanished from historical record."
   },
   "pierre_de_ronsard": {
     "archetype": "PRINCE OF POETS · 七星詩社領袖",
@@ -741,9 +780,12 @@ window.DETAIL_WESTERN48 = {
         "src": "《愛情詩集》"
       }
     ],
-    "stageId": "ronsard_loire"
+    "stageId": "ronsard_loire",
+    "bioEn": "Leader of the French Renaissance poetry group La Pléiade, acclaimed in his lifetime as the 'Prince of Poets'. Adapting classical odes and Petrarchan sonnets into French, he composed enduring love lyrics such as 'Mignonne, allons voir si la rose'.",
+    "knowledgeZh": "他與杜貝萊等七位詩人組成「七星詩社」，致力提昇法語地位，使其足以與古希臘羅馬經典並肩。",
+    "knowledgeEn": "With Joachim du Bellay and La Pléiade, he championed French as a literary language equal to Greek and Latin."
   },
-    "stephane_mallarme": {
+  "stephane_mallarme": {
     "archetype": "SYMBOLIST ALCHEMIST · 純詩骰子師",
     "mbti": "INTJ",
     "zodiac": "雙魚座 (水)",
@@ -794,7 +836,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《骰子一擲》"
       }
     ],
-    "stageId": "mallarme_salon"
+    "stageId": "mallarme_salon",
+    "bioEn": "Pivotal figure of French Symbolism and host of the famed Tuesday literary salons on the Rue de Rome. His Afternoon of a Faun and typographically radical Un Coup de Dés ('A Throw of the Dice') reshaped modern poetics.",
+    "knowledgeZh": "他的《牧神的午後》啟發作曲家德布西寫出劃時代的管弦樂前奏曲，開啟音樂印象派時代。",
+    "knowledgeEn": "His poem 'The Afternoon of a Faun' inspired Claude Debussy's landmark orchestral prelude, heralding musical modernism."
   },
   "walther_von_der_vogelweide": {
     "archetype": "MINNESANGER · 德語戀歌吟遊者",
@@ -847,7 +892,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《中世紀戀歌》"
       }
     ],
-    "stageId": "walther_wurzburg"
+    "stageId": "walther_wurzburg",
+    "bioEn": "Foremost medieval German Minnesänger (lyric poet-composer) and political satirist. Breaking with rigid courtly convention, his 'Under der linden' ('Under the Lime Tree') sings of mutual, unguarded love with folk-song freshness.",
+    "knowledgeZh": "相傳他臨終立囑在維爾茨堡墓碑上鑿出四個小洞盛放穀物與清水，好讓鳥兒天天前來覓食歌唱。",
+    "knowledgeEn": "Legend holds that his will requested four hollows carved into his Würzburg tombstone to feed birds with grain and water."
   },
   "goethe": {
     "archetype": "WEIMAR POLYMATH · 浮士德宗師",
@@ -910,7 +958,7 @@ window.DETAIL_WESTERN48 = {
       "浪漫主義",
       "存在主義"
     ],
-    "bio": "德國浪漫主義與古典主義之間的孤高靈視詩人，後半生棲居圖賓根內卡河畔高塔。海德格稱其為「詩人的詩人」，名句「人，詩意地棲居」傳世。",
+    "bio": "德國浪漫主義與古典主義之間的崇高靈視詩人，後半生棲居圖賓根內卡河畔高塔。海德格稱其為「詩人的詩人」，名句「人，詩意地棲居」傳世。",
     "moves": [
       {
         "key": "J",
@@ -953,7 +1001,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《在柔美的湛藍中》"
       }
     ],
-    "stageId": "holderlin_tubingen"
+    "stageId": "holderlin_tubingen",
+    "bioEn": "Visionary German lyric poet standing between Weimar Classicism and Romanticism, who spent the last thirty-six years of his life in a tower overlooking the Neckar River in Tübingen. Philosopher Martin Heidegger hailed him as 'the poet's poet'.",
+    "knowledgeZh": "他在圖賓根河畔「荷爾德林塔」靜居三十六年，晚年仍以「斯卡爾丹內利」等筆名寫下清澈如童謠的短詩。",
+    "knowledgeEn": "During his thirty-six years in the Tübingen tower, he continued composing crystalline late poems signed under the pseudonym 'Scardanelli'."
   },
   "heinrich_heine": {
     "archetype": "RHINE IRONIST · 羅蕾萊歌者",
@@ -1006,7 +1057,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《歌集》"
       }
     ],
-    "stageId": "heine_lorelei"
+    "stageId": "heine_lorelei",
+    "bioEn": "Foremost German lyric poet and biting political satirist of the nineteenth century, who spent his last twenty-five years in exile in Paris. His Book of Songs inspired hundreds of Lieder by Schubert and Schumann, including 'Die Lorelei'.",
+    "knowledgeZh": "他是德國歷史上詩作被作曲家譜曲次數最多的詩人，舒伯特《天鵝之歌》與舒曼《詩人之戀》均取材於他。",
+    "knowledgeEn": "Heine is the most frequently set German poet in classical music, inspiring Schubert's Schwanengesang and Schumann's Dichterliebe."
   },
   "ludovico_ariosto": {
     "archetype": "HIPPOGRIFF KNIGHT · 瘋狂羅蘭騎士",
@@ -1059,7 +1113,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《瘋狂的羅蘭》"
       }
     ],
-    "stageId": "ariosto_ferrara"
+    "stageId": "ariosto_ferrara",
+    "bioEn": "High Renaissance Italian epic poet at the Este court of Ferrara. His chivalric masterpiece Orlando Furioso weaves knights, winged hippogriffs, and ironic wit into a panoramic narrative that inspired Cervantes and Byron.",
+    "knowledgeZh": "他在《瘋狂的羅蘭》中創造了神獸「鷹獅（Hippogriff）」，並想像騎士阿斯托爾福飛上月球尋回羅蘭失去的理智。",
+    "knowledgeEn": "Orlando Furioso popularized the hippogriff and famously sends the knight Astolfo to the moon to recover Orlando's lost wits."
   },
   "torquato_tasso": {
     "archetype": "TRAGIC EPICIST · 被解放的耶路撒冷",
@@ -1112,7 +1169,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《被解放的耶路撒冷》"
       }
     ],
-    "stageId": "tasso_sorrento"
+    "stageId": "tasso_sorrento",
+    "bioEn": "Final grand epic poet of the Italian Renaissance, born in Sorrento. His Jerusalem Delivered blends Crusading epic with tragic romance, while his own turbulent life inspired works by Goethe, Byron, and Donizetti.",
+    "knowledgeZh": "他的坎坷生平與詩才成為歐洲浪漫主義最鍾愛的題材，歌德曾專門為他寫下名劇《托爾誇托·塔索》。",
+    "knowledgeEn": "His dramatic life and poetic genius captivated European Romantics, inspiring Goethe's play Torquato Tasso."
   },
   "giacomo_leopardi": {
     "archetype": "COSMIC PESSIMIST · 無限山丘孤哲",
@@ -1165,7 +1225,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《無限》"
       }
     ],
-    "stageId": "leopardi_recanati"
+    "stageId": "leopardi_recanati",
+    "bioEn": "Greatest Italian lyric poet and philosophical thinker of the nineteenth century, born in Recanati. In masterpieces like 'L'Infinito' ('The Infinite') and 'La ginestra' ('The Broom'), he confronts cosmic indifference with lucid human solidarity.",
+    "knowledgeZh": "年僅二十一歲便在故鄉山丘寫成十五行名詩〈無限〉，並留下逾四千頁的哲學隨筆《雜記（Zibaldone）》。",
+    "knowledgeEn": "He wrote his iconic fifteen-line lyric 'The Infinite' at age twenty-one, alongside the 4,500-page philosophical notebook Zibaldone."
   },
   "garcilaso_de_la_vega": {
     "archetype": "SOLDIER POET · 托萊多劍筆騎士",
@@ -1218,7 +1281,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《牧歌 I》"
       }
     ],
-    "stageId": "garcilaso_toledo"
+    "stageId": "garcilaso_toledo",
+    "bioEn": "Soldier-poet of Toledo who inaugurated Spain's Golden Age Renaissance poetry before dying of battle wounds at thirty-five. He seamlessly naturalised Italian hendecasyllabic sonnets and pastoral eclogues into Spanish.",
+    "knowledgeZh": "雖僅存約四十首十四行詩與三首牧歌，卻徹底改變西班牙語詩歌的音步與抒情格調。",
+    "knowledgeEn": "Though he left fewer than forty sonnets and three eclogues, his musical elegance transformed Spanish poetry forever."
   },
   "rosalia_de_castro": {
     "archetype": "ATLANTIC MOURNER · 加利西亞詩母",
@@ -1272,7 +1338,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《加利西亞之歌》"
       }
     ],
-    "stageId": "rosalia_santiago"
+    "stageId": "rosalia_santiago",
+    "bioEn": "Founding figure of the Galician literary revival (Rexurdimento) and precursor of modern Spanish poetry. Writing in both Galician (Cantares gallegos) and Spanish (En las orillas del Sar), she gave voice to exile, poverty, and women's grief.",
+    "knowledgeZh": "1863 年《加利西亞之歌》出版日（5 月 17 日）後來被定為「加利西亞文學日」，年年紀念。",
+    "knowledgeEn": "May 17—the publication date of her Cantares gallegos in 1863—is celebrated annually as Galician Literature Day."
   },
   "luis_de_camoes": {
     "archetype": "ONE-EYED NAVIGATOR · 葡國史詩海盜",
@@ -1325,7 +1394,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《葡國魂》"
       }
     ],
-    "stageId": "camoes_lisbon"
+    "stageId": "camoes_lisbon",
+    "bioEn": "Portugal's national poet, one-eyed soldier, and maritime adventurer who travelled to Goa and Macao. Legend recounts him swimming ashore from a Mekong River shipwreck holding aloft the manuscript of his epic Os Lusíadas.",
+    "knowledgeZh": "他的逝世紀念日（6 月 10 日）被定為「葡萄牙日、賈梅士日暨葡僑日」，澳門至今仍保有白鴿巢公園賈梅士洞。",
+    "knowledgeEn": "June 10, the anniversary of his death, is Portugal's national day; Macao still preserves the Camões Grotto in his honour."
   },
   "alexander_pushkin": {
     "archetype": "DUELIST SUN · 俄羅斯詩歌太陽",
@@ -1379,7 +1451,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《青銅騎士》"
       }
     ],
-    "stageId": "pushkin_petersburg"
+    "stageId": "pushkin_petersburg",
+    "bioEn": "Founder of modern Russian literature and 'the Sun of Russian Poetry', great-grandson of Ethiopian-born general Abram Gannibal. Author of the verse novel Eugene Onegin and The Bronze Horseman, he died at thirty-seven after a duel.",
+    "knowledgeZh": "他的誕辰 6 月 6 日被聯合國定為「聯合國俄語日」，標誌他對現代俄語文學的奠基之功。",
+    "knowledgeEn": "His birthday, June 6, is observed as UN Russian Language Day in recognition of his foundational role in modern Russian."
   },
   "mikhail_lermontov": {
     "archetype": "CAUCASUS REBEL · 孤帆魔鬼詩人",
@@ -1432,7 +1507,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《孤帆》"
       }
     ],
-    "stageId": "lermontov_caucasus"
+    "stageId": "lermontov_caucasus",
+    "bioEn": "Russia's foremost Romantic poet after Pushkin, exiled to the Caucasus for his fierce elegy 'Death of the Poet'. Killed in a duel at twenty-six, his lyric 'The Sail' and narrative poem The Demon became icons of restless defiance.",
+    "knowledgeZh": "1837 年普希金決鬥遇害後，年僅二十二歲的萊蒙托夫寫下〈詩人之死〉怒斥沙皇權貴，一夕震動全俄。",
+    "knowledgeEn": "At twenty-two, his furious elegy 'Death of the Poet' after Pushkin's fatal duel brought him instant fame and exile to the Caucasus."
   },
   "fyodor_tyutchev": {
     "archetype": "COSMIC SILENTIUM · 沉默與雷暴詩哲",
@@ -1485,7 +1563,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《沉默》"
       }
     ],
-    "stageId": "tyutchev_ovstug"
+    "stageId": "tyutchev_ovstug",
+    "bioEn": "Foremost nineteenth-century Russian philosophical and nature poet. His compressed lyric 'Silentium!' ('A thought once spoken is a lie') and stark contrasts of day, night, and chaos anticipated Russian Symbolism.",
+    "knowledgeZh": "他長年在歐洲任外交官，生前從未主動出版詩集，作品多靠普希金與屠格涅夫賞識刊印而傳世。",
+    "knowledgeEn": "A career diplomat who rarely sought publication, his poems reached readers largely through Pushkin's and Turgenev's championship."
   },
   "taras_shevchenko": {
     "archetype": "KOBZAR BARD · 烏克蘭詩魂",
@@ -1538,7 +1619,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《遺囑》"
       }
     ],
-    "stageId": "shevchenko_dnipro"
+    "stageId": "shevchenko_dnipro",
+    "bioEn": "Ukraine's national poet, painter, and founder of modern Ukrainian literature. Born into serfdom and bought free by fellow artists, he published Kobzar (1840) and endured ten years of tsarist exile for championing Ukrainian freedom.",
+    "knowledgeZh": "他的《科布札爾》奠定現代烏克蘭語書面文學規範，全球各地豎立逾千座謝甫琴科雕像。",
+    "knowledgeEn": "His 1840 collection Kobzar shaped modern literary Ukrainian; over a thousand monuments stand in his honour worldwide."
   },
   "adam_mickiewicz": {
     "archetype": "PILGRIM PROPHET · 波蘭民族先知",
@@ -1591,7 +1675,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《塔德烏什先生》"
       }
     ],
-    "stageId": "mickiewicz_vilnius"
+    "stageId": "mickiewicz_vilnius",
+    "bioEn": "Foremost of Poland's Three Romantic Bards, who sustained Polish and Lithuanian cultural memory in Parisian exile through his national epic Pan Tadeusz and the poetic drama Forefathers' Eve (Dziady).",
+    "knowledgeZh": "史詩《塔德烏什先生》開篇「立陶宛啊，我的祖國……」在波蘭與立陶宛家喻戶曉，全詩共十二卷。",
+    "knowledgeEn": "The opening invocation of his twelve-book epic Pan Tadeusz ('Lithuania, my fatherland...') is known by heart across Poland and Lithuania."
   },
   "sandor_petofi": {
     "archetype": "FREEDOM FLAME · 自由與愛情戰士",
@@ -1644,7 +1731,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《自由與愛情》"
       }
     ],
-    "stageId": "petofi_pest"
+    "stageId": "petofi_pest",
+    "bioEn": "Hungarian Romantic poet and revolutionary hero of the 1848 uprising in Pest, who fell in battle at age twenty-six. His quatrain 'Liberty and Love' became an international anthem of freedom.",
+    "knowledgeZh": "1848 年 3 月 15 日他在布達佩斯街頭朗誦〈民族之歌〉，直接點燃匈牙利革命；魯迅與殷夫曾將其名句譯成中文。",
+    "knowledgeEn": "His recitation of 'National Song' on March 15, 1848 ignited the Hungarian Revolution; his quatrain 'Liberty and Love' is famous worldwide."
   },
   "karel_hynek_macha": {
     "archetype": "MAY WANDERER · 波希米亞五月詩人",
@@ -1697,7 +1787,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《五月》"
       }
     ],
-    "stageId": "macha_doksy"
+    "stageId": "macha_doksy",
+    "bioEn": "Founder of Czech Romanticism and father of modern Czech poetry, who died at twenty-five. His lyrical-epic masterpiece Máj ('May', 1836) contrasts a radiant spring lakeside with a condemned prisoner's existential dread.",
+    "knowledgeZh": "每年五月一日，捷克情侶都會前往布拉格佩特任山的馬哈雕像前獻花致意，紀念他的長詩《五月》。",
+    "knowledgeEn": "Every May 1, Czech couples lay flowers at Mácha's statue on Petřín Hill in Prague in tribute to his poem Máj."
   },
   "snorri_sturluson": {
     "archetype": "SKALDIC ARCHON · 北歐艾達詩宗",
@@ -1750,7 +1843,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《散文艾達》"
       }
     ],
-    "stageId": "snorri_reykholt"
+    "stageId": "snorri_reykholt",
+    "bioEn": "Medieval Icelandic chieftain, historian, and skaldic poet. His Prose Edda preserved Norse mythology and codified the intricate metaphorical art of Old Norse kennings for future generations.",
+    "knowledgeZh": "若非斯諾里編纂《散文艾達》，後世對奧丁、索爾與諸神黃昏的北歐神話記憶將大半散佚。",
+    "knowledgeEn": "Without Snorri's Prose Edda, much of our knowledge of Norse mythology and Old Norse poetic kennings would have been lost."
   },
   "henrik_wergeland": {
     "archetype": "FJORD COSMIST · 挪威自由詩父",
@@ -1803,7 +1899,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《挪威自由詩篇》"
       }
     ],
-    "stageId": "wergeland_oslo"
+    "stageId": "wergeland_oslo",
+    "bioEn": "Norway's greatest Romantic poet, tireless advocate for the Norwegian constitution, public education, and religious tolerance. His lyrics and cosmic epic Creation, Humanity and Messiah radiate exuberant vitality.",
+    "knowledgeZh": "他推動廢除挪威憲法中禁止猶太人入境的條款，並創立挪威五月十七日國慶兒童遊行傳統。",
+    "knowledgeEn": "He championed the repeal of Norway's constitutional ban on Jews and helped establish Norway's May 17 Constitution Day celebrations."
   },
   "esaias_tegner": {
     "archetype": "NORTHERN LIGHT · 弗里喬夫史詩宗",
@@ -1856,7 +1955,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《弗里喬夫傳奇》"
       }
     ],
-    "stageId": "tegner_lund"
+    "stageId": "tegner_lund",
+    "bioEn": "Nineteenth-century Swedish national poet and Professor of Greek at Lund University. His epic romance Frithiofs saga captivated Europe, recasting an Old Norse saga in luminous Romantic verse.",
+    "knowledgeZh": "《弗里喬夫傳奇》於十九世紀曾被譯成十餘種歐洲語言，並深受歌德與朗費羅推崇。",
+    "knowledgeEn": "Frithiofs saga became a European sensation, translated into over a dozen languages and admired by Goethe and Longfellow."
   },
   "nikolaj_grundtvig": {
     "archetype": "LIVING WORD · 丹麥民眾詩哲",
@@ -1909,7 +2011,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《民眾頌歌》"
       }
     ],
-    "stageId": "grundtvig_copenhagen"
+    "stageId": "grundtvig_copenhagen",
+    "bioEn": "Danish Romantic poet, hymn-writer, pastor, and founder of the Folk High School movement. His ideals of 'the living word' and lifelong civic education profoundly shaped modern Denmark.",
+    "knowledgeZh": "他一生創作逾千首丹麥語聖詩與詩篇，並創辦「民眾高等學校」，奠定北歐成人教育模式。",
+    "knowledgeEn": "He composed over a thousand Danish hymns and inspired the Nordic Folk High School model of lifelong civic education."
   },
   "joost_van_den_vondel": {
     "archetype": "DUTCH GOLDEN BARD · 荷蘭詩王",
@@ -1962,7 +2067,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《路西法》(1654)"
       }
     ],
-    "stageId": "vondel_amsterdam"
+    "stageId": "vondel_amsterdam",
+    "bioEn": "Greatest poet and playwright of the Dutch Golden Age, often called the 'Shakespeare of the Netherlands'. His verse tragedy Lucifer appeared thirteen years before Milton's Paradise Lost; Amsterdam's Vondelpark bears his name.",
+    "knowledgeZh": "阿姆斯特丹最著名的中央綠地「馮德爾公園（Vondelpark）」即於 1867 年以他的名字命名並立像紀念。",
+    "knowledgeEn": "Amsterdam's iconic Vondelpark was named in his honour in 1867 when his statue was erected there."
   },
   "mihai_eminescu": {
     "archetype": "EVENING STAR · 羅馬尼亞啟明星",
@@ -2015,7 +2123,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《長庚星》"
       }
     ],
-    "stageId": "eminescu_botosani"
+    "stageId": "eminescu_botosani",
+    "bioEn": "National poet of Romania and Moldova and towering figure of late European Romanticism. His 98-stanza masterpiece Luceafărul ('The Evening Star') transforms a folk tale of a star's love for a mortal princess into a meditation on genius and solitude.",
+    "knowledgeZh": "他的誕辰 1 月 15 日被羅馬尼亞與摩爾多瓦定為「國家文化日」。",
+    "knowledgeEn": "His birthday, January 15, is celebrated annually as National Culture Day in both Romania and Moldova."
   },
   "dionysios_solomos": {
     "archetype": "LIBERTY HYMNIST · 現代希臘詩父",
@@ -2068,7 +2179,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《自由頌》"
       }
     ],
-    "stageId": "solomos_zakynthos"
+    "stageId": "solomos_zakynthos",
+    "bioEn": "National poet of modern Greece whose 'Hymn to Liberty' became the Greek national anthem. Championing spoken Demotic Greek over archaic book-language, he laid the foundation of modern Greek poetry.",
+    "knowledgeZh": "〈自由頌〉全文長達 158 節，其中前兩節於 1865 年正式定為希臘國歌歌詞。",
+    "knowledgeEn": "His 158-stanza 'Hymn to Liberty' provided the lyrics to the Greek national anthem, adopted in 1865."
   },
   "edgar_allan_poe": {
     "archetype": "RAVEN GOTHIC · 永不復焉暗夜師",
@@ -2121,7 +2235,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《烏鴉》(1845)"
       }
     ],
-    "stageId": "poe_baltimore"
+    "stageId": "poe_baltimore",
+    "bioEn": "American master of Gothic Romanticism and poetic musicality, championed in France by Baudelaire and Mallarmé. Through 'The Raven', 'Annabel Lee', and 'The Bells', he pioneered both Symbolist aesthetics and modern detective fiction.",
+    "knowledgeZh": "波德萊爾花費十餘年將愛倫·坡作品譯成法語，使其成為歐洲象徵主義詩歌的重要精神源頭。",
+    "knowledgeEn": "Baudelaire's French translations turned Poe into a foundational influence on European Symbolism."
   },
   "henry_wadsworth_longfellow": {
     "archetype": "FIRESIDE EPICIST · 人生頌先驅",
@@ -2174,7 +2291,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《人生頌》"
       }
     ],
-    "stageId": "longfellow_cambridge"
+    "stageId": "longfellow_cambridge",
+    "bioEn": "Beloved nineteenth-century American 'Fireside Poet' and Harvard professor, the first American honoured with a bust in Westminster Abbey's Poets' Corner. Author of 'A Psalm of Life', The Song of Hiawatha, and 'Paul Revere's Ride'.",
+    "knowledgeZh": "他精通十餘種歐洲語言，並完成了美國史上第一部完整的但丁《神曲》英譯本。",
+    "knowledgeEn": "A gifted linguist, he completed the first full American English translation of Dante's Divine Comedy."
   },
   "emma_lazarus": {
     "archetype": "TORCH BEARER · 自由女神十四行",
@@ -2227,7 +2347,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《新巨像》(1883)"
       }
     ],
-    "stageId": "lazarus_nyharbor"
+    "stageId": "lazarus_nyharbor",
+    "bioEn": "Nineteenth-century New York Jewish-American poet, essayist, and humanitarian. Her sonnet 'The New Colossus' (1883), cast in bronze at the Statue of Liberty's pedestal, became America's most famous welcome to immigrants and refugees.",
+    "knowledgeZh": "她於 1883 年為籌建自由女神像基座義賣寫下〈新巨像〉，1903 年詩句正式刻上銅牌安放於基座內。",
+    "knowledgeEn": "Written in 1883 to raise funds for the Statue of Liberty's pedestal, her sonnet was mounted there on a bronze plaque in 1903."
   },
   "archibald_lampman": {
     "archetype": "MAPLE NATURALIST · 加拿大聯邦詩宗",
@@ -2280,7 +2403,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《小米之間》"
       }
     ],
-    "stageId": "lampman_ottawa"
+    "stageId": "lampman_ottawa",
+    "bioEn": "Foremost nature lyricist among Canada's nineteenth-century Confederation Poets, based in Ottawa. Working as a post-office clerk, he rendered Canadian winters, summer heat, and northern landscapes with crystalline precision.",
+    "knowledgeZh": "他白日在渥太華郵政部任職，工餘漫步河谷與雪原，以〈炎夏（Heat）〉與〈冬日〉奠定加拿大自然詩典範。",
+    "knowledgeEn": "Working by day at the Ottawa Post Office, he walked the surrounding valleys to craft Canadian nature classics such as 'Heat'."
   },
   "ruben_dario": {
     "archetype": "MODERNISMO PRINCE · 西語現代主義之父",
@@ -2333,7 +2459,10 @@ window.DETAIL_WESTERN48 = {
         "src": "《蔚藍》(1888)"
       }
     ],
-    "stageId": "dario_leon"
+    "stageId": "dario_leon",
+    "bioEn": "Nicaraguan poet, founder of Spanish-American Modernismo, and 'Prince of Castilian Letters'. With Azul... (1888) and Prosas profanas, he revitalised the music, rhythm, and cosmopolitan imagery of Spanish verse on both sides of the Atlantic.",
+    "knowledgeZh": "他的詩集《蔚藍（Azul...）》1888 年在智利出版，正式宣告拉丁美洲現代主義詩歌運動誕生。",
+    "knowledgeEn": "Published in Chile in 1888, his book Azul... launched the Modernismo movement across the Spanish-speaking world."
   },
   "jose_marti": {
     "archetype": "WHITE ROSE PATRIOT · 古巴自由使徒",
@@ -2386,7 +2515,9 @@ window.DETAIL_WESTERN48 = {
         "src": "《簡樸的詩》"
       }
     ],
-    "stageId": "marti_havana"
+    "stageId": "marti_havana",
+    "bioEn": "Cuban national hero, essayist, and pioneer of Modernismo who spent much of his life in exile advocating Cuban independence before falling in battle in 1895. Verses from his Versos sencillos became the world-famous song 'Guantanamera'.",
+    "knowledgeZh": "膾炙人口的拉丁名曲《關塔那美拉（Guantanamera）》的歌詞，即選自何塞·馬蒂的《簡樸的詩》。",
+    "knowledgeEn": "The lyrics of the iconic Cuban song 'Guantanamera' are drawn directly from his 1891 collection Versos sencillos."
   }
 };
-window.POET_DETAILS = Object.assign(window.POET_DETAILS || {}, window.DETAIL_WESTERN48);

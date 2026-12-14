@@ -51,7 +51,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《離騷》"
       }
     ],
-    "stageId": "qu_yuan_miluo"
+    "stageId": "qu_yuan_miluo",
+    "bioEn": "Warring States statesman and poet of the State of Chu, founder of the Chu Ci tradition and Chinese romantic lyricism. Exiled south of the Yangtze, he expressed political fidelity through fragrant herbs and mythic journeys in 'Li Sao' before drowning himself in the Miluo River.",
+    "knowledgeZh": "端午節賽龍舟與食糉的民俗，傳統上即源於紀念屈原投汨羅江殉國。",
+    "knowledgeEn": "Dragon Boat Festival customs of racing boats and eating zongzi traditionally commemorate Qu Yuan's death in the Miluo River."
   },
   "song_yu": {
     "archetype": "WIND ORATOR · 悲秋辭宗",
@@ -157,7 +160,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《大雅》"
       }
     ],
-    "stageId": "yin_jifu_fang"
+    "stageId": "yin_jifu_fang",
+    "bioEn": "Western Zhou minister, military commander, and major author of odes in the Book of Songs (Shijing), revered as one of China's earliest named poets. His court odes 'Songgao' and 'Zhengmin' celebrate statecraft and martial campaigns.",
+    "knowledgeZh": "《詩經·大雅》中的〈崧高〉與〈烝民〉均明載「吉甫作誦」，是中國最早留下作者署名的詩篇之一。",
+    "knowledgeEn": "Both 'Songgao' and 'Zhengmin' in the Book of Songs explicitly sign his name ('Jifu composed this ode'), making them among the earliest signed poems in China."
   },
   "xu_mu_furen": {
     "archetype": "SWIFT CHARIOTEER · 載馳烈女",
@@ -210,7 +216,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《載馳》"
       }
     ],
-    "stageId": "xu_mu_road"
+    "stageId": "xu_mu_road",
+    "bioEn": "Princess of Wei and consort of Duke Mu of Xu during the Spring and Autumn period, recognized as the first named female poet in Chinese literary history. When nomads overran Wei, she drove a chariot to seek aid and composed 'Zai Chi' ('Galloping'), preserved in the Book of Songs.",
+    "knowledgeZh": "〈載馳〉收錄於《詩經·鄘風》，開創中國文學史上女性以詩直抒家國憂患的先河。",
+    "knowledgeEn": "'Zai Chi' ('Galloping'), preserved in the Book of Songs, marks the earliest recorded patriotic lyric by a named woman in Chinese literature."
   },
   "jing_ke": {
     "archetype": "GLASS ASSASSIN · 易水寒鋒",
@@ -263,7 +272,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《易水歌》"
       }
     ],
-    "stageId": "jing_ke_yishui"
+    "stageId": "jing_ke_yishui",
+    "bioEn": "Late Warring States assassin from Wei entrusted by Crown Prince Dan of Yan with a mission to assassinate the King of Qin. At his farewell by the Yi River, he sang 'The wind blows chill, the Yi River is cold'—an enduring emblem of tragic resolve.",
+    "knowledgeZh": "《史記·刺客列傳》記載他在易水邊擊筑高歌，變徵之音令送行賓客皆垂淚。",
+    "knowledgeEn": "Recorded in Sima Qian's Shiji, his farewell song by the Yi River shifted from mournful to martial modes, moving all onlookers to tears."
   },
   "xiang_yu": {
     "archetype": "HEGEMON TITAN · 拔山蓋世",
@@ -316,7 +328,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《垓下歌》"
       }
     ],
-    "stageId": "xiang_yu_gaixia"
+    "stageId": "xiang_yu_gaixia",
+    "bioEn": "Hegemon-King of Western Chu at the fall of the Qin dynasty, famed alike for martial prowess and tragic lyricism. Besieged at Gaixia, he sang the 'Song of Gaixia' mourning his steed Zhui and consort Yu, immortalizing heroic defeat.",
+    "knowledgeZh": "〈垓下歌〉僅四句二十八字，卻成為後世戲曲《霸王別姬》的靈魂母題。",
+    "knowledgeEn": "Though only four lines long, his 'Song of Gaixia' inspired centuries of Chinese opera, including Farewell My Concubine."
   },
   "sima_xiangru": {
     "archetype": "IMPERIAL RHETOR · 賦聖琴心",
@@ -369,7 +384,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《上林賦》"
       }
     ],
-    "stageId": "sima_shanglin"
+    "stageId": "sima_shanglin",
+    "bioEn": "Western Han master of the rhapsody (fu), celebrated as the 'Sage of Fu'. Famous for courting Zhuo Wenjun with his guqin tune 'Phoenix Seeking His Mate', he composed 'Sir Vacuous' and 'Imperial Park' in sumptuous, panoramic prose-verse.",
+    "knowledgeZh": "他與卓文君「當壚賣酒」的佳話流傳千古，〈上林賦〉更確立了漢代大賦的典範。",
+    "knowledgeEn": "His elopement with Zhuo Wenjun became legendary, while 'Imperial Park' set the gold standard for Han grand rhapsodies."
   },
   "cai_wenji": {
     "archetype": "STEPPE LYRIST · 胡笳十八拍",
@@ -530,7 +548,7 @@ window.DETAIL_ANCIENT4 = {
     ],
     "stageId": "ruan_ji_bamboo"
   },
-    "xie_lingyun": {
+  "xie_lingyun": {
     "archetype": "MOUNTAIN CLIMBER · 謝公屐宗",
     "mbti": "ENTJ",
     "zodiac": "射手座 (火)",
@@ -796,7 +814,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《酬樂天揚州初逢席上見贈》"
       }
     ],
-    "stageId": "liu_wuyi"
+    "stageId": "liu_wuyi",
+    "bioEn": "Mid-Tang 'Hero of Poetry' (Shi Hao) and lifelong friend of Bai Juyi and Liu Zongyuan. Enduring over two decades of political exile, he drew vitality from folk songs in his 'Bamboo Branch Lyrics' and celebrated resilience in 'Inscription on a Humble Room'.",
+    "knowledgeZh": "他貶官夔州時向當地民歌學習，創作出清新明快的《竹枝詞》，被白居易譽為「詩豪」。",
+    "knowledgeEn": "While exiled in Kuizhou, he adapted local folk melodies into his 'Bamboo Branch Lyrics'; Bai Juyi crowned him the 'Hero of Poetry'."
   },
   "du_mu": {
     "archetype": "AZURE RAKE · 小杜風流",
@@ -902,7 +923,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《贈鄰女》"
       }
     ],
-    "stageId": "yu_xuanji_temple"
+    "stageId": "yu_xuanji_temple",
+    "bioEn": "Late Tang poet and Daoist priestess in Chang'an, celebrated for her fierce independence and wit. Her line 'Easy to obtain a priceless jewel, hard to find a man with a true heart' remains a landmark of classical Chinese women's poetry.",
+    "knowledgeZh": "她曾嘆「自恨羅衣掩詩句，舉頭空羨榜中名」，直抒唐代才女無緣科舉的抱負與不甘。",
+    "knowledgeEn": "She lamented watching imperial exam lists in Chang'an, wishing women could compete alongside male scholars."
   },
   "li_yu": {
     "archetype": "FALLEN EMPEROR · 南唐詞帝",
@@ -1063,7 +1087,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《秦婦吟》"
       }
     ],
-    "stageId": "wei_jiangnan"
+    "stageId": "wei_jiangnan",
+    "bioEn": "Late Tang and Former Shu poet and lyricist paired with Wen Tingyun as 'Wen and Wei'. His narrative poem 'Lament of the Lady of Qin' vividly recorded the Huang Chao rebellion, while his ci lyrics are prized for clarity and direct feeling.",
+    "knowledgeZh": "長詩〈秦婦吟〉曾因言辭直率而失傳千年，直到二十世紀初才於敦煌藏經洞重見天日。",
+    "knowledgeEn": "His epic 'Lament of the Lady of Qin' was lost for nearly a millennium until manuscripts were rediscovered in the Dunhuang caves."
   },
   "guan_hanqing": {
     "archetype": "COPPER PEA · 蒸不爛戲聖",
@@ -1169,7 +1196,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《天淨沙·秋思》"
       }
     ],
-    "stageId": "ma_ancient_road"
+    "stageId": "ma_ancient_road",
+    "bioEn": "One of the Four Great Dramatists of the Yuan dynasty, honored as the 'Champion of Qu'. His 28-character sanqu 'Autumn Thoughts' strings nine stark images into the most iconic traveler's lament in Chinese literature.",
+    "knowledgeZh": "〈天淨沙·秋思〉全文未用一字言愁，卻被王國維譽為「秋思之祖」。",
+    "knowledgeEn": "Critic Wang Guowei hailed his 28-character 'Autumn Thoughts' as the supreme archetype of autumn nostalgia in Chinese verse."
   },
   "qiao_ji": {
     "archetype": "IRON PLUM · 騷雅曲宗",
@@ -1222,7 +1252,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《折桂令·客窗清明》"
       }
     ],
-    "stageId": "qiao_westlake"
+    "stageId": "qiao_westlake",
+    "bioEn": "Late Yuan sanqu master paired with Zhang Kejiu as 'Zhang and Qiao'. He famously advised that a lyric should have 'a phoenix head, a pig's belly, and a leopard's tail'—a striking opening, rich body, and incisive ending.",
+    "knowledgeZh": "他旅居杭州太乙宮前四十年，提出「鳳頭、豬肚、豹尾」的作詩填詞結構名論。",
+    "knowledgeEn": "Living in Hangzhou for forty years, he coined the classic structural maxim 'phoenix head, pig's belly, leopard's tail' for poetic composition."
   },
   "ono_no_komachi": {
     "archetype": "SAKURA PHANTOM · 六歌仙幽夢",
@@ -1276,9 +1309,12 @@ window.DETAIL_ANCIENT4 = {
         "src": "《小町傳說》"
       }
     ],
-    "stageId": "komachi_heian"
+    "stageId": "komachi_heian",
+    "bioEn": "Legendary Heian-period Japanese waka poet and one of the Six Poetic Sages (Rokkasen). Celebrated in the Kokin Wakashū for subtle, dream-haunted love poems meditating on fading cherry blossoms and impermanence.",
+    "knowledgeZh": "她的名歌「花の色は移りにけりな」入選《小倉百人一首》，後世亦有多齣能劇以她為主角。",
+    "knowledgeEn": "Her famous waka on fading blossoms appears in the Ogura Hyakunin Isshu, and she inspired numerous classical Noh plays."
   },
-    "nakahara_chuya": {
+  "nakahara_chuya": {
     "archetype": "TRAGIC DANDY · 汚れつちまつた",
     "mbti": "INFP",
     "zodiac": "金牛座 (土)",
@@ -1329,7 +1365,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《山羊之歌》"
       }
     ],
-    "stageId": "chuya_tokyo_snow"
+    "stageId": "chuya_tokyo_snow",
+    "bioEn": "Early Shōwa Japanese lyric poet deeply shaped by Rimbaud and Verlaine. Wearing his signature black hat and cape, he voiced urban loneliness and tender grief in haunting musical cadences before dying at age thirty.",
+    "knowledgeZh": "日本現代詩最具聲望的新人獎「中原中也賞」即以其故鄉山口市名義設立，以紀念他短暫而璀璨的一生。",
+    "knowledgeEn": "Japan's prestigious Nakahara Chūya Prize for debut poetry collections was established in his hometown of Yamaguchi in his honour."
   },
   "yun_dongju": {
     "archetype": "STARLIGHT CONSCIENCE · 天空與風",
@@ -1435,7 +1474,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《冬至月》"
       }
     ],
-    "stageId": "hwang_kaesong"
+    "stageId": "hwang_kaesong",
+    "bioEn": "Legendary Joseon-dynasty Korean poet and gisaeng of Kaesong, known by the pen name Myeongwol ('Bright Moon'). Renowned for her mastery of Korean sijo verse, she wrote with luminous wit on time, longing, and emotional autonomy.",
+    "knowledgeZh": "她以〈冬至之夜漫長〉寫下「將漫長冬夜腰斬收於春風被下」的奇想，成為韓國時調文學巔峰。",
+    "knowledgeEn": "Her celebrated sijo imagines cutting the long winter solstice night in half to roll out beneath a spring quilt when her lover returns."
   },
   "ho_xuan_huong": {
     "archetype": "NOM SATIRIST · 喃字詩后",
@@ -1488,7 +1530,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《湯圓》"
       }
     ],
-    "stageId": "ho_thanglong"
+    "stageId": "ho_thanglong",
+    "bioEn": "Renowned Vietnamese poet of the late Lê and early Nguyễn era, hailed as the 'Queen of Nôm Poetry'. Writing in vernacular Chữ Nôm, she used daring double entendres and sharp wit to satirize Confucian hypocrisy and assert women's dignity.",
+    "knowledgeZh": "她善用越南語「雙關語（Nói lái）」於七言律詩中，在看似詠物（如餅、扇、果）的句子裡暗藏對封建權貴的辛辣反諷。",
+    "knowledgeEn": "Using Vietnamese wordplay within strict seven-syllable regulated verse, her poems on everyday objects conceal pointed satire of patriarchal power."
   },
   "sappho": {
     "archetype": "TENTH MUSE · 第十位繆斯",
@@ -1595,7 +1640,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《埃涅阿斯紀》"
       }
     ],
-    "stageId": "virgil_rome"
+    "stageId": "virgil_rome",
+    "bioEn": "Foremost poet of Augustan Rome, author of the Eclogues, Georgics, and the national epic Aeneid. Revered across the Middle Ages as a sage, he appears as Dante's guide through Hell and Purgatory in the Divine Comedy.",
+    "knowledgeZh": "維吉爾臨終前認為《埃涅阿斯紀》尚未定稿而遺命焚毀，幸得奧古斯都下令禁止才得以傳世。",
+    "knowledgeEn": "On his deathbed Virgil asked for the unfinished Aeneid to be burned, but Emperor Augustus overruled him and ordered its preservation."
   },
   "ovid": {
     "archetype": "SHAPESHIFTER · 萬物變形師",
@@ -1648,7 +1696,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《變形記》"
       }
     ],
-    "stageId": "ovid_tiber"
+    "stageId": "ovid_tiber",
+    "bioEn": "One of the three canonical poets of Augustan Rome, whose dazzling Metamorphoses and Ars Amatoria shaped two millennia of European literature and visual art. Exiled by Augustus to Tomis on the Black Sea, he continued writing elegies until his death.",
+    "knowledgeZh": "《變形記》匯聚逾二百五十則希臘羅馬神話，是文藝復興繪畫、莎士比亞戲劇與西方音樂取之不竭的靈感寶庫。",
+    "knowledgeEn": "His Metamorphoses weaves together over 250 myths, serving as the chief mythological source for Shakespeare and Renaissance art."
   },
   "dante": {
     "archetype": "INFERNO PILGRIM · 神曲聖徒",
@@ -1754,7 +1805,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《歌集》"
       }
     ],
-    "stageId": "petrarch_vaucluse"
+    "stageId": "petrarch_vaucluse",
+    "bioEn": "Italian scholar, humanist, and pioneer of the Renaissance, crowned Poet Laureate on Rome's Capitoline Hill in 1341. His vernacular Canzoniere, dedicated to Laura, perfected the Petrarchan sonnet form across Europe.",
+    "knowledgeZh": "他於 1336 年攀登法國旺圖山並寫下登頂隨筆，常被視為文藝復興人文主義覺醒的象徵時刻。",
+    "knowledgeEn": "His 1336 account of climbing Mont Ventoux purely to enjoy the view is often hailed as a symbolic dawn of Renaissance humanism."
   },
   "christine_de_pizan": {
     "archetype": "CITADEL DEFENDER · 婦女城築城者",
@@ -1807,7 +1861,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《婦女城》"
       }
     ],
-    "stageId": "pizan_paris"
+    "stageId": "pizan_paris",
+    "bioEn": "Venetian-born French court poet and Europe's first known professional female writer. In The Book of the City of Ladies (1405), she refuted medieval misogyny through an allegorical fortress of virtuous women, and later composed a celebratory poem for Joan of Arc.",
+    "knowledgeZh": "她在丈夫早逝後以撰寫詩歌與論文維生養家，著書逾四十部，是歐洲女性主義思想史的重要先驅。",
+    "knowledgeEn": "Widowed young with three children, she supported her family entirely through writing, producing over forty works in verse and prose."
   },
   "al_mutanabbi": {
     "archetype": "DESERT KNIGHT · 阿拉伯詩聖",
@@ -1860,7 +1917,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《全集》"
       }
     ],
-    "stageId": "mutanabbi_aleppo"
+    "stageId": "mutanabbi_aleppo",
+    "bioEn": "Abbasid-era master widely regarded as the greatest poet in the Arabic language. Celebrated for aphoristic brilliance, sonic grandeur, and fierce pride, he was killed by bandits—legend says after refusing to flee a battle because of his own boastful verse.",
+    "knowledgeZh": "他的詩句「駿馬、黑夜與沙漠都認識我，利劍、長矛、紙張與筆亦然」至今仍是阿拉伯世界最常被引用的名言。",
+    "knowledgeEn": "His famous line 'The steed, the night, and the desert know me, as do the sword, the spear, the paper, and the pen' remains iconic across the Arab world."
   },
   "al_khansa": {
     "archetype": "ELEGY QUEEN · 阿拉伯輓歌女王",
@@ -1913,7 +1973,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《悼薩赫爾輓歌》"
       }
     ],
-    "stageId": "khansa_najd"
+    "stageId": "khansa_najd",
+    "bioEn": "Pre-Islamic and early Islamic Arab poet famed as the supreme master of the elegy (rithā'). Her deeply moving laments for her fallen brothers Sakhr and Mu'awiya won the admiration of the Prophet Muhammad.",
+    "knowledgeZh": "她在阿拉伯古典集市「烏卡茲詩會」上力壓群雄，所創輓歌成為阿拉伯古典抒情詩的典範。",
+    "knowledgeEn": "She triumphed at the renowned Ukāz poetry fairs, establishing the elegy as one of the highest forms of classical Arabic verse."
   },
   "omar_khayyam": {
     "archetype": "STARGAZER SAGE · 魯拜星象師",
@@ -1966,7 +2029,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《魯拜集》"
       }
     ],
-    "stageId": "khayyam_nishapur"
+    "stageId": "khayyam_nishapur",
+    "bioEn": "Seljuk-era Persian mathematician, astronomer, and poet of Nishapur. Celebrated worldwide for his quatrains (Rubaiyat), which question dogma and mortality through vivid emblems of wine, clay pots, and the turning sky.",
+    "knowledgeZh": "除了《魯拜集》，他亦主持修訂極為精確的「賈拉利曆（Jalali Calendar）」，誤差比格里曆更小。",
+    "knowledgeEn": "Beyond his Rubaiyat, he led the reform of the Persian Jalali solar calendar, achieving greater accuracy than the Gregorian calendar."
   },
   "hafez": {
     "archetype": "SHIRAZ MYSTIC · 夜鶯玫瑰仙",
@@ -2019,7 +2085,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《哈菲茲詩集》"
       }
     ],
-    "stageId": "hafez_shiraz"
+    "stageId": "hafez_shiraz",
+    "bioEn": "Persian lyric master of Shiraz and supreme exponent of the ghazal. His Divan is treasured in Iranian homes for both poetic beauty and divination (Fal-e Hafez), and deeply inspired Goethe's West–Eastern Divan.",
+    "knowledgeZh": "在伊朗傳統中，人們於諾魯茲新年與冬至夜常翻開《哈菲茲詩集》占卜吉凶（Fal-e Hafez）。",
+    "knowledgeEn": "In Iranian tradition, families consult the Divan of Hafez for poetic augury (Fal-e Hafez) on Nowruz and Yalda Night."
   },
   "kalidasa": {
     "archetype": "MONSOON BARD · 雲使詩聖",
@@ -2072,7 +2141,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《雲使》"
       }
     ],
-    "stageId": "kalidasa_ujjain"
+    "stageId": "kalidasa_ujjain",
+    "bioEn": "Classical Sanskrit poet and dramatist of India's Gupta Golden Age, often called the 'Shakespeare of India'. His lyric masterpiece Meghadūta ('The Cloud Messenger') sends a monsoon cloud across India carrying a banished yaksha's love message.",
+    "knowledgeZh": "《雲使》與戲劇《沙恭達羅》於十八世紀末譯成歐洲語言後，令歌德與赫爾德等德國浪漫派作家驚豔不已。",
+    "knowledgeEn": "When Shakuntala and Meghadūta reached Europe in translation in the late 18th century, they drew rapturous praise from Goethe."
   },
   "mirabai": {
     "archetype": "DEVOTIONAL DANCER · 巴克提歌姬",
@@ -2125,7 +2197,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "《米拉拜讚歌》"
       }
     ],
-    "stageId": "mirabai_chittor"
+    "stageId": "mirabai_chittor",
+    "bioEn": "Sixteenth-century Rajput princess and Bhakti saint-poet of Rajasthan. Defying royal convention and persecution, she sang ecstatic devotional hymns (bhajans) to Krishna, embracing spiritual freedom across northern India.",
+    "knowledgeZh": "她以拉賈斯坦語與布拉傑語寫成的數百首虔誠頌歌（Bhajan），至今仍在印度各地廟宇與民間傳唱。",
+    "knowledgeEn": "Hundreds of her devotional bhajans in Rajasthani and Braj continue to be sung in temples and concerts across India."
   },
   "phillis_wheatley": {
     "archetype": "DAWN ORACLE · 非裔英語詩母",
@@ -2179,7 +2254,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "On Being Brought from Africa"
       }
     ],
-    "stageId": "wheatley_boston"
+    "stageId": "wheatley_boston",
+    "bioEn": "Born in West Africa and enslaved in Boston, she became the first African American author to publish a book of poetry (Poems on Various Subjects, Religious and Moral, 1773). Mastering Latin and neoclassical verse, she affirmed the intellectual and moral equality of enslaved people.",
+    "knowledgeZh": "1773 年詩集出版前，她曾被迫在波士頓十八位名流組成的委員會前接受口試，以證明詩作確由她親筆所寫。",
+    "knowledgeEn": "Before her 1773 volume appeared, she was examined by eighteen prominent Bostonians to attest that she had genuinely authored her poems."
   },
   "paul_laurence_dunbar": {
     "archetype": "MASKED SONGBIRD · 鐵籠歌鳥",
@@ -2232,7 +2310,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "Sympathy (1899)"
       }
     ],
-    "stageId": "dunbar_dayton"
+    "stageId": "dunbar_dayton",
+    "bioEn": "One of the most influential African American poets of the late nineteenth century, adept in both standard English and Black dialect verse. His poems 'We Wear the Mask' and 'Sympathy' ('I know why the caged bird sings') inspired generations, including Maya Angelou.",
+    "knowledgeZh": "瑪雅·安傑盧著名自傳《我知道籠中鳥為何歌唱》的書名，即直接出自鄧巴 1899 年的詩作〈同情〉。",
+    "knowledgeEn": "Maya Angelou took the title of her landmark memoir I Know Why the Caged Bird Sings directly from Dunbar's 1899 poem 'Sympathy'."
   },
   "juan_latino": {
     "archetype": "LATIN PROFESSOR · 格拉納達黑人博士",
@@ -2285,7 +2366,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "Austrias Carmen (1573)"
       }
     ],
-    "stageId": "latino_granada"
+    "stageId": "latino_granada",
+    "bioEn": "Renaissance humanist and Neo-Latin poet born to an enslaved African family in Spain, who rose to become Europe's first Black university professor of Latin at the University of Granada. Cervantes praised him in the opening verses of Don Quixote.",
+    "knowledgeZh": "他的拉丁語史詩《奧地利頌（Austrias Carmen）》歌頌勒班陀海戰，於 1573 年出版，是最早以歐洲語言印行的非裔詩集之一。",
+    "knowledgeEn": "His 1573 Latin epic Austrias Carmen, celebrating the Battle of Lepanto, is one of the earliest printed books of poetry by a Black author in Europe."
   },
   "sor_juana": {
     "archetype": "BAROQUE POLYMATH · 美洲第十繆斯",
@@ -2339,7 +2423,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "Primero Sueño (1692)"
       }
     ],
-    "stageId": "sor_juana_convent"
+    "stageId": "sor_juana_convent",
+    "bioEn": "Hieronymite nun, philosopher, and towering Baroque poet of colonial New Spain (Mexico), hailed as the 'Tenth Muse of the Americas'. Self-taught from childhood, she composed the philosophical dream-poem Primero Sueño and fiercely defended women's right to education.",
+    "knowledgeZh": "她在〈答菲洛忒阿書〉中為女性求知與寫作權利辯護，其肖像現今印於墨西哥 200 比索紙幣之上。",
+    "knowledgeEn": "Her famous Reply to Sor Filotea defended women's right to scholarship; today her portrait appears on Mexico's 200-peso banknote."
   },
   "luis_de_gongora": {
     "archetype": "DARK BAROQUE · 貢戈拉派宗師",
@@ -2392,7 +2479,10 @@ window.DETAIL_ANCIENT4 = {
         "src": "Soledades (1613)"
       }
     ],
-    "stageId": "gongora_cordoba"
+    "stageId": "gongora_cordoba",
+    "bioEn": "Preeminent Baroque lyric poet of Spain's Golden Age and leader of culteranismo, celebrated for bold Latinate syntax and dazzling metaphor in Polifemo and Soledades. Rediscovered three centuries later, he became the patron spirit of Spain's Generation of '27.",
+    "knowledgeZh": "1927 年洛爾卡、阿爾貝蒂等青年詩人於塞維亞紀念貢戈拉逝世三百週年，「二七一代」由此得名。",
+    "knowledgeEn": "Spain's famed Generation of '27 took its name from the 1927 Seville tercentenary organized by Lorca and his peers to honour Góngora."
   },
   "gregorio_de_matos": {
     "archetype": "MOUTH OF HELL · 地獄之口諷刺詩人",
@@ -2445,7 +2535,9 @@ window.DETAIL_ANCIENT4 = {
         "src": "Juízo Anatômico"
       }
     ],
-    "stageId": "matos_bahia"
+    "stageId": "matos_bahia",
+    "bioEn": "Pioneer of Brazilian Baroque poetry, nicknamed 'Boca do Inferno' ('Mouth of Hell'). His biting satires exposed colonial corruption in Bahia, while his sacred and lyric sonnets reveal profound metaphysical tension.",
+    "knowledgeZh": "他生前詩作多以手抄本流傳，身後卻成為巴西文學史上最具影響力的殖民時期詩人。",
+    "knowledgeEn": "Although his poems circulated only in manuscript during his lifetime, he is revered as the foundational poet of colonial Brazil."
   }
 };
-window.POET_DETAILS = Object.assign(window.POET_DETAILS || {}, window.DETAIL_ANCIENT4);

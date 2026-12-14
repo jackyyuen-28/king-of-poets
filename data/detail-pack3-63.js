@@ -52,7 +52,10 @@ window.DETAIL_PACK3 = {
         "src": "《莊子》"
       }
     ],
-    "stageId": "zhuangzi_meng"
+    "stageId": "zhuangzi_meng",
+    "bioEn": "Warring States Daoist philosopher and master of poetic prose, whose Inner Chapters—including 'Free and Easy Wandering' and 'Equalizing Things'—created China's supreme tradition of allegorical imagination through the giant Peng bird and the butterfly dream.",
+    "knowledgeZh": "「莊周夢蝶」「庖丁解牛」「鯤鵬展翅」等寓言不僅是道家哲學核心，也滋養了李白、蘇軾等歷代詩人。",
+    "knowledgeEn": "Parables like the Butterfly Dream and the giant Peng bird shaped both Daoist thought and classical poets from Li Bai to Su Shi."
   },
   "ji_kang": {
     "archetype": "GUANGLING LUTE · 廣陵絕響",
@@ -423,7 +426,10 @@ window.DETAIL_PACK3 = {
         "src": "《牡丹亭》"
       }
     ],
-    "stageId": "tang_peony"
+    "stageId": "tang_peony",
+    "bioEn": "Foremost playwright and poet of the Ming dynasty, who died in 1616—the same year as Shakespeare—and is celebrated as the 'Shakespeare of the East'. His Kunqu masterpiece The Peony Pavilion proclaims love's triumph over death.",
+    "knowledgeZh": "他合稱「臨川四夢」的四部傳奇（以《牡丹亭》為首）至今仍是崑曲舞台最璀璨的劇目。",
+    "knowledgeEn": "His 'Four Dreams of Linchuan'—led by The Peony Pavilion—remain the crowning jewels of Kunqu opera."
   },
   "gong_zizhen": {
     "archetype": "SPRING THUNDER · 己亥萬馬齊瘖",
@@ -529,7 +535,10 @@ window.DETAIL_PACK3 = {
         "src": "《萬葉集》"
       }
     ],
-    "stageId": "hitomaro_asuka"
+    "stageId": "hitomaro_asuka",
+    "bioEn": "Greatest poet of Japan's Asuka–Nara period anthology Man'yōshū, revered as the 'Sage of Poetry' (Kasei). He mastered both majestic long chōka odes and poignant elegies mourning impermanence and wilderness.",
+    "knowledgeZh": "他在《萬葉集》中留存大量長歌與短歌，將日本宮廷儀禮詩昇華為深沉的個人抒情藝術。",
+    "knowledgeEn": "In the Man'yōshū, he elevated ceremonial court odes into deeply moving personal elegies."
   },
   "murasaki_shikibu": {
     "archetype": "MONO NO AWARE · 源氏物語紫藤",
@@ -582,7 +591,10 @@ window.DETAIL_PACK3 = {
         "src": "《源氏物語》"
       }
     ],
-    "stageId": "murasaki_ishiyama"
+    "stageId": "murasaki_ishiyama",
+    "bioEn": "Heian-period Japanese court lady, diarist, and author of The Tale of Genji—widely considered the world's first novel—into which she wove nearly eight hundred waka poems, defining the aesthetic of mono no aware ('pathos of things').",
+    "knowledgeZh": "《源氏物語》全書嵌有 795 首和歌，詩歌對話本身即是平安時代宮廷人物傳情達意的核心語言。",
+    "knowledgeEn": "The Tale of Genji contains 795 original waka poems, using poetic exchange as the emotional lifeblood of Heian court life."
   },
   "saigyo": {
     "archetype": "SAKURA MONK · 吉野飄泊僧",
@@ -635,7 +647,10 @@ window.DETAIL_PACK3 = {
         "src": "《山家集》"
       }
     ],
-    "stageId": "saigyo_yoshino"
+    "stageId": "saigyo_yoshino",
+    "bioEn": "Late Heian and early Kamakura Japanese monk-poet who renounced his life as an imperial guard at age twenty-three to travel Japan. His Sankashū celebrates Mount Yoshino's cherry blossoms and the autumn moon, deeply inspiring Matsuo Bashō.",
+    "knowledgeZh": "他曾寫下願望「願於如月望日花下死」，巧合的是他最終果真於陰曆二月十六日圓寂。",
+    "knowledgeEn": "Having famously wished in verse to die beneath cherry blossoms at the full moon of spring, he died on the 16th day of the second lunar month."
   },
   "yosa_buson": {
     "archetype": "PAINTER HAIJIN · 丹青俳畫宗",
@@ -688,7 +703,10 @@ window.DETAIL_PACK3 = {
         "src": "《蕪村句集》"
       }
     ],
-    "stageId": "buson_uji"
+    "stageId": "buson_uji",
+    "bioEn": "Edo-period Japanese haiku master and celebrated Nanga painter, ranked alongside Bashō and Issa as one of the three pillars of classical haiku. His verse brings painterly colour, light, and composition to brief seasonal scenes.",
+    "knowledgeZh": "名句「菜の花や月は東に日は西に」（油菜花海，月在東、日在西）完美展現他以畫入詩的壯闊構圖。",
+    "knowledgeEn": "His haiku 'Rapeseed blossoms—the moon in the east, the sun in the west' exemplifies his luminous painterly eye."
   },
   "yosano_akiko": {
     "archetype": "TANGLED HAIR · 亂髮浪漫歌后",
@@ -742,7 +760,10 @@ window.DETAIL_PACK3 = {
         "src": "《亂髮》"
       }
     ],
-    "stageId": "akiko_sakai"
+    "stageId": "akiko_sakai",
+    "bioEn": "Trailblazing modern Japanese tanka poet, feminist, and pacifist. Her debut collection Midaregami ('Tangled Hair', 1901) electrified Japanese letters with passionate sensuality, and during the Russo-Japanese War she published the anti-war poem 'Brother, Do Not Give Your Life'.",
+    "knowledgeZh": "除了創作短歌與反戰詩，她亦耗費多年將古典名著《源氏物語》全本譯為現代日語。",
+    "knowledgeEn": "In addition to revolutionizing tanka, she completed a celebrated full translation of The Tale of Genji into modern Japanese."
   },
   "ishikawa_takuboku": {
     "archetype": "HANDFUL OF SAND · 一握之砂",
@@ -795,7 +816,10 @@ window.DETAIL_PACK3 = {
         "src": "《一握之砂》"
       }
     ],
-    "stageId": "takuboku_iwate"
+    "stageId": "takuboku_iwate",
+    "bioEn": "Brilliant late-Meiji Japanese tanka poet who broke tradition by printing tanka across three lines. Writing candidly of poverty, illness, labour, and homesickness for Iwate, he died of tuberculosis at twenty-six.",
+    "knowledgeZh": "他的遺作歌集《悲傷的玩具》書名源自名言：「詩是我的悲傷的玩具。」",
+    "knowledgeEn": "His posthumous collection Sad Toys took its title from his declaration that poetry was his 'sad toy'."
   },
   "jeong_cheol": {
     "archetype": "GASA MASTER · 松江歌辭宗",
@@ -848,7 +872,10 @@ window.DETAIL_PACK3 = {
         "src": "《關東別曲》"
       }
     ],
-    "stageId": "jeong_damyang"
+    "stageId": "jeong_damyang",
+    "bioEn": "Joseon-dynasty statesman and supreme master of Korean gasa narrative verse, known as Songgang. Composing 'Song of Gwandong' and 'Hymn of Constancy' during political retirement in Damyang, he elevated vernacular Korean to poetic perfection.",
+    "knowledgeZh": "他的《松江歌辭》以純粹生動的韓語固有詞寫景抒懷，被譽為朝鮮時代韓語文學的最高成就。",
+    "knowledgeEn": "His Songgang Gasa is celebrated as the pinnacle of classical vernacular Korean poetry."
   },
   "heo_nanseolheon": {
     "archetype": "HIBISCUS IMMORTAL · 廣寒仙女",
@@ -901,7 +928,10 @@ window.DETAIL_PACK3 = {
         "src": "《蘭雪軒集》"
       }
     ],
-    "stageId": "heo_gangneung"
+    "stageId": "heo_gangneung",
+    "bioEn": "Gifted mid-Joseon Korean female poet and elder sister of novelist Heo Gyun, who died at twenty-seven. Her classical Chinese poetry collection Nanseolheonjip was admired in both Ming China and Tokugawa Japan for its luminous 'Song of Picking Lotus' and Daoist visions.",
+    "knowledgeZh": "她臨終前曾囑咐焚毀詩稿，幸得弟弟許筠憑記憶與藏稿整理出版，才令《蘭雪軒集》流芳中韓日三地。",
+    "knowledgeEn": "Though she asked for her manuscripts to be burned, her brother Heo Gyun preserved and published them to acclaim across Korea, China, and Japan."
   },
   "nguyen_du": {
     "archetype": "TALE OF KIEU · 越南六八體詩聖",
@@ -954,7 +984,10 @@ window.DETAIL_PACK3 = {
         "src": "《金雲翹傳》"
       }
     ],
-    "stageId": "nguyen_du_hatinh"
+    "stageId": "nguyen_du_hatinh",
+    "bioEn": "National poet of Vietnam, author of the 3,254-line verse epic The Tale of Kiều (Truyện Kiều) in Chữ Nôm lục bát ('six-eight') metre—a compassionate meditation on talent, fate, and resilience.",
+    "knowledgeZh": "《金雲翹傳》以越南傳統六八體寫成，在越南文化中幾乎人人能背誦其中詩句，甚至用作占卜。",
+    "knowledgeEn": "Written in Vietnam's native six-eight verse form, The Tale of Kiều is quoted in daily Vietnamese speech across all generations."
   },
   "jose_rizal": {
     "archetype": "DAWN MARTYR · 最後的告別",
@@ -1007,7 +1040,10 @@ window.DETAIL_PACK3 = {
         "src": "《我的最後告別》"
       }
     ],
-    "stageId": "rizal_bagumbayan"
+    "stageId": "rizal_bagumbayan",
+    "bioEn": "Philippine national hero, ophthalmologist, novelist, and poet. On the eve of his 1896 execution by Spanish colonial authorities, he hid his farewell poem 'Mi último adiós' ('My Last Farewell') inside an alcohol lamp, igniting the Philippine independence movement.",
+    "knowledgeZh": "他於就義前夕暗藏於煤油燈內的絕筆詩〈我的最後告別〉，至今已被翻譯成數十種語言。",
+    "knowledgeEn": "Smuggled out of Fort Santiago inside a small alcohol stove before his execution, 'Mi último adiós' has been translated into dozens of languages."
   },
   "aeschylus": {
     "archetype": "TRAGEDY TITAN · 希臘悲劇之父",
@@ -1060,7 +1096,10 @@ window.DETAIL_PACK3 = {
         "src": "《阿伽門農》"
       }
     ],
-    "stageId": "aeschylus_dionysus"
+    "stageId": "aeschylus_dionysus",
+    "bioEn": "Earliest of ancient Greece's three great tragedians and a veteran of the Battle of Marathon. In the Oresteia and Prometheus Bound, his towering choral poetry probes fate, justice, and defiance of tyranny.",
+    "knowledgeZh": "他在自撰的墓誌銘中隻字未提自己的戲劇桂冠，唯獨驕傲銘記曾於馬拉松戰場奮戰。",
+    "knowledgeEn": "His own epitaph omitted his theatrical triumphs, choosing instead to commemorate his service at the Battle of Marathon."
   },
   "sophocles": {
     "archetype": "OEDIPUS SEER · 雅典戲劇大師",
@@ -1113,7 +1152,10 @@ window.DETAIL_PACK3 = {
         "src": "《伊底帕斯王》"
       }
     ],
-    "stageId": "sophocles_colonus"
+    "stageId": "sophocles_colonus",
+    "bioEn": "Master of Athenian tragedy who won over twenty victories at the City Dionysia. Through Oedipus Rex and Antigone, his austere poetic drama confronts the collision between individual conscience and inexorable fate.",
+    "knowledgeZh": "他一生創作逾百部悲劇，現存完整的七部中以《伊底帕斯王》與《安蒂岡妮》對後世哲學與戲劇影響最深。",
+    "knowledgeEn": "Of over 120 plays he wrote, seven survive complete, with Oedipus Rex and Antigone shaping Western drama and philosophy."
   },
   "euripides": {
     "archetype": "PSYCHIC TRAGEDIAN · 心理悲劇先驅",
@@ -1167,7 +1209,10 @@ window.DETAIL_PACK3 = {
         "src": "《美狄亞》"
       }
     ],
-    "stageId": "euripides_salamis"
+    "stageId": "euripides_salamis",
+    "bioEn": "Most psychologically incisive of the three great Greek tragedians, said to write in a sea-facing cave on Salamis. Plays like Medea and The Trojan Women question divine authority and give searing voice to women and victims of war.",
+    "knowledgeZh": "他的劇作在生前奪冠次數不如前兩位，身後卻成為希臘化時代至今被演出與改編最多的古希臘悲劇家。",
+    "knowledgeEn": "Though less rewarded in his lifetime than Sophocles, he became the most frequently performed Greek tragedian from antiquity onward."
   },
   "martial": {
     "archetype": "EPIGRAM STINGER · 羅馬短詩蜂刺",
@@ -1220,7 +1265,10 @@ window.DETAIL_PACK3 = {
         "src": "《短詩集》"
       }
     ],
-    "stageId": "martial_bilbilis"
+    "stageId": "martial_bilbilis",
+    "bioEn": "Hispania-born Roman poet and undisputed master of the Latin epigram. In over a thousand razor-sharp miniature poems, he skewered the vanity, greed, and bustling street life of imperial Rome.",
+    "knowledgeZh": "他確立了西方警句短詩（Epigram）「前面鋪陳、末句反轉點睛」的經典寫法。",
+    "knowledgeEn": "He perfected the Western epigram's signature structure of a brisk setup capped by a stinging final twist."
   },
   "bertrand_de_born": {
     "archetype": "TROUBADOUR WARLORD · 奧克語戰歌騎士",
@@ -1273,7 +1321,10 @@ window.DETAIL_PACK3 = {
         "src": "《Sirventes》"
       }
     ],
-    "stageId": "born_hautefort"
+    "stageId": "born_hautefort",
+    "bioEn": "Occitan troubadour and lord of Hautefort renowned for his martial sirventes. Dante placed him in the Inferno as a sower of discord, while Ezra Pound later translated his fierce songs into modern English.",
+    "knowledgeZh": "二十世紀現代主義詩人龐德極為推崇他的中世紀奧克語戰歌，並將其譯介為英語現代詩經典。",
+    "knowledgeEn": "Ezra Pound championed his Occitan war songs, introducing them to twentieth-century modernist poetry."
   },
   "edmund_spenser": {
     "archetype": "FAERIE KNIGHT · 仙后史詩宗師",
@@ -1326,7 +1377,10 @@ window.DETAIL_PACK3 = {
         "src": "《仙后》"
       }
     ],
-    "stageId": "spenser_faerie"
+    "stageId": "spenser_faerie",
+    "bioEn": "Elizabethan English epic poet and inventor of the nine-line Spenserian stanza. His allegorical romance The Faerie Queene builds an enchanted realm of chivalric virtues, dragons, and Renaissance idealism.",
+    "knowledgeZh": "他獨創的九行「斯賓塞詩節」後來被拜倫《恰爾德·哈羅德遊記》、濟慈與雪萊廣泛沿用。",
+    "knowledgeEn": "His nine-line Spenserian stanza was later revived by Romantic masters including Byron, Keats, and Shelley."
   },
   "john_donne": {
     "archetype": "METAPHYSICAL COMPASS · 圓規與喪鐘",
@@ -1379,7 +1433,10 @@ window.DETAIL_PACK3 = {
         "src": "《沉思錄 XVII》"
       }
     ],
-    "stageId": "donne_stpauls"
+    "stageId": "donne_stpauls",
+    "bioEn": "Founder of England's seventeenth-century Metaphysical poets and Dean of St Paul's Cathedral. Using startling conceits of compasses, maps, and fleas, he fused erotic wit with spiritual intensity, coining 'No man is an island'.",
+    "knowledgeZh": "海明威名著《戰地鐘聲（For Whom the Bell Tolls）》的書名，即出自多恩〈沉思錄第十七篇〉名句。",
+    "knowledgeEn": "Ernest Hemingway took the title For Whom the Bell Tolls directly from Donne's Meditation XVII."
   },
   "alexander_pope": {
     "archetype": "HEROIC COUPLET · 十八世紀諷刺劍",
@@ -1432,7 +1489,10 @@ window.DETAIL_PACK3 = {
         "src": "《人論》"
       }
     ],
-    "stageId": "pope_twickenham"
+    "stageId": "pope_twickenham",
+    "bioEn": "Leading English neoclassical poet of the eighteenth century and supreme master of the heroic couplet. Author of An Essay on Criticism, The Rape of the Lock, and An Essay on Man, he is second only to Shakespeare in English quotations.",
+    "knowledgeZh": "「人非聖賢，孰能無過；寬恕乃神聖之舉（To err is human; to forgive, divine）」即出自他的《批評論》。",
+    "knowledgeEn": "Everyday proverbs such as 'To err is human; to forgive, divine' and 'A little learning is a dangerous thing' come from his verse."
   },
   "alfred_tennyson": {
     "archetype": "VICTORIAN LAUREATE · 尤利西斯桂冠",
@@ -1485,7 +1545,10 @@ window.DETAIL_PACK3 = {
         "src": "《尤利西斯》"
       }
     ],
-    "stageId": "tennyson_farringford"
+    "stageId": "tennyson_farringford",
+    "bioEn": "Most revered Poet Laureate of Victorian Britain, serving for forty-two years. His dramatic monologue 'Ulysses' ('To strive, to seek, to find, and not to yield') and the elegy In Memoriam defined the Victorian poetic imagination.",
+    "knowledgeZh": "他的長篇輓歌《悼念集》悼念摯友阿瑟·哈勒姆，維多利亞女王在夫婿逝世後視之為最深的精神慰藉。",
+    "knowledgeEn": "Queen Victoria found her deepest solace in his elegy In Memoriam following the death of Prince Albert."
   },
   "robert_browning": {
     "archetype": "DRAMATIC MONOLOGUE · 戲劇獨白師",
@@ -1538,7 +1601,10 @@ window.DETAIL_PACK3 = {
         "src": "《羅蘭德來到暗塔》"
       }
     ],
-    "stageId": "browning_darktower"
+    "stageId": "browning_darktower",
+    "bioEn": "Victorian master of the dramatic monologue, whose psychological depth and speech rhythms profoundly influenced Ezra Pound and T. S. Eliot. Poems such as 'My Last Duchess' and The Ring and the Book expose hidden motives in chilling detail.",
+    "knowledgeZh": "他與女詩人伊莉莎白·巴雷特·白朗寧的書信與私奔故事，是十九世紀英國文壇最著名的愛情佳話。",
+    "knowledgeEn": "His correspondence and elopement with fellow poet Elizabeth Barrett Browning became one of Victorian literature's famed romances."
   },
   "christina_rossetti": {
     "archetype": "GOBLIN MARKET · 拉斐爾前派詩女",
@@ -1592,7 +1658,10 @@ window.DETAIL_PACK3 = {
         "src": "《記住》"
       }
     ],
-    "stageId": "rossetti_market"
+    "stageId": "rossetti_market",
+    "bioEn": "Foremost female lyric and devotional poet of Victorian England, closely associated with the Pre-Raphaelite Brotherhood. Her phantasmagoric fable 'Goblin Market' and lyrics such as 'Remember' unite sensuous music with austere clarity.",
+    "knowledgeZh": "她亦寫下了家喻戶曉的聖誕聖詩〈在嚴冬深處（In the Bleak Midwinter）〉，後來由霍爾斯特譜曲傳唱全球。",
+    "knowledgeEn": "She wrote the beloved Christmas carol 'In the Bleak Midwinter', later set to music by Gustav Holst."
   },
   "alphonse_de_lamartine": {
     "archetype": "LAKE ELEGIAC · 布爾歇湖詩哲",
@@ -1645,7 +1714,10 @@ window.DETAIL_PACK3 = {
         "src": "《湖》"
       }
     ],
-    "stageId": "lamartine_bourget"
+    "stageId": "lamartine_bourget",
+    "bioEn": "Founder of French Romantic lyric poetry whose 1820 Meditations Poétiques transformed French literature overnight. Author of the iconic elegy 'Le Lac' ('The Lake'), he also served as Foreign Minister in France's 1848 provisional government.",
+    "knowledgeZh": "1848 年出任法國臨時政府要職期間，他力主並推動法國正式廢除殖民地奴隸制度與政治死刑。",
+    "knowledgeEn": "During France's 1848 Second Republic, he helped champion the abolition of slavery in French colonies and the political death penalty."
   },
   "alfred_de_musset": {
     "archetype": "PELICAN ROMANTIC · 世紀兒夜曲",
@@ -1698,7 +1770,10 @@ window.DETAIL_PACK3 = {
         "src": "《五月之夜》"
       }
     ],
-    "stageId": "musset_paris"
+    "stageId": "musset_paris",
+    "bioEn": "Brilliant French Romantic poet and playwright, author of The Confession of a Child of the Century and the four 'Nights' ('La Nuit de mai', etc.), which cast the poet as a pelican nourishing its young with its own blood.",
+    "knowledgeZh": "他與作家喬治·桑的威尼斯之戀與決裂，直接催生了法國浪漫主義最動人的《四夜詩》。",
+    "knowledgeEn": "His tempestuous Venetian romance with George Sand inspired his celebrated cycle of four 'Night' poems."
   },
   "theophile_gautier": {
     "archetype": "L'ART POUR L'ART · 琺瑯與浮雕",
@@ -1751,7 +1826,10 @@ window.DETAIL_PACK3 = {
         "src": "《藝術》"
       }
     ],
-    "stageId": "gautier_atelier"
+    "stageId": "gautier_atelier",
+    "bioEn": "Champion of 'art for art's sake' (l'art pour l'art) and leader of the French Parnassian school, to whom Baudelaire dedicated Les Fleurs du mal. His Émaux et Camées pursues the cool, chiseled permanence of sculpture.",
+    "knowledgeZh": "除了詩集《琺瑯與浮雕》，他亦是浪漫主義芭蕾舞劇經典《吉賽爾（Giselle）》的劇本創作者。",
+    "knowledgeEn": "Beyond Émaux et Camées, he co-wrote the scenario for the beloved Romantic ballet Giselle."
   },
   "friedrich_schiller": {
     "archetype": "ODE TO JOY · 歡樂頌自由星火",
@@ -1804,7 +1882,10 @@ window.DETAIL_PACK3 = {
         "src": "《歡樂頌》"
       }
     ],
-    "stageId": "schiller_weimar"
+    "stageId": "schiller_weimar",
+    "bioEn": "German poet, dramatist, and philosopher of Sturm und Drang and Weimar Classicism, lifelong friend of Goethe. His 'Ode to Joy' crowns Beethoven's Ninth Symphony, while William Tell and The Robbers champion human freedom.",
+    "knowledgeZh": "他寫於 1785 年的〈歡樂頌〉經貝多芬譜入《第九交響曲》終章，如今更成為歐盟盟歌的旋律來源。",
+    "knowledgeEn": "His 1785 'Ode to Joy', set by Beethoven in the Ninth Symphony, later became the official anthem of the European Union."
   },
   "novalis": {
     "archetype": "BLUE FLOWER · 夜之讚歌藍花",
@@ -1857,7 +1938,10 @@ window.DETAIL_PACK3 = {
         "src": "《夜之讚歌》"
       }
     ],
-    "stageId": "novalis_jena"
+    "stageId": "novalis_jena",
+    "bioEn": "Central poet-philosopher of early Jena Romanticism and mining engineer, who died of tuberculosis at twenty-eight. His Hymns to the Night and the 'Blue Flower' of Heinrich von Ofterdingen became enduring symbols of Romantic longing.",
+    "knowledgeZh": "他在未竟小說中創造的「藍花（Die blaue Blume）」意象，成為整個歐洲浪漫主義追求無限與詩意的象徵。",
+    "knowledgeEn": "The 'Blue Flower' from his unfinished novel Heinrich von Ofterdingen became the emblem of European Romanticism."
   },
   "annette_von_droste": {
     "archetype": "MOORLAND SEER · 西發里亞荒原",
@@ -1911,7 +1995,10 @@ window.DETAIL_PACK3 = {
         "src": "《沼澤之男》"
       }
     ],
-    "stageId": "droste_hulshoff"
+    "stageId": "droste_hulshoff",
+    "bioEn": "Foremost nineteenth-century German female poet, born into Westphalian nobility. Observing moors, peat bogs, and insects with piercing nearsighted precision, she wrote 'The Boy in the Moor' and the haunting novella The Jew's Beech.",
+    "knowledgeZh": "她的肖像曾印於統一前德國馬克 20 元紙幣上，是德國文學史上最具代表性的女性作家之一。",
+    "knowledgeEn": "Her portrait appeared on the former German 20-Deutsche-Mark banknote in recognition of her literary stature."
   },
   "ugo_foscolo": {
     "archetype": "EXILE PATRIOT · 聖十字教堂詩魂",
@@ -1964,7 +2051,10 @@ window.DETAIL_PACK3 = {
         "src": "《墓碑》"
       }
     ],
-    "stageId": "foscolo_santacroce"
+    "stageId": "foscolo_santacroce",
+    "bioEn": "Greek-born Italian poet bridging Neoclassicism and Romanticism. His monumental poem Dei sepolcri ('Of the Sepulchres') and sonnet 'To Zakynthos' turned exile and historical memory into a rallying cry for Italian nationhood.",
+    "knowledgeZh": "他生於希臘愛奧尼亞海的扎金索斯島，流亡倫敦逝世後，遺骨於 1871 年遷葬佛羅倫斯聖十字聖殿。",
+    "knowledgeEn": "After dying in exile in London, his remains were returned in 1871 to Florence's Basilica of Santa Croce, celebrated in his own verse."
   },
   "lope_de_vega": {
     "archetype": "PHOENIX OF WITS · 西班牙天賦鳳凰",
@@ -2017,7 +2107,10 @@ window.DETAIL_PACK3 = {
         "src": "《羊泉村》"
       }
     ],
-    "stageId": "lope_madrid"
+    "stageId": "lope_madrid",
+    "bioEn": "Prolific 'Phoenix of Wits' of Spain's Golden Age, credited with over a thousand verse plays and three thousand sonnets—called a 'monster of nature' by Cervantes. His play Fuenteovejuna celebrates collective resistance to tyranny.",
+    "knowledgeZh": "他奠定了西班牙黃金時代三幕詩劇「新喜劇（Comedia Nueva）」的舞台規範，產量冠絕西方文學史。",
+    "knowledgeEn": "He defined the three-act Comedia Nueva of Spain's Golden Age, leaving one of the largest bodies of verse in Western history."
   },
   "gustavo_adolfo_becquer": {
     "archetype": "DARK SWALLOW · 韻詩與傳說",
@@ -2070,7 +2163,10 @@ window.DETAIL_PACK3 = {
         "src": "《韻詩集》"
       }
     ],
-    "stageId": "becquer_seville"
+    "stageId": "becquer_seville",
+    "bioEn": "Seville-born Spanish post-Romantic lyricist who died at thirty-four. His delicate, whisper-quiet Rimas stripped away ornate rhetoric and marked the true beginning of modern Spanish poetry.",
+    "knowledgeZh": "他的《韻詩集》原稿曾在 1868 年動亂中遺失，由他憑記憶重寫並由摯友在他身後整理出版。",
+    "knowledgeEn": "After his original manuscript of Rimas was lost in 1868, he reconstructed the poems from memory; friends published them posthumously."
   },
   "cesario_verde": {
     "archetype": "LISBON FLANEUR · 里斯本光影漫步者",
@@ -2123,7 +2219,10 @@ window.DETAIL_PACK3 = {
         "src": "《西方人的情感》"
       }
     ],
-    "stageId": "verde_chiado"
+    "stageId": "verde_chiado",
+    "bioEn": "Nineteenth-century pioneer of Portuguese modernist poetry and chief precursor of Fernando Pessoa. Dying at thirty-one, his masterpiece 'The Feeling of a Westerner' turns a walk through Lisbon into a vivid montage of urban light and scent.",
+    "knowledgeZh": "佩索阿借異名「阿爾貝托·卡埃羅」稱讚維爾德是真正用雙眼觀看世界的詩人。",
+    "knowledgeEn": "Fernando Pessoa hailed him as a decisive master who taught Portuguese poetry to observe the modern city with clear eyes."
   },
   "nikolay_nekrasov": {
     "archetype": "VOLGA CHRONICLER · 伏爾加農民詩人",
@@ -2175,7 +2274,10 @@ window.DETAIL_PACK3 = {
         "src": "《在俄羅斯誰能快樂》"
       }
     ],
-    "stageId": "nekrasov_volga"
+    "stageId": "nekrasov_volga",
+    "bioEn": "Leading nineteenth-century Russian realist poet and editor of The Contemporary, who championed Tolstoy and Dostoevsky. His epic Who Can Be Happy and Free in Russia? and lyrics of Volga boatmen gave powerful voice to the Russian peasantry.",
+    "knowledgeZh": "他主辦的《現代人》雜誌是十九世紀俄國文學中樞，發掘並刊載了托爾斯泰與屠格涅夫的成名作。",
+    "knowledgeEn": "As editor of The Contemporary, he published early masterpieces by Tolstoy, Turgenev, and Dostoevsky."
   },
   "lesya_ukrainka": {
     "archetype": "CONTRA SPEM SPERO · 森林之歌不屈者",
@@ -2228,7 +2330,10 @@ window.DETAIL_PACK3 = {
         "src": "《森林之歌》"
       }
     ],
-    "stageId": "lesya_volyn"
+    "stageId": "lesya_volyn",
+    "bioEn": "Foremost female poet and playwright of Ukrainian literature. Battling bone tuberculosis throughout her life, she wrote the defiant lyric 'Contra spem spero!' ('Against hope, I hope!') and the verse drama The Forest Song.",
+    "knowledgeZh": "她精通十餘種語言，其肖像印於烏克蘭 200 格里夫納紙幣之上，象徵不屈的藝術意志。",
+    "knowledgeEn": "A polyglot who translated world classics into Ukrainian, her portrait appears on Ukraine's 200-hryvnia banknote."
   },
   "juliusz_slowacki": {
     "archetype": "ALPS MYSTIC · 波蘭白蘭花詩聖",
@@ -2281,7 +2386,10 @@ window.DETAIL_PACK3 = {
         "src": "《我的遺囑》"
       }
     ],
-    "stageId": "slowacki_montblanc"
+    "stageId": "slowacki_montblanc",
+    "bioEn": "One of Poland's Three Romantic Bards alongside Mickiewicz, famed for dazzling linguistic virtuosity in dramas such as Balladyna and the exile elegy 'Hymn at Sunset'.",
+    "knowledgeZh": "1927 年他的靈柩由巴黎迎回克拉科夫瓦維爾主教座堂，與波蘭歷代國王及密茨凱維奇同享殊榮。",
+    "knowledgeEn": "In 1927 his remains were brought from Paris to Kraków's Wawel Cathedral, resting beside Mickiewicz and Poland's monarchs."
   },
   "cyprian_norwid": {
     "archetype": "FOURTH PROPHET · 波蘭現代詩先驅",
@@ -2334,7 +2442,10 @@ window.DETAIL_PACK3 = {
         "src": "《蕭邦的鋼琴》"
       }
     ],
-    "stageId": "norwid_warsaw"
+    "stageId": "norwid_warsaw",
+    "bioEn": "Often called Poland's 'Fourth Romantic Bard', who lived in impoverished Parisian exile largely unrecognized during his lifetime. Rediscovered in the early twentieth century, works like 'Chopin's Piano' established him as a prophet of Polish modernism.",
+    "knowledgeZh": "他同時是畫家與雕塑家，擅以「靜默」與留白入詩，二十世紀波蘭詩人米沃什對他推崇備至。",
+    "knowledgeEn": "Also a painter and sculptor, his poetics of silence deeply influenced twentieth-century Polish laureates including Czesław Miłosz."
   },
   "france_preseren": {
     "archetype": "TOAST BARD · 斯洛維尼亞詩聖",
@@ -2387,7 +2498,10 @@ window.DETAIL_PACK3 = {
         "src": "《祝酒歌》"
       }
     ],
-    "stageId": "preseren_bled"
+    "stageId": "preseren_bled",
+    "bioEn": "Slovenia's national poet, who proved the Slovenian language capable of world-class verse in his crown of sonnets Sonetni venec. The seventh stanza of his poem 'Zdravljica' ('A Toast') serves as Slovenia's national anthem.",
+    "knowledgeZh": "他的逝世紀念日 2 月 8 日是斯洛維尼亞全國法定假日「普列舍仁日（文化日）」，其頭像亦印於斯洛維尼亞 2 歐元硬幣。",
+    "knowledgeEn": "February 8, the anniversary of his death, is Slovenia's national cultural holiday, and his portrait graces the Slovenian 2-euro coin."
   },
   "janis_rainis": {
     "archetype": "BROKEN PINES · 拉脫維亞民族詩王",
@@ -2440,7 +2554,10 @@ window.DETAIL_PACK3 = {
         "src": "《斷折的松樹》"
       }
     ],
-    "stageId": "rainis_jurmala"
+    "stageId": "rainis_jurmala",
+    "bioEn": "Latvia's greatest poet and playwright, whose symbolic drama Fire and Night and poem 'Broken Pines' inspired Latvian national independence; he also translated Goethe's Faust into Latvian.",
+    "knowledgeZh": "他以〈斷折的松樹〉歌頌在海風中折斷卻化為巨艦揚帆的松樹，成為拉脫維亞民族韌性的象徵。",
+    "knowledgeEn": "His poem 'Broken Pines' imagines windswept pines reborn as ocean-going ships—a cherished emblem of Latvian resilience."
   },
   "johan_ludvig_runeberg": {
     "archetype": "NORTHERN SNOW · 芬蘭國歌詩聖",
@@ -2493,7 +2610,10 @@ window.DETAIL_PACK3 = {
         "src": "《我們的國土》"
       }
     ],
-    "stageId": "runeberg_porvoo"
+    "stageId": "runeberg_porvoo",
+    "bioEn": "National poet of Finland, whose opening poem 'Vårt land' ('Our Land') from The Tales of Ensign Stål became Finland's national anthem, articulating quiet Nordic endurance.",
+    "knowledgeZh": "每年 2 月 5 日芬蘭會慶祝「魯內貝里日」，家家戶戶品嚐相傳由其妻發明的傳統點心「魯內貝里蛋糕」。",
+    "knowledgeEn": "Every February 5, Finland celebrates Runeberg Day with traditional Runeberg tortes, said to have been created by his wife Fredrika."
   },
   "ferdowsi": {
     "archetype": "SHAHNAMEH TITAN · 波斯列王紀宗師",
@@ -2546,7 +2666,10 @@ window.DETAIL_PACK3 = {
         "src": "《列王紀》"
       }
     ],
-    "stageId": "ferdowsi_tus"
+    "stageId": "ferdowsi_tus",
+    "bioEn": "Persian epic poet who spent roughly thirty years composing the Shahnameh ('Book of Kings')—nearly 60,000 couplets preserving Iran's pre-Islamic myths, history, and the Persian language itself through heroes like Rostam.",
+    "knowledgeZh": "《列王紀》是世界上篇幅最長、由單一詩人獨立完成的民族史詩，對保存波斯語居功至偉。",
+    "knowledgeEn": "The Shahnameh is the world's longest epic poem written by a single poet and played a decisive role in preserving the Persian language."
   },
   "saadi": {
     "archetype": "ROSE GARDEN SAGE · 薔薇園智者",
@@ -2599,7 +2722,10 @@ window.DETAIL_PACK3 = {
         "src": "《薔薇園》"
       }
     ],
-    "stageId": "saadi_shiraz"
+    "stageId": "saadi_shiraz",
+    "bioEn": "Medieval Persian master of Shiraz, ranked alongside Rumi and Hafez. His prose-and-verse classics Golestan ('The Rose Garden') and Bustan ('The Orchard') include the famed lines 'All human beings are members of one frame', inscribed at the United Nations.",
+    "knowledgeZh": "他〈亞當子孫本為一體〉一詩以波斯地毯形式懸掛於紐約聯合國總部，宣揚全人類休戚與共。",
+    "knowledgeEn": "His lines 'Human beings are members of a whole' are woven into a grand Persian carpet displayed at UN Headquarters in New York."
   },
   "nizami_ganjavi": {
     "archetype": "KHAMSA ARCHITECT · 波斯五卷傳奇師",
@@ -2652,7 +2778,10 @@ window.DETAIL_PACK3 = {
         "src": "《五卷集》"
       }
     ],
-    "stageId": "nizami_ganja"
+    "stageId": "nizami_ganja",
+    "bioEn": "Twelfth-century Persian master of romantic epic poetry, born in Ganja. His five-book Khamsa—including Layla and Majnun and Khosrow and Shirin—became the narrative model for centuries of Persian, Turkic, and South Asian literature.",
+    "knowledgeZh": "他的〈萊拉與馬季農〉被譽為東方版《羅密歐與茱麗葉》，影響了阿拉伯、波斯、土耳其與印度無數詩人。",
+    "knowledgeEn": "His Layla and Majnun became one of the most influential love epics across the Middle East, Central Asia, and India."
   },
   "abu_nuwas": {
     "archetype": "BAGHDAD REVELER · 阿拔斯酒神詩人",
@@ -2705,7 +2834,10 @@ window.DETAIL_PACK3 = {
         "src": "《飲酒詩》"
       }
     ],
-    "stageId": "nuwas_baghdad"
+    "stageId": "nuwas_baghdad",
+    "bioEn": "Witty, irrepressible poet of Abbasid Baghdad's Golden Age and a recurring character in One Thousand and One Nights. Breaking with classical desert nostalgia, he elevated urban wine poetry (khamriyyat) and sharp satire into high art.",
+    "knowledgeZh": "他公然嘲諷古典阿拉伯詩歌總以「在荒廢營地前哭泣」開篇的成規，開創充滿都市氣息的阿拉伯新詩風。",
+    "knowledgeEn": "He famously mocked the classical convention of weeping over deserted Bedouin campsites, ushering in an urban, ironic Arabic poetics."
   },
   "ibn_arabi": {
     "archetype": "MYSTIC SHEIKH · 愛的宗教宗師",
@@ -2758,7 +2890,10 @@ window.DETAIL_PACK3 = {
         "src": "《渴望的翻譯者》"
       }
     ],
-    "stageId": "ibn_arabi_murcia"
+    "stageId": "ibn_arabi_murcia",
+    "bioEn": "Andalusian-born Sufi mystic, philosopher, and poet who died in Damascus, revered as 'Al-Shaykh al-Akbar' ('The Greatest Master'). In The Interpreter of Desires, he declared his heart open to every form, professing 'the religion of love'.",
+    "knowledgeZh": "他在《渴望的翻譯者》中寫下名句：「我的心能容納一切形式……我信奉愛的宗教」，跨越不同信仰界限。",
+    "knowledgeEn": "In The Interpreter of Desires he wrote that his heart had become capable of every form, proclaiming 'I follow the religion of Love'."
   },
   "yunus_emre": {
     "archetype": "ANATOLIAN DERVISH · 安那托利亞詩聖",
@@ -2811,7 +2946,10 @@ window.DETAIL_PACK3 = {
         "src": "《Divan》"
       }
     ],
-    "stageId": "emre_eskisehir"
+    "stageId": "emre_eskisehir",
+    "bioEn": "Pioneering Anatolian Turkish Sufi poet who chose plain, spoken Turkish over ornate court Persian to sing of humility, compassion, and divine love. UNESCO declared 1991 the International Yunus Emre Year.",
+    "knowledgeZh": "他以淺白動人的土耳其語民歌體寫詩，至今仍是土耳其文化中和平與人道精神的象徵。",
+    "knowledgeEn": "Writing in accessible vernacular Turkish rather than court Persian, he remains a beloved voice of Anatolian humanism."
   },
   "kabir": {
     "archetype": "MYSTIC WEAVER · 瓦拉納西織布聖詩人",
@@ -2864,7 +3002,10 @@ window.DETAIL_PACK3 = {
         "src": "《Bijak》"
       }
     ],
-    "stageId": "kabir_varanasi"
+    "stageId": "kabir_varanasi",
+    "bioEn": "Fifteenth-century weaver and mystic poet of Varanasi, revered across Hindu Bhakti, Sikh, and Sufi traditions alike. His pithy two-line dohas cut through sectarian hypocrisy; Rabindranath Tagore translated a famous English selection of his songs.",
+    "knowledgeZh": "他的數百首詩句被收入錫克教聖典《古魯·格蘭特·薩希卜》，展現跨越宗教界線的普世智慧。",
+    "knowledgeEn": "Over five hundred of his verses are enshrined in the Sikh scripture Guru Granth Sahib."
   },
   "amir_khusrau": {
     "archetype": "PARROT OF INDIA · 印度鸚鵡詩樂聖",
@@ -2917,7 +3058,10 @@ window.DETAIL_PACK3 = {
         "src": "《Nuh Sipihr》"
       }
     ],
-    "stageId": "khusrau_delhi"
+    "stageId": "khusrau_delhi",
+    "bioEn": "Prolific poet, scholar, and musician of the Delhi Sultanate, affectionately nicknamed 'The Parrot of India'. Bridging Persian and Hindavi traditions, he is traditionally credited with shaping Qawwali devotional music and classical Indian instruments.",
+    "knowledgeZh": "他被尊為「卡瓦里（Qawwali）聖樂之父」，並以波斯語與印地語雙語謎語詩流傳至今。",
+    "knowledgeEn": "Revered as the father of Qawwali devotional music, he also composed playful bilingual Persian–Hindavi riddles still recited today."
   },
   "alisher_navoi": {
     "archetype": "CHAGATAI FOUNDER · 中亞突厥詩王",
@@ -2970,7 +3114,10 @@ window.DETAIL_PACK3 = {
         "src": "《五卷詩》"
       }
     ],
-    "stageId": "navoi_samarkand"
+    "stageId": "navoi_samarkand",
+    "bioEn": "Timurid Renaissance statesman, architectural patron, and foremost poet of Chagatai (Old Uzbek) literature. His Chagatai Khamsa demonstrated that Turkic verse could rival classical Persian poetry in nuance and grandeur.",
+    "knowledgeZh": "他於 1499 年著《兩語比較論》，系統論證突厥語在詩歌表現力上足與波斯語分庭抗禮。",
+    "knowledgeEn": "In his 1499 treatise Comparison of Two Languages, he argued systematically for the poetic richness of Turkic alongside Persian."
   },
   "anne_bradstreet": {
     "archetype": "TENTH MUSE AMERICA · 北美首位出版詩人",
@@ -3023,7 +3170,10 @@ window.DETAIL_PACK3 = {
         "src": "《第十位繆斯》"
       }
     ],
-    "stageId": "bradstreet_andover"
+    "stageId": "bradstreet_andover",
+    "bioEn": "First published poet of Britain's North American colonies, whose The Tenth Muse Lately Sprung Up in America appeared in London in 1650. Writing amid Puritan society, her intimate lyrics explore marriage, grief, a house fire, and the natural world.",
+    "knowledgeZh": "她的首部詩集係由妹夫未經她事前同意帶往倫敦印行，卻意外成為北美英語文學史的開山之作。",
+    "knowledgeEn": "Her brother-in-law carried her manuscript to London and published it without her prior knowledge, launching American poetry."
   },
   "frances_harper": {
     "archetype": "ABOLITIONIST ORATOR · 廢奴與民權詩母",
@@ -3077,7 +3227,10 @@ window.DETAIL_PACK3 = {
         "src": "《埋葬我於自由之地》"
       }
     ],
-    "stageId": "harper_philadelphia"
+    "stageId": "harper_philadelphia",
+    "bioEn": "Leading nineteenth-century African American abolitionist poet, novelist, and orator who aided the Underground Railroad. Her poems—including 'Bury Me in a Free Land'—remain cornerstones of American civil rights literature.",
+    "knowledgeZh": "她於 1854 年出版的《雜詩集》銷量逾萬冊，成為美國內戰前最受歡迎的非裔作家之一。",
+    "knowledgeEn": "Her 1854 collection Poems on Miscellaneous Subjects sold over 10,000 copies, making her one of the most widely read Black authors of her era."
   },
   "jose_hernandez": {
     "archetype": "GAUCHO GUITARIST · 馬丁·菲耶羅高喬",
@@ -3130,7 +3283,10 @@ window.DETAIL_PACK3 = {
         "src": "《馬丁·菲耶羅歸來》"
       }
     ],
-    "stageId": "hernandez_pampas"
+    "stageId": "hernandez_pampas",
+    "bioEn": "Argentine journalist, legislator, and author of the national epic El Gaucho Martín Fierro (1872), which gave enduring guitar-accompanied voice to the freedom, hardship, and dignity of the Pampas gaucho.",
+    "knowledgeZh": "他的誕辰 11 月 10 日被阿根廷定為「國家傳統日（Día de la Tradición）」，以紀念高喬文化與《馬丁·菲耶羅》。",
+    "knowledgeEn": "His birthday, November 10, is celebrated in Argentina as National Tradition Day in honour of Martín Fierro."
   },
   "olavo_bilac": {
     "archetype": "PARNASSIAN STAR · 巴西群星歌者",
@@ -3183,7 +3339,10 @@ window.DETAIL_PACK3 = {
         "src": "《銀河系》"
       }
     ],
-    "stageId": "bilac_rio"
+    "stageId": "bilac_rio",
+    "bioEn": "Late nineteenth-century Brazilian Parnassian 'Prince of Poets' and co-founder of the Brazilian Academy of Letters. His sonnet 'Ouvir Estrelas' ('Listening to Stars') remains one of the most memorized poems in Portuguese.",
+    "knowledgeZh": "除了十四行詩代表作，他亦撰寫了巴西《國旗歌（Hino à Bandeira）》歌詞。",
+    "knowledgeEn": "Alongside his celebrated sonnets, he wrote the lyrics to Brazil's 'Hymn to the Flag'."
   },
   "equiano": {
     "archetype": "ATLANTIC VOYAGER · 跨大西洋自由見證",
@@ -3236,7 +3395,10 @@ window.DETAIL_PACK3 = {
         "src": "《有趣敘事》"
       }
     ],
-    "stageId": "equiano_atlantic"
+    "stageId": "equiano_atlantic",
+    "bioEn": "Eighteenth-century Igbo-born writer, abolitionist, and poet who purchased his own freedom from slavery. His 1789 autobiography The Interesting Narrative of the Life of Olaudah Equiano—including original verse—galvanized Britain's anti-slavery movement.",
+    "knowledgeZh": "《奧拉達·埃奎亞諾的有趣敘事》在其生前即印行九版，直接推動英國國會於 1807 年通過廢除奴隸貿易法案。",
+    "knowledgeEn": "His 1789 Narrative went through nine editions in his lifetime and helped propel Britain's 1807 abolition of the slave trade."
   },
   "gabriel_placido": {
     "archetype": "MATANZAS IMPROVISER · 古巴非裔烈士詩人",
@@ -3289,7 +3451,10 @@ window.DETAIL_PACK3 = {
         "src": "《向上帝祈禱》"
       }
     ],
-    "stageId": "placido_matanzas"
+    "stageId": "placido_matanzas",
+    "bioEn": "Foremost nineteenth-century Afro-Cuban poet and master of improvised décima verse. Falsely implicated in the 1844 La Escalera anti-slavery conspiracy, he composed 'Prayer to God' shortly before his execution by firing squad.",
+    "knowledgeZh": "他原職為梳子工匠，常於茶館與慶典即席吟誦十行詩（Décima），遺作〈向上帝祈禱〉廣傳拉美與歐美廢奴報刊。",
+    "knowledgeEn": "A tortoiseshell comb-maker famed for improvised ten-line décimas, his final 'Prayer to God' circulated widely in abolitionist press."
   },
   "jacob_van_maerlant": {
     "archetype": "FLEMISH CHRONICLER · 荷蘭語詩歌之父",
@@ -3342,7 +3507,9 @@ window.DETAIL_PACK3 = {
         "src": "《歷史之鏡》"
       }
     ],
-    "stageId": "maerlant_damme"
+    "stageId": "maerlant_damme",
+    "bioEn": "Foremost medieval Middle Dutch poet of Flanders, hailed as the 'Father of All Dutch Poets'. Choosing vernacular Dutch over Latin, his Spiegel Historiael ('Mirror of History') and Der Naturen Bloeme brought history and natural science to lay readers.",
+    "knowledgeZh": "他堅持用平民能懂的中古荷蘭語書寫歷史與博物學長詩，被譽為低地國民族文學的啟蒙者。",
+    "knowledgeEn": "By composing encyclopedic works on history and natural science in Middle Dutch instead of Latin, he pioneered vernacular literacy in the Low Countries."
   }
 };
-window.POET_DETAILS = Object.assign(window.POET_DETAILS || {}, window.DETAIL_PACK3);
