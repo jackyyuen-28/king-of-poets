@@ -4674,7 +4674,7 @@ babel_boss: {
       ctx.fillText('★ 殿堂詩人 HALL OF FAME', 275, 102);
       ctx.restore();
     }
-    else {
+    else if(!hasSel) {
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
       wrapText('無符合篩選的詩人', 200, 240, 280, 22, 2);
       ctx.fillStyle = '#a8b8d0'; ctx.font = '14px "Noto Sans TC", sans-serif';
