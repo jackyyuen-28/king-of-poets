@@ -239,13 +239,17 @@
         const id = p.slug || p.id;
         const d = getDetail(id);
         const qt = getQuotes(id);
-        const line = (qt && (qt.super || qt.special1 || qt.win || qt[0])) || (p.quote || '「以詩為刃，以韻破空。」');
-        const note = d.note || d.analysis || d.bio || '此詩句化為角色的必殺技意象，展現其獨特的語言節奏與精神張力。';
+        const qObj = (qt && typeof qt === 'object') ? qt : (p.quote && typeof p.quote === 'object' ? p.quote : null);
+        const lineZh = (qObj && (qObj.quoteZh || qObj.cn || qObj.super || qObj.special1 || qObj.win || qObj[0])) || (typeof p.quote === 'string' ? p.quote : '') || '「以詩為刃，以韻破空。」';
+        const lineOrig = (qObj && (qObj.quoteEn || qObj.orig)) || '';
+        const line = (lineOrig && lineOrig !== lineZh) ? `${lineZh}<br><small style="color:#a8b3cf;font-style:italic">${lineOrig}</small>` : lineZh;
+        const srcText = (qObj && (qObj.source || qObj.src)) || d.source || p.years || d.era || '代表詩作選粹';
+        const note = d.note || d.analysis || d.bio || p.bioZh || '此詩句化為角色的必殺技意象，展現其獨特的語言節奏與精神張力。';
         return `
           <div class="edu-card">
-            <h4>${p.nameZh || p.name || id} <small style="color:#a8b3cf;font-weight:400">${p.nameEn || ''}</small></h4>
-            <div class="edu-meta">📖 ${d.source || d.era || '代表詩作選粹'}</div>
-            <div class="edu-verse">${typeof line === 'string' ? line : JSON.stringify(line)}</div>
+            <h4>${p.nameZh || p.name || id} <small style="color:#a8b3cf;font-weight:400">${p.nameEn || p.name || ''}</small></h4>
+            <div class="edu-meta">📖 ${srcText}</div>
+            <div class="edu-verse">${line}</div>
             <div style="font-size:12.5px;color:#cfd7ea">${note.slice(0, 120)}${note.length > 120 ? '…' : ''}</div>
           </div>
         `;
@@ -259,7 +263,7 @@
   function buildQuestion() {
     const roster = getRoster().filter(p => {
       const qt = getQuotes(p.slug || p.id);
-      return qt && (qt.super || qt.special1 || qt.win || qt[0]);
+      return qt && (qt.quoteZh || qt.cn || qt.quoteEn || qt.orig || qt.super || qt.special1 || qt.win || qt[0]);
     });
     if (roster.length < 4) return null;
     const picked = [];

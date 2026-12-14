@@ -90,7 +90,7 @@ window.STAGES_ANCIENT4 = {
     "gimmick": "窮途痛哭 · 場地邊緣反彈傷害 +15%",
     "bg": "assets/stages/ruan_ji_bamboo.jpg"
   },
-  "tao_nanshan":   "xie_yongjia": {
+  "xie_yongjia": {
     "id": "xie_yongjia",
     "poetSlug": "xie_lingyun",
     "nameCn": "永嘉石門山 · 雲崖飛瀑",
@@ -216,7 +216,7 @@ window.STAGES_ANCIENT4 = {
     "gimmick": "夢路幽玄 · 瞬步閃避後留下櫻花殘影反擊",
     "bg": "assets/stages/komachi_heian.jpg"
   },
-  "basho_oldpond":   "chuya_tokyo_snow": {
+  "chuya_tokyo_snow": {
     "id": "chuya_tokyo_snow",
     "poetSlug": "nakahara_chuya",
     "nameCn": "昭和東京 · 細雪馬戲團空地",

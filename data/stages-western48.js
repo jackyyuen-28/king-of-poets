@@ -81,7 +81,7 @@ window.STAGES_WESTERN48 = {
     "gimmick": "心靈居所 · 血量低於 35% 時免疫致盲與擊暈",
     "bg": "assets/stages/milton_eden.jpg"
   },
-  "blake_soho":   "keats_hampstead":   "burns_alloway": {
+  "burns_alloway": {
     "id": "burns_alloway",
     "poetSlug": "robert_burns",
     "nameCn": "艾爾郡阿洛韋 · 布里格·奧·杜恩石橋",
@@ -126,7 +126,7 @@ window.STAGES_WESTERN48 = {
     "gimmick": "七星連珠 · 7 連段達成時回復 5% 體力",
     "bg": "assets/stages/ronsard_loire.jpg"
   },
-  "hugo_notredame":   "mallarme_salon": {
+  "mallarme_salon": {
     "id": "mallarme_salon",
     "poetSlug": "stephane_mallarme",
     "nameCn": "巴黎羅馬街沙龍 · 空白書頁空間",

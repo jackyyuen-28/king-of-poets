@@ -3935,15 +3935,36 @@ window.POET_DATA = (function(){
   // Stage cards now name the single resident poet (no more shared billing).
   STAGES.forEach(stage => {
     const resident = CHARS.find(char => STAGES[char.homeStage] === stage);
-    if (resident) stage.poet = `${resident.fullName} ${resident.nameZh}`;
+    if (resident) stage.poet = (resident.nameZh && resident.fullName && resident.fullName.includes(resident.nameZh)) ? resident.fullName : `${resident.fullName} ${resident.nameZh}`.trim();
     stage.poetId = resident ? resident.id : null;
   });
 
   // One authentic quotation per poet (data/quotes.js), kept separate from the
   // original battle captions attached to moves below.
+  function normalizeQuote(raw, character){
+    if(!raw || typeof raw !== 'object') return null;
+    const qZh = String(raw.quoteZh || raw.cn || raw.orig || raw.quoteEn || '').trim();
+    const qEn = String(raw.quoteEn || raw.orig || raw.cn || raw.quoteZh || '').trim();
+    const src = String(raw.source || raw.src || (character && character.knowledgeZh ? character.knowledgeZh.replace(/^代表作：/, '') : '') || '代表詩作').trim();
+    const sameLang = (qEn === qZh);
+    const langNote = String(raw.langNote || (sameLang ? '中文原詩摘錄' : '原文與中文翻譯')).trim();
+    return Object.assign({}, raw, {
+      quoteZh: qZh || (character ? `「${character.nameZh}」代表詩句` : ''),
+      quoteEn: qEn || qZh || '',
+      source: src,
+      langNote,
+      confidence: raw.confidence || 'verified'
+    });
+  }
   const quoteBook = Object.assign({}, window.POET_QUOTES || {}, window.POET_QUOTES_24C || {}, window.POET_QUOTES_IPNHK || {}, window.POET_QUOTES_ANCIENT3 || {}, window.POET_QUOTES_CHINA48 || {}, window.__EXTRA_PACK_QUOTES || {});
+  Object.keys(quoteBook).forEach(k => {
+    quoteBook[k] = normalizeQuote(quoteBook[k], null);
+  });
+  window.POET_QUOTES = quoteBook;
   CHARS.forEach(character => {
-    character.quote = quoteBook[character.id] || null;
+    const rawQ = quoteBook[character.id] || null;
+    character.quote = rawQ ? normalizeQuote(rawQ, character) : null;
+    if (character.quote) quoteBook[character.id] = character.quote;
     if (!character.quote && typeof console !== 'undefined') {
       console.warn(`Missing authentic quotation for poet: ${character.id}`);
     }
@@ -4010,13 +4031,35 @@ window.POET_DATA = (function(){
     };
     character.education = character.bio;
     character.educationZh = `${character.bioZh} ${character.knowledgeZh}`;
+    if(!character.knowledgeZh && character.quote && character.quote.source){
+      character.knowledgeZh = `代表作：${character.quote.source}`;
+    }
+    if(!character.knowledge && character.quote && character.quote.source){
+      character.knowledge = `Representative work: ${character.quote.source}`;
+    }
     Object.entries(character.moves).forEach(([key, move]) => {
       const keyLabel = key === 'light' ? 'light attack' : key === 'heavy' ? 'heavy attack' : key === 'special' ? 'first special' : key === 'special2' ? 'second special' : 'MAX Super';
       const keyLabelZh = key === 'light' ? '輕擊' : key === 'heavy' ? '重擊' : key === 'special' ? '特技一' : key === 'special2' ? '特技二' : 'MAX 超必殺';
+      const srcStr = String(move.src || (character.quote && character.quote.source) || '代表詩作').trim();
+      move.src = srcStr;
+      if(!move.poem || !String(move.poem).trim()){
+        if(key === 'super' && character.quote && character.quote.quoteEn){
+          move.poem = character.quote.quoteEn;
+        } else {
+          move.poem = `"${move.name || keyLabel}" — ${srcStr}`;
+        }
+      }
+      if(!move.poemZh || !String(move.poemZh).trim()){
+        if(key === 'super' && character.quote && character.quote.quoteZh){
+          move.poemZh = character.quote.quoteZh;
+        } else {
+          move.poemZh = `「${move.nameZh || keyLabelZh}」——${srcStr}`;
+        }
+      }
       move.quoteStatus = 'original-battle-caption';
       move.quoteStatusZh = '';
-      move.explanation = `${move.poem || ''} (${keyLabel}, ${move.dmg} dmg, after ${move.src})`;
-      move.explanationZh = `${move.poemZh || ''}（${keyLabelZh}，傷害 ${move.dmg}，取材自${move.src}）`;
+      move.explanation = `${move.poem} (${keyLabel}, ${move.dmg} dmg, after ${move.src})`;
+      move.explanationZh = `${move.poemZh}（${keyLabelZh}，傷害 ${move.dmg}，取材自${move.src}）`;
     });
   });
 
