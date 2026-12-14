@@ -135,5 +135,24 @@
     });
   }
 
-  window.KOP_PACKS = { registerPack, apply, list: () => queue.slice() };
+  function getPortraitIds() {
+    const ids = [];
+    queue.forEach(p => (p.poets || []).forEach(c => { if (c && c.id && c.hasPortrait) ids.push(c.id); }));
+    return ids;
+  }
+  function getSpriteIds() {
+    const ids = [];
+    queue.forEach(p => (p.poets || []).forEach(c => { if (c && c.id && c.hasSprite) ids.push(c.id); }));
+    return ids;
+  }
+  function getStageArtIds() {
+    const ids = [];
+    queue.forEach(p => {
+      (p.stages || []).forEach(s => { if (s && s.id && s.hasArt) ids.push(s.id); });
+      (p.poets || []).forEach(c => { if (c && c.stage && c.stage.id && c.stage.hasArt) ids.push(c.stage.id); });
+    });
+    return ids;
+  }
+
+  window.KOP_PACKS = { registerPack, apply, getPortraitIds, getSpriteIds, getStageArtIds, list: () => queue.slice() };
 })();
