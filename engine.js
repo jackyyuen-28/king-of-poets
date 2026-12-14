@@ -4274,10 +4274,10 @@ babel_boss: {
     drawFittedText(pas ? pas.name : sel.archetype, W - 36, 682, 328, 'bold 13px "Noto Sans TC", sans-serif', '#5ce1e6', 'right', 10);
     drawFittedText(`♫ ${BGM_THEMES[themeForChar(sel.id)].label}`, W - 36, 700, 328, '13px "Noto Sans TC", sans-serif', '#ffe8a3', 'right', 10);
 
-    // CENTRAL ICON GRID (6x4 per page, y=98..364; y=62..92 reserved for dropdown bar)
-    const cols = 6, cw = 74, ch = 62, gap = 6;
-    const gridW = cols*cw + (cols-1)*gap; // 474px centered!
-    const gx = Math.floor((W - gridW) / 2), gy = 98;
+    // CENTRAL ICON GRID (6x4 per page, y=100..363; y=66..94 reserved for dropdown bar)
+    const cols = 6, cw = 74, ch = 62, gap = 5;
+    const gridW = cols*cw + (cols-1)*gap; // 469px centered!
+    const gx = Math.floor((W - gridW) / 2), gy = 100;
     pageList.forEach((c, idx)=>{
       const absIdx = pageStart + idx;
       const col = idx % cols, row = Math.floor(idx / cols);
@@ -4316,17 +4316,17 @@ babel_boss: {
       ctx.restore();
     });
 
-    // Clean Prev / Page Indicator / Next Strip (y=372..394)
-    addBtn(gx, 372, 118, 22, '◀ 上一頁', '', '#5ce1e6', ()=>{
+    // Clean Prev / Page Indicator / Next Strip (y=370..394)
+    addBtn(gx, 370, 114, 24, '◀ 上一頁', '', '#5ce1e6', ()=>{
       selectPage = (selectPage + totalPages - 1) % totalPages;
       cursor = Math.min(selectPage * 24, Math.max(0, list.length - 1));
       sfx.move();
     });
-    drawPanel(gx + 124, 372, gridW - 248, 22, 'rgba(10, 18, 42, 0.90)', 'rgba(255,209,102,0.55)');
+    drawPanel(gx + 120, 370, gridW - 240, 24, 'rgba(10, 18, 42, 0.90)', 'rgba(255,209,102,0.55)');
     ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(`第 ${selectPage + 1} / ${totalPages} 頁 · 共 ${list.length} 位`, gx + gridW / 2, 387);
+    ctx.fillText(`第 ${selectPage + 1} / ${totalPages} 頁 · 共 ${list.length} 位`, gx + gridW / 2, 386);
     ctx.textAlign = 'left';
-    addBtn(gx + gridW - 118, 372, 118, 22, '下一頁 ▶', '', '#5ce1e6', ()=>{
+    addBtn(gx + gridW - 114, 370, 114, 24, '下一頁 ▶', '', '#5ce1e6', ()=>{
       selectPage = (selectPage + 1) % totalPages;
       cursor = Math.min(selectPage * 24, Math.max(0, list.length - 1));
       sfx.move();
@@ -6017,16 +6017,21 @@ babel_boss: {
   let _lastSelectKey = '', _lastStageKey = '';
 
   function positionOverlayBar(el, cx, cy, cw, ch){
-    if(!el || !canvas) return;
-    const wrap = canvas.parentElement;
+    if(!el || !cv) return;
+    const wrap = cv.parentElement;
     if(!wrap) return;
-    const cRect = canvas.getBoundingClientRect();
+    const cRect = cv.getBoundingClientRect();
     const wRect = wrap.getBoundingClientRect();
+    if(!cRect.width || !cRect.height) return;
     const sx = cRect.width / W, sy = cRect.height / H;
-    el.style.left = `${(cRect.left - wRect.left) + cx * sx}px`;
-    el.style.top = `${(cRect.top - wRect.top) + cy * sy}px`;
-    el.style.width = `${cw * sx}px`;
-    el.style.height = `${ch * sy}px`;
+    const left = ((cRect.left - wRect.left) + cx * sx).toFixed(1) + 'px';
+    const top = ((cRect.top - wRect.top) + cy * sy).toFixed(1) + 'px';
+    const width = (cw * sx).toFixed(1) + 'px';
+    const height = (ch * sy).toFixed(1) + 'px';
+    if(el.style.left !== left) el.style.left = left;
+    if(el.style.top !== top) el.style.top = top;
+    if(el.style.width !== width) el.style.width = width;
+    if(el.style.height !== height) el.style.height = height;
   }
 
   if(selEraEl && selRegionEl && selPoetEl){
@@ -6075,103 +6080,107 @@ babel_boss: {
   }
 
   function syncDropdownOverlays(){
-    const modalOpen = modalOverlay && !modalOverlay.classList.contains('hidden');
-    const eduEl = document.getElementById('edu-modal-overlay');
-    const eduOpen = eduEl && !eduEl.classList.contains('hidden');
-    if(modalOpen || eduOpen){
-      if(selectOverlayEl) selectOverlayEl.classList.add('hidden');
-      if(stageOverlayEl) stageOverlayEl.classList.add('hidden');
-      return;
-    }
-
-    if(selectOverlayEl && selEraEl && selRegionEl && selPoetEl){
-      if(scene === 'select'){
-        selectOverlayEl.classList.remove('hidden');
-        positionOverlayBar(selectOverlayEl, 403, 62, 474, 28);
-        const list = filteredChars();
-        const key = `${filterEra}|${filterRegion}|${filterZodiac}|${filterMbti}|${filterElement}|${filterFaction}|${list.length}`;
-        if(key !== _lastSelectKey){
-          _lastSelectKey = key;
-          selEraEl.innerHTML = ERA_FILTERS.map(e =>
-            `<option value="${e.id}"${e.id === filterEra ? ' selected' : ''}>${e.labelZh}</option>`
-          ).join('');
-          selRegionEl.innerHTML = REGION_FILTERS.map(r => {
-            const cnt = r.id === 'all' ? D.CHARS.length : D.CHARS.filter(c => regionForChar(c) === r.id).length;
-            return `<option value="${r.id}"${r.id === filterRegion ? ' selected' : ''}>${r.labelZh} (${cnt})</option>`;
-          }).join('');
-          // Group poets by Region -> Era
-          const groups = new Map();
-          list.forEach(c => {
-            const gKey = `${regionLabel(c)} · ${eraLabelForChar(c)}`;
-            if(!groups.has(gKey)) groups.set(gKey, []);
-            groups.get(gKey).push(c);
-          });
-          let optsHtml = '';
-          groups.forEach((items, gLabel) => {
-            optsHtml += `<optgroup label="${gLabel} (${items.length})">`;
-            items.forEach(c => {
-              const b = poetBirth(c);
-              const yr = (typeof b === 'number') ? (b < 0 ? `前${-b}` : `${b}`) : '';
-              optsHtml += `<option value="${c.id}">${shortNameZh(c)}${yr ? ' (' + yr + ')' : ''} · ${c.name}</option>`;
-            });
-            optsHtml += `</optgroup>`;
-          });
-          selPoetEl.innerHTML = optsHtml || '<option value="">無符合詩人</option>';
-        }
-        const curChar = list[cursor];
-        if(curChar && selPoetEl.value !== curChar.id && document.activeElement !== selPoetEl){
-          selPoetEl.value = curChar.id;
-        }
-      } else {
-        selectOverlayEl.classList.add('hidden');
+    try {
+      const modalOpen = modalOverlay && !modalOverlay.classList.contains('hidden');
+      const eduEl = document.getElementById('edu-modal-overlay');
+      const eduOpen = eduEl && !eduEl.classList.contains('hidden');
+      if(modalOpen || eduOpen){
+        if(selectOverlayEl) selectOverlayEl.classList.add('hidden');
+        if(stageOverlayEl) stageOverlayEl.classList.add('hidden');
+        return;
       }
-    }
 
-    if(stageOverlayEl && stgRegionEl && stgSelectEl){
-      if(scene === 'stageSelect'){
-        stageOverlayEl.classList.remove('hidden');
-        positionOverlayBar(stageOverlayEl, 24, 224, 724, 28);
-        const sList = filteredStageIndices();
-        const key = `${stageRegionFilter}|${stageFilter}|${sList.length}|${revealedHidden.size}`;
-        if(key !== _lastStageKey){
-          _lastStageKey = key;
-          const regOpts = [
-            { id:'all', labelZh:`全部地區 (${D.STAGES.length})` },
-            ...REGION_FILTERS.filter(r => r.id !== 'all').map(r => {
-              const cnt = D.STAGES.filter(s => stageRegionId(s) === r.id).length;
-              return { id:r.id, labelZh:`${r.labelZh} (${cnt})` };
-            }),
-            { id:'hidden', labelZh:`隱藏舞台 (${D.STAGES.filter(s => s.hidden).length})` }
-          ];
-          stgRegionEl.innerHTML = regOpts.map(r =>
-            `<option value="${r.id}"${r.id === stageRegionFilter ? ' selected' : ''}>${r.labelZh}</option>`
-          ).join('');
-          const groups = new Map();
-          sList.forEach(idx => {
-            const s = D.STAGES[idx];
-            const rid = stageRegionId(s);
-            const rLabel = rid === 'hidden' ? '隱藏舞台' : (REGION_LABELS[rid] || '世界');
-            if(!groups.has(rLabel)) groups.set(rLabel, []);
-            groups.get(rLabel).push({ idx, s });
-          });
-          let sHtml = '';
-          groups.forEach((items, rLabel) => {
-            sHtml += `<optgroup label="${rLabel} (${items.length})">`;
-            items.forEach(({ idx, s }) => {
-              const masked = stageMasked(s);
-              const label = masked ? `${idx + 1}. ??? 隱藏地圖` : `${idx + 1}. ${s.nameZh} — ${s.poet}`;
-              sHtml += `<option value="${idx}">${label}</option>`;
+      if(selectOverlayEl && selEraEl && selRegionEl && selPoetEl){
+        if(scene === 'select'){
+          selectOverlayEl.classList.remove('hidden');
+          // Centered cleanly above the 6x4 portrait grid (grid starts at y=100, header ends at y=58)
+          positionOverlayBar(selectOverlayEl, 405, 66, 470, 28);
+          const list = filteredChars();
+          const key = `${filterEra}|${filterRegion}|${filterZodiac}|${filterMbti}|${filterElement}|${filterFaction}|${list.length}`;
+          if(key !== _lastSelectKey){
+            _lastSelectKey = key;
+            selEraEl.innerHTML = ERA_FILTERS.map(e =>
+              `<option value="${e.id}"${e.id === filterEra ? ' selected' : ''}>${e.labelZh}</option>`
+            ).join('');
+            selRegionEl.innerHTML = REGION_FILTERS.map(r => {
+              const cnt = r.id === 'all' ? D.CHARS.length : D.CHARS.filter(c => regionForChar(c) === r.id).length;
+              return `<option value="${r.id}"${r.id === filterRegion ? ' selected' : ''}>${r.labelZh} (${cnt})</option>`;
+            }).join('');
+            const groups = new Map();
+            list.forEach(c => {
+              const gKey = `${regionLabel(c)} · ${eraLabelForChar(c)}`;
+              if(!groups.has(gKey)) groups.set(gKey, []);
+              groups.get(gKey).push(c);
             });
-            sHtml += `</optgroup>`;
-          });
-          stgSelectEl.innerHTML = sHtml || '<option value="">無符合戰場</option>';
+            let optsHtml = '';
+            groups.forEach((items, gLabel) => {
+              optsHtml += `<optgroup label="${gLabel} (${items.length})">`;
+              items.forEach(c => {
+                const b = poetBirth(c);
+                const yr = (typeof b === 'number') ? (b < 0 ? `前${-b}` : `${b}`) : '';
+                optsHtml += `<option value="${c.id}">${shortNameZh(c)}${yr ? ' (' + yr + ')' : ''} · ${c.name}</option>`;
+              });
+              optsHtml += `</optgroup>`;
+            });
+            selPoetEl.innerHTML = optsHtml || '<option value="">無符合詩人</option>';
+          }
+          const curChar = list[cursor];
+          if(curChar && selPoetEl.value !== curChar.id && document.activeElement !== selPoetEl){
+            selPoetEl.value = curChar.id;
+          }
+        } else {
+          selectOverlayEl.classList.add('hidden');
         }
-        if(document.activeElement !== stgSelectEl && String(stageCursor) !== stgSelectEl.value){
-          stgSelectEl.value = String(stageCursor);
-        }
-      } else {
-        stageOverlayEl.classList.add('hidden');
       }
+
+      if(stageOverlayEl && stgRegionEl && stgSelectEl){
+        if(scene === 'stageSelect'){
+          stageOverlayEl.classList.remove('hidden');
+          positionOverlayBar(stageOverlayEl, 24, 224, 724, 28);
+          const sList = filteredStageIndices();
+          const key = `${stageRegionFilter}|${stageFilter}|${sList.length}|${revealedHidden.size}`;
+          if(key !== _lastStageKey){
+            _lastStageKey = key;
+            const regOpts = [
+              { id:'all', labelZh:`全部地區 (${D.STAGES.length})` },
+              ...REGION_FILTERS.filter(r => r.id !== 'all').map(r => {
+                const cnt = D.STAGES.filter(s => stageRegionId(s) === r.id).length;
+                return { id:r.id, labelZh:`${r.labelZh} (${cnt})` };
+              }),
+              { id:'hidden', labelZh:`隱藏舞台 (${D.STAGES.filter(s => s.hidden).length})` }
+            ];
+            stgRegionEl.innerHTML = regOpts.map(r =>
+              `<option value="${r.id}"${r.id === stageRegionFilter ? ' selected' : ''}>${r.labelZh}</option>`
+            ).join('');
+            const groups = new Map();
+            sList.forEach(idx => {
+              const s = D.STAGES[idx];
+              const rid = stageRegionId(s);
+              const rLabel = rid === 'hidden' ? '隱藏舞台' : (REGION_LABELS[rid] || '世界');
+              if(!groups.has(rLabel)) groups.set(rLabel, []);
+              groups.get(rLabel).push({ idx, s });
+            });
+            let sHtml = '';
+            groups.forEach((items, rLabel) => {
+              sHtml += `<optgroup label="${rLabel} (${items.length})">`;
+              items.forEach(({ idx, s }) => {
+                const masked = stageMasked(s);
+                const label = masked ? `${idx + 1}. ??? 隱藏地圖` : `${idx + 1}. ${s.nameZh} — ${s.poet}`;
+                sHtml += `<option value="${idx}">${label}</option>`;
+              });
+              sHtml += `</optgroup>`;
+            });
+            stgSelectEl.innerHTML = sHtml || '<option value="">無符合戰場</option>';
+          }
+          if(document.activeElement !== stgSelectEl && String(stageCursor) !== stgSelectEl.value){
+            stgSelectEl.value = String(stageCursor);
+          }
+        } else {
+          stageOverlayEl.classList.add('hidden');
+        }
+      }
+    } catch(err) {
+      console.error('syncDropdownOverlays error:', err);
     }
   }
 
