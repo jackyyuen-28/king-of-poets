@@ -4064,6 +4064,222 @@ window.POET_DATA = (function(){
     stage.educationZh = stage.loreZh;
   });
 
+// === STEP-4 AUTHENTICITY, GEO & STAGE REGION NORMALIZATION ===
+  const ANCIENT4_GEO = {
+    qu_yuan:             { lat: 30.35, lon: 112.19, placeZh: '楚國郢都・秭歸', birth: -340, death: -278 },
+    yin_jifu:            { lat: 34.26, lon: 108.94, placeZh: '西周鎬京', birth: -852, death: -775 },
+    xu_mu_furen:         { lat: 34.03, lon: 113.85, placeZh: '春秋許國・衛國', birth: -690, death: -640 },
+    jing_ke:             { lat: 39.35, lon: 115.50, placeZh: '戰國燕國易水', birth: -260, death: -227 },
+    xiang_yu:            { lat: 33.96, lon: 118.27, placeZh: '楚地宿遷・垓下', birth: -232, death: -202 },
+    sima_xiangru:        { lat: 30.67, lon: 104.07, placeZh: '西漢成都・長安', birth: -179, death: -117 },
+    yu_xuanji:           { lat: 34.26, lon: 108.94, placeZh: '長安', birth: 844, death: 868 },
+    wei_zhuang:          { lat: 30.67, lon: 104.07, placeZh: '長安・成都', birth: 836, death: 910 },
+    qiao_ji:             { lat: 30.27, lon: 120.15, placeZh: '太原・杭州', birth: 1280, death: 1345 },
+    ono_no_komachi:      { lat: 35.01, lon: 135.77, placeZh: '京都平安京', birth: 825, death: 900 },
+    nakahara_chuya:      { lat: 35.68, lon: 139.69, placeZh: '山口・東京', birth: 1907, death: 1937 },
+    hwang_jini:          { lat: 37.97, lon: 126.55, placeZh: '開城松都', birth: 1506, death: 1560 },
+    ho_xuan_huong:       { lat: 21.03, lon: 105.85, placeZh: '河內昇龍', birth: 1772, death: 1822 },
+    virgil:              { lat: 45.16, lon: 10.79,  placeZh: '曼圖亞・羅馬', birth: -70, death: -19 },
+    ovid:                { lat: 41.90, lon: 12.50,  placeZh: '古羅馬', birth: -43, death: 17 },
+    petrarch:            { lat: 43.46, lon: 11.88,  placeZh: '阿雷佐・阿維尼翁', birth: 1304, death: 1374 },
+    christine_de_pizan:  { lat: 48.86, lon: 2.35,   placeZh: '威尼斯・巴黎', birth: 1364, death: 1430 },
+    al_mutanabbi:        { lat: 32.03, lon: 44.40,  placeZh: '庫法・阿勒頗', birth: 915, death: 965 },
+    al_khansa:           { lat: 24.47, lon: 39.61,  placeZh: '阿拉伯半島內志', birth: 575, death: 645 },
+    omar_khayyam:        { lat: 36.21, lon: 58.80,  placeZh: '波斯內沙布爾', birth: 1048, death: 1131 },
+    hafez:               { lat: 29.59, lon: 52.58,  placeZh: '波斯設拉子', birth: 1315, death: 1390 },
+    kalidasa:            { lat: 23.18, lon: 75.78,  placeZh: '印度烏賈因', birth: 380, death: 450 },
+    mirabai:             { lat: 26.65, lon: 74.03,  placeZh: '印度拉賈斯坦', birth: 1498, death: 1546 },
+    phillis_wheatley:    { lat: 42.36, lon: -71.06, placeZh: '塞內岡比亞・波士頓', birth: 1753, death: 1784 },
+    paul_laurence_dunbar:{ lat: 39.76, lon: -84.19, placeZh: '俄亥俄州代頓', birth: 1872, death: 1906 },
+    juan_latino:         { lat: 37.18, lon: -3.60,  placeZh: '西班牙格拉納達', birth: 1518, death: 1596 },
+    sor_juana:           { lat: 19.43, lon: -99.13, placeZh: '墨西哥城', birth: 1648, death: 1695 },
+    luis_de_gongora:     { lat: 37.88, lon: -4.78,  placeZh: '西班牙科爾多瓦', birth: 1561, death: 1627 },
+    gregorio_de_matos:   { lat: -12.97,lon: -38.50, placeZh: '巴西巴伊亞薩爾瓦多', birth: 1636, death: 1696 }
+  };
+
+  const CITY_ZH_MAP = {
+    'Thebes':'底比斯', 'Syracuse':'敘拉古', 'Ascra, Boeotia':'維奧蒂亞', 'Venosa / Rome':'羅馬',
+    'Verona':'維羅納', 'Rome':'羅馬', 'London':'倫敦', 'Stratford-upon-Avon':'史特拉福',
+    'Alloway, Ayrshire':'艾爾郡', 'Ceredigion':'威爾斯', 'Dublin':'都柏林', 'Paris':'巴黎',
+    'Vendôme':'旺多姆', 'Weimar':'魏瑪', 'Frankfurt':'法蘭克福', 'Tübingen':'圖賓根',
+    'Düsseldorf':'杜塞爾多夫', 'Munich':'慕尼黑', 'Zurich':'蘇黎世', 'Florence':'佛羅倫斯',
+    'Recanati':'雷卡納蒂', 'Toledo':'托萊多', 'Madrid':'馬德里', 'Seville':'塞維利亞',
+    'Lisbon':'里斯本', 'Moscow':'莫斯科', 'St. Petersburg':'聖彼得堡', 'Saint Petersburg':'聖彼得堡',
+    'Kraków':'克拉科夫', 'Warsaw':'華沙', 'Prague':'布拉格', 'Budapest':'布達佩斯',
+    'Kyiv':'基輔', 'Cherkasy':'烏克蘭切爾卡瑟', 'Novohrad-Volynskyi':'烏克蘭沃倫',
+    'Oslo':'奧斯陸', 'Stockholm':'斯德哥爾摩', 'Copenhagen':'哥本哈根', 'Amsterdam':'阿姆斯特丹',
+    'Antwerp':'安特衛普', 'Bruges':'布魯日', 'Athens':'雅典', 'New York':'紐約',
+    'Boston':'波士頓', 'Amherst':'安默斯特', 'Camden':'肯頓', 'Baltimore':'巴爾的摩',
+    'Havana':'哈瓦那', 'León':'尼加拉瓜萊昂', 'Mexico City':'墨西哥城', 'Buenos Aires':'布宜諾斯艾利斯',
+    'Meng (Shangqiu)':'商丘蒙邑', 'Luoyang':'洛陽', 'Xiangyang':'襄陽', 'Yongzhou / Liuzhou':'永州・柳州',
+    'Chaozhou / Luoyang':'洛陽・潮州', 'Chang\'an':'長安', 'Chengdu':'成都', 'Hangzhou':'杭州',
+    'Nanjing':'南京', 'Suzhou':'蘇州', 'Beijing':'北京', 'Shanghai':'上海', 'Kaifeng':'開封',
+    'Shaoxing':'紹興', 'Yangzhou':'揚州', 'Jiujiang':'九江', 'Xuancheng':'宣城',
+    'Kyoto':'京都', 'Tokyo':'東京', 'Edo':'江戶', 'Seoul':'首爾', 'Hanoi':'河內',
+    'Baghdad':'巴格達', 'Shiraz':'設拉子', 'Nishapur':'內沙布爾', 'Tehran':'德黑蘭',
+    'Damascus':'大馬士革', 'Cairo':'開羅', 'Istanbul':'伊斯坦堡', 'Alexandria':'亞歷山卓',
+    'Jerusalem':'耶路撒冷', 'Kolkata':'加爾各答', 'Delhi':'德里', 'Lahore':'拉合爾'
+  };
+
+  const ARCHETYPE_CLEAN = {
+    neruda: 'CHILEAN LYRIC MASTER · 智利抒情巨匠',
+    paz: 'MEXICAN POET & ESSAYIST · 墨西哥詩人與思想家',
+    ginsberg: 'BEAT GENERATION POET · 垮掉派代表詩人',
+    holub: 'CZECH POET & IMMUNOLOGIST · 捷克詩人與免疫學家',
+    rimbaud: 'FRENCH SYMBOLIST POET · 法國象徵派天才詩人',
+    basho: 'HAIKAI MASTER · 日本俳聖',
+    baijuyi: 'MID-TANG REALIST POET · 中唐新樂府詩人',
+    xinqiji: 'SOUTHERN SONG HEROIC CI POET · 南宋豪放詞宗',
+    w_h_auden: 'ANGLO-AMERICAN MODERNIST · 英美現代派詩人',
+    simon_armitage: 'UK POET LAUREATE · 英國桂冠詩人',
+    linton_kwesi_johnson: 'DUB POETRY PIONEER · 雷鬼吟誦詩人',
+    tracy_k_smith: 'US POET LAUREATE · 美國前桂冠詩人',
+    rupi_kaur: 'CONTEMPORARY INSTAPOET · 當代圖像短詩作家',
+    lorde: 'BLACK FEMINIST POET · 黑人女性主義詩人',
+    angelou: 'AMERICAN POET & MEMOIRIST · 美國詩人與民權作家',
+    darwish: 'PALESTINIAN NATIONAL POET · 巴勒斯坦民族詩人',
+    szymborska: 'POLISH NOBEL LAUREATE · 波蘭諾貝爾詩人',
+    heaney: 'IRISH NOBEL LAUREATE · 愛爾蘭諾貝爾詩人',
+    plath: 'CONFESSIONAL POET · 美國自白派詩人',
+    thomas: 'WELSH LYRIC POET · 威爾斯抒情詩人',
+    celan: 'GERMAN-LANGUAGE HOLOCAUST POET · 德語戰後詩人',
+    libai: 'HIGH TANG ROMANTIC POET · 盛唐詩仙',
+    sushi: 'NORTHERN SONG POLYMATH · 北宋東坡詞宗',
+    dufu: 'HIGH TANG POET-SAGE · 盛唐詩聖',
+    gluck: 'AMERICAN NOBEL LAUREATE · 美國諾貝爾詩人',
+    eliot: 'MODERNIST POET & CRITIC · 現代主義詩學宗師'
+  };
+
+  // True physical geographic region for stages whose setting differs from the poet's origin
+  const STAGE_REGION_OVERRIDES = {
+    londonflat: 'europe',
+    eliot_london_bridge: 'europe',
+    w_h_auden_stage: 'europe',
+    warsan_shire_stage: 'europe',
+    rupi_kaur_stage: 'americas',
+    xu_zhimo_stage: 'europe',
+    li_jinfa_stage: 'europe',
+    constantine_cavafy_stage: 'middleeast',
+    huidobro_stage: 'europe',
+    ezra_pound_stage: 'europe',
+    peter_minter_stage: 'oceania',
+    mohammed_bennis_stage: 'africa',
+    peter_cole_stage: 'middleeast',
+    yoko_tawada_stage: 'europe',
+    abbas_beydoun_stage: 'middleeast',
+    walcott_pitons: 'americas'
+  };
+
+  STAGES.forEach(s => {
+    if (STAGE_REGION_OVERRIDES[s.id]) {
+      s.region = STAGE_REGION_OVERRIDES[s.id];
+    }
+  });
+
+  const KUNGFU_ZH_RE = /拳|掌|腳|踢|斬|劍氣|連擊|突襲|閃擊|重擊|輕擊|必殺|超必殺|奧義|破空|橫掃|轟炸|爆裂|波動|旋風|連環|衝擊|猛擊|飛踢|反擊|防禦|閃避|格鬥|擂台|氣功|神拳|魔掌|天雷|地裂|終極[：:]|昇龍|連打|疾劃|暗斬|震擊|爆破|突刺|斬擊|重錘|狂襲|暴風|大招|絕技|連斬|瞬步|幻影突襲|破曉拳|當身|波浪爆|光刃|刀氣|雙連|三連|六重/;
+  const KUNGFU_EN_RE = /\b(strike|slash|kick|punch|barrage|blast|slam|combo|burst|maelstrom|tempest|surge|breaker|assault|uppercut|hook|cleave|parry|volley|smash|crash|rush|dash|sweep|snip|lob|blink|beam|bolt|shockwave|tornado|whirlwind|fury|wrath|cannon|blade|spear)\b|ultimate:/i;
+
+  function cleanSrcTitle(src) {
+    if (!src) return '';
+    return String(src)
+      .replace(/\s*[（(]\s*\d{3,4}[^)）]*[)）]\s*/g, '')
+      .replace(/\s*;.*$/, '')
+      .replace(/^[《〈「『"'\s]+|[》〉」』"'\s]+$/g, '')
+      .trim();
+  }
+
+  function shortVerseZh(poemZh) {
+    if (!poemZh) return '';
+    const cleaned = String(poemZh)
+      .replace(/^[「『"《〈\s]+/, '')
+      .split(/[／/\n，。！？；：、—…]+/)
+      .map(s => s.replace(/[「」『』《》〈〉"']/g, '').trim())
+      .filter(s => s.length >= 2);
+    if (!cleaned.length) return '';
+    let phrase = cleaned[0];
+    if (phrase.length < 4 && cleaned[1] && (phrase.length + cleaned[1].length) <= 10) {
+      phrase = phrase + '・' + cleaned[1];
+    }
+    return phrase.length > 12 ? phrase.slice(0, 12) : phrase;
+  }
+
+  function shortVerseEn(poem) {
+    if (!poem) return '';
+    const parts = String(poem)
+      .replace(/^["'“‘\s]+/, '')
+      .split(/[\/\n,;:.!?—]+/)
+      .map(s => s.replace(/["'“”‘’]/g, '').trim())
+      .filter(s => s.length >= 3);
+    if (!parts.length) return '';
+    const p = parts[0];
+    return p.length > 34 ? p.slice(0, 34).trim() : p;
+  }
+
+  CHARS.forEach(c => {
+    // 1. Fill missing geo for ancient4 poets
+    if (!c.geo && ANCIENT4_GEO[c.id]) {
+      c.geo = Object.assign({}, ANCIENT4_GEO[c.id]);
+    }
+    // 2. Fill missing placeZh on geo (never undefined)
+    if (c.geo && !c.geo.placeZh) {
+      const city = c.geo.city || '';
+      const mapped = CITY_ZH_MAP[city] || CITY_ZH_MAP[city.split('/')[0].trim()] || city || c.country || '';
+      c.geo.placeZh = mapped;
+    }
+    // 3. Clean fighting-game archetype labels
+    if (ARCHETYPE_CLEAN[c.id]) {
+      c.archetype = ARCHETYPE_CLEAN[c.id];
+    }
+    // 4. Clean agnes_lam missing years
+    if (c.id === 'agnes_lam' && (!c.years || c.years === '–')) {
+      c.years = '1950–';
+    }
+    // 5. Replace fabricated/kung-fu move names with real poem/collection titles or authentic verse phrases
+    if (c.moves) {
+      const usedZh = new Set();
+      const usedEn = new Set();
+      ['light', 'heavy', 'special', 'special2', 'super'].forEach(k => {
+        const m = c.moves[k];
+        if (!m) return;
+        // Strip Ultimate:/終極： prefix from all moves
+        if (m.nameZh) m.nameZh = m.nameZh.replace(/^(終極|超必殺|必殺|奧義)[：:]\s*/, '');
+        if (m.name) m.name = m.name.replace(/^(Ultimate|Super|Finisher)\s*:\s*/i, '');
+
+        const srcClean = cleanSrcTitle(m.src);
+        const srcHasZh = /[\u4e00-\u9fff]/.test(srcClean);
+        const badZh = !m.nameZh || KUNGFU_ZH_RE.test(m.nameZh);
+        const badEn = !m.name || KUNGFU_EN_RE.test(m.name);
+
+        if (badZh) {
+          let candZh = '';
+          if (srcHasZh && srcClean.length <= 16 && !usedZh.has(srcClean)) {
+            candZh = srcClean;
+          } else {
+            const vZh = shortVerseZh(m.poemZh);
+            if (vZh && !usedZh.has(vZh)) candZh = vZh;
+            else if (srcHasZh) candZh = srcClean;
+            else candZh = vZh || srcClean || m.nameZh;
+          }
+          if (candZh) m.nameZh = candZh;
+        }
+        if (badEn) {
+          let candEn = '';
+          if (srcClean && !srcHasZh && srcClean.length <= 36 && !usedEn.has(srcClean)) {
+            candEn = srcClean;
+          } else {
+            const vEn = shortVerseEn(m.poem);
+            if (vEn && !usedEn.has(vEn)) candEn = vEn;
+            else if (srcClean) candEn = srcClean;
+            else candEn = vEn || m.name;
+          }
+          if (candEn) m.name = candEn;
+        }
+        if (m.nameZh) usedZh.add(m.nameZh);
+        if (m.name) usedEn.add(m.name);
+      });
+    }
+  });
+
   return {
     MOVEMENTS,
     STAGES,

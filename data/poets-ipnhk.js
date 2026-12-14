@@ -20518,8 +20518,8 @@ window.POET_EXPANSION_IPNHK = [
     "長夜不會永無終結！",
     "血永遠流動！"
    ],
-   "bio": "Jacky Yuen Man-leuk (born 16 October 1986), pen name Yinghuo, is a Hong Kong poet who also lectures part-time and teaches creative writing. His poems often begin from everyday life, the natural world and experience of the city, in plain language with a questioning, reflective turn. Representative works include 'The Pianist of Kyiv' (2014), 'Sang Rou' (2017, in the collection Wan Bi Sang Rou), 'To the Birds on the Bridge' (2019), 'Secret' (2019), 'Bones Shall Ring — for Zeyar Lynn' (2019), 'After Reading' (from the period of Synaptic Gap), 'Turning Over a Stone' (2026) and 'Night Voyage II' (2026, in Secondary Succession). He has received the Hong Kong Arts Development Award for Young Artist (Literary Arts) and the Motie Poetry Award Poet of the Year, and his poems have been translated into several languages.",
-   "bioZh": "阮文略，筆名熒惑，1986年10月16日生，香港詩人，兼職講師並教授創意寫作。作品常以身邊日常、自然生態及城市經驗為切入點，語言質樸而具思辨力。代表作包括〈基輔的鋼琴師〉（2014）、〈桑柔〉（2017，收錄於詩集《菀彼桑柔》）、〈致橋上的鳥兒〉（2019）、〈秘密〉（2019）、〈骨將鳴——致 Zeyar Lynn〉（2019）、〈書事了〉（《突觸間隙》時期作品）、〈翻開石頭〉（2026）與〈夜航二〉（2026，收錄於詩集《次生演替》）。曾獲香港藝術發展獎青年新秀獎（文學）與磨鐵詩歌獎年度詩人，詩作被譯成多種語言。",
+   "bio": "Jacky Yuen Man-leuk (born 16 October 1986), pen name Yinghuo, is a Hong Kong poet who also lectures part-time and teaches creative writing. His poems often begin from everyday life, the natural world and experience of the city, in plain language with a questioning, reflective turn. Representative works include 'The Pianist of Kyiv' (2014), 'Sang Rou' (2017, in the collection Wan Bi Sang Rou), 'To the Birds on the Bridge' (2019), 'Secret' (2019), 'Bones Shall Ring — for Zeyar Lynn' (2019), 'After Reading' (from the period of Synaptic Gap), 'Turning Over a Stone' (2026) and 'Night Voyage' (2026, in Secondary Succession). He has received the Hong Kong Arts Development Award for Young Artist (Literary Arts) and the Motie Poetry Award Poet of the Year, and his poems have been translated into several languages.",
+   "bioZh": "阮文略，筆名熒惑，1986年10月16日生，香港詩人，兼職講師並教授創意寫作。作品常以身邊日常、自然生態及城市經驗為切入點，語言質樸而具思辨力。代表作包括〈基輔的鋼琴師〉（2014）、〈桑柔〉（2017，收錄於詩集《菀彼桑柔》）、〈致橋上的鳥兒〉（2019）、〈秘密〉（2019）、〈骨將鳴——致 Zeyar Lynn〉（2019）、〈書事了〉（《突觸間隙》時期作品）、〈翻開石頭〉（2026）與〈夜航〉（2026，收錄於詩集《次生演替》）。曾獲香港藝術發展獎青年新秀獎（文學）與磨鐵詩歌獎年度詩人，詩作被譯成多種語言。",
    "knowledge": "In 'Secret' (2019), he writes that the long night will not last forever, yet blood keeps flowing.",
    "knowledgeZh": "〈秘密〉（2019）：長夜不會永無終結，但是血，血永遠流動。",
    "moves": {
@@ -20555,31 +20555,31 @@ window.POET_EXPANSION_IPNHK = [
      "src": "〈翻開石頭〉(2026)",
      "poem": "Turning over a stone, like lifting a person's skull / this person stands for the times, the city and us / they are all much the same",
      "poemZh": "翻開石頭，像掀起一個人的頭蓋骨／這個人象徵了時代、城市和我們／它們全都大同小異",
-     "spType": "mirror_snipe",
+     "spType": "jacky_stone_reveal",
      "dmg": 12,
      "color": "#1B7A43",
      "glyph": "石"
     },
     "special2": {
-     "name": "Night Voyage II",
-     "nameZh": "夜航二",
-     "src": "〈夜航二〉(2026), 《次生演替》",
+     "name": "Night Voyage",
+     "nameZh": "夜航",
+     "src": "〈夜航〉(2026), 《次生演替》",
      "poem": "Later I came to know / this world is always divided into before the disaster and after the calamity / before the disaster is always beautiful / yet after the calamity is what is real",
      "poemZh": "後來我才知道／這世界總是被劃分為災前和劫後／災前總是美好的／然而劫後才是真實",
-     "spType": "paper_swarm",
+     "spType": "jacky_night_voyage",
      "dmg": 13,
      "color": "#1B7A43",
      "glyph": "夜"
     },
     "super": {
-     "name": "Ultimate: Bones Shall Ring — for Zeyar Lynn",
-     "nameZh": "終極：骨將鳴——致 Zeyar Lynn",
+     "name": "Bones Shall Ring — for Zeyar Lynn",
+     "nameZh": "骨將鳴——致 Zeyar Lynn",
      "src": "〈骨將鳴——致 Zeyar Lynn〉(2019)",
      "poem": "We may be the last generation / of Hongkongers. / But our ashes have magic / on a night of full moon / you can set them alight.",
      "poemZh": "我們可能是最後一代／香港人。／但我們的骨灰有魔力／你可以在月圓之夜／點燃它們。",
      "effectDesc": "Under a full moon the ashes catch light and ring out across the stage; the long night ends, but the blood keeps flowing.",
      "effectDescZh": "月圓之夜，骨灰被點燃，鳴聲傳遍擂台；長夜不會永無終結，血永遠流動。",
-     "superType": "global_echo",
+     "superType": "jacky_full_moon_ashes",
      "dmg": 22,
      "color": "#1B7A43"
     }

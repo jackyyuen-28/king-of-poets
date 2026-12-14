@@ -844,6 +844,7 @@ babel_boss: {
     { id:'americas', label:'AMERICAS', labelZh:'美洲', color:'#ff9f43' },
     { id:'africa', label:'AFRICA', labelZh:'非洲', color:'#d9a441' },
     { id:'middleeast', label:'MIDDLE EAST', labelZh:'中東', color:'#ff8fa3' },
+    { id:'oceania', label:'OCEANIA', labelZh:'大洋洲', color:'#64dfdf' },
     { id:'classics', label:'CLASSICS', labelZh:'古典', color:'#d5b8ff' }
   ];
   const REGION_LABELS = Object.fromEntries(REGION_FILTERS.map(item => [item.id, item.labelZh]));
@@ -1178,6 +1179,7 @@ babel_boss: {
     if(/INDIA|PAKISTAN|BANGLADESH|NEPAL|SRI LANKA|BHUTAN/.test(text)) return 'southasia';
     if(/TURKEY|IRAN|SYRIA|LEBANON|IRAQ|ISRAEL|PALESTINE|ARAB|PERSIA|EGYPT/.test(text)) return 'middleeast';
     if(/SENEGAL|NIGERIA|GHANA|KENYA|SOUTH AFRICA|AFRICA|MALI|ETHIOPIA/.test(text)) return 'africa';
+    if(/AUSTRALIA|NEW ZEALAND|OCEANIA|SYDNEY|MELBOURNE|AUCKLAND/.test(text)) return 'oceania';
     if(/UNITED STATES|CANADA|MEXICO|CHILE|ARGENTINA|BRAZIL|PERU|COLOMBIA|CUBA|JAMAICA|CARIBBEAN|MARTINIQUE|VENEZUELA/.test(text)) return 'americas';
     return 'europe';
   }
@@ -2362,6 +2364,32 @@ babel_boss: {
         sfx.orb();
       }});
     }
+    if(sp === 'jacky_stone_reveal'){
+      return Object.assign(base, { startup:0.12, recovery:0.20, onFire(f, o){
+        spawnPopup(f.x, f.y - 195, '翻開石頭', '時代、城市和我們', '#80ed99', false);
+        // Three-tiered emerald-gold stone strata prisms + rear echo
+        [-1, 0, 1].forEach((lane, idx) => {
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(44+idx*16), y:f.y-108+lane*34, vx:(640+idx*45)*f.facing, vy:lane*32, dmg:Math.ceil(m.dmg*0.48), r:19, color:idx===1?'#ffd166':'#2ec4b6', glyph:'石', owner:f, life:1.75, spin:14, moveObj:m });
+        });
+        if(o){
+          const bx = clamp(o.x + (o.x < W/2 ? 210 : -210), 95, W-95);
+          const bdir = o.x > bx ? 1 : -1;
+          projectiles.push({ shape:'prism', x:bx, y:f.y-150, vx:bdir*540, vy:65, dmg:Math.ceil(m.dmg*0.55), r:21, color:'#80ed99', glyph:'石', owner:f, life:1.6, spin:18, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    if(sp === 'jacky_night_voyage'){
+      return Object.assign(base, { startup:0.13, recovery:0.22, onFire(f){
+        spawnPopup(f.x, f.y - 195, '夜航', '災前與劫後之間', '#ffd166', false);
+        // Crescent night-harbour lantern wave + swirling emerald-gold starlight swarm
+        for(let k=0; k<5; k++){
+          projectiles.push({ shape:'swarm', x:f.x+f.facing*(36+k*24), y:f.y-72-k*28, vx:(520+k*55)*f.facing, vy:(k%2?1:-1)*75, dmg:Math.ceil(m.dmg*0.34), r:18, color:k%2?'#ffd166':'#2ec4b6', glyph:'夜', owner:f, life:2.0, waveMove:true, moveObj:m });
+        }
+        projectiles.push({ shape:'textwave', text:'夜航', x:f.x+f.facing*54, y:f.y-125, vx:660*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.55), r:28, grow:true, color:'#80ed99', owner:f, life:1.7, moveObj:m });
+        sfx.shoot();
+      }});
+    }
     if(sp === 'mirror_snipe'){
       return Object.assign(base, { startup:0.14, onFire(f, o){
         projectiles.push({ shape:'prism', x:f.x+f.facing*48, y:f.y-115, vx:680*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.6), r:18, color:col, glyph:gl, owner:f, life:1.6, spin:14, moveObj:m });
@@ -2705,6 +2733,19 @@ babel_boss: {
         projectiles.push({ vfxKey:'crane', shape:'swarm', x:f.x+dir*(35+k*28), y:FLOOR-75-(k%4)*70, vx:(520+k*48)*dir, vy:(k%2?1:-1)*80, dmg:6, r:19, color:col, owner:f, life:2.15, waveMove:true, moveObj:sm });
       }
       closeHit(14, -400);
+    } else if(st === 'jacky_full_moon_ashes'){
+      f.hp = Math.min(f.maxHp, f.hp + 12); f.invuln = 0.85; f.buffDmg = Math.max(f.buffDmg, 1.30); f.buffTime = 6.0; f.buffColor = '#80ed99';
+      spawnPopup(f.x, f.y - 220, '骨將鳴——致 Zeyar Lynn', '月圓之夜 · 骨灰被點燃 · 血永遠流動', '#ffd166', true);
+      // 8 incandescent emerald-gold ash embers spiralling out across the moonlit arena
+      for(let k=0; k<8; k++){
+        const ang = (k / 8) * Math.PI * 2;
+        projectiles.push({ vfxKey:'sunstone', shape:'prism', x:f.x + Math.cos(ang)*70, y:FLOOR - 145 + Math.sin(ang)*55, vx:(460 + (k%3)*75)*dir + Math.cos(ang)*140, vy:Math.sin(ang)*180 - 30, dmg:5, r:19, color:k%2?'#ffd166':'#2ec4b6', glyph:'鳴', owner:f, life:2.1, spin:16, moveObj:sm });
+      }
+      // Twin luminous verse waves
+      ['骨將鳴', '血永遠流動'].forEach((t, idx) => {
+        projectiles.push({ vfxKey:'saxwave', shape:'textwave', text:t, x:f.x + dir*(48 + idx*68), y:FLOOR - 110 - idx*52, vx:(600 + idx*90)*dir, vy:0, dmg:9, r:34, grow:true, color:idx?'#ffd166':'#80ed99', owner:f, life:2.2, moveObj:sm });
+      });
+      closeHit(16, -440);
     } else if(st === 'global_echo'){
       [0, 1, 2].forEach(k=>{
         projectiles.push({ vfxKey:'saxwave', shape:'textwave', text:sm.name.toUpperCase()+'!', x:f.x+dir*(45+k*70), y:FLOOR-100-k*42, vx:(560+k*105)*dir, vy:k*24, dmg:9, r:34, grow:true, color:col, owner:f, life:2.25, moveObj:sm });
@@ -4641,10 +4682,30 @@ babel_boss: {
     [[-5,50],[-3,53],[-5,56],[-3,58],[-1,57],[0,53],[1,51],[-5,50]],
     [[95,5],[100,0],[105,-5],[110,-7],[115,-8],[120,-9],[125,-9],[120,-5],[110,-2],[100,2],[95,5]]
   ];
+  function fitMapBounds(region, w, h){
+    const lon0 = region.lon[0], lon1 = region.lon[1];
+    const lat0 = region.lat[0], lat1 = region.lat[1];
+    const midLat = (lat0 + lat1) * 0.5;
+    const cosLat = region.id === 'global' ? 0.85 : Math.max(0.45, Math.cos(midLat * Math.PI / 180));
+    const geoW = (lon1 - lon0) * cosLat;
+    const geoH = (lat1 - lat0);
+    const boxRatio = w / h;
+    const geoRatio = geoW / geoH;
+    let fLon0 = lon0, fLon1 = lon1, fLat0 = lat0, fLat1 = lat1;
+    if(geoRatio < boxRatio){
+      const extraLon = ((geoH * boxRatio) / cosLat - (lon1 - lon0)) * 0.5;
+      fLon0 -= extraLon; fLon1 += extraLon;
+    } else {
+      const extraLat = ((geoW / boxRatio) - geoH) * 0.5;
+      fLat0 -= extraLat; fLat1 += extraLat;
+    }
+    return { lon0: fLon0, lon1: fLon1, lat0: fLat0, lat1: fLat1 };
+  }
   function mapProject(lon, lat, region, x, y, w, h){
+    const b = fitMapBounds(region, w, h);
     return [
-      x + (lon - region.lon[0]) / (region.lon[1] - region.lon[0]) * w,
-      y + (region.lat[1] - lat) / (region.lat[1] - region.lat[0]) * h
+      x + (lon - b.lon0) / (b.lon1 - b.lon0) * w,
+      y + (b.lat1 - lat) / (b.lat1 - b.lat0) * h
     ];
   }
   function poetsInPeriod(period){
@@ -4672,28 +4733,59 @@ babel_boss: {
     const region = MAP_REGIONS.find(r => r.id === mapRegion) || MAP_REGIONS[0];
     ctx.fillStyle = period.dark ? '#06182e' : period.ocean; ctx.fillRect(0, 0, W, H);
     const mx = 40, my = 86, mw = W - 80, mh = 450;
-    // Painted map background (era style globally, region art when zoomed);
-    // stylised continent polygons are the fallback while art lazy-loads.
-    const bgImg = mapImg(region.img || period.img);
+    // Accurate Natural Earth cartographic vector map with true aspect-preserving projection (zero distortion)
     ctx.save();
     ctx.beginPath(); ctx.rect(mx, my, mw, mh); ctx.clip();
-    if(bgImg){
-      ctx.drawImage(bgImg, mx, my, mw, mh);
-      ctx.fillStyle = period.dark ? 'rgba(4,18,38,0.18)' : 'rgba(255,248,230,0.10)';
-      ctx.fillRect(mx, my, mw, mh);
+    const oceanGrad = ctx.createLinearGradient(mx, my, mx, my + mh);
+    if(period.dark){
+      oceanGrad.addColorStop(0, '#071b33'); oceanGrad.addColorStop(0.5, '#0b2a4a'); oceanGrad.addColorStop(1, '#061528');
     } else {
-      ctx.fillStyle = period.ocean; ctx.fillRect(mx, my, mw, mh);
-      ctx.fillStyle = period.land; ctx.strokeStyle = period.ink; ctx.lineWidth = 2;
-      for(const poly of CONTINENTS){
-        ctx.beginPath();
-        poly.forEach(([lon, lat], i)=>{ const [px, py] = mapProject(lon, lat, region, mx, my, mw, mh); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-      }
+      oceanGrad.addColorStop(0, period.ocean); oceanGrad.addColorStop(1, period.ocean);
     }
-    ctx.strokeStyle = period.dark ? 'rgba(160,220,255,0.16)' : 'rgba(0,0,0,0.14)'; ctx.lineWidth = 1;
-    for(let i = 1; i < 6; i++){
-      ctx.beginPath(); ctx.moveTo(mx + mw * i / 6, my); ctx.lineTo(mx + mw * i / 6, my + mh); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(mx, my + mh * i / 6); ctx.lineTo(mx + mw, my + mh * i / 6); ctx.stroke();
+    ctx.fillStyle = oceanGrad;
+    ctx.fillRect(mx, my, mw, mh);
+    // True latitude / longitude graticule
+    const fb = fitMapBounds(region, mw, mh);
+    const step = region.id === 'global' ? 30 : 10;
+    ctx.strokeStyle = period.dark ? 'rgba(160,220,255,0.13)' : 'rgba(60,40,20,0.12)';
+    ctx.lineWidth = 1;
+    for(let lon = Math.ceil(fb.lon0 / step) * step; lon <= fb.lon1; lon += step){
+      const [gx] = mapProject(lon, 0, region, mx, my, mw, mh);
+      ctx.beginPath(); ctx.moveTo(gx, my); ctx.lineTo(gx, my + mh); ctx.stroke();
+    }
+    for(let lat = Math.ceil(fb.lat0 / step) * step; lat <= fb.lat1; lat += step){
+      const [, gy] = mapProject(0, lat, region, mx, my, mw, mh);
+      ctx.beginPath(); ctx.moveTo(mx, gy); ctx.lineTo(mx + mw, gy); ctx.stroke();
+    }
+    // Landmass polygons (Natural Earth 110m if loaded, fallback CONTINENTS)
+    const atlas = window.WORLD_ATLAS;
+    const landPolys = (atlas && atlas.land) ? atlas.land : CONTINENTS;
+    ctx.fillStyle = period.land;
+    ctx.strokeStyle = period.dark ? 'rgba(120,220,235,0.55)' : period.ink;
+    ctx.lineWidth = region.id === 'global' ? 1.1 : 1.4;
+    ctx.lineJoin = 'round';
+    for(const poly of landPolys){
+      ctx.beginPath();
+      for(let i = 0; i < poly.length; i++){
+        const [px, py] = mapProject(poly[i][0], poly[i][1], region, mx, my, mw, mh);
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    // Country borders
+    if(atlas && atlas.borders){
+      ctx.strokeStyle = period.dark ? 'rgba(200,240,255,0.22)' : 'rgba(60,40,20,0.22)';
+      ctx.lineWidth = 0.8;
+      for(const line of atlas.borders){
+        ctx.beginPath();
+        for(let i = 0; i < line.length; i++){
+          const [px, py] = mapProject(line[i][0], line[i][1], region, mx, my, mw, mh);
+          i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+        }
+        ctx.stroke();
+      }
     }
     ctx.restore();
     ctx.strokeStyle = period.accent; ctx.lineWidth = 2.5; ctx.strokeRect(mx, my, mw, mh);
@@ -5559,6 +5651,33 @@ babel_boss: {
             const dy = 150 + d*72;
             ctx.beginPath(); ctx.moveTo(ox - 190, dy); ctx.lineTo(ox - 110, dy); ctx.moveTo(ox + 110, dy); ctx.lineTo(ox + 190, dy); ctx.stroke();
           }
+        }
+      } else if(st === 'jacky_full_moon_ashes'){
+        // Luminous full moon rising over midnight harbour + igniting golden-emerald ash embers + resonant rings
+        const moonX = W * 0.5, moonY = 175, moonR = 92 + (1 - p) * 18;
+        const mg = ctx.createRadialGradient(moonX, moonY, moonR * 0.2, moonX, moonY, moonR * 2.4);
+        mg.addColorStop(0, `rgba(255, 248, 210, ${0.92 * p})`);
+        mg.addColorStop(0.38, `rgba(255, 214, 102, ${0.55 * p})`);
+        mg.addColorStop(0.72, `rgba(46, 196, 182, ${0.26 * p})`);
+        mg.addColorStop(1, 'rgba(10, 22, 32, 0)');
+        ctx.fillStyle = mg;
+        ctx.beginPath(); ctx.arc(moonX, moonY, moonR * 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(255, 250, 228, ${0.92 * p})`;
+        ctx.beginPath(); ctx.arc(moonX, moonY, moonR * 0.62, 0, Math.PI * 2); ctx.fill();
+        // Expanding golden-emerald resonant sound rings ("骨將鳴")
+        for(let r=0; r<5; r++){
+          const rr = ((1 - p) * 520 + r * 95) % 620;
+          ctx.strokeStyle = r % 2 ? `rgba(255, 209, 102, ${0.7 * p})` : `rgba(128, 237, 153, ${0.7 * p})`;
+          ctx.lineWidth = (5 - r * 0.6) * p;
+          ctx.beginPath(); ctx.arc(moonX, moonY, rr, 0, Math.PI * 2); ctx.stroke();
+        }
+        // Rising incandescent ash fireflies across the stage
+        for(let e=0; e<36; e++){
+          const ex = ((e * 137.5 + superFX.t * 110 * (e%2?1:-0.7)) % W + W) % W;
+          const ey = FLOOR - (((e * 73 + superFX.t * (160 + (e%5)*35)) % (FLOOR - 40)));
+          const er = 2.5 + (e % 4) * 1.4;
+          ctx.fillStyle = e % 3 === 0 ? `rgba(255, 214, 102, ${0.9 * p})` : `rgba(128, 237, 153, ${0.85 * p})`;
+          ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2); ctx.fill();
         }
       } else if(st === 'tristia_violin_arch'){
         // Shimmering Neva marble arches + vibrating golden violin strings

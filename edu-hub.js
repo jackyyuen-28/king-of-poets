@@ -9,6 +9,7 @@
     europe: '歐洲',
     americas: '美洲',
     africa: '非洲',
+    oceania: '大洋洲',
     classics: '古典'
   };
 
@@ -187,6 +188,7 @@
     if (/INDIA|PAKISTAN|BANGLADESH|NEPAL|SRI LANKA|BHUTAN/.test(text)) return 'southasia';
     if (/TURKEY|IRAN|SYRIA|LEBANON|IRAQ|ISRAEL|PALESTINE|ARAB|PERSIA|EGYPT/.test(text)) return 'middleeast';
     if (/SENEGAL|NIGERIA|GHANA|KENYA|SOUTH AFRICA|AFRICA|MALI|ETHIOPIA/.test(text)) return 'africa';
+    if (/AUSTRALIA|NEW ZEALAND|OCEANIA|SYDNEY|MELBOURNE|AUCKLAND/.test(text)) return 'oceania';
     if (/UNITED STATES|USA|CANADA|MEXICO|CHILE|ARGENTINA|BRAZIL|PERU|COLOMBIA|CUBA|JAMAICA|CARIBBEAN|MARTINIQUE|VENEZUELA/.test(text)) return 'americas';
     return 'europe';
   }
@@ -633,6 +635,7 @@
           <option value="middleeast">中東</option>
           <option value="southasia">南亞</option>
           <option value="africa">非洲</option>
+          <option value="oceania">大洋洲</option>
         </select>
         <span id="edu-stg-count" class="edu-count"></span>
       </div>
