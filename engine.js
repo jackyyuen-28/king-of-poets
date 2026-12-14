@@ -838,6 +838,7 @@ babel_boss: {
   let cursor = 0, selectPage = 0, stagePage = 0;
   const REGION_FILTERS = [
     { id:'all', label:'ALL '+D.CHARS.length, labelZh:'全部', color:'#ffd166' },
+    { id:'hof24', label:'HALL OF FAME 24', labelZh:'★ 殿堂詩人 (24)', color:'#ffd700' },
     { id:'eastasia', label:'EAST ASIA', labelZh:'東亞', color:'#80ed99' },
     { id:'southasia', label:'SOUTH ASIA', labelZh:'南亞', color:'#fcbf49' },
     { id:'europe', label:'EUROPE', labelZh:'歐洲', color:'#9bf6ff' },
@@ -914,7 +915,7 @@ babel_boss: {
   const tapTimes = {};
 
   // === 1P & 2P CUSTOMIZABLE KEYBOARD BINDINGS (Laptop + Numpad + Keyboard 2 friendly) ===
-  const KEYBIND_KEY = 'kop_keybinds_v2';
+  const KEYBIND_KEY = 'kop_keybinds_v3';
   const KEY_ACTIONS = [
     ['left', 'Move Left · 向左'],
     ['right', 'Move Right · 向右'],
@@ -933,13 +934,13 @@ babel_boss: {
   const DEFAULT_KEYBINDS = {
     p1: {
       left: 'KeyA', right: 'KeyD', jump: 'KeyW', down: 'KeyS',
-      light: 'KeyF', heavy: 'KeyG', special: 'KeyR', special2: 'KeyT',
-      throw: 'KeyQ', roll: 'KeyE', striker: 'KeyV', super: 'KeyC'
+      light: 'KeyJ', heavy: 'KeyK', special: 'KeyL', special2: 'Semicolon',
+      throw: 'KeyU', roll: 'KeyI', striker: 'KeyO', super: 'Space'
     },
     p2: {
       left: 'ArrowLeft', right: 'ArrowRight', jump: 'ArrowUp', down: 'ArrowDown',
-      light: 'KeyJ', heavy: 'KeyK', special: 'KeyL', special2: 'Semicolon',
-      throw: 'KeyU', roll: 'KeyI', striker: 'KeyO', super: 'Enter'
+      light: 'Comma', heavy: 'Period', special: 'Slash', special2: 'Quote',
+      throw: 'BracketLeft', roll: 'BracketRight', striker: 'Backslash', super: 'Enter'
     }
   };
   const SOLO_CLASSIC_PRESET = {
@@ -1190,7 +1191,7 @@ babel_boss: {
 
   function filteredChars(){
     const arr = D.CHARS.filter(c => {
-      if(filterRegion !== 'all' && regionForChar(c) !== filterRegion) return false;
+      if(filterRegion === 'hof24'){ if(!c.hallOfFame) return false; } else if(filterRegion !== 'all' && regionForChar(c) !== filterRegion) return false;
       if(filterEra !== 'all' && eraForChar(c) !== filterEra) return false;
       const pers = personalityOf(c.id);
       if(filterZodiac !== 'all' && (!pers || pers.zodiac !== filterZodiac)) return false;
@@ -4660,6 +4661,16 @@ babel_boss: {
     // LEFT HUGE KOF XIII 1P PORTRAIT + MASTERY BADGE
     drawPanel(36, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', (hasSel && leftC.hallOfFame) ? '#ffd700' : (selUnlocked ? '#ff4d6d' : '#ffd166'));
     if(hasSel) SPRITES.drawPortrait(ctx, leftC, 42, 78, 316, 340, false, 'attack');
+    if(hasSel && leftC.hallOfFame){
+      ctx.save();
+      ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 4; ctx.shadowColor = '#ffd700'; ctx.shadowBlur = 14;
+      ctx.strokeRect(36, 72, 328, 396);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(255, 215, 0, 0.94)'; ctx.fillRect(198, 86, 154, 24);
+      ctx.fillStyle = '#241500'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('★ 殿堂詩人 HALL OF FAME', 275, 102);
+      ctx.restore();
+    }
     else {
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
       wrapText('無符合篩選的詩人', 200, 240, 280, 22, 2);
@@ -4720,6 +4731,16 @@ babel_boss: {
     const rightC = pickingP2 ? sel : (p2Team[0] ? D.charById(p2Team[0]) : previewOpponent());
     drawPanel(W - 364, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', rightC.hallOfFame ? '#ffd700' : '#5ce1e6');
     SPRITES.drawPortrait(ctx, rightC, W - 358, 78, 316, 340, true, 'idle');
+    if(rightC && rightC.hallOfFame){
+      ctx.save();
+      ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 4; ctx.shadowColor = '#ffd700'; ctx.shadowBlur = 14;
+      ctx.strokeRect(W - 364, 72, 328, 396);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(255, 215, 0, 0.94)'; ctx.fillRect(W - 352, 86, 154, 24);
+      ctx.fillStyle = '#241500'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('★ 殿堂詩人 HALL OF FAME', W - 275, 102);
+      ctx.restore();
+    }
     const cpuPers = personalityOf(rightC.id);
     if(cpuPers){
       const cel = ZODIAC_ELEMENT[cpuPers.zodiac];
@@ -4795,12 +4816,16 @@ babel_boss: {
         ctx.fillStyle = 'rgba(10, 8, 26, 0.62)'; ctx.fillRect(x, y, cw, ch);
       }
       if(c.hallOfFame){
-        ctx.strokeStyle = isCur ? '#ffffff' : '#ffd700';
-        ctx.lineWidth = isCur ? 3.5 : 2.6;
-        ctx.strokeRect(x, y, cw, ch);
-        ctx.strokeStyle = 'rgba(255, 245, 180, 0.75)';
-        ctx.lineWidth = 1;
+        ctx.save();
+        ctx.shadowColor = '#ffd700'; ctx.shadowBlur = isCur ? 14 : 8;
+        ctx.strokeStyle = '#ffd700';
+        ctx.lineWidth = isCur ? 4 : 3.2;
+        ctx.strokeRect(x - 1, y - 1, cw + 2, ch + 2);
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = isCur ? '#ffffff' : '#fff3b0';
+        ctx.lineWidth = 1.4;
         ctx.strokeRect(x + 2, y + 2, cw - 4, ch - 4);
+        ctx.restore();
       } else {
         ctx.strokeStyle = isCur ? '#ffffff' : (pickedIdx >= 0 ? '#80ed99' : (unlocked ? '#ff7b00' : '#d5b8ff'));
         ctx.lineWidth = isCur ? 3.5 : 2;
