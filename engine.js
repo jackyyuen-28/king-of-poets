@@ -161,9 +161,20 @@
   // Effective birth year for era/decade logic; null birth = not publicly
   // documented (living poets) — treated as active from 1960, never displayed.
   function poetBirth(c){
-    if(!c || !c.geo) return null;
-    if(typeof c.geo.birth === 'number') return c.geo.birth;
-    return (typeof c.geo.death === 'number') ? c.geo.death - 60 : 1960;
+    if(!c) return null;
+    if(c.geo && typeof c.geo.birth === 'number') return c.geo.birth;
+    if(c.geo && typeof c.geo.death === 'number') return c.geo.death - 60;
+    if(typeof c.birth === 'number') return c.birth;
+    if(c.years){
+      const s = String(c.years);
+      const bc = /前|BC/i.test(s);
+      const m = s.match(/(\d{1,4})/);
+      if(m){
+        const y = parseInt(m[1], 10);
+        return bc ? -y : y;
+      }
+    }
+    return 1960;
   }
   function poetDeath(c){
     if(!c || !c.geo) return null;
@@ -837,17 +848,42 @@ babel_boss: {
   ];
   const REGION_LABELS = Object.fromEntries(REGION_FILTERS.map(item => [item.id, item.labelZh]));
 
-  function enterCharacterSelect(){
-    scene = 'select';
-    filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all';
-    previewOppId = null;
-    selectPage = Math.max(0, Math.ceil(D.CHARS.length / 24) - 1);
-    cursor = selectPage * 24;
+  const ERA_FILTERS = [
+    { id:'all',      labelZh:'全部時代', min:-9999, max:9999 },
+    { id:'ancient',  labelZh:'遠古–兩漢 (≤220)', min:-9999, max:220 },
+    { id:'medieval', labelZh:'魏晉唐宋元 (221–1368)', min:221, max:1368 },
+    { id:'earlymod', labelZh:'明清–18世紀 (1369–1799)', min:1369, max:1799 },
+    { id:'c19',      labelZh:'19世紀 (1800–1899)', min:1800, max:1899 },
+    { id:'mod20',    labelZh:'20世紀前中 (1900–1949)', min:1900, max:1949 },
+    { id:'contemp',  labelZh:'當代詩人 (1950–今)', min:1950, max:9999 }
+  ];
+  const REGION_ORDER = { eastasia:0, southasia:1, middleeast:2, europe:3, americas:4, africa:5, classics:6 };
+  function eraForChar(c){
+    const b = poetBirth(c);
+    const y = (typeof b === 'number') ? b : 1960;
+    for(const e of ERA_FILTERS){
+      if(e.id !== 'all' && y >= e.min && y <= e.max) return e.id;
+    }
+    return 'contemp';
+  }
+  function eraLabelForChar(c){
+    const eid = eraForChar(c);
+    const f = ERA_FILTERS.find(x => x.id === eid);
+    return f ? f.labelZh.split(' ')[0] : '當代';
   }
 
-  let filterRegion = 'all';
+  function enterCharacterSelect(){
+    scene = 'select';
+    filterRegion = 'all'; filterEra = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all';
+    previewOppId = null;
+    selectPage = 0;
+    cursor = 0;
+  }
+
+  let filterRegion = 'all', filterEra = 'all';
   let filterZodiac = 'all', filterMbti = 'all', filterElement = 'all', filterFaction = 'all';
   let stageFilter = 'all'; // all | region | era | poet
+  let stageRegionFilter = 'all';
   let previewOppId = null;
   let stageCursor = 0;
   // Hidden stages stay masked as ??? in Stage Select until first played.
@@ -1138,8 +1174,9 @@ babel_boss: {
   }
 
   function filteredChars(){
-    return D.CHARS.filter(c => {
+    const arr = D.CHARS.filter(c => {
       if(filterRegion !== 'all' && regionForChar(c) !== filterRegion) return false;
+      if(filterEra !== 'all' && eraForChar(c) !== filterEra) return false;
       const pers = personalityOf(c.id);
       if(filterZodiac !== 'all' && (!pers || pers.zodiac !== filterZodiac)) return false;
       if(filterMbti !== 'all' && (!pers || pers.mbti !== filterMbti)) return false;
@@ -1150,6 +1187,16 @@ babel_boss: {
       }
       return true;
     });
+    arr.sort((a, b) => {
+      const ra = REGION_ORDER[regionForChar(a)] ?? 99;
+      const rb = REGION_ORDER[regionForChar(b)] ?? 99;
+      if(ra !== rb) return ra - rb;
+      const ba = poetBirth(a) ?? 1960;
+      const bb = poetBirth(b) ?? 1960;
+      if(ba !== bb) return ba - bb;
+      return (a.nameZh || a.id).localeCompare(b.nameZh || b.id, 'zh-Hant');
+    });
+    return arr;
   }
   const ZODIAC_LIST = ['白羊座','金牛座','雙子座','巨蟹座','獅子座','處女座','天秤座','天蠍座','射手座','摩羯座','水瓶座','雙魚座','不詳'];
   const MBTI_LIST = ['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'];
@@ -4227,10 +4274,10 @@ babel_boss: {
     drawFittedText(pas ? pas.name : sel.archetype, W - 36, 682, 328, 'bold 13px "Noto Sans TC", sans-serif', '#5ce1e6', 'right', 10);
     drawFittedText(`♫ ${BGM_THEMES[themeForChar(sel.id)].label}`, W - 36, 700, 328, '13px "Noto Sans TC", sans-serif', '#ffe8a3', 'right', 10);
 
-    // CENTRAL ICON GRID (6x4 per page)
-    const cols = 6, cw = 74, ch = 68, gap = 6;
+    // CENTRAL ICON GRID (6x4 per page, y=98..364; y=62..92 reserved for dropdown bar)
+    const cols = 6, cw = 74, ch = 62, gap = 6;
     const gridW = cols*cw + (cols-1)*gap; // 474px centered!
-    const gx = Math.floor((W - gridW) / 2), gy = 80;
+    const gx = Math.floor((W - gridW) / 2), gy = 98;
     pageList.forEach((c, idx)=>{
       const absIdx = pageStart + idx;
       const col = idx % cols, row = Math.floor(idx / cols);
@@ -4269,17 +4316,21 @@ babel_boss: {
       ctx.restore();
     });
 
-    // Page Toggle Strip (y=376..402)
-    const pageBtnW = Math.floor((gridW - (totalPages - 1) * 6) / Math.max(1, totalPages));
-    for(let page=0; page<totalPages; page++){
-      const count = Math.min(24, Math.max(0, list.length - page*24));
-      const pageLabel = `PAGE ${page+1} · ${count}`;
-      addBtn(gx + page*(pageBtnW+6), 374, pageBtnW, 22, pageLabel, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
-        selectPage = page;
-        cursor = Math.min(page*24, Math.max(0, list.length-1));
-        sfx.move();
-      }, selectPage === page);
-    }
+    // Clean Prev / Page Indicator / Next Strip (y=372..394)
+    addBtn(gx, 372, 118, 22, '◀ 上一頁', '', '#5ce1e6', ()=>{
+      selectPage = (selectPage + totalPages - 1) % totalPages;
+      cursor = Math.min(selectPage * 24, Math.max(0, list.length - 1));
+      sfx.move();
+    });
+    drawPanel(gx + 124, 372, gridW - 248, 22, 'rgba(10, 18, 42, 0.90)', 'rgba(255,209,102,0.55)');
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`第 ${selectPage + 1} / ${totalPages} 頁 · 共 ${list.length} 位`, gx + gridW / 2, 387);
+    ctx.textAlign = 'left';
+    addBtn(gx + gridW - 118, 372, 118, 22, '下一頁 ▶', '', '#5ce1e6', ()=>{
+      selectPage = (selectPage + 1) % totalPages;
+      cursor = Math.min(selectPage * 24, Math.max(0, list.length - 1));
+      sfx.move();
+    });
 
     // 8 regional filters in 2 neat rows of 4 (y=408 & y=438)
     REGION_FILTERS.forEach((region, idx)=>{
@@ -4321,7 +4372,7 @@ babel_boss: {
     // Select OR Unlock Button (y=502)
     if(!hasSel){
       addBtn(gx + 24, 502, gridW - 48, 32, '重設所有篩選 · 全部', 'RESET ALL FILTERS', '#ffd166', ()=>{
-        filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all';
+        filterRegion = 'all'; filterEra = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all';
         cursor = 0; selectPage = 0; sfx.move();
       }, true);
     } else if(!selUnlocked){
@@ -4413,18 +4464,24 @@ babel_boss: {
     ctx.fillStyle = '#d9e4f5'; ctx.font = '14px Georgia, serif';
     wrapText(masked ? 'A city sealed in time. Step onto the stage and the secret reveals itself.' : stg.lore, 46, ly + 1, 868, 16, 2);
 
-    // Pager Bar (12 arenas per page)
+    // Clean Pager Controls (Right side x=760..1256; Left x=24..748 holds HTML dropdown bar)
     const stageList = filteredStageIndices();
     const stagePageCount = Math.max(1, Math.ceil(stageList.length / 12));
     stagePage = clamp(stagePage, 0, stagePageCount - 1);
-    for(let page=0; page<stagePageCount; page++){
-      const firstStage = page*12 + 1;
-      const lastStage = Math.min(stageList.length, firstStage + 11);
-      const pagerW = Math.floor((W - 48 - (stagePageCount - 1) * 6) / stagePageCount);
-      addBtn(24 + page*(pagerW+6), 224, pagerW, 28, `${page+1} · ${firstStage}–${lastStage}`, '', page === 0 ? '#5ce1e6' : '#ffd166', ()=>{
-        stagePage = page; if(stageList[page*12] !== undefined) stageCursor = stageList[page*12]; sfx.move();
-      }, stagePage === page);
-    }
+    addBtn(760, 224, 118, 28, '◀ 上一頁', '', '#5ce1e6', ()=>{
+      stagePage = (stagePage + stagePageCount - 1) % stagePageCount;
+      if(stageList[stagePage * 12] !== undefined) stageCursor = stageList[stagePage * 12];
+      sfx.move();
+    });
+    drawPanel(884, 224, 248, 28, 'rgba(10, 18, 42, 0.90)', 'rgba(255,209,102,0.55)');
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`第 ${stagePage + 1} / ${stagePageCount} 頁 · ${stageList.length} 戰場`, 1008, 243);
+    ctx.textAlign = 'left';
+    addBtn(1138, 224, 118, 28, '下一頁 ▶', '', '#5ce1e6', ()=>{
+      stagePage = (stagePage + 1) % stagePageCount;
+      if(stageList[stagePage * 12] !== undefined) stageCursor = stageList[stagePage * 12];
+      sfx.move();
+    });
 
     const cols = 4, gx = 24, gy = 258, cw = 302, ch = 120, gap = 8;
     const pageIndices = stageList.slice(stagePage * 12, stagePage * 12 + 12);
@@ -4790,16 +4847,23 @@ babel_boss: {
       return;
     }
     if(mapReturn === 'title'){ gameMode = 'quick1v1'; p1Team = []; p2Team = []; }
-    filterRegion = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all';
+    filterRegion = 'all'; filterEra = 'all'; filterZodiac = 'all'; filterMbti = 'all'; filterElement = 'all'; filterFaction = 'all';
     const idx = D.CHARS.indexOf(sel);
     cursor = idx; selectPage = Math.floor(idx / 24);
     scene = 'select';
     pickPoetFromSelect(sel);
   }
+  function stageRegionId(s){
+    if(!s) return 'europe';
+    if(s.hidden) return 'hidden';
+    const resident = s.poetId ? D.charById(s.poetId) : null;
+    return resident ? regionForChar(resident) : 'europe';
+  }
   function filteredStageIndices(){
     const p1c = p1Team.length ? D.charById(p1Team[0]) : null;
     return D.STAGES.map((s, i) => i).filter(i => {
       const s = D.STAGES[i];
+      if(stageRegionFilter !== 'all' && stageRegionId(s) !== stageRegionFilter) return false;
       if(stageFilter === 'all') return true;
       if(s.hidden) return false;
       const resident = D.charById(s.poetId);
@@ -5941,6 +6005,176 @@ babel_boss: {
     ctx.fillText(`${done} / ${total} · 詩人與舞台準備中`, W/2, 605);
   }
 
+
+  // === HTML TEXT DROPDOWN OVERLAYS FOR CHARACTER & STAGE SELECT ===
+  const selectOverlayEl = document.getElementById('select-overlay');
+  const selEraEl = document.getElementById('sel-era');
+  const selRegionEl = document.getElementById('sel-region');
+  const selPoetEl = document.getElementById('sel-poet');
+  const stageOverlayEl = document.getElementById('stage-overlay');
+  const stgRegionEl = document.getElementById('stg-region');
+  const stgSelectEl = document.getElementById('stg-select');
+  let _lastSelectKey = '', _lastStageKey = '';
+
+  function positionOverlayBar(el, cx, cy, cw, ch){
+    if(!el || !canvas) return;
+    const wrap = canvas.parentElement;
+    if(!wrap) return;
+    const cRect = canvas.getBoundingClientRect();
+    const wRect = wrap.getBoundingClientRect();
+    const sx = cRect.width / W, sy = cRect.height / H;
+    el.style.left = `${(cRect.left - wRect.left) + cx * sx}px`;
+    el.style.top = `${(cRect.top - wRect.top) + cy * sy}px`;
+    el.style.width = `${cw * sx}px`;
+    el.style.height = `${ch * sy}px`;
+  }
+
+  if(selEraEl && selRegionEl && selPoetEl){
+    selEraEl.addEventListener('change', ()=>{
+      filterEra = selEraEl.value;
+      cursor = 0; selectPage = 0; sfx.move();
+      selEraEl.blur();
+    });
+    selRegionEl.addEventListener('change', ()=>{
+      filterRegion = selRegionEl.value;
+      cursor = 0; selectPage = 0; sfx.move();
+      selRegionEl.blur();
+    });
+    selPoetEl.addEventListener('change', ()=>{
+      const list = filteredChars();
+      const idx = list.findIndex(c => c.id === selPoetEl.value);
+      if(idx >= 0){
+        cursor = idx;
+        selectPage = Math.floor(idx / 24);
+        sfx.move();
+      }
+      selPoetEl.blur();
+    });
+  }
+
+  if(stgRegionEl && stgSelectEl){
+    stgRegionEl.addEventListener('change', ()=>{
+      stageRegionFilter = stgRegionEl.value;
+      const sList = filteredStageIndices();
+      if(sList.length && !sList.includes(stageCursor)) stageCursor = sList[0];
+      stagePage = Math.max(0, Math.floor(Math.max(0, sList.indexOf(stageCursor)) / 12));
+      sfx.move();
+      stgRegionEl.blur();
+    });
+    stgSelectEl.addEventListener('change', ()=>{
+      const idx = parseInt(stgSelectEl.value, 10);
+      if(!Number.isNaN(idx) && D.STAGES[idx]){
+        stageCursor = idx;
+        const sList = filteredStageIndices();
+        const pos = sList.indexOf(idx);
+        if(pos >= 0) stagePage = Math.floor(pos / 12);
+        sfx.move();
+      }
+      stgSelectEl.blur();
+    });
+  }
+
+  function syncDropdownOverlays(){
+    const modalOpen = modalOverlay && !modalOverlay.classList.contains('hidden');
+    const eduEl = document.getElementById('edu-modal-overlay');
+    const eduOpen = eduEl && !eduEl.classList.contains('hidden');
+    if(modalOpen || eduOpen){
+      if(selectOverlayEl) selectOverlayEl.classList.add('hidden');
+      if(stageOverlayEl) stageOverlayEl.classList.add('hidden');
+      return;
+    }
+
+    if(selectOverlayEl && selEraEl && selRegionEl && selPoetEl){
+      if(scene === 'select'){
+        selectOverlayEl.classList.remove('hidden');
+        positionOverlayBar(selectOverlayEl, 403, 62, 474, 28);
+        const list = filteredChars();
+        const key = `${filterEra}|${filterRegion}|${filterZodiac}|${filterMbti}|${filterElement}|${filterFaction}|${list.length}`;
+        if(key !== _lastSelectKey){
+          _lastSelectKey = key;
+          selEraEl.innerHTML = ERA_FILTERS.map(e =>
+            `<option value="${e.id}"${e.id === filterEra ? ' selected' : ''}>${e.labelZh}</option>`
+          ).join('');
+          selRegionEl.innerHTML = REGION_FILTERS.map(r => {
+            const cnt = r.id === 'all' ? D.CHARS.length : D.CHARS.filter(c => regionForChar(c) === r.id).length;
+            return `<option value="${r.id}"${r.id === filterRegion ? ' selected' : ''}>${r.labelZh} (${cnt})</option>`;
+          }).join('');
+          // Group poets by Region -> Era
+          const groups = new Map();
+          list.forEach(c => {
+            const gKey = `${regionLabel(c)} · ${eraLabelForChar(c)}`;
+            if(!groups.has(gKey)) groups.set(gKey, []);
+            groups.get(gKey).push(c);
+          });
+          let optsHtml = '';
+          groups.forEach((items, gLabel) => {
+            optsHtml += `<optgroup label="${gLabel} (${items.length})">`;
+            items.forEach(c => {
+              const b = poetBirth(c);
+              const yr = (typeof b === 'number') ? (b < 0 ? `前${-b}` : `${b}`) : '';
+              optsHtml += `<option value="${c.id}">${shortNameZh(c)}${yr ? ' (' + yr + ')' : ''} · ${c.name}</option>`;
+            });
+            optsHtml += `</optgroup>`;
+          });
+          selPoetEl.innerHTML = optsHtml || '<option value="">無符合詩人</option>';
+        }
+        const curChar = list[cursor];
+        if(curChar && selPoetEl.value !== curChar.id && document.activeElement !== selPoetEl){
+          selPoetEl.value = curChar.id;
+        }
+      } else {
+        selectOverlayEl.classList.add('hidden');
+      }
+    }
+
+    if(stageOverlayEl && stgRegionEl && stgSelectEl){
+      if(scene === 'stageSelect'){
+        stageOverlayEl.classList.remove('hidden');
+        positionOverlayBar(stageOverlayEl, 24, 224, 724, 28);
+        const sList = filteredStageIndices();
+        const key = `${stageRegionFilter}|${stageFilter}|${sList.length}|${revealedHidden.size}`;
+        if(key !== _lastStageKey){
+          _lastStageKey = key;
+          const regOpts = [
+            { id:'all', labelZh:`全部地區 (${D.STAGES.length})` },
+            ...REGION_FILTERS.filter(r => r.id !== 'all').map(r => {
+              const cnt = D.STAGES.filter(s => stageRegionId(s) === r.id).length;
+              return { id:r.id, labelZh:`${r.labelZh} (${cnt})` };
+            }),
+            { id:'hidden', labelZh:`隱藏舞台 (${D.STAGES.filter(s => s.hidden).length})` }
+          ];
+          stgRegionEl.innerHTML = regOpts.map(r =>
+            `<option value="${r.id}"${r.id === stageRegionFilter ? ' selected' : ''}>${r.labelZh}</option>`
+          ).join('');
+          const groups = new Map();
+          sList.forEach(idx => {
+            const s = D.STAGES[idx];
+            const rid = stageRegionId(s);
+            const rLabel = rid === 'hidden' ? '隱藏舞台' : (REGION_LABELS[rid] || '世界');
+            if(!groups.has(rLabel)) groups.set(rLabel, []);
+            groups.get(rLabel).push({ idx, s });
+          });
+          let sHtml = '';
+          groups.forEach((items, rLabel) => {
+            sHtml += `<optgroup label="${rLabel} (${items.length})">`;
+            items.forEach(({ idx, s }) => {
+              const masked = stageMasked(s);
+              const label = masked ? `${idx + 1}. ??? 隱藏地圖` : `${idx + 1}. ${s.nameZh} — ${s.poet}`;
+              sHtml += `<option value="${idx}">${label}</option>`;
+            });
+            sHtml += `</optgroup>`;
+          });
+          stgSelectEl.innerHTML = sHtml || '<option value="">無符合戰場</option>';
+        }
+        if(document.activeElement !== stgSelectEl && String(stageCursor) !== stgSelectEl.value){
+          stgSelectEl.value = String(stageCursor);
+        }
+      } else {
+        stageOverlayEl.classList.add('hidden');
+      }
+    }
+  }
+
   function render(){
     hitBoxes = [];
     ctx.clearRect(0, 0, W, H);
@@ -5957,6 +6191,7 @@ babel_boss: {
     else if(scene === 'worldMap') renderWorldMap();
     else if(scene === 'fight') renderFight();
     ctx.restore();
+    syncDropdownOverlays();
   }
 
   let lastT = performance.now();
