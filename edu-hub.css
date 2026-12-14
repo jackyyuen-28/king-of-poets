@@ -1,0 +1,114 @@
+/* Poetics Hub (Educational Modules) */
+.edu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 215, 100, 0.25);
+  padding-bottom: 10px;
+}
+.edu-tab {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6dcc6;
+  border: 1px solid rgba(255, 215, 100, 0.28);
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.15s ease;
+}
+.edu-tab:hover {
+  background: rgba(255, 215, 100, 0.16);
+}
+.edu-tab.active {
+  background: linear-gradient(135deg, #d4a024, #b37812);
+  color: #140f07;
+  border-color: #ffd86b;
+}
+.edu-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.edu-input, .edu-select {
+  background: rgba(12, 14, 22, 0.9);
+  color: #f4ebd9;
+  border: 1px solid rgba(255, 215, 100, 0.3);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.edu-input { flex: 1; min-width: 180px; }
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.edu-card {
+  background: rgba(20, 22, 34, 0.85);
+  border: 1px solid rgba(255, 215, 100, 0.22);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.edu-card h4 {
+  margin: 0 0 4px;
+  color: #ffd86b;
+  font-size: 14px;
+}
+.edu-meta {
+  font-size: 11.5px;
+  color: #a8b3cf;
+  margin-bottom: 6px;
+}
+.edu-verse {
+  background: rgba(255, 215, 100, 0.08);
+  border-left: 3px solid #ffd86b;
+  padding: 6px 8px;
+  margin: 6px 0;
+  font-style: italic;
+  color: #f9f2e3;
+}
+.edu-pill {
+  display: inline-block;
+  background: rgba(255, 215, 100, 0.14);
+  color: #ffd86b;
+  border: 1px solid rgba(255, 215, 100, 0.3);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  margin: 2px 4px 2px 0;
+  cursor: pointer;
+}
+.edu-quiz-box {
+  background: rgba(20, 22, 34, 0.9);
+  border: 1px solid rgba(255, 215, 100, 0.3);
+  border-radius: 10px;
+  padding: 16px;
+}
+.edu-quiz-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.edu-quiz-opt {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4ebd9;
+  border: 1px solid rgba(255, 215, 100, 0.28);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+}
+.edu-quiz-opt:hover { background: rgba(255, 215, 100, 0.16); }
+.edu-quiz-opt.correct { background: rgba(46, 160, 67, 0.35); border-color: #3fb950; }
+.edu-quiz-opt.wrong { background: rgba(248, 81, 73, 0.3); border-color: #f85149; }
