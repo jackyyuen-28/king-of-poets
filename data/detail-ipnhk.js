@@ -81,7 +81,7 @@ window.POET_DETAIL_IPNHK = {
  "lo_chunyu": {
   "bioLong": "Lo Chun-yu, a post-1990 Hong Kong writer and lecturer at the Education University of Hong Kong's Centre for Language in Education, researches Hong Kong literature, travel writing and Ming–Qing poetics. Her collection Ground of No Retreat (2024) is built in six movements — colourless sleep, ground of no turning back, lightless sea, nightless forest, touchless dream, and the title ground itself — crossing night, dream, sea and trees toward family history and death. Writing, she says, is a reverent knocking; she has taken Buddhist refuge, and the poems keep that posture of asking without grasping.",
   "bioLongZh": "盧真瑜是九十後香港寫作者，任教香港教育大學語文教育中心，研究香港文學、旅遊文學及明清詩學。詩集《入不退地》（2024）分六輯——無色之眠、無退轉地、無光之海、無夜之森、無觸之夢、入不退地——以夜、夢、海、樹穿梭成長、家族史與死亡。她自言寫作像虔誠叩問，現已皈依；詩也保持這種只叩問、不攫取的姿態。",
-  "knowZh": "《入不退地》跋文由阮文略、胡世雅、曾詠聰、嚴瀚欽四人分別撰寫。",
+  "knowZh": "詩集《入不退地》（2024）分六輯書寫夜、夢、海與家族史，並研究香港文學、旅遊文學與明清詩學。",
   "geo": {
    "lat": 22.319,
    "lon": 114.169,
@@ -1653,8 +1653,8 @@ window.POET_DETAIL_IPNHK = {
  },
  "yasuhiro_yotsumoto": {
   "bioLong": "Yasuhiro Yotsumoto (born 21 August 1959 in Neyagawa, Osaka, raised in Hiroshima) studied at Wharton and lived long in the United States and Germany before returning to Japan in 2020. A Laughing Bug (1991) used finance and accounting to portrait bubble-era Japan; The World Congress of the Middle-Aged (2002), Afternoon of Forbidden Words (2003, Hagiwara Sakutaro Award), My Wife's Starboard (2006), Hijacking Logos and Prisoner of Japanese (2012, Ayukawa Nobuo Award) turn middle age, marriage and language itself into conceptual games. He edits Poetry International's Japan section and translates Simon Armitage.",
-  "bioLongZh": "四元康祐（1959年8月21日生於大阪寢屋川，廣島長大）曾於沃頓商學院進修，長居美國與德國，2020年回日本。《笑的蟲》（1991）以金融與會計術語描繪泡沫時代的日本；《世界中年會議》（2002）、獲萩原朔太郎獎的《噤聲的午後》（2003）、《妻的右舷》（2006）、《劫持邏各斯》與獲鮎川信夫獎的《日本語的囚徒》（2012），把中年、婚姻與語言本身變成概念遊戲。他主編Poetry International日本版，翻譯西蒙·阿米蒂奇。",
-  "knowZh": "曾為阮文略詩集《物種形成》寫推薦並譯其詩為日語，是用戶的日本詩人友人，2026年曾接待其訪日。",
+  "bioLongZh": "四元康祐（1959年8月21日生於大阪寢屋川，四歲移居廣島）上智大學英文系畢業、賓夕法尼亞大學沃頓商學院MBA，旅居美國費城與德國慕尼黑逾三十年，2020年返日。幼年因方言轉換曾短暫失語，令他深信「詩歌本質上是翻譯的行為」。首部詩集《笑的蟲》（1991）以商業金融語彙入詩獲谷川俊太郎力讚；後續著有獲山本健吉獎的《世界中年會議》（2002）、獲萩原朔太郎獎的《噤聲的午後》（2003）、英語詩集《The Family Room》（2009）、獲鮎川信夫獎的《日本語的囚徒》（2012）及與小池昌代合著對詩《詩與生活》，作品譯成逾十五種語言，並主編 Poetry International 日本版。",
+  "knowZh": "四歲由大阪移居廣島時曾因方言衝擊短暫失語，從此深信「詩歌本質上是翻譯的行為」；旅居美德逾三十年，獲萩原朔太郎獎與鮎川信夫獎。",
   "geo": {
    "lat": 34.76,
    "lon": 135.62,
@@ -2095,7 +2095,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "alvin_pang": {
   "bioLong": "Alvin Pang (born 1972, Singapore), a first-class honours graduate in literature from the University of York, is the Singapore poet most at home abroad: editor, anthologist and translator as much as writer. Testing the Silence (1997) and City of Rain (2003) both made The Straits Times' Top Ten Books of their years; the prose-poem sequence What Gives Us Our Names (2011), the UK new-and-selected When the Barbarians Arrive (Arc, 2012), What Happened: Poems 1997–2017 and All That Is Left of the Sea (2025) carried his wry, housing-obsessed, rain-soaked city voice into more than twenty languages. Named Singapore's Young Artist of the Year for Literature in 2005, he co-edited No Other City (2000) and Over There (2008), anthologies that wired Singapore poetry into the world.",
-  "bioLongZh": "馮啓明（Alvin Pang），1972年生於新加坡，英國約克大學文學一級榮譽畢業，是新加坡最常在海外被讀見的詩人，兼編輯、選家與譯者。首兩部詩集《Testing the Silence》（1997）與《City of Rain》（2003）雙雙入選《海峽時報》年度十大好書；散文詩集《What Gives Us Our Names》（2011）、英國出版的新選集《When the Barbarians Arrive》（2012）、《What Happened: Poems 1997–2017》與《All That Is Left of the Sea》（2025），把他機鋒、戀屋、淋雨的城市聲音帶進二十多種語言。2005年獲新加坡青年藝術家獎（文學），合編《No Other City》（2000）與《Over There》（2008），為新加坡詩歌接通世界。",
+  "bioLongZh": "馮啓明（Alvin Pang），1972年生於新加坡，寫作哲學博士（2020），新加坡國際知名詩人、編輯、攝影師及翻譯家，現任墨爾本皇家理工大學（RMIT）榮譽兼任教授及東南亞文藝期刊 PR&TA 創刊編輯。其名字收錄於《牛津現代英語詩歌指南》與《企鵝散文詩選》，作品譯成二十多種語言，並曾任2022年都柏林文學獎評審及愛荷華國際寫作計劃（IWP）駐留作家。著有《Testing the Silence》（1997）、《City of Rain》（2003）、《What Gives Us Our Names: Rosetta Edition》（2024）、《Uninterrupted Time》（2019）、與喬治・西爾特斯合著《Diaphanous》（2023）及《All That Is Left of the Sea》（2025），獲新加坡青年藝術家獎及新加坡青年獎。",
   "knowZh": "〈Upgrading〉想要能停兩輛積架的睡房——雨城的房屋焦慮寫成喜劇。",
   "geo": {
    "lat": 1.35,
@@ -2121,7 +2121,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "kulleh_grasi": {
   "bioLong": "Kulleh Grasi, pen name of Royston John Kulleh, is an Iban poet, singer-songwriter and visual artist from Kapit in Sarawak, on Borneo; his pen name joins Kenyah 'kulleh', leopard, to Nading Grasi, the expelled god of Iban lore. Writing mainly in Malay threaded with Iban, Kayan, Kelabit, Kenyah, Bidayuh and other indigenous languages, he turns longhouse oral tradition, myth and river ecology into song-poems. Tell Me, Kenyalang (Circumference Books, 2019), Pauline Fan's translation of thirty poems, was shortlisted for the 2020 National Translation Award in Poetry and longlisted for the Best Translated Book Award. Since 2012 he has fronted Nading Rhapsody, the avant-garde Borneo band that stages Sarawak's chants, lullabies and folk tales; their Sabak Pulai (2023) carries a funeral lament into contemporary music.",
-  "bioLongZh": "庫勒・格拉西，本名Royston John Kulleh，伊班裔詩人、歌手與視覺藝術家，來自婆羅洲砂拉越加帛；筆名取肯雅語「kulleh」（豹）與伊班神話中被逐出天界的Nading Grasi。他主要以馬來語寫作，交織伊班、卡揚、克拉比特、肯雅、比達友等原住民語言，把長屋口述傳統、神話與河流生態寫成歌詩。《Tell Me, Kenyalang》（2019，Pauline Fan英譯三十首）入圍2020年美國國家翻譯獎詩歌類短名單及最佳翻譯圖書獎長名單。2012年起他領軍前衛婆羅洲樂隊Nading Rhapsody，將砂拉越的吟唱、搖籃曲與民間故事搬上舞台；〈Sabak Pulai〉（2023）把葬禮哀歌帶進當代音樂。",
+  "bioLongZh": "庫勒・格拉西（Kulleh Grasi），本名 Royston John Kulleh，來自馬來西亞婆羅洲砂拉越加帛的伊班裔跨領域藝術家、詩人、歌手與視覺藝術家，長期致力捍衛婆羅洲原住民族文化。他以馬來語交織伊班、卡揚、克拉比特、肯雅、比達友等原住民語言創作，將長屋口述傳統、神話與雨林生態化為歌詩；英譯詩集《告訴我吧，犀鳥》（Tell Me, Kenyalang，2019，范綺倫 Pauline Fan 譯）入圍2020年美國國家翻譯獎（NTA）及美國最佳翻譯圖書獎（BTBA）決選名單，作品刊於美國詩歌學會、英國詩歌協會及《Mekong Review》。2012年起以樂團 Nading Rhapsody 活躍於國際舞台，2021年獲《Tatler Asia》選為「亞洲最具影響力人物」之一。",
   "knowZh": "〈Akui〉以卡揚語「我」自稱，〈Ibun〉喚來sebayan的節奏。",
   "geo": {
    "lat": 2.02,
@@ -2173,7 +2173,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "zhu_yu": {
   "bioLong": "Zhu Yu, real name Zhu Qinyun (born October 1987, ancestral home Ganxian, Jiangxi), is a poet, critic and essayist with a doctorate in philosophy from Tongji University, now associate professor in the School of Chinese Language and Literature at Suzhou University, researching the history of new poetry, contemporary poetry and comparative poetics; he has also been a visiting scholar at the University of Tokyo. His collections include The Scorched Lips of Ritual (2014), Harmonies by the Hearth (2015), Invocation of the Flower God (2016) and the recent Tact, besides the academic essays Berries and Flowing Poems (2013) and Thousand Blossoms (2017), a cento woven entirely from lines of Li Shangyin. A Li Shangyin devotee who grafts classical stock onto contemporary experience, he has won the Zijin Mountain Literary Award, the Yangtze River Poetry Award and the Rougang Poetry Prize, and held a Vermont Studio Center residency.",
-  "bioLongZh": "茱萸，本名朱欽運，1987年10月生，籍貫江西贛縣，同濟大學哲學博士，詩人、批評家、隨筆作家，現為蘇州大學文學院副教授，研究新詩史、當代詩及比較詩學，曾任東京大學訪問學者。詩集有《儀式的焦唇》（2014）、《爐端諧律》（2015）、《花神引》（2016）及近作《得體》，另有學術隨筆《漿果與流轉之詩》（2013）與全集李商隱句的《千朵集》（2017）。他是李商隱的愛好者與研究者，把古典的砧木嫁接當代經驗，曾獲紫金山文學獎、揚子江詩學獎、柔剛詩歌獎，並赴美國佛蒙特中心駐留。",
+  "bioLongZh": "茱萸，本名朱欽運，1987年10月生，籍貫江西贛縣，同濟大學哲學博士，詩人、批評家、隨筆作家，現為蘇州大學文學院副教授。出版詩集《儀式的焦唇》（2014）、《爐端諧律》（2015）、《花神引》（2016）及最新詩集《得體》，另有隨筆《漿果與流轉之詩》（2013）與集李商隱句的《千朵集》（2017）。曾獲紫金山文學獎、揚子江詩學獎、柔剛詩歌獎等，受邀參加太平洋國際詩歌節、亨利・露斯基金會資助佛蒙特藝術中心（VSC）駐留計劃及第三屆中韓詩人論壇；詩作譯為多國語言，近年入選的西語及葡語詩合集分別在阿根廷與巴西出版。",
   "knowZh": "集李商隱句成《千朵集》：無一句無來處，卻句句是茱萸。",
   "geo": {
    "lat": 31.3,
@@ -2186,7 +2186,7 @@ window.POET_DETAIL_IPNHK = {
  },
  "jiang_libo": {
   "bioLong": "Jiang Libo, also known as Chen Jianong, is a poet from Shengzhou, Zhejiang, who has worked as a teacher and editor, founded Grindstone Bookstore, edits the large poetry journal Poetry Engine, and now lives in the far outskirts of Hangzhou. From Folding Moon (1992) through The Empire Teahouse (2017), Index and Miasma: Selected Poems 2009–2019 (2020), Hearing Exam (2022), The Archaeology of Shame (2023) and Breathing Exercises (2024), his precise, economical, restrained language holds speech and silence, the living and the dead, in one charged balance — a poetics critics describe as ghostology, etymology and archaeology. He has won the Rougang Poetry Prize, the Yangtze River Poetics Prize and the Grass Hut Poetry Prize.",
-  "bioLongZh": "蔣立波，又名陳家農，浙江嵊州人，曾任教師、編輯，創辦磨石書店，主編大型詩歌叢刊《詩引擎》，現居杭州遠郊。自《折疊的月亮》（1992）至《帝國茶樓》（2017）、《迷霧與索引：蔣立波詩選2009-2019》（2020）、《聽力測試》（2022）、《恥辱考古學》（2023）與《呼吸練習》（2024），他以精準、節儉、克制的語言，把言說與沉默、生者與亡靈置於同一張力之中，評者稱其詩學為幽靈學、詞源學與考古學。曾獲柔剛詩歌獎、揚子江詩學獎與草堂詩歌獎。",
+  "bioLongZh": "蔣立波，又名陳家農，浙江嵊州人，曾任教師、編輯，現居杭州遠郊。大型詩歌叢刊《詩引擎》主編、磨石書店創辦人。著有詩集《折疊的月亮》（1992）、《帝國茶樓》（2017）、《迷霧與索引》（2020）、《聽力測試》（2022）、《恥辱考古學》（2023）及《呼吸練習》（2024）等，以精準克制的語言剖析歷史與現實的褶皺。曾獲柔剛詩歌獎、揚子江詩學獎、草堂詩歌獎、《文學港》儲吉旺年度文學大獎及突圍年度詩人獎。",
   "knowZh": "《詩引擎》主編、磨石書店創辦人；言說與沉默之間的幽靈學。",
   "geo": {
    "lat": 29.6,

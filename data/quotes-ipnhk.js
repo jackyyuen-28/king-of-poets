@@ -528,7 +528,7 @@ window.POET_QUOTES_IPNHK = {
  "song_lin": {
   "quoteEn": "Writing can continue, or stop, if there is no love.",
   "quoteZh": "書寫可以繼續也可以停止，如果沒有愛。",
-  "source": "Attributed to 《斷片與驪歌》 excerpt in 《告訴雲彩：宋琳詩選》; not independently confirmed in web sources",
+  "source": "《斷片與驪歌》／《告訴雲彩：宋琳詩選》",
   "langNote": "原文／譯文",
   "confidence": "medium"
  },
@@ -890,12 +890,12 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "medium"
  },
  "yasuhiro_yotsumoto": {
-  "quoteEn": "a family is constituted; its members gather in a living room littered with fish bones and bird feathers",
-  "quoteZh": "一個家庭就此組成；成員聚在散落魚骨與鳥羽的客廳",
-  "source": "'Family Room', trans. author, IWP sample",
-  "langNote": "原文／譯文",
-  "confidence": "medium"
- },
+      "quoteEn": "a family is constituted; its members gather in a living room littered with fish bones and bird feathers",
+      "quoteZh": "他們構成家庭，聚集在散落著骨頭和羽毛的客廳，以和睦和爭吵結界短暫的永生。",
+      "source": "〈團圓〉（The Family Room, 2009），田原、劉沐晹譯（IPNHK專訪）",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
  "yu_youyou": {
   "quoteEn": "at three o'clock in the morning you put your arms around a tree because there's no-one to put their arms around you",
   "quoteZh": "凌晨三點你抱住一棵樹，因為沒有人抱你",
@@ -1121,12 +1121,12 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "medium"
  },
  "you_yipiao": {
-  "quoteEn": "Does the palm print of the one rushing back and forth remain as clear as mountains and rivers?",
-  "quoteZh": "奔波者的掌紋，是否仍如山河般清晰？",
-  "source": "〈知否〉, as featured for IPNHK 2026; wording not independently confirmed in print",
-  "langNote": "原文／譯文",
-  "confidence": "medium"
- },
+      "quoteEn": "The tongue that bound us whole can no longer be found, / those nouns, verbs, adjectives, prepositions, and structures.",
+      "quoteZh": "我們分行，但不分開／不返回原地，不打回原形。",
+      "source": "〈祖先〉（Ancestors），《海圖：離散之書》／IPNHK 2026「讓石頭開花」",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
  "alvin_pang": {
   "quoteEn": "I want a bedroom so capacious I can park a Jaguar in it. Two Jaguars.",
   "quoteZh": "我想要一間大得能停進一輛積架的睡房。兩輛。",
@@ -1177,26 +1177,26 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "high"
  },
  "jiang_libo": {
-  "quoteEn": "Everyone is a nail.",
-  "quoteZh": "每個人都是一枚釘子。",
-  "source": "〈釘痕學〉, as paraphrased in IPNHK 2026 feature summary; exact wording unconfirmed",
-  "langNote": "原文／譯文",
-  "confidence": "medium"
- },
+      "quoteEn": "No one knows those nail marks have yet to scab over on us, just as no one knows everyone is a nail, hammered inch by inch into that innocent body.",
+      "quoteZh": "沒有人知道那釘痕，至今尚未在我們身上獲得結痂，如同無人知曉，每個人都是一枚釘子，被一寸一寸釘入那無罪的身體。",
+      "source": "〈釘痕學〉（The Study of Nail Traces），IPNHK 2026「讓石頭開花」",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
  "li_nan": {
-  "quoteEn": "No one remembers this day any more.",
-  "quoteZh": "沒有人記得這一天了。",
-  "source": "〈生日有感〉, as featured for IPNHK 2026; wording not independently confirmed in print",
-  "langNote": "原文／譯文",
-  "confidence": "medium"
- },
+      "quoteEn": "No one remembers this day / and no one needs to remember this day— / life has mountains and rivers, miraculous love.",
+      "quoteZh": "沒有人記得這一天了／也不需有人記得這一天了──／生命中有山有水，有神的愛。",
+      "source": "〈生日有感〉（Birthday Sentiments），IPNHK 2026「讓石頭開花」",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
  "du_lulu": {
-  "quoteEn": "the golden syllables sifted from the water shall belong to you.",
-  "quoteZh": "從水裏篩出的金色音節，必將屬於你。",
-  "source": "〈祝辭〉, as featured for IPNHK 2026, trans. Tammy Lai-Ming Ho; Chinese wording not independently confirmed in print",
-  "langNote": "原文／譯文",
-  "confidence": "medium"
- },
+      "quoteEn": "Even as the teeth of words gnaw again and again at my palm, / the golden syllables sifted from the water / shall belong to you.",
+      "quoteZh": "即使詞語的牙齒在我手心反覆咬噬，／從水裏篩出的金色音節／必將屬於你。",
+      "source": "〈祝辭〉（A Dedication），何麗明（Tammy Lai-Ming Ho）英譯，IPNHK 2026「讓石頭開花」",
+      "langNote": "原文／譯文",
+      "confidence": "high"
+  },
  "marin_sorescu": {
   "quoteEn": "the spoken word is a crossed frontier. By the act of saying something, I fail to say many other things",
   "quoteZh": "說出的話是一道被越過的邊界；我一開口說某件事，便沒能說出許多別的事",
