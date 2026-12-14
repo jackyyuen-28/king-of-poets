@@ -4856,6 +4856,7 @@ babel_boss: {
   function stageRegionId(s){
     if(!s) return 'europe';
     if(s.hidden) return 'hidden';
+    if(s.region) return s.region;
     const resident = s.poetId ? D.charById(s.poetId) : null;
     return resident ? regionForChar(resident) : 'europe';
   }
