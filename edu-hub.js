@@ -178,6 +178,19 @@
     return [f.primary, f.secondary].filter(Boolean).join(' · ');
   }
 
+  function resolveRegion(c) {
+    if (!c) return 'europe';
+    if (c.region) return c.region;
+    if (c.movement === 'timeless') return 'classics';
+    const text = (`${c.country || ''} ${c.nameZh || ''}`).toUpperCase();
+    if (/CHINA|TAIWAN|HONG KONG|JAPAN|KOREA|BEIJING|SHANGHAI|TIBET|VIETNAM/.test(text)) return 'eastasia';
+    if (/INDIA|PAKISTAN|BANGLADESH|NEPAL|SRI LANKA|BHUTAN/.test(text)) return 'southasia';
+    if (/TURKEY|IRAN|SYRIA|LEBANON|IRAQ|ISRAEL|PALESTINE|ARAB|PERSIA|EGYPT/.test(text)) return 'middleeast';
+    if (/SENEGAL|NIGERIA|GHANA|KENYA|SOUTH AFRICA|AFRICA|MALI|ETHIOPIA/.test(text)) return 'africa';
+    if (/UNITED STATES|USA|CANADA|MEXICO|CHILE|ARGENTINA|BRAZIL|PERU|COLOMBIA|CUBA|JAMAICA|CARIBBEAN|MARTINIQUE|VENEZUELA/.test(text)) return 'americas';
+    return 'europe';
+  }
+
   function isHkStage(s) {
     return !!(s && (s.id.startsWith('hk_') || s.id === 'hongkong_1950' || s.id === 'hongkong_1980'));
   }
@@ -309,7 +322,7 @@
         id: p.id,
         nameZh: p.nameZh || p.name,
         nameEn: p.fullName || p.name || '',
-        region: p.region || 'europe',
+        region: resolveRegion(p),
         years: p.years || '年代未詳',
         year: parseBirthYear(p, d),
         faction: factionText(p),
@@ -493,9 +506,9 @@
   function buildQuestion() {
     let pool = getRoster().map(p => ({ poet: p, quote: getQuote(p) })).filter(x => x.quote && (x.quote.zh || x.quote.en));
     if (quizScope === 'eastasia') {
-      pool = pool.filter(x => x.poet.region === 'eastasia');
+      pool = pool.filter(x => resolveRegion(x.poet) === 'eastasia');
     } else if (quizScope === 'world') {
-      pool = pool.filter(x => x.poet.region !== 'eastasia');
+      pool = pool.filter(x => resolveRegion(x.poet) !== 'eastasia');
     }
     if (pool.length < 4) return null;
     const picked = [];
@@ -531,7 +544,7 @@
           <option value="world" ${quizScope === 'world' ? 'selected' : ''}>歐美與世界詩人</option>
         </select>
         <span style="color:#ffd86b;font-weight:700;font-size:13px">累計積分：${quizState.score} · 連勝：${quizState.streak}</span>
-        <span class="edu-count">已解鎖詩人：${quizState.unlocked.length} / ${getRoster().length}</span>
+        <span class="edu-count">已答對詩人：${quizState.unlocked.length} / ${getRoster().length}</span>
       </div>
       <div class="edu-quiz-box">
         <div style="font-size:12px;color:#5ce1e6;margin-bottom:6px;font-weight:700">🎯 依代表詩句猜詩人</div>
@@ -612,7 +625,7 @@
       <div class="edu-toolbar">
         <input id="edu-stg-search" class="edu-input" placeholder="搜尋舞台名稱、地點或詩人..." />
         <select id="edu-stg-region" class="edu-select">
-          <option value="hk_nostalgia">香港懷舊與隱藏舞台 (${hkCount})</option>
+          <option value="hk_nostalgia">香港懷舊舞台 (${hkCount})</option>
           <option value="all">全部舞台 (${stages.length})</option>
           <option value="eastasia">東亞</option>
           <option value="europe">歐洲</option>
@@ -635,7 +648,7 @@
         if (reg === 'hk_nostalgia') {
           if (!isHkStage(s)) return false;
         } else if (reg !== 'all') {
-          const sReg = s.region || (s.poetId && window.POET_DATA.charById(s.poetId)?.region) || '';
+          const sReg = s.region || (s.poetId ? resolveRegion(window.POET_DATA.charById(s.poetId)) : '');
           if (sReg !== reg) return false;
         }
         if (!q) return true;
@@ -674,10 +687,18 @@
     draw();
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
+  function bindEduButton() {
     const btn = document.getElementById('btn-edu');
-    if (btn) btn.addEventListener('click', () => openHub('timeline'));
-  });
+    if (btn && !btn.dataset.eduBound) {
+      btn.dataset.eduBound = '1';
+      btn.addEventListener('click', () => openHub('timeline'));
+    }
+  }
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', bindEduButton);
+  } else {
+    bindEduButton();
+  }
 
   window.PoeticsHub = { open: openHub, openPoet: openPoetDetail };
 })();

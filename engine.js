@@ -766,8 +766,7 @@ babel_boss: {
     try{ localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); }catch(e){}
   }
   function isPoetUnlocked(c){
-    if(!c || !c.unlockReq) return true;
-    return SAVE.unlocked.includes(c.id);
+    return true;
   }
   function getPoetExp(id){ return (SAVE.poetExp && SAVE.poetExp[id]) || 0; }
   function getMasteryRank(id){
@@ -889,7 +888,7 @@ babel_boss: {
   let stageCursor = 0;
   // Hidden stages stay masked as ??? in Stage Select until first played.
   const revealedHidden = (()=>{ try{ return new Set(JSON.parse(localStorage.getItem('kop_hidden_revealed')||'[]')); }catch(e){ return new Set(); } })();
-  const stageMasked = s => !!(s && s.hidden && !revealedHidden.has(s.id));
+  const stageMasked = () => false;
   function revealStage(s){
     if(s && s.hidden && !revealedHidden.has(s.id)){
       revealedHidden.add(s.id);
@@ -1345,7 +1344,7 @@ babel_boss: {
           <div class="move-row"><span class="move-key">Verse Clash · 詩行交鋒</span><span>Colliding shots clash for +15% POW &amp; spawn Muse Orbs (飛彈相抵爆靈感球)!</span></div>
           <div class="move-row"><span class="move-key">School Passive · 流派被動</span><span>Each movement grants a passive aura (桂冠回血 / 狂飆加速 / 行氣彈反 / 雙城增氣 / 歐陸盾甲)!</span></div>
           <div class="move-row"><span class="move-key">${D.STAGES.length} Active Arenas · 主題戰場</span><span>Every stage has real physics/portals/wind/petals/steam/piano-stasis/wine (${D.STAGES.length}座互動關卡)!</span></div>
-          <div class="move-row"><span class="move-key">Tower &amp; Vault · 詩塔典藏</span><span>Climb the Endless Poetry Tower for Relics, earn Ink to upgrade poets Lv.1–5, &amp; unlock 4 Hidden Archons!</span></div>
+          <div class="move-row"><span class="move-key">Tower &amp; Vault · 詩塔典藏</span><span>Climb the Endless Poetry Tower for Relics &amp; earn Ink to upgrade all poets Lv.1–5!</span></div>
         </div>
       </div>`;
 
@@ -4112,11 +4111,11 @@ babel_boss: {
     const unlCnt = D.CHARS.filter(c => c.unlockReq && isPoetUnlocked(c)).length;
     drawPanel(782, 16, 474, 40, 'rgba(8, 13, 28, 0.88)', '#ffd166');
     ctx.textAlign = 'center'; ctx.fillStyle = '#ffd166'; ctx.font = 'bold 14.5px "Segoe UI", "Noto Sans TC", sans-serif';
-    ctx.fillText(`墨韻 INK: ${SAVE.ink}  |  詩句: ${verseCnt}  |  詩塔: ${SAVE.bestTower || 0}F  |  隱藏解鎖: ${unlCnt}/4`, 1019, 41);
+    ctx.fillText(`墨韻 INK: ${SAVE.ink}  |  詩句: ${verseCnt}  |  詩塔: ${SAVE.bestTower || 0}F  |  全 ${D.CHARS.length} 詩人開放`, 1019, 41);
 
     // Title Logo
     drawOutlinedText('THE KING OF POETS', 56, 86, 'italic 900 54px "Impact", "Segoe UI", sans-serif', '#ffd166', '#050710');
-    drawOutlinedText(`當代詩皇爭霸戰 · ${D.CHARS.length} POETS & ${D.CHARS.length} STAGES + 2 HIDDEN`, 58, 120, 'bold 17.5px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
+    drawOutlinedText(`當代詩皇爭霸戰 · ${D.CHARS.length} POETS & ${D.STAGES.length} STAGES`, 58, 120, 'bold 17.5px "Segoe UI", "Noto Sans TC", sans-serif', '#5ce1e6', '#050710');
 
     // Mode Buttons (2 Rows x 3 Columns, crisp & spacious!)
     addBtn(56, 142, 208, 58, '3v3 KOF TEAM', '三人接力 · 隊友援護 [ENTER]', '#ffd166', ()=>{
@@ -4916,7 +4915,6 @@ babel_boss: {
   }
   function stageRegionId(s){
     if(!s) return 'europe';
-    if(s.hidden) return 'hidden';
     if(s.region) return s.region;
     const resident = s.poetId ? D.charById(s.poetId) : null;
     return resident ? regionForChar(resident) : 'europe';
@@ -4970,7 +4968,7 @@ babel_boss: {
     addBtn(24, 68, 280, 38, `📖 VERSES 詩句 (${verseList.length})`, '對戰收集的雙語詩句 [TAB]', '#5ce1e6', ()=>{
       vaultTab = 'verses'; vaultPage = 0; sfx.move();
     }, vaultTab === 'verses');
-    addBtn(316, 68, 290, 38, `⚒ MASTERY & UNLOCKS (${D.CHARS.length})`, '升階 Lv.1–5 與隱藏詩神解鎖', '#ffd166', ()=>{
+    addBtn(316, 68, 290, 38, `⚒ MASTERY · 詩人升階 (${D.CHARS.length})`, '全角色已開放 · 消耗墨韻升階 Lv.1–5', '#ffd166', ()=>{
       vaultTab = 'upgrades'; vaultPage = 0; sfx.move();
     }, vaultTab === 'upgrades');
 
@@ -4984,8 +4982,7 @@ babel_boss: {
       // Secret Archon Milestone Bar
       drawPanel(24, 114, W-48, 48, 'rgba(16, 22, 48, 0.92)', '#d5b8ff');
       ctx.textAlign = 'left'; ctx.fillStyle = '#d5b8ff'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
-      const unlStr = D.CHARS.filter(c=>c.unlockReq).map(c => `${shortNameZh(c)}: ${isPoetUnlocked(c) ? '✓已解鎖' : c.unlockReq.label}`).join('   |   ');
-      ctx.fillText(fitText(`★ 隱藏詩神解鎖條件: ${unlStr}`, W - 80), 40, 143);
+      ctx.fillText(fitText(`★ 全部 ${D.CHARS.length} 位詩人已直接開放使用！可消耗墨韻（INK）提升任意詩人的 Mastery 熟練度等級（Lv.1–5）。`, W - 80), 40, 143);
 
       if(verseList.length === 0){
         drawPanel(24, 174, W-48, 510, 'rgba(10, 16, 36, 0.90)', '#5ce1e6');
@@ -6216,12 +6213,11 @@ babel_boss: {
             const hkCount = D.STAGES.filter(s => isHkNostalgiaStage(s)).length;
             const regOpts = [
               { id:'all', labelZh:`全部地區 (${D.STAGES.length})` },
-              { id:'hk_nostalgia', labelZh:`香港懷舊與隱藏舞台 (${hkCount})` },
+              { id:'hk_nostalgia', labelZh:`香港懷舊舞台 (${hkCount})` },
               ...REGION_FILTERS.filter(r => r.id !== 'all').map(r => {
                 const cnt = D.STAGES.filter(s => stageRegionId(s) === r.id).length;
                 return { id:r.id, labelZh:`${r.labelZh} (${cnt})` };
-              }),
-              { id:'hidden', labelZh:`隱藏舞台 (${D.STAGES.filter(s => s.hidden).length})` }
+              })
             ];
             stgRegionEl.innerHTML = regOpts.map(r =>
               `<option value="${r.id}"${r.id === stageRegionFilter ? ' selected' : ''}>${r.labelZh}</option>`

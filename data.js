@@ -6,7 +6,7 @@
 window.POET_DATA = (function(){
 
   const MOVEMENTS = [
-    { id: 'all',       label: 'ALL 168 POETS',         labelZh: '全部 168 位詩人', color: '#ffd166' },
+    { id: 'all',       label: 'ALL POETS',             labelZh: '全部詩人',        color: '#ffd166' },
     { id: 'giants',    label: 'MODERN LAUREATES',     labelZh: '世界桂冠巨匠',   color: '#5ce1e6' },
     { id: 'beat',      label: 'BEAT & CONFESSIONAL',  labelZh: '垮掉與自白派',   color: '#ff6b6b' },
     { id: 'eastasia',  label: 'EAST ASIAN VANGUARD',  labelZh: '東亞當代先鋒',   color: '#80ed99' },
@@ -1452,11 +1452,10 @@ window.POET_DATA = (function(){
     {
       id:'rimbaud', name:'RIMBAUD', fullName:'ARTHUR RIMBAUD', nameZh:'亞瑟·蘭波',
       country:'FRANCE', flag:'🇫🇷', years:'1854–1891', movement:'timeless',
-      archetype:'SECRET REBEL · 醉舟電光', style:'VOYELLES & DRUNKEN BOAT',
+      archetype:'SYMBOLIST REBEL · 醉舟電光', style:'VOYELLES & DRUNKEN BOAT',
       topCol:'#183a5a', accentCol:'#5ce1e6', pantsCol:'#121c29', skin:'#edd0b8', hair:'#6e4028', eyeCol:'#224466',
       outfit:'trench', hairStyle:'wildcurl', glasses:false, facial:'none', prop:'ice', companion:'none',
       homeStage:18, pitch:1.05, stats:[4,5,5,4],
-      unlockReq:{ type:'verses', target:12, inkCost:250, label:'Collect 12 Verses or 250 Ink · 集滿12句詩或250墨韻解鎖' },
       words:['DRUNKEN BOAT! 醉舟','VOWELS! 元音','ILLUMINATIONS! 彩畫','SEER! 通靈者'],
       bio:'Teenage comet who rewrote poetry forever before quitting literature at age 21. "The Drunken Boat," "A Season in Hell," and his "Letter of the Seer" ignited global surrealism.',
       bioZh:'法國文壇最璀璨狂飆的少年天才（廿一歲前便寫完傳世傑作隨即封筆浪跡天涯）。〈醉舟〉〈地獄一季〉與「通靈者」詩學徹底點燃後世超現實主義之火。',
@@ -1478,12 +1477,11 @@ window.POET_DATA = (function(){
     },
     {
       id:'basho', name:'BASHŌ', fullName:'MATSUO BASHŌ 松尾芭蕉', nameZh:'松尾芭蕉',
-      country:'JAPAN · HIDDEN', flag:'🇯🇵', years:'1644–1694', movement:'timeless',
+      country:'JAPAN', flag:'🇯🇵', years:'1644–1694', movement:'timeless',
       archetype:'ZEN HAIKU PARRY · 俳聖靜水', style:'OLD POND & NARROW ROAD',
       topCol:'#1d3a4f', accentCol:'#80ed99', pantsCol:'#162633', skin:'#edd2b4', hair:'#5c5854', eyeCol:'#1e242b',
       outfit:'hanbok', hairStyle:'silver', glasses:false, facial:'none', prop:'olive', companion:'none',
       homeStage:23, pitch:0.80, stats:[4,4,4,5],
-      unlockReq:{ type:'combo', target:5, inkCost:350, label:'Land a 5+ Hit Combo or 350 Ink · 達成5連擊或350墨韻解鎖' },
       words:['OLD POND! 古池','SPLASH! 水音','NARROW ROAD! 奧之細道','HAIKU! 俳句'],
       bio:'Japan’s supreme "Haiku Saint" who elevated seventeen-syllable haikai and travel prose ("The Narrow Road to the Deep North") to timeless Zen resonance.',
       bioZh:'日本江戶時代「俳聖」。〈奧之細道〉與名句「古池や蛙飛びこむ水の音」（古池冷清清，青蛙躍入水幽鳴）將十七音俳諧淬鍊為靜定萬物的東方美學。',
@@ -1505,12 +1503,11 @@ window.POET_DATA = (function(){
     },
     {
       id:'sushi', name:'SU SHI', fullName:'SU SHI 蘇軾', nameZh:'蘇軾',
-      country:'SONG CHINA · HIDDEN', flag:'🇨🇳', years:'1037–1101', movement:'timeless',
+      country:'SONG CHINA', flag:'🇨🇳', years:'1037–1101', movement:'timeless',
       archetype:'MOONLIGHT & BAMBOO · 豪放東坡', style:'RED CLIFF & SHUIDIAOGETOU',
       topCol:'#354a66', accentCol:'#ffd166', pantsCol:'#e6dec8', skin:'#e3c19e', hair:'#1c1a1c', eyeCol:'#1e1815',
       outfit:'longcoat', hairStyle:'beret', glasses:false, facial:'beard', prop:'stele', companion:'none',
       homeStage:23, pitch:0.74, stats:[5,4,4,5],
-      unlockReq:{ type:'tower', target:3, inkCost:450, label:'Clear Tower Floor 3 or 450 Ink · 通過詩塔第3層或450墨韻解鎖' },
       words:['RED CLIFF! 赤壁','MOON! 明月','BAMBOO STAFF! 竹杖','CLEAR WIND! 清風'],
       bio:'Renaissance polymath of Song China—supreme poet, calligrapher, painter, and gastronome whose "Water Melody" and "Red Cliff" turned exile into radiant joy.',
       bioZh:'北宋文壇全能天才「蘇東坡」。豪放詞宗與詩書畫大家，在黃州赤壁與貶謫風雨中寫下〈念奴嬌·赤壁懷古〉〈定風波〉〈水調歌頭·明月幾時有〉，豁達照耀千年。',
@@ -1537,7 +1534,6 @@ window.POET_DATA = (function(){
       topCol:'#f5f7fa', accentCol:'#70d6ff', pantsCol:'#1e3254', skin:'#eed2b8', hair:'#181822', eyeCol:'#1e2438',
       outfit:'longcoat', hairStyle:'flowing', glasses:false, facial:'none', prop:'pen', companion:'crane',
       homeStage:23, pitch:0.78, stats:[5,5,5,5],
-      unlockReq:{ type:'arcade_or_tower', target:5, inkCost:650, label:'Clear Arcade / Reach Tower 5F or 650 Ink · 通關街機/詩塔5層或650墨韻解鎖' },
       words:['MILKY WAY! 銀河','DRINK WINE! 將進酒','TEN PACES! 十步殺一人','GREEN LOTUS! 青蓮'],
       bio:'The "Immortal of Poetry" and master swordsman of Tang China. Unmatched romantic genius of "Bring in the Wine," Yellow River cascades, and moon-chasing rapture.',
       bioZh:'盛唐浪漫詩歌巔峰「詩仙」太白居士（青蓮劍仙）！集曠世劍術與無雙豪氣於一身，〈將進酒〉〈行路難〉〈夢遊天姥吟留別〉千古絕唱。',
