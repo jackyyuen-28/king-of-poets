@@ -4489,6 +4489,8 @@ window.POET_DATA = (function(){
     });
   });
 
+  if (window.KOP_PACKS && typeof window.KOP_PACKS.apply === 'function') window.KOP_PACKS.apply(CHARS, STAGES);
+
   return {
     MOVEMENTS,
     STAGES,

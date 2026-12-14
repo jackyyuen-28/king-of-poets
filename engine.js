@@ -2155,6 +2155,7 @@ babel_boss: {
     const col = m.color || f.char.accentCol;
     const gl = m.glyph || '詩';
     const base = { kind: 'special', t: 0, fired: false, hit: false, m, active: 0.1, recovery: 0.30 };
+    if(window.KOP_VFX){ const _custom = window.KOP_VFX.buildSpecial(sp, { base, f, o, m, col, gl, projectiles, spawnPopup, clamp, W, FLOOR, sfx }); if(_custom) return _custom; }
 
     if(sp === 'bounce_wave'){
       return Object.assign(base, { startup:0.15, onFire(f){
@@ -3156,6 +3157,8 @@ babel_boss: {
         projectiles.push({ vfxKey:'sunstone', shape:'prism', x:f.x+Math.cos(ang)*80, y:FLOOR-145+Math.sin(ang)*65, vx:Math.cos(ang)*440, vy:Math.sin(ang)*360, dmg:6, r:20, color:col, owner:f, life:2.0, spin:15, moveObj:sm });
       }
       closeHit(15, -410);
+    } else if(window.KOP_VFX && window.KOP_VFX.fireSuper(st, { f, o, sm, dir, col, projectiles, spawnPopup, closeHit, superFX, clamp, W, FLOOR, sfx })) {
+      // handled by modular KOP_VFX registry
     } else {
       // aleph_singularity (Borges Final Boss) + fallback
       const cx = (f.x + (o ? o.x : W/2)) / 2;
@@ -6353,6 +6356,8 @@ babel_boss: {
           ctx.fillStyle = e % 3 === 0 ? `rgba(255, 214, 102, ${0.9 * p})` : `rgba(128, 237, 153, ${0.85 * p})`;
           ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2); ctx.fill();
         }
+      } else if(window.KOP_VFX && window.KOP_VFX.drawSuper(st, { ctx, superFX, p, ox, fxPos, W, FLOOR })) {
+        // handled by modular KOP_VFX registry
       } else if(st === 'tristia_violin_arch'){
         // Shimmering Neva marble arches + vibrating golden violin strings
         ctx.strokeStyle = '#e8c87d'; ctx.lineWidth = 4 * p;
