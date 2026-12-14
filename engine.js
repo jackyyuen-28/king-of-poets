@@ -2364,6 +2364,243 @@ babel_boss: {
         sfx.orb();
       }});
     }
+    // === HALL OF FAME BATCH 1 BESPOKE SPECIALS ===
+    if(sp === 'dante_vita_nuova'){
+      return Object.assign(base, { startup:0.12, recovery:0.20, onFire(f){
+        spawnPopup(f.x, f.y - 195, '新生 · Vita Nuova', '星辰指引之光', '#ffd166', false);
+        [-1, 0, 1].forEach((k, idx) => {
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(42+idx*16), y:f.y-115+k*32, vx:(640+idx*45)*f.facing, vy:k*25, dmg:Math.ceil(m.dmg*0.48), r:19, color:idx===1?'#ffd700':'#ff6b6b', glyph:'星', owner:f, life:1.7, spin:14, moveObj:m });
+        });
+        sfx.orb();
+      }});
+    }
+    if(sp === 'dante_purgatorio_ascend'){
+      return Object.assign(base, { startup:0.10, recovery:0.22, onFire(f){
+        f.vy = -420; f.vx = f.facing * 220;
+        for(let k=0; k<3; k++){
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(45+k*26), y:f.y-60-k*48, vx:(520+k*50)*f.facing, vy:-180-k*40, dmg:Math.ceil(m.dmg*0.45), r:20, color:'#ffe8a3', glyph:'階', owner:f, life:1.5, spin:16, moveObj:m });
+        }
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'homer_achilles_spear'){
+      return Object.assign(base, { startup:0.11, recovery:0.23, dash:true, dashTime:0.20, dashSpeed:760, dashDmg:Math.ceil(m.dmg*0.85), dashHit:false, onFire(f){
+        f.vx = f.facing * 760;
+        projectiles.push({ shape:'prism', x:f.x+f.facing*54, y:f.y-112, vx:720*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.65), r:21, color:'#ffd166', glyph:'盾', owner:f, life:1.5, spin:18, moveObj:m });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'homer_wine_sea_arc'){
+      return Object.assign(base, { startup:0.14, recovery:0.22, onFire(f){
+        for(let k=0; k<4; k++){
+          projectiles.push({ shape:'swarm', x:f.x+f.facing*(36+k*26), y:f.y-75-k*24, vx:(500+k*55)*f.facing, vy:(k%2?1:-1)*70, dmg:Math.ceil(m.dmg*0.38), r:19, color:k%2?'#ffd166':'#7b2cbf', glyph:'海', owner:f, life:1.9, waveMove:true, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    if(sp === 'shakespeare_sonnet_folio'){
+      return Object.assign(base, { startup:0.12, recovery:0.21, onFire(f){
+        for(let k=0; k<4; k++){
+          projectiles.push({ shape:'swarm', x:f.x+f.facing*(34+k*24), y:f.y-85-(k%3)*34, vx:(540+k*45)*f.facing, vy:(k-1.5)*45, dmg:Math.ceil(m.dmg*0.38), r:18, color:k%2?'#ffd700':'#5ce1e6', glyph:'詩', owner:f, life:1.85, waveMove:true, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    if(sp === 'shakespeare_midsummer_orb'){
+      return Object.assign(base, { startup:0.13, recovery:0.22, onFire(f, o){
+        projectiles.push({ shape:'textwave', text:'仲夏夜之夢', x:f.x+f.facing*48, y:f.y-120, vx:600*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.75), r:28, grow:true, color:'#d5b8ff', owner:f, life:1.8, moveObj:m });
+        if(o){
+          projectiles.push({ shape:'prism', x:clamp(o.x, 90, W-90), y:70, vx:0, vy:520, dmg:Math.ceil(m.dmg*0.5), r:20, color:'#80ed99', glyph:'夢', owner:f, life:1.5, spin:14, moveObj:m });
+        }
+        sfx.select();
+      }});
+    }
+    if(sp === 'goethe_prism_ray'){
+      return Object.assign(base, { startup:0.12, recovery:0.21, onFire(f){
+        const cols = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'];
+        cols.forEach((c, idx) => {
+          projectiles.push({ shape:'prism', x:f.x+f.facing*46, y:f.y-135+idx*16, vx:(630+idx*28)*f.facing, vy:(idx-2)*22, dmg:Math.ceil(m.dmg*0.30), r:16, color:c, glyph:'光', owner:f, life:1.65, spin:12, moveObj:m });
+        });
+        sfx.orb();
+      }});
+    }
+    if(sp === 'goethe_erlkonig_dash'){
+      return Object.assign(base, { startup:0.11, recovery:0.23, dash:true, dashTime:0.22, dashSpeed:780, dashDmg:Math.ceil(m.dmg*0.85), dashHit:false, onFire(f){
+        f.vx = f.facing * 780;
+        projectiles.push({ shape:'textwave', text:'Erlkönig', x:f.x+f.facing*50, y:f.y-115, vx:650*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.65), r:26, grow:true, color:'#9bf6ff', owner:f, life:1.6, moveObj:m });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'sappho_lyre_chord'){
+      return Object.assign(base, { startup:0.12, recovery:0.20, onFire(f){
+        ['#ff8fa3', '#ffd166', '#d5b8ff'].forEach((c, idx) => {
+          projectiles.push({ shape:'textwave', text:['♪', '♫', '♬'][idx], x:f.x+f.facing*(44+idx*22), y:f.y-95-idx*24, vx:(580+idx*40)*f.facing, vy:(idx-1)*30, dmg:Math.ceil(m.dmg*0.46), r:22, grow:true, color:c, owner:f, life:1.7, moveObj:m });
+        });
+        sfx.orb();
+      }});
+    }
+    if(sp === 'sappho_moon_petal'){
+      return Object.assign(base, { startup:0.13, recovery:0.22, onFire(f){
+        for(let k=0; k<5; k++){
+          projectiles.push({ shape:'swarm', x:f.x+f.facing*(30+k*20), y:f.y-70-k*28, vx:(510+k*45)*f.facing, vy:-50+(k%2?80:-40), dmg:Math.ceil(m.dmg*0.34), r:18, color:k%2?'#e0aaff':'#ff8fa3', glyph:'月', owner:f, life:1.9, waveMove:true, moveObj:m });
+        }
+        sfx.select();
+      }});
+    }
+    if(sp === 'virgil_pastoral_reed' || sp === 'virgil_georgic_arc'){
+      return Object.assign(base, { startup:0.13, recovery:0.21, onFire(f){
+        [-1, 0, 1].forEach((k, idx) => {
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(42+idx*18), y:f.y-108+k*30, vx:(600+idx*45)*f.facing, vy:k*35, dmg:Math.ceil(m.dmg*0.48), r:18, color:idx===1?'#ffd166':'#80ed99', glyph:sp==='virgil_pastoral_reed'?'枝':'穗', owner:f, life:1.75, spin:14, moveObj:m });
+        });
+        sfx.orb();
+      }});
+    }
+    if(sp === 'quyuan_orchid_stream'){
+      return Object.assign(base, { startup:0.12, recovery:0.21, onFire(f){
+        for(let k=0; k<5; k++){
+          projectiles.push({ shape:'swarm', x:f.x+f.facing*(32+k*22), y:f.y-80-k*24, vx:(520+k*48)*f.facing, vy:(k%2?1:-1)*65, dmg:Math.ceil(m.dmg*0.35), r:18, color:k%2?'#80ed99':'#5ce1e6', glyph:'蘭', owner:f, life:1.95, waveMove:true, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    if(sp === 'quyuan_heaven_question'){
+      return Object.assign(base, { startup:0.14, recovery:0.23, onFire(f, o){
+        projectiles.push({ shape:'textwave', text:'天問', x:f.x+f.facing*48, y:f.y-125, vx:630*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.72), r:28, grow:true, color:'#ffd166', owner:f, life:1.75, moveObj:m });
+        if(o){
+          projectiles.push({ shape:'prism', x:clamp(o.x, 90, W-90), y:60, vx:0, vy:560, dmg:Math.ceil(m.dmg*0.55), r:21, color:'#5ce1e6', glyph:'問', owner:f, life:1.5, spin:18, moveObj:m });
+        }
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'pushkin_duel_quill' || sp === 'pushkin_winter_swirl'){
+      return Object.assign(base, { startup:0.12, recovery:0.21, dash:sp==='pushkin_duel_quill', dashTime:0.18, dashSpeed:720, dashDmg:Math.ceil(m.dmg*0.7), dashHit:false, onFire(f){
+        if(sp==='pushkin_duel_quill') f.vx = f.facing * 720;
+        [-1, 0, 1].forEach((k, idx) => {
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(40+idx*20), y:f.y-108+k*28, vx:(620+idx*40)*f.facing, vy:k*30, dmg:Math.ceil(m.dmg*0.46), r:18, color:idx===1?'#ffd700':'#a8dadc', glyph:sp==='pushkin_duel_quill'?'羽':'雪', owner:f, life:1.7, spin:16, moveObj:m });
+        });
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'blake_lamb_radiance' || sp === 'blake_tyger_ember'){
+      return Object.assign(base, { startup:0.12, recovery:0.21, onFire(f){
+        const isTyger = sp === 'blake_tyger_ember';
+        for(let k=0; k<4; k++){
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(40+k*24), y:f.y-85-(k%2)*44, vx:(560+k*50)*f.facing, vy:(k-1.5)*36, dmg:Math.ceil(m.dmg*0.40), r:19, color:isTyger?(k%2?'#ff595e':'#ff9f1c'):(k%2?'#fff3b0':'#80ed99'), glyph:isTyger?'虎':'羊', owner:f, life:1.8, spin:16, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    if(sp === 'khayyam_celestial_cup' || sp === 'khayyam_star_disc'){
+      return Object.assign(base, { startup:0.13, recovery:0.21, onFire(f){
+        for(let k=0; k<4; k++){
+          const ang = (k / 4) * Math.PI * 0.6 - 0.5;
+          projectiles.push({ shape:'prism', x:f.x+f.facing*45, y:f.y-115, vx:Math.cos(ang)*620*f.facing, vy:Math.sin(ang)*220, dmg:Math.ceil(m.dmg*0.42), r:19, color:k%2?'#ffd166':'#9bf6ff', glyph:sp==='khayyam_celestial_cup'?'爵':'星', owner:f, life:1.8, spin:15, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    // === HALL OF FAME BATCH 2 BESPOKE SPECIALS ===
+    if(sp === 'dufu_thatched_gale' || sp === 'dufu_mount_tai'){
+      return Object.assign(base, { startup:0.13, recovery:0.22, onFire(f){
+        const isTai = sp === 'dufu_mount_tai';
+        for(let k=0; k<4; k++){
+          projectiles.push({ shape:isTai?'prism':'swarm', x:f.x+f.facing*(40+k*24), y:f.y-78-k*28, vx:(560+k*45)*f.facing, vy:isTai?-35:(k%2?55:-55), dmg:Math.ceil(m.dmg*0.38), r:19, color:isTai?'#a8dadc':'#ffd166', glyph:isTai?'岳':'茅', owner:f, life:1.85, waveMove:!isTai, spin:14, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    if(sp === 'basho_old_pond_ripple' || sp === 'basho_cicada_stillness'){
+      return Object.assign(base, { startup:0.12, recovery:0.20, onFire(f){
+        ['#80ed99', '#5ce1e6', '#d8f3dc'].forEach((c, idx) => {
+          projectiles.push({ shape:'textwave', text:sp==='basho_old_pond_ripple'?'古池':'閑さや', x:f.x+f.facing*(42+idx*28), y:f.y-85-idx*28, vx:(540+idx*50)*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.44), r:24, grow:true, color:c, owner:f, life:1.8, moveObj:m });
+        });
+        sfx.select();
+      }});
+    }
+    if(sp === 'rumi_sema_whirl' || sp === 'rumi_reed_flute_arc'){
+      return Object.assign(base, { startup:0.12, recovery:0.21, onFire(f){
+        for(let k=0; k<4; k++){
+          const ang = (k / 4) * Math.PI * 0.7 - 0.6;
+          projectiles.push({ shape:'prism', x:f.x+f.facing*44, y:f.y-115, vx:Math.cos(ang)*620*f.facing, vy:Math.sin(ang)*210, dmg:Math.ceil(m.dmg*0.42), r:19, color:k%2?'#ffd700':'#fcbf49', glyph:sp==='rumi_sema_whirl'?'旋':'笛', owner:f, life:1.8, spin:18, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    if(sp === 'hafiz_rose_petals' || sp === 'hafiz_wine_mirror'){
+      return Object.assign(base, { startup:0.12, recovery:0.21, onFire(f){
+        for(let k=0; k<5; k++){
+          projectiles.push({ shape:'swarm', x:f.x+f.facing*(32+k*22), y:f.y-75-k*26, vx:(530+k*42)*f.facing, vy:(k%2?1:-1)*60, dmg:Math.ceil(m.dmg*0.35), r:18, color:k%2?'#ff8fa3':'#ffd166', glyph:sp==='hafiz_rose_petals'?'玫':'盞', owner:f, life:1.9, waveMove:true, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    if(sp === 'tagore_stray_birds' || sp === 'tagore_lotus_beam'){
+      return Object.assign(base, { startup:0.12, recovery:0.21, onFire(f, o){
+        if(sp==='tagore_lotus_beam' && o){
+          projectiles.push({ shape:'prism', x:clamp(o.x,90,W-90), y:65, vx:0, vy:540, dmg:Math.ceil(m.dmg*0.65), r:21, color:'#fcbf49', glyph:'蓮', owner:f, life:1.5, spin:14, moveObj:m });
+        }
+        [-1, 0, 1].forEach((k, idx) => {
+          projectiles.push({ shape:'swarm', x:f.x+f.facing*(38+idx*20), y:f.y-110+k*30, vx:(600+idx*45)*f.facing, vy:k*35, dmg:Math.ceil(m.dmg*0.42), r:18, color:idx===1?'#ffd700':'#80ed99', glyph:sp==='tagore_stray_birds'?'鳥':'蓮', owner:f, life:1.8, waveMove:true, moveObj:m });
+        });
+        sfx.select();
+      }});
+    }
+    if(sp === 'baudelaire_albatross_wing' || sp === 'baudelaire_spleen_mist'){
+      return Object.assign(base, { startup:0.13, recovery:0.22, onFire(f){
+        for(let k=0; k<4; k++){
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(40+k*24), y:f.y-85-(k%2)*40, vx:(580+k*45)*f.facing, vy:(k-1.5)*34, dmg:Math.ceil(m.dmg*0.42), r:19, color:k%2?'#9d4edd':'#ff4d6d', glyph:sp==='baudelaire_albatross_wing'?'鷗':'霧', owner:f, life:1.85, spin:16, moveObj:m });
+        }
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'whitman_grass_blades' || sp === 'whitman_ferry_tide'){
+      return Object.assign(base, { startup:0.13, recovery:0.21, onFire(f){
+        for(let k=0; k<5; k++){
+          projectiles.push({ shape:'swarm', x:f.x+f.facing*(34+k*22), y:f.y-75-k*24, vx:(540+k*44)*f.facing, vy:(k%2?1:-1)*55, dmg:Math.ceil(m.dmg*0.35), r:18, color:k%2?'#80ed99':'#ffd166', glyph:sp==='whitman_grass_blades'?'草':'渡', owner:f, life:1.95, waveMove:true, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    if(sp === 'dickinson_dash_quill' || sp === 'dickinson_letter_folio'){
+      return Object.assign(base, { startup:0.11, recovery:0.20, onFire(f){
+        [-1, 0, 1].forEach((k, idx) => {
+          projectiles.push({ shape:'textwave', text:sp==='dickinson_dash_quill'?'—':'✉', x:f.x+f.facing*(42+idx*20), y:f.y-110+k*30, vx:(630+idx*40)*f.facing, vy:k*24, dmg:Math.ceil(m.dmg*0.46), r:21, grow:true, color:idx===1?'#ffd166':'#e0fbfc', owner:f, life:1.75, moveObj:m });
+        });
+        sfx.select();
+      }});
+    }
+    if(sp === 'rilke_orpheus_lyre' || sp === 'rilke_apollo_light'){
+      return Object.assign(base, { startup:0.12, recovery:0.21, onFire(f){
+        ['#ffd700', '#9bf6ff', '#d5b8ff'].forEach((c, idx) => {
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(42+idx*20), y:f.y-115+(idx-1)*32, vx:(620+idx*40)*f.facing, vy:(idx-1)*25, dmg:Math.ceil(m.dmg*0.48), r:19, color:c, glyph:sp==='rilke_orpheus_lyre'?'琴':'光', owner:f, life:1.8, spin:15, moveObj:m });
+        });
+        sfx.orb();
+      }});
+    }
+    if(sp === 'eliot_quartet_rings' || sp === 'eliot_thames_mist'){
+      return Object.assign(base, { startup:0.13, recovery:0.22, onFire(f){
+        for(let k=0; k<4; k++){
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(40+k*24), y:f.y-110+(k%2?34:-34), vx:(570+k*45)*f.facing, vy:0, dmg:Math.ceil(m.dmg*0.42), r:19, color:k%2?'#ffd166':'#a8dadc', glyph:sp==='eliot_quartet_rings'?'時':'霧', owner:f, life:1.85, spin:14, moveObj:m });
+        }
+        sfx.orb();
+      }});
+    }
+    if(sp === 'neruda_pacific_swell' || sp === 'neruda_andes_stone'){
+      return Object.assign(base, { startup:0.13, recovery:0.22, onFire(f){
+        for(let k=0; k<4; k++){
+          projectiles.push({ shape:'swarm', x:f.x+f.facing*(36+k*24), y:f.y-75-k*28, vx:(540+k*50)*f.facing, vy:(k%2?1:-1)*70, dmg:Math.ceil(m.dmg*0.40), r:20, color:k%2?'#2ec4b6':'#ffd166', glyph:sp==='neruda_pacific_swell'?'海':'峰', owner:f, life:1.95, waveMove:true, moveObj:m });
+        }
+        sfx.shoot();
+      }});
+    }
+    if(sp === 'celan_breathturn_ice' || sp === 'celan_meridian_arc'){
+      return Object.assign(base, { startup:0.12, recovery:0.21, onFire(f){
+        [-1, 0, 1].forEach((k, idx) => {
+          projectiles.push({ shape:'prism', x:f.x+f.facing*(42+idx*18), y:f.y-112+k*30, vx:(640+idx*45)*f.facing, vy:k*28, dmg:Math.ceil(m.dmg*0.48), r:19, color:idx===1?'#e0fbfc':'#5ce1e6', glyph:sp==='celan_breathturn_ice'?'息':'線', owner:f, life:1.75, spin:18, moveObj:m });
+        });
+        sfx.select();
+      }});
+    }
     if(sp === 'jacky_stone_reveal'){
       return Object.assign(base, { startup:0.12, recovery:0.20, onFire(f, o){
         spawnPopup(f.x, f.y - 195, '翻開石頭', '時代、城市和我們', '#80ed99', false);
@@ -2733,6 +2970,166 @@ babel_boss: {
         projectiles.push({ vfxKey:'crane', shape:'swarm', x:f.x+dir*(35+k*28), y:FLOOR-75-(k%4)*70, vx:(520+k*48)*dir, vy:(k%2?1:-1)*80, dmg:6, r:19, color:col, owner:f, life:2.15, waveMove:true, moveObj:sm });
       }
       closeHit(14, -400);
+    } else if(st === 'dante_divina_commedia'){
+      f.hp = Math.min(f.maxHp, f.hp + 12); f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'DIVINA COMMEDIA', '地獄・煉獄・天堂玫瑰', '#ffd700', true);
+      for(let k=0; k<9; k++){
+        const ang = (k / 9) * Math.PI * 2;
+        projectiles.push({ vfxKey:'sunstone', shape:'prism', x:f.x+Math.cos(ang)*75, y:FLOOR-145+Math.sin(ang)*60, vx:(480+(k%3)*70)*dir+Math.cos(ang)*120, vy:Math.sin(ang)*180, dmg:5, r:20, color:k<3?'#ff595e':(k<6?'#ffd166':'#fff3b0'), glyph:'星', owner:f, life:2.1, spin:16, moveObj:sm });
+      }
+      closeHit(16, -430);
+    } else if(st === 'homer_wine_dark_sea'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'ODYSSEY · WINE-DARK SEA', '奧德賽・酒色之海', '#ffd166', true);
+      for(let k=0; k<6; k++){
+        projectiles.push({ vfxKey:'saxwave', shape:'swarm', x:f.x+dir*(40+k*36), y:FLOOR-75-(k%3)*55, vx:(540+k*55)*dir, vy:(k%2?1:-1)*85, dmg:6, r:22, color:k%2?'#ffd166':'#9d4edd', glyph:'海', owner:f, life:2.2, waveMove:true, moveObj:sm });
+      }
+      closeHit(16, -430);
+    } else if(st === 'shakespeare_tempest_globe'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'THE TEMPEST · GLOBE', '暴風雨・十四行詩金頁', '#ffd700', true);
+      for(let k=0; k<8; k++){
+        projectiles.push({ vfxKey:'crane', shape:'prism', x:clamp(130+k*135, 90, W-90), y:45+(k%3)*22, vx:160*dir, vy:520, dmg:5, r:19, color:k%2?'#ffd700':'#5ce1e6', glyph:'詩', owner:f, life:1.9, spin:16, moveObj:sm });
+      }
+      closeHit(16, -430);
+    } else if(st === 'goethe_faust_spectrum'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'FAUST · FARBENLEHRE', '浮士德・七色光譜', '#ffd166', true);
+      ['#ff595e','#ff9f1c','#ffca3a','#8ac926','#1982c4','#6a4c93','#d5b8ff'].forEach((c, idx) => {
+        projectiles.push({ vfxKey:'sunstone', shape:'prism', x:f.x+dir*50, y:FLOOR-165+idx*16, vx:(580+idx*35)*dir, vy:(idx-3)*38, dmg:5, r:19, color:c, glyph:'光', owner:f, life:2.0, spin:14, moveObj:sm });
+      });
+      closeHit(16, -420);
+    } else if(st === 'sappho_lesbos_lyre'){
+      f.hp = Math.min(f.maxHp, f.hp + 12); f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'LYRE OF LESBOS', '萊斯博斯七弦琴', '#ff8fa3', true);
+      for(let k=0; k<7; k++){
+        projectiles.push({ vfxKey:'saxwave', shape:'textwave', text:['♪','♫','♬','✦','♪','♫','♬'][k], x:f.x+dir*(42+k*38), y:FLOOR-80-k*28, vx:(540+k*42)*dir, vy:(k%2?1:-1)*30, dmg:5, r:24, grow:true, color:k%2?'#ff8fa3':'#ffd166', owner:f, life:2.1, moveObj:sm });
+      }
+      closeHit(15, -410);
+    } else if(st === 'virgil_aeneid_laurel'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'AENEID · GOLDEN BOUGH', '埃涅阿斯紀・金枝桂冠', '#ffd700', true);
+      for(let k=0; k<6; k++){
+        projectiles.push({ vfxKey:'sunstone', shape:'prism', x:f.x+dir*(45+k*36), y:FLOOR-140+(k%2?35:-35), vx:(580+k*45)*dir, vy:0, dmg:6, r:20, color:k%2?'#ffd700':'#80ed99', glyph:'桂', owner:f, life:2.1, spin:15, moveObj:sm });
+      }
+      closeHit(16, -420);
+    } else if(st === 'quyuan_lisao_chariot'){
+      f.invuln = 0.9;
+      spawnPopup(f.x, f.y - 220, 'LI SAO · 離騷驂乘', '駕飛龍兮驂乘 · 吾將上下而求索', '#5ce1e6', true);
+      for(let k=0; k<8; k++){
+        projectiles.push({ vfxKey:'crane', shape:'swarm', x:f.x+dir*(38+k*30), y:FLOOR-75-(k%4)*62, vx:(560+k*46)*dir, vy:(k%2?1:-1)*75, dmg:5, r:20, color:k%2?'#80ed99':'#ffd166', glyph:'騷', owner:f, life:2.2, waveMove:true, moveObj:sm });
+      }
+      closeHit(16, -430);
+    } else if(st === 'pushkin_bronze_horseman'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'BRONZE HORSEMAN', '青銅騎士・涅瓦河濤', '#9bf6ff', true);
+      for(let k=0; k<7; k++){
+        projectiles.push({ vfxKey:'ice', shape:'prism', x:f.x+dir*(44+k*32), y:FLOOR-90-(k%3)*48, vx:(600+k*42)*dir, vy:(k%2?25:-25), dmg:6, r:20, color:k%2?'#ffd166':'#9bf6ff', glyph:'騎', owner:f, life:2.0, spin:17, moveObj:sm });
+      }
+      closeHit(16, -430);
+    } else if(st === 'blake_tyger_symmetry'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'FEARFUL SYMMETRY', '猛虎・恐懼的對稱', '#ff9f1c', true);
+      for(let k=0; k<8; k++){
+        const ang = (k / 8) * Math.PI * 2;
+        projectiles.push({ vfxKey:'sunstone', shape:'prism', x:f.x+Math.cos(ang)*75, y:FLOOR-145+Math.sin(ang)*55, vx:(500+Math.cos(ang)*160)*dir, vy:Math.sin(ang)*220, dmg:5, r:20, color:k%2?'#ff595e':'#ffd166', glyph:'虎', owner:f, life:2.0, spin:18, moveObj:sm });
+      }
+      closeHit(16, -420);
+    } else if(st === 'khayyam_rubaiyat_astrolabe'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'NISHAPUR ASTROLABE', '魯拜集・內沙布爾星盤', '#ffd166', true);
+      for(let k=0; k<8; k++){
+        const ang = (k / 8) * Math.PI * 2;
+        projectiles.push({ vfxKey:'sunstone', shape:'prism', x:W/2+Math.cos(ang)*120, y:FLOOR-170+Math.sin(ang)*80, vx:Math.cos(ang)*460, vy:Math.sin(ang)*360, dmg:5, r:19, color:k%2?'#ffd700':'#5ce1e6', glyph:'星', owner:f, life:2.0, spin:16, moveObj:sm });
+      }
+      closeHit(16, -420);
+    } else if(st === 'dufu_autumn_gale'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, '登高・落木長江', '無邊落木蕭蕭下 · 不盡長江滾滾來', '#ffd166', true);
+      for(let k=0; k<8; k++){
+        projectiles.push({ vfxKey:'stele', shape:'swarm', x:f.x+dir*(38+k*32), y:FLOOR-80-(k%4)*55, vx:(560+k*45)*dir, vy:(k%2?1:-1)*70, dmg:5, r:20, color:k%2?'#ffd166':'#a8dadc', glyph:'木', owner:f, life:2.15, waveMove:true, moveObj:sm });
+      }
+      closeHit(16, -430);
+    } else if(st === 'basho_old_pond_satori'){
+      f.hp = Math.min(f.maxHp, f.hp + 12); f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, '古池や・水之音', '古池澄心 · 翠色禪漪', '#80ed99', true);
+      for(let k=0; k<6; k++){
+        projectiles.push({ vfxKey:'saxwave', shape:'textwave', text:k%2?'古池':'水之音', x:f.x+dir*(44+k*40), y:FLOOR-85-k*28, vx:(540+k*48)*dir, vy:0, dmg:6, r:26, grow:true, color:k%2?'#80ed99':'#d8f3dc', owner:f, life:2.1, moveObj:sm });
+      }
+      closeHit(15, -420);
+    } else if(st === 'rumi_whirling_sun'){
+      f.hp = Math.min(f.maxHp, f.hp + 12); f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'MASNAVI · WHIRLING SUN', '瑪斯納維・太陽迴旋', '#ffd700', true);
+      for(let k=0; k<8; k++){
+        const ang = (k/8)*Math.PI*2;
+        projectiles.push({ vfxKey:'sunstone', shape:'prism', x:f.x+Math.cos(ang)*75, y:FLOOR-145+Math.sin(ang)*60, vx:(480+Math.cos(ang)*140)*dir, vy:Math.sin(ang)*200, dmg:5, r:20, color:k%2?'#ffd700':'#ff9f1c', glyph:'旋', owner:f, life:2.05, spin:18, moveObj:sm });
+      }
+      closeHit(16, -420);
+    } else if(st === 'hafiz_shiraz_divan'){
+      f.hp = Math.min(f.maxHp, f.hp + 12); f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'DIVAN OF SHIRAZ', '設拉子詩集・夜鶯玫瑰', '#ff8fa3', true);
+      for(let k=0; k<8; k++){
+        projectiles.push({ vfxKey:'crane', shape:'swarm', x:f.x+dir*(36+k*30), y:FLOOR-75-(k%4)*60, vx:(540+k*46)*dir, vy:(k%2?1:-1)*75, dmg:5, r:19, color:k%2?'#ff8fa3':'#ffd166', glyph:'玫', owner:f, life:2.15, waveMove:true, moveObj:sm });
+      }
+      closeHit(15, -420);
+    } else if(st === 'tagore_gitanjali_lotus'){
+      f.hp = Math.min(f.maxHp, f.hp + 14); f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'GITANJALI · 天國之光', '吉檀迦利・萬蓮聖雨', '#fcbf49', true);
+      for(let k=0; k<7; k++){
+        projectiles.push({ vfxKey:'sunstone', shape:'prism', x:clamp(140+k*155, 90, W-90), y:45+(k%3)*20, vx:140*dir, vy:520, dmg:5, r:20, color:k%2?'#fcbf49':'#80ed99', glyph:'蓮', owner:f, life:1.95, spin:14, moveObj:sm });
+      }
+      closeHit(15, -420);
+    } else if(st === 'baudelaire_fleurs_du_mal'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'LES FLEURS DU MAL', '惡之華・信天翁深淵', '#9d4edd', true);
+      for(let k=0; k<8; k++){
+        projectiles.push({ vfxKey:'crane', shape:'prism', x:f.x+dir*(42+k*30), y:FLOOR-90-(k%3)*55, vx:(560+k*44)*dir, vy:(k%2?35:-35), dmg:5, r:20, color:k%2?'#9d4edd':'#ff4d6d', glyph:'華', owner:f, life:2.1, spin:16, moveObj:sm });
+      }
+      closeHit(16, -430);
+    } else if(st === 'whitman_leaves_of_grass'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'LEAVES OF GRASS', '草葉集・我包含萬象', '#80ed99', true);
+      for(let k=0; k<8; k++){
+        const ang = (k/8)*Math.PI*2;
+        projectiles.push({ vfxKey:'sunstone', shape:'swarm', x:f.x+Math.cos(ang)*70, y:FLOOR-145+Math.sin(ang)*55, vx:(500+Math.cos(ang)*150)*dir, vy:Math.sin(ang)*190, dmg:5, r:19, color:k%2?'#80ed99':'#ffd166', glyph:'草', owner:f, life:2.1, waveMove:true, moveObj:sm });
+      }
+      closeHit(16, -430);
+    } else if(st === 'dickinson_hope_feathers'){
+      f.hp = Math.min(f.maxHp, f.hp + 10); f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'HOPE WITH FEATHERS', '希望是有羽毛的東西', '#e0fbfc', true);
+      for(let k=0; k<8; k++){
+        projectiles.push({ vfxKey:'crane', shape:'swarm', x:f.x+dir*(36+k*30), y:FLOOR-85-(k%4)*58, vx:(550+k*42)*dir, vy:(k%2?1:-1)*70, dmg:5, r:19, color:k%2?'#e0fbfc':'#ffd166', glyph:'羽', owner:f, life:2.15, waveMove:true, moveObj:sm });
+      }
+      closeHit(15, -420);
+    } else if(st === 'rilke_duino_angels'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'DUINO ELEGIES', '杜伊諾哀歌・天使降臨', '#ffd700', true);
+      for(let k=0; k<7; k++){
+        projectiles.push({ vfxKey:'sunstone', shape:'prism', x:clamp(150+k*150, 90, W-90), y:50+(k%2)*30, vx:160*dir, vy:500, dmg:5, r:20, color:k%2?'#ffd700':'#9bf6ff', glyph:'翼', owner:f, life:2.0, spin:15, moveObj:sm });
+      }
+      closeHit(16, -430);
+    } else if(st === 'eliot_waste_land_thunder'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'WHAT THE THUNDER SAID', '荒原・DATTA · DAYADHVAM · DAMYATA', '#5ce1e6', true);
+      ['DATTA', 'DAYADHVAM', 'DAMYATA'].forEach((t, idx) => {
+        projectiles.push({ vfxKey:'saxwave', shape:'textwave', text:t, x:f.x+dir*(48+idx*72), y:FLOOR-95-idx*52, vx:(580+idx*85)*dir, vy:0, dmg:9, r:34, grow:true, color:idx===1?'#ffd166':'#5ce1e6', owner:f, life:2.2, moveObj:sm });
+      });
+      closeHit(16, -430);
+    } else if(st === 'neruda_canto_general'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'CANTO GENERAL', '漫歌・太平洋潮汐', '#2ec4b6', true);
+      for(let k=0; k<8; k++){
+        projectiles.push({ vfxKey:'saxwave', shape:'swarm', x:f.x+dir*(38+k*30), y:FLOOR-75-(k%4)*58, vx:(560+k*48)*dir, vy:(k%2?1:-1)*75, dmg:5, r:21, color:k%2?'#2ec4b6':'#ffd166', glyph:'海', owner:f, life:2.15, waveMove:true, moveObj:sm });
+      }
+      closeHit(16, -430);
+    } else if(st === 'celan_todesfuge_meridian'){
+      f.invuln = 0.85;
+      spawnPopup(f.x, f.y - 220, 'TODESFUGE · MERIDIAN', '死亡賦格・子午線', '#e0fbfc', true);
+      for(let k=0; k<8; k++){
+        const ang = (k/8)*Math.PI*2;
+        projectiles.push({ vfxKey:'ice', shape:'prism', x:W/2+Math.cos(ang)*120, y:FLOOR-165+Math.sin(ang)*75, vx:Math.cos(ang)*460, vy:Math.sin(ang)*360, dmg:5, r:19, color:k%2?'#e0fbfc':'#5ce1e6', glyph:'線', owner:f, life:2.0, spin:18, moveObj:sm });
+      }
+      closeHit(16, -430);
     } else if(st === 'jacky_full_moon_ashes'){
       f.hp = Math.min(f.maxHp, f.hp + 12); f.invuln = 0.85; f.buffDmg = Math.max(f.buffDmg, 1.30); f.buffTime = 6.0; f.buffColor = '#80ed99';
       spawnPopup(f.x, f.y - 220, '骨將鳴——致 Zeyar Lynn', '月圓之夜 · 骨灰被點燃 · 血永遠流動', '#ffd166', true);
@@ -4261,7 +4658,7 @@ babel_boss: {
     drawOutlinedText(pickingP2 ? (vsHuman ? '2P SELECT' : 'AI SELECT') : 'MEMBER SELECT', W/2, 54, '900 38px Georgia, "Times New Roman", serif', pickingP2 ? '#5ce1e6' : '#f5f2eb', '#001233', 'center');
 
     // LEFT HUGE KOF XIII 1P PORTRAIT + MASTERY BADGE
-    drawPanel(36, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', selUnlocked ? '#ff4d6d' : '#ffd166');
+    drawPanel(36, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', (hasSel && leftC.hallOfFame) ? '#ffd700' : (selUnlocked ? '#ff4d6d' : '#ffd166'));
     if(hasSel) SPRITES.drawPortrait(ctx, leftC, 42, 78, 316, 340, false, 'attack');
     else {
       ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 17px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
@@ -4321,7 +4718,7 @@ babel_boss: {
 
     // RIGHT HUGE KOF XIII 2P / RIVAL PORTRAIT
     const rightC = pickingP2 ? sel : (p2Team[0] ? D.charById(p2Team[0]) : previewOpponent());
-    drawPanel(W - 364, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', '#5ce1e6');
+    drawPanel(W - 364, 72, 328, 396, 'rgba(6, 12, 32, 0.85)', rightC.hallOfFame ? '#ffd700' : '#5ce1e6');
     SPRITES.drawPortrait(ctx, rightC, W - 358, 78, 316, 340, true, 'idle');
     const cpuPers = personalityOf(rightC.id);
     if(cpuPers){
@@ -4397,9 +4794,18 @@ babel_boss: {
       if(!unlocked){
         ctx.fillStyle = 'rgba(10, 8, 26, 0.62)'; ctx.fillRect(x, y, cw, ch);
       }
-      ctx.strokeStyle = isCur ? '#ffffff' : (pickedIdx >= 0 ? '#80ed99' : (unlocked ? '#ff7b00' : '#d5b8ff'));
-      ctx.lineWidth = isCur ? 3.5 : 2;
-      ctx.strokeRect(x, y, cw, ch);
+      if(c.hallOfFame){
+        ctx.strokeStyle = isCur ? '#ffffff' : '#ffd700';
+        ctx.lineWidth = isCur ? 3.5 : 2.6;
+        ctx.strokeRect(x, y, cw, ch);
+        ctx.strokeStyle = 'rgba(255, 245, 180, 0.75)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 2, y + 2, cw - 4, ch - 4);
+      } else {
+        ctx.strokeStyle = isCur ? '#ffffff' : (pickedIdx >= 0 ? '#80ed99' : (unlocked ? '#ff7b00' : '#d5b8ff'));
+        ctx.lineWidth = isCur ? 3.5 : 2;
+        ctx.strokeRect(x, y, cw, ch);
+      }
 
       ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(x, y + ch - 16, cw, 16);
       ctx.save(); ctx.beginPath(); ctx.rect(x, y + ch - 16, cw, 16); ctx.clip();
@@ -4411,6 +4817,11 @@ babel_boss: {
         ctx.fillRect(x, y, 26, 15);
         ctx.fillStyle = '#fff'; ctx.font = 'bold 11.5px monospace';
         ctx.fillText(pickingP2 ? (vsHuman ? 'P-2' : 'AI') : 'P-1', x+13, y+11);
+      }
+      if(c.hallOfFame && pickedIdx < 0){
+        ctx.fillStyle = 'rgba(255, 215, 0, 0.92)'; ctx.fillRect(x + cw - 17, y, 17, 14);
+        ctx.fillStyle = '#231600'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('★', x + cw - 8.5, y + 11);
       }
       if(pickedIdx >= 0){
         ctx.fillStyle = '#80ed99'; ctx.fillRect(x + cw - 22, y, 22, 15);
@@ -5635,6 +6046,9 @@ babel_boss: {
             ctx.beginPath(); ctx.moveTo(ex, FLOOR - 24); ctx.lineTo(ex - 9, FLOOR - 68); ctx.lineTo(ex + 9, FLOOR - 68); ctx.closePath(); ctx.fill();
           }
         }
+        if(st === 'milky_way_sword_immortal'){
+          ctx.fillStyle = `rgba(224, 251, 252, ${0.85*p})`; ctx.beginPath(); ctx.arc(W*0.5, 145, 58, 0, Math.PI*2); ctx.fill();
+        }
         if(st === 'red_cliff_ink_scroll'){
           ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 10 * p;
           ctx.beginPath(); ctx.moveTo(60, FLOOR - 135); ctx.bezierCurveTo(W*0.35, FLOOR-220, W*0.65, FLOOR-50, W-60, FLOOR-135); ctx.stroke();
@@ -5651,6 +6065,241 @@ babel_boss: {
             const dy = 150 + d*72;
             ctx.beginPath(); ctx.moveTo(ox - 190, dy); ctx.lineTo(ox - 110, dy); ctx.moveTo(ox + 110, dy); ctx.lineTo(ox + 190, dy); ctx.stroke();
           }
+        }
+      } else if(st === 'dante_divina_commedia'){
+        // Three-realm vertical ascension: Inferno crimson flames -> Purgatorio terraces -> Paradiso golden rose
+        const cx = W * 0.5, cy = 220;
+        for(let r=0; r<6; r++){
+          ctx.strokeStyle = r < 2 ? `rgba(255, 89, 94, ${0.75*p})` : (r < 4 ? `rgba(255, 209, 102, ${0.8*p})` : `rgba(255, 250, 220, ${0.9*p})`);
+          ctx.lineWidth = (5.5 - r*0.5) * p;
+          ctx.beginPath(); ctx.arc(cx, cy, 48 + r*46 + (1-p)*40, superFX.t*1.5 + r, superFX.t*1.5 + r + Math.PI*1.6); ctx.stroke();
+        }
+        for(let k=0; k<12; k++){
+          const a = (k/12)*Math.PI*2 + superFX.t*1.2;
+          ctx.strokeStyle = `rgba(255, 215, 0, ${0.7*p})`; ctx.lineWidth = 3 * p;
+          ctx.beginPath(); ctx.moveTo(cx + Math.cos(a)*40, cy + Math.sin(a)*40); ctx.lineTo(cx + Math.cos(a)*260, cy + Math.sin(a)*260); ctx.stroke();
+        }
+      } else if(st === 'homer_wine_dark_sea'){
+        // Wine-dark Aegean sea swells + golden Trojan sun arc
+        ctx.strokeStyle = `rgba(157, 78, 221, ${0.75*p})`; ctx.lineWidth = 8 * p;
+        for(let w=0; w<4; w++){
+          ctx.beginPath();
+          for(let x=0; x<=W; x+=40){
+            const y = FLOOR - 90 - w*45 + Math.sin(x*0.014 + superFX.t*6 + w)*24;
+            x===0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.strokeStyle = `rgba(255, 214, 102, ${0.85*p})`; ctx.lineWidth = 4 * p;
+        ctx.beginPath(); ctx.arc(W/2, FLOOR - 40, 280, Math.PI, Math.PI*2); ctx.stroke();
+      } else if(st === 'shakespeare_tempest_globe'){
+        // Globe Theatre twin stage spotlights + Tempest lightning + golden folio leaves
+        ctx.fillStyle = `rgba(255, 215, 0, ${0.18*p})`;
+        ctx.beginPath(); ctx.moveTo(160, 0); ctx.lineTo(ox - 110, FLOOR); ctx.lineTo(ox + 110, FLOOR); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(W - 160, 0); ctx.lineTo(ox - 110, FLOOR); ctx.lineTo(ox + 110, FLOOR); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = `rgba(92, 225, 230, ${0.85*p})`; ctx.lineWidth = 4.5 * p;
+        for(let l=0; l<3; l++){
+          const lx = ox + (l-1)*140;
+          ctx.beginPath(); ctx.moveTo(lx, 0); ctx.lineTo(lx - 35, 190); ctx.lineTo(lx + 25, 340); ctx.lineTo(lx - 15, FLOOR); ctx.stroke();
+        }
+      } else if(st === 'goethe_faust_spectrum'){
+        // Goethe's 7-band Theory of Colours rainbow + alchemical golden hexagon
+        const spec = ['#ff595e','#ff9f1c','#ffca3a','#8ac926','#1982c4','#6a4c93','#d5b8ff'];
+        spec.forEach((c, i) => {
+          ctx.strokeStyle = c; ctx.globalAlpha = 0.65 * p; ctx.lineWidth = 9 * p;
+          ctx.beginPath(); ctx.arc(W/2, FLOOR, 210 + i*26, Math.PI, Math.PI*2); ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = `rgba(255, 215, 0, ${0.85*p})`; ctx.lineWidth = 3.5 * p;
+        ctx.beginPath();
+        for(let k=0; k<=6; k++){
+          const a = (k/6)*Math.PI*2 + superFX.t*1.8;
+          const px = ox + Math.cos(a)*145, py = FLOOR - 170 + Math.sin(a)*145;
+          k===0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      } else if(st === 'sappho_lesbos_lyre'){
+        // Seven golden lyre strings resonating across the sky + rose-violet petals
+        for(let s=0; s<7; s++){
+          const sy = 135 + s*44;
+          ctx.strokeStyle = s%2 ? `rgba(255, 143, 163, ${0.8*p})` : `rgba(255, 214, 102, ${0.85*p})`;
+          ctx.lineWidth = 3.5 * p;
+          ctx.beginPath(); ctx.moveTo(50, sy); ctx.quadraticCurveTo(W/2, sy + Math.sin(superFX.t*32 + s)*40*p, W-50, sy); ctx.stroke();
+        }
+      } else if(st === 'virgil_aeneid_laurel'){
+        // Golden Roman laurel arcs & twin Mediterranean star-paths
+        const cx = W/2, cy = FLOOR - 180;
+        ctx.strokeStyle = `rgba(255, 215, 0, ${0.88*p})`; ctx.lineWidth = 5 * p;
+        for(let k=0; k<10; k++){
+          const a = -Math.PI*0.8 + k*0.18;
+          ctx.beginPath(); ctx.ellipse(cx + Math.cos(a)*150, cy + Math.sin(a)*120, 26, 10, a + 0.5, 0, Math.PI*2); ctx.stroke();
+        }
+      } else if(st === 'quyuan_lisao_chariot'){
+        // Celestial dragon-phoenix ribbons sweeping across Chu clouds
+        for(let r=0; r<4; r++){
+          ctx.strokeStyle = r%2 ? `rgba(92, 225, 230, ${0.85*p})` : `rgba(128, 237, 153, ${0.82*p})`;
+          ctx.lineWidth = (7 - r) * p;
+          ctx.beginPath();
+          ctx.moveTo(40, 160 + r*75);
+          ctx.bezierCurveTo(W*0.33, 60 + Math.sin(superFX.t*8+r)*90, W*0.66, 360 + Math.cos(superFX.t*8+r)*90, W-40, 190 + r*60);
+          ctx.stroke();
+        }
+      } else if(st === 'pushkin_bronze_horseman'){
+        // Neva River silver-blue flood surge + golden winter snow-sparks
+        ctx.strokeStyle = `rgba(155, 246, 255, ${0.8*p})`; ctx.lineWidth = 7 * p;
+        for(let w=0; w<3; w++){
+          ctx.beginPath();
+          for(let x=0; x<=W; x+=40){
+            const y = FLOOR - 75 - w*42 + Math.sin(x*0.018 - superFX.t*7 + w)*22;
+            x===0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.fillStyle = `rgba(255, 215, 0, ${0.85*p})`;
+        for(let s=0; s<28; s++){
+          const sx = ((s*173 + superFX.t*140)%W), sy = ((s*97 + superFX.t*180)%FLOOR);
+          ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI*2); ctx.fill();
+        }
+      } else if(st === 'blake_tyger_symmetry'){
+        // Fearful Symmetry: mirrored amber-crimson solar fire mandalas
+        [W*0.32, W*0.68].forEach((cx, side) => {
+          for(let r=0; r<4; r++){
+            ctx.strokeStyle = r%2 ? `rgba(255, 89, 94, ${0.85*p})` : `rgba(255, 209, 102, ${0.85*p})`;
+            ctx.lineWidth = 4.5 * p;
+            ctx.beginPath(); ctx.arc(cx, FLOOR - 180, 50 + r*36, superFX.t*(side?3:-3), superFX.t*(side?3:-3) + Math.PI*1.5); ctx.stroke();
+          }
+        });
+      } else if(st === 'khayyam_rubaiyat_astrolabe'){
+        // Rotating Persian brass astrolabe rings & radial star-lines
+        const cx = W/2, cy = 220;
+        ctx.strokeStyle = `rgba(255, 215, 0, ${0.88*p})`; ctx.lineWidth = 3.5 * p;
+        [75, 130, 185, 240].forEach((rad, i) => {
+          ctx.beginPath(); ctx.arc(cx, cy, rad, superFX.t*(i%2?2:-2), superFX.t*(i%2?2:-2) + Math.PI*1.75); ctx.stroke();
+        });
+        for(let k=0; k<16; k++){
+          const a = (k/16)*Math.PI*2 + superFX.t*0.8;
+          ctx.strokeStyle = `rgba(92, 225, 230, ${0.45*p})`; ctx.lineWidth = 1.8 * p;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a)*250, cy + Math.sin(a)*250); ctx.stroke();
+        }
+      } else if(st === 'dufu_autumn_gale'){
+        // Endless Yangtze rolling waves + falling autumn leaves ("無邊落木蕭蕭下，不盡長江滾滾來")
+        ctx.strokeStyle = `rgba(168, 218, 220, ${0.82*p})`; ctx.lineWidth = 7 * p;
+        for(let w=0; w<3; w++){
+          ctx.beginPath();
+          for(let x=0; x<=W; x+=40){
+            const y = FLOOR - 70 - w*42 + Math.sin(x*0.015 + superFX.t*6 + w)*22;
+            x===0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        for(let l=0; l<24; l++){
+          const lx = ((l*143 + superFX.t*190)%W), ly = ((l*89 + superFX.t*150)%(FLOOR-40));
+          ctx.fillStyle = l%2 ? `rgba(255, 209, 102, ${0.85*p})` : `rgba(231, 111, 81, ${0.8*p})`;
+          ctx.beginPath(); ctx.ellipse(lx, ly, 9, 4, superFX.t*4+l, 0, Math.PI*2); ctx.fill();
+        }
+      } else if(st === 'basho_old_pond_satori'){
+        // Tranquil zen ink stillness + five expanding emerald pond ripples
+        for(let r=0; r<5; r++){
+          ctx.strokeStyle = r%2 ? `rgba(128, 237, 153, ${0.85*p})` : `rgba(216, 243, 220, ${0.75*p})`;
+          ctx.lineWidth = (5.5 - r*0.7) * p;
+          ctx.beginPath(); ctx.ellipse(ox, FLOOR - 14, 70 + r*75 + (1-p)*140, 18 + r*16 + (1-p)*28, 0, 0, Math.PI*2); ctx.stroke();
+        }
+      } else if(st === 'rumi_whirling_sun'){
+        // Sufi whirling golden solar mandala & twin orbit spirals
+        const cx = W/2, cy = 220;
+        for(let r=0; r<4; r++){
+          ctx.strokeStyle = r%2 ? `rgba(255, 215, 0, ${0.88*p})` : `rgba(255, 159, 28, ${0.8*p})`;
+          ctx.lineWidth = 4 * p;
+          ctx.beginPath(); ctx.arc(cx, cy, 55 + r*48, superFX.t*(r%2?3:-3), superFX.t*(r%2?3:-3) + Math.PI*1.65); ctx.stroke();
+        }
+        for(let k=0; k<12; k++){
+          const a = (k/12)*Math.PI*2 + superFX.t*2.4;
+          ctx.strokeStyle = `rgba(255, 243, 176, ${0.65*p})`; ctx.lineWidth = 2.5 * p;
+          ctx.beginPath(); ctx.moveTo(cx + Math.cos(a)*45, cy + Math.sin(a)*45); ctx.lineTo(cx + Math.cos(a)*230, cy + Math.sin(a)*230); ctx.stroke();
+        }
+      } else if(st === 'hafiz_shiraz_divan'){
+        // Shiraz rose garden crimson-gold petals + Persian arch glow
+        ctx.strokeStyle = `rgba(255, 143, 163, ${0.8*p})`; ctx.lineWidth = 5 * p;
+        ctx.beginPath(); ctx.arc(W/2, FLOOR - 60, 260, Math.PI, Math.PI*2); ctx.stroke();
+        for(let l=0; l<28; l++){
+          const rx = ((l*167 + superFX.t*120)%W), ry = ((l*79 + superFX.t*140)%(FLOOR-40));
+          ctx.fillStyle = l%2 ? `rgba(255, 143, 163, ${0.88*p})` : `rgba(255, 209, 102, ${0.85*p})`;
+          ctx.beginPath(); ctx.arc(rx, ry, 4.5, 0, Math.PI*2); ctx.fill();
+        }
+      } else if(st === 'tagore_gitanjali_lotus'){
+        // Six descending golden Gitanjali sanctuary light pillars
+        for(let k=0; k<6; k++){
+          const lx = 140 + k*200;
+          const g = ctx.createLinearGradient(lx, 0, lx, FLOOR);
+          g.addColorStop(0, `rgba(252, 191, 73, ${0.55*p})`);
+          g.addColorStop(1, `rgba(128, 237, 153, ${0.15*p})`);
+          ctx.fillStyle = g;
+          ctx.fillRect(lx - 26, 0, 52, FLOOR);
+        }
+      } else if(st === 'baudelaire_fleurs_du_mal'){
+        // Giant Albatross wings spanning the misty violet Paris night
+        const cx = W/2, cy = 210;
+        ctx.strokeStyle = `rgba(157, 78, 221, ${0.88*p})`; ctx.lineWidth = 6 * p;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + 20); ctx.quadraticCurveTo(cx - 210, cy - 110, cx - 440, cy + 30);
+        ctx.moveTo(cx, cy + 20); ctx.quadraticCurveTo(cx + 210, cy - 110, cx + 440, cy + 30);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(255, 77, 109, ${0.75*p})`; ctx.lineWidth = 3.5 * p;
+        for(let r=0; r<3; r++){ ctx.beginPath(); ctx.arc(cx, cy, 50 + r*38, 0, Math.PI*2); ctx.stroke(); }
+      } else if(st === 'whitman_leaves_of_grass'){
+        // Cosmic grass-blades & solar rays radiating across the open sky
+        const cx = fxPos, cy = FLOOR - 150;
+        for(let k=0; k<16; k++){
+          const a = (k/16)*Math.PI*2 + superFX.t*1.1;
+          ctx.strokeStyle = k%2 ? `rgba(128, 237, 153, ${0.82*p})` : `rgba(255, 209, 102, ${0.78*p})`;
+          ctx.lineWidth = 4 * p;
+          ctx.beginPath(); ctx.moveTo(cx + Math.cos(a)*40, cy + Math.sin(a)*40); ctx.lineTo(cx + Math.cos(a)*380, cy + Math.sin(a)*380); ctx.stroke();
+        }
+      } else if(st === 'dickinson_hope_feathers'){
+        // Luminous white-gold feathered wings & floating manuscript dashes
+        const cx = W/2, cy = 220;
+        ctx.strokeStyle = `rgba(224, 251, 252, ${0.9*p})`; ctx.lineWidth = 4.5 * p;
+        for(let f=0; f<5; f++){
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + f*14); ctx.quadraticCurveTo(cx - 170, cy - 70 + f*22, cx - 340, cy + 20 + f*18);
+          ctx.moveTo(cx, cy + f*14); ctx.quadraticCurveTo(cx + 170, cy - 70 + f*22, cx + 340, cy + 20 + f*18);
+          ctx.stroke();
+        }
+      } else if(st === 'rilke_duino_angels'){
+        // Towering golden Duino angel wings + Orpheus harp strings
+        for(let s=0; s<6; s++){
+          const sx = 240 + s*160;
+          ctx.strokeStyle = s%2 ? `rgba(255, 215, 0, ${0.82*p})` : `rgba(155, 246, 255, ${0.75*p})`;
+          ctx.lineWidth = 3.5 * p;
+          ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, FLOOR); ctx.stroke();
+        }
+      } else if(st === 'eliot_waste_land_thunder'){
+        // Jagged thunderbolts + concentric London fog time-wheel ("In my beginning is my end")
+        ctx.strokeStyle = `rgba(92, 225, 230, ${0.88*p})`; ctx.lineWidth = 5 * p;
+        for(let t=0; t<4; t++){
+          const tx = 200 + t*290;
+          ctx.beginPath(); ctx.moveTo(tx, 0); ctx.lineTo(tx-35, 180); ctx.lineTo(tx+25, 340); ctx.lineTo(tx-15, FLOOR); ctx.stroke();
+        }
+        ctx.strokeStyle = `rgba(255, 209, 102, ${0.75*p})`; ctx.lineWidth = 3.5 * p;
+        ctx.beginPath(); ctx.arc(W/2, 240, 140, superFX.t*2, superFX.t*2 + Math.PI*1.8); ctx.stroke();
+      } else if(st === 'neruda_canto_general'){
+        // Pacific emerald swells + Andean golden peak geometry
+        ctx.strokeStyle = `rgba(46, 196, 182, ${0.85*p})`; ctx.lineWidth = 8 * p;
+        for(let w=0; w<4; w++){
+          ctx.beginPath();
+          for(let x=0; x<=W; x+=40){
+            const y = FLOOR - 75 - w*40 + Math.sin(x*0.015 - superFX.t*6 + w)*24;
+            x===0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      } else if(st === 'celan_todesfuge_meridian'){
+        // Meridian great-circle arcs + contrapuntal ice-crystal lines
+        const cx = W/2, cy = 230;
+        for(let r=0; r<4; r++){
+          ctx.strokeStyle = r%2 ? `rgba(224, 251, 252, ${0.88*p})` : `rgba(92, 225, 230, ${0.82*p})`;
+          ctx.lineWidth = 3.5 * p;
+          ctx.beginPath(); ctx.ellipse(cx, cy, 240, 70 + r*36, superFX.t*1.2 + r*0.4, 0, Math.PI*2); ctx.stroke();
         }
       } else if(st === 'jacky_full_moon_ashes'){
         // Luminous full moon rising over midnight harbour + igniting golden-emerald ash embers + resonant rings

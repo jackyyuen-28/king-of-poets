@@ -4176,8 +4176,8 @@ window.POET_DATA = (function(){
     }
   });
 
-  const KUNGFU_ZH_RE = /拳|掌|腳|踢|斬|劍氣|連擊|突襲|閃擊|重擊|輕擊|必殺|超必殺|奧義|破空|橫掃|轟炸|爆裂|波動|旋風|連環|衝擊|猛擊|飛踢|反擊|防禦|閃避|格鬥|擂台|氣功|神拳|魔掌|天雷|地裂|終極[：:]|昇龍|連打|疾劃|暗斬|震擊|爆破|突刺|斬擊|重錘|狂襲|暴風|大招|絕技|連斬|瞬步|幻影突襲|破曉拳|當身|波浪爆|光刃|刀氣|雙連|三連|六重/;
-  const KUNGFU_EN_RE = /\b(strike|slash|kick|punch|barrage|blast|slam|combo|burst|maelstrom|tempest|surge|breaker|assault|uppercut|hook|cleave|parry|volley|smash|crash|rush|dash|sweep|snip|lob|blink|beam|bolt|shockwave|tornado|whirlwind|fury|wrath|cannon|blade|spear)\b|ultimate:/i;
+  const KUNGFU_ZH_RE = /拳|掌|腳|踢|斬|劍氣|連擊|突襲|閃擊|重擊|輕擊|必殺|超必殺|奧義|破空|橫掃|轟炸|爆裂|波動|旋風|連環|衝擊|猛擊|飛踢|反擊|防禦|閃避|格鬥|擂台|氣功|神拳|魔掌|天雷|地裂|終極[：:]|昇龍|連打|疾劃|暗斬|震擊|爆破|突刺|斬擊|重錘|重鎚|狂襲|暴風|大招|絕技|連斬|瞬步|幻影突襲|破曉拳|當身|波浪爆|光刃|刀氣|雙連|三連|五連|六重|七連|重錨擊|轟擊|暴走|衝鋒|隕擊|晶刃|折躍|夾擊|踐踏|火矢|碎裂昇空|海嘯|巨浪|音浪|超新星|洋蔥雨|蜂群|劍陣|光雨|護體|頓悟陣|漩渦|神劍|氣浪|破盾|蓄力|震盪|猛撲|突進|飛刃|烈焰|冰晶|音波/;
+  const KUNGFU_EN_RE = /\b(strike|slash|kick|punch|barrage|blast|slam|combo|burst|maelstrom|tempest|surge|breaker|assault|uppercut|hook|cleave|parry|volley|smash|crash|rush|dash|sweep|snip|lob|blink|beam|bolt|shockwave|tornado|whirlwind|fury|wrath|cannon|blade|spear|jab|stomp|shatter|crusher|roar|bomb|vortex|edge|rage|buff|tsunami|geyser|supernova|arrow|phoenix|anchor|sonic|flame|blaze|shard|pulse|nova|fist|claw|meteor|quake|guard|counter|dive|flurry|cyclone|wave|storm)\b|ultimate:/i;
 
   function cleanSrcTitle(src) {
     if (!src) return '';
@@ -4278,6 +4278,215 @@ window.POET_DATA = (function(){
         if (m.name) usedEn.add(m.name);
       });
     }
+  });
+
+// === STEP-5 DEDUPLICATION, HALL OF FAME 24 & BATCH 1 BESPOKE MOVES ===
+  // 1. Remove 4 exact duplicate poets & their duplicate stages cleanly while preserving homeStage references
+  const DUPLICATE_POET_IDS = new Set(['qu_yuan', 'hafez', 'william_shakespeare', 'alexander_pushkin']);
+  const stageIdByIdx = STAGES.map(s => s.id);
+  CHARS.forEach(c => {
+    c._homeStageId = (typeof c.homeStage === 'number' && stageIdByIdx[c.homeStage]) ? stageIdByIdx[c.homeStage] : null;
+  });
+  for (let i = CHARS.length - 1; i >= 0; i--) {
+    if (DUPLICATE_POET_IDS.has(CHARS[i].id)) CHARS.splice(i, 1);
+  }
+  for (let i = STAGES.length - 1; i >= 0; i--) {
+    if (DUPLICATE_POET_IDS.has(STAGES[i].poetId)) STAGES.splice(i, 1);
+  }
+  const newStageIdxById = new Map(STAGES.map((s, i) => [s.id, i]));
+  CHARS.forEach(c => {
+    if (c._homeStageId && newStageIdxById.has(c._homeStageId)) {
+      c.homeStage = newStageIdxById.get(c._homeStageId);
+    } else {
+      c.homeStage = 0;
+    }
+    delete c._homeStageId;
+  });
+
+  // 2. Mark 24 Indisputable Hall-of-Fame Poets (Golden Border ONLY, zero stat/score bonus)
+  const HALL_OF_FAME_24 = new Set([
+    'quyuan', 'libai', 'dufu', 'sushi',
+    'homer', 'sappho', 'virgil', 'dante', 'shakespeare',
+    'basho', 'rumi', 'hafiz', 'omar_khayyam', 'tagore',
+    'goethe', 'blake', 'pushkin', 'baudelaire', 'whitman', 'dickinson',
+    'rilke', 'eliot', 'neruda', 'celan'
+  ]);
+  CHARS.forEach(c => {
+    c.hallOfFame = HALL_OF_FAME_24.has(c.id);
+  });
+
+  // 3. Batch 1 Bespoke Moves & Unique Supers for 12 Hall-of-Fame Poets (authentic titles/lines, zero stat bonus)
+  const HOF_BATCH1_MOVES = {
+    dante: {
+      special:  { nameZh: '新生', name: 'Vita Nuova', spType: 'dante_vita_nuova', glyph: '星' },
+      special2: { nameZh: '煉獄之階', name: 'Purgatorio', spType: 'dante_purgatorio_ascend', glyph: '階' },
+      super:    { nameZh: '神曲・天堂玫瑰', name: 'Divina Commedia · Rosa Candida', superType: 'dante_divina_commedia' }
+    },
+    homer: {
+      special:  { nameZh: '伊利亞德', name: 'Iliad', spType: 'homer_achilles_spear', glyph: '盾' },
+      special2: { nameZh: '奧德賽', name: 'Odyssey', spType: 'homer_wine_sea_arc', glyph: '海' },
+      super:    { nameZh: '奧德賽・酒色之海', name: 'Odyssey · Wine-Dark Sea', superType: 'homer_wine_dark_sea' }
+    },
+    shakespeare: {
+      special:  { nameZh: '十四行詩', name: 'Sonnets', spType: 'shakespeare_sonnet_folio', glyph: '詩' },
+      special2: { nameZh: '仲夏夜之夢', name: 'A Midsummer Night’s Dream', spType: 'shakespeare_midsummer_orb', glyph: '夢' },
+      super:    { nameZh: '暴風雨・環球星幕', name: 'The Tempest · Globe Stage', superType: 'shakespeare_tempest_globe' }
+    },
+    goethe: {
+      special:  { nameZh: '色彩論', name: 'Theory of Colours', spType: 'goethe_prism_ray', glyph: '光' },
+      special2: { nameZh: '魔王', name: 'Erlkönig', spType: 'goethe_erlkonig_dash', glyph: '霧' },
+      super:    { nameZh: '浮士德・永恆之光', name: 'Faust · Eternal Light', superType: 'goethe_faust_spectrum' }
+    },
+    sappho: {
+      special:  { nameZh: '致阿芙蘿黛蒂', name: 'Hymn to Aphrodite', spType: 'sappho_lyre_chord', glyph: '琴' },
+      special2: { nameZh: '月落星沉', name: 'The Moon Has Set', spType: 'sappho_moon_petal', glyph: '月' },
+      super:    { nameZh: '萊斯博斯七弦琴', name: 'Lyre of Lesbos', superType: 'sappho_lesbos_lyre' }
+    },
+    virgil: {
+      special:  { nameZh: '牧歌', name: 'Eclogues', spType: 'virgil_pastoral_reed', glyph: '枝' },
+      special2: { nameZh: '農事詩', name: 'Georgics', spType: 'virgil_georgic_arc', glyph: '穗' },
+      super:    { nameZh: '埃涅阿斯紀・金枝', name: 'Aeneid · Golden Bough', superType: 'virgil_aeneid_laurel' }
+    },
+    quyuan: {
+      special:  { nameZh: '九歌・山鬼', name: 'Nine Songs · Mountain Spirit', spType: 'quyuan_orchid_stream', glyph: '蘭' },
+      special2: { nameZh: '天問', name: 'Heavenly Questions', spType: 'quyuan_heaven_question', glyph: '問' },
+      super:    { nameZh: '離騷・飛龍驂乘', name: 'Li Sao · Celestial Chariot', superType: 'quyuan_lisao_chariot' }
+    },
+    pushkin: {
+      special:  { nameZh: '葉甫蓋尼·奧涅金', name: 'Eugene Onegin', spType: 'pushkin_duel_quill', glyph: '羽' },
+      special2: { nameZh: '冬日之夜', name: 'Winter Evening', spType: 'pushkin_winter_swirl', glyph: '雪' },
+      super:    { nameZh: '青銅騎士・涅瓦河', name: 'The Bronze Horseman', superType: 'pushkin_bronze_horseman' }
+    },
+    blake: {
+      special:  { nameZh: '天真之歌', name: 'Songs of Innocence', spType: 'blake_lamb_radiance', glyph: '羊' },
+      special2: { nameZh: '經驗之歌', name: 'Songs of Experience', spType: 'blake_tyger_ember', glyph: '虎' },
+      super:    { nameZh: '猛虎・恐懼的對稱', name: 'The Tyger · Fearful Symmetry', superType: 'blake_tyger_symmetry' }
+    },
+    omar_khayyam: {
+      special:  { nameZh: '魯拜集・酒壺', name: 'Rubaiyat · Wine Vessel', spType: 'khayyam_celestial_cup', glyph: '爵' },
+      special2: { nameZh: '魯拜集・星盤', name: 'Rubaiyat · Astrolabe', spType: 'khayyam_star_disc', glyph: '星' },
+      super:    { nameZh: '魯拜集・內沙布爾星盤', name: 'Rubaiyat · Nishapur Astrolabe', superType: 'khayyam_rubaiyat_astrolabe' }
+    },
+    libai: {
+      light:    { nameZh: '俠客行', name: 'Ballad of the Gallant' },
+      heavy:    { nameZh: '將進酒', name: 'Bring in the Wine' },
+      special:  { nameZh: '月下獨酌', name: 'Drinking Alone Beneath the Moon' },
+      special2: { nameZh: '行路難', name: 'Hard Is the Way of the World' },
+      super:    { nameZh: '望廬山瀑布・銀河九天', name: 'Mount Lu Waterfall · Milky Way' }
+    },
+    sushi: {
+      light:    { nameZh: '定風波', name: 'Calming the Waves' },
+      heavy:    { nameZh: '水調歌頭', name: 'Prelude to Water Melody' },
+      special:  { nameZh: '念奴嬌・赤壁懷古', name: 'Memories of Red Cliff' },
+      special2: { nameZh: '飲湖上初晴後雨', name: 'Drinking at West Lake' },
+      super:    { nameZh: '前赤壁賦・大江東去', name: 'Ode on the Red Cliff' }
+    }
+  };
+
+  CHARS.forEach(c => {
+    const patch = HOF_BATCH1_MOVES[c.id];
+    if (!patch || !c.moves) return;
+    ['light', 'heavy', 'special', 'special2', 'super'].forEach(k => {
+      if (patch[k] && c.moves[k]) Object.assign(c.moves[k], patch[k]);
+    });
+  });
+
+// === STEP-6 HALL OF FAME 24 BATCH 2 BESPOKE MOVES ===
+  const HOF_BATCH2_MOVES = {
+    dufu: {
+      light:    { nameZh: '春望', name: 'Spring View' },
+      heavy:    { nameZh: '聞官軍收河南河北', name: 'Recovering the Central Plain' },
+      special:  { nameZh: '茅屋為秋風所破歌', name: 'Thatched Cottage in the Autumn Gale', spType: 'dufu_thatched_gale', glyph: '茅' },
+      special2: { nameZh: '望岳', name: 'Gazing at Mount Tai', spType: 'dufu_mount_tai', glyph: '岳' },
+      super:    { nameZh: '登高・落木長江', name: 'Climbing High · Boundless Yangtze', superType: 'dufu_autumn_gale' }
+    },
+    basho: {
+      light:    { nameZh: '奧之細道', name: 'Oku no Hosomichi' },
+      heavy:    { nameZh: '夏草呀', name: 'Summer Grasses' },
+      special:  { nameZh: '古池呀・青蛙躍入', name: 'The Old Pond', spType: 'basho_old_pond_ripple', glyph: '池' },
+      special2: { nameZh: '猿蓑', name: 'Monkey’s Raincoat (Sarumino)', spType: 'basho_cicada_stillness', glyph: '蟬' },
+      super:    { nameZh: '古池・水之音', name: 'Old Pond · Sound of Water', superType: 'basho_old_pond_satori' }
+    },
+    rumi: {
+      light:    { nameZh: '蘆笛之歌', name: 'Song of the Reed' },
+      heavy:    { nameZh: '客棧', name: 'The Guest House' },
+      special:  { nameZh: '沙姆斯詩集', name: 'Divan-e Shams', spType: 'rumi_sema_whirl', glyph: '旋' },
+      special2: { nameZh: '瑪斯納維', name: 'Masnavi', spType: 'rumi_reed_flute_arc', glyph: '笛' },
+      super:    { nameZh: '瑪斯納維・太陽迴旋', name: 'Masnavi · Whirling Sun', superType: 'rumi_whirling_sun' }
+    },
+    hafiz: {
+      light:    { nameZh: '設拉子詩集', name: 'Divan of Hafiz' },
+      heavy:    { nameZh: '加扎勒', name: 'Ghazal' },
+      special:  { nameZh: '夜鶯與玫瑰', name: 'Nightingale and Rose', spType: 'hafiz_rose_petals', glyph: '玫' },
+      special2:  { nameZh: '酒杯倒影', name: 'Cup of Jamshid', spType: 'hafiz_wine_mirror', glyph: '盞' },
+      super:    { nameZh: '設拉子詩集・夜鶯玫瑰', name: 'Divan of Shiraz · Rose Garden', superType: 'hafiz_shiraz_divan' }
+    },
+    tagore: {
+      light:    { nameZh: '新月集', name: 'The Crescent Moon' },
+      heavy:    { nameZh: '園丁集', name: 'The Gardener' },
+      special:  { nameZh: '飛鳥集', name: 'Stray Birds', spType: 'tagore_stray_birds', glyph: '鳥' },
+      special2: { nameZh: '泰戈爾金蓮', name: 'Gitanjali · Golden Lotus', spType: 'tagore_lotus_beam', glyph: '蓮' },
+      super:    { nameZh: '吉檀迦利・天國之光', name: 'Gitanjali · Heaven of Freedom', superType: 'tagore_gitanjali_lotus' }
+    },
+    baudelaire: {
+      light:    { nameZh: '巴黎的憂鬱', name: 'Paris Spleen' },
+      heavy:    { nameZh: '應和', name: 'Correspondences' },
+      special:  { nameZh: '信天翁', name: 'The Albatross', spType: 'baudelaire_albatross_wing', glyph: '鷗' },
+      special2:  { nameZh: '遠行', name: 'The Voyage', spType: 'baudelaire_spleen_mist', glyph: '霧' },
+      super:    { nameZh: '惡之華・深淵之花', name: 'Les Fleurs du mal', superType: 'baudelaire_fleurs_du_mal' }
+    },
+    whitman: {
+      light:    { nameZh: '自我之歌', name: 'Song of Myself' },
+      heavy:    { nameZh: '大路之歌', name: 'Song of the Open Road' },
+      special:  { nameZh: '草葉集', name: 'Leaves of Grass', spType: 'whitman_grass_blades', glyph: '草' },
+      special2:  { nameZh: '渡布魯克林渡口', name: 'Crossing Brooklyn Ferry', spType: 'whitman_ferry_tide', glyph: '渡' },
+      super:    { nameZh: '草葉集・宇宙浩歌', name: 'Leaves of Grass · Cosmos', superType: 'whitman_leaves_of_grass' }
+    },
+    dickinson: {
+      light:    { nameZh: '我為美而死', name: 'I died for Beauty' },
+      heavy:    { nameZh: '靈魂選擇自己的伴侶', name: 'The Soul selects her own Society' },
+      special:  { nameZh: '我聽見蒼蠅嗡鳴', name: 'I heard a Fly buzz' },
+      special2: { nameZh: '這是我寫給世界的信', name: 'This is my letter to the World', spType: 'dickinson_letter_folio', glyph: '信' },
+      super:    { nameZh: '希望是有羽毛的東西', name: 'Hope is the thing with feathers', superType: 'dickinson_hope_feathers' }
+    },
+    rilke: {
+      light:    { nameZh: '時辰之書', name: 'The Book of Hours' },
+      heavy:    { nameZh: '豹', name: 'The Panther' },
+      special:  { nameZh: '致奧爾甫斯的十四行詩', name: 'Sonnets to Orpheus', spType: 'rilke_orpheus_lyre', glyph: '琴' },
+      special2: { nameZh: '阿波羅古軀', name: 'Archaic Torso of Apollo', spType: 'rilke_apollo_light', glyph: '光' },
+      super:    { nameZh: '杜伊諾哀歌・天使降臨', name: 'Duino Elegies · Every Angel', superType: 'rilke_duino_angels' }
+    },
+    eliot: {
+      light:    { nameZh: '普魯弗洛克的情歌', name: 'The Love Song of J. Alfred Prufrock' },
+      heavy:    { nameZh: '空心人', name: 'The Hollow Men' },
+      special:  { nameZh: '四首四重奏', name: 'Four Quartets', spType: 'eliot_quartet_rings', glyph: '時' },
+      special2: { nameZh: '荒原・水之死', name: 'The Waste Land · Death by Water', spType: 'eliot_thames_mist', glyph: '霧' },
+      super:    { nameZh: '荒原・雷霆所言', name: 'The Waste Land · What the Thunder Said', superType: 'eliot_waste_land_thunder' }
+    },
+    neruda: {
+      light:    { nameZh: '二十首情詩和一首絕望的歌', name: 'Twenty Love Poems' },
+      heavy:    { nameZh: '大地上的居所', name: 'Residence on Earth' },
+      special:  { nameZh: '元素頌', name: 'Elemental Odes', spType: 'neruda_pacific_swell', glyph: '海' },
+      special2: { nameZh: '馬丘比丘之巔', name: 'The Heights of Macchu Picchu', spType: 'neruda_andes_stone', glyph: '峰' },
+      super:    { nameZh: '漫歌・美洲潮汐', name: 'Canto General · Pacific Tide', superType: 'neruda_canto_general' }
+    },
+    celan: {
+      light:    { nameZh: '罌粟與記憶', name: 'Poppy and Memory' },
+      heavy:    { nameZh: '語言柵欄', name: 'Speech-Grille' },
+      special:  { nameZh: '呼吸轉折', name: 'Breathturn', spType: 'celan_breathturn_ice', glyph: '息' },
+      special2: { nameZh: '子午線', name: 'The Meridian', spType: 'celan_meridian_arc', glyph: '線' },
+      super:    { nameZh: '死亡賦格・子午線', name: 'Todesfuge · The Meridian', superType: 'celan_todesfuge_meridian' }
+    }
+  };
+  // Set dickinson special spType cleanly
+  HOF_BATCH2_MOVES.dickinson.special = { nameZh: '我聽見蒼蠅嗡鳴', name: 'I heard a Fly buzz', spType: 'dickinson_dash_quill', glyph: '羽' };
+
+  CHARS.forEach(c => {
+    const patch = HOF_BATCH2_MOVES[c.id];
+    if (!patch || !c.moves) return;
+    ['light', 'heavy', 'special', 'special2', 'super'].forEach(k => {
+      if (patch[k] && c.moves[k]) Object.assign(c.moves[k], patch[k]);
+    });
   });
 
   return {
