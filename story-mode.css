@@ -220,35 +220,40 @@
 .story-hud-obj { font-weight: 700; color: #5ce1e6; font-size: 12px; }
 .story-hud-sub { font-size: 11.5px; color: #ffd86b; }
 
-/* Compact, translucent side-docked RPG Dialogue Card — never blocks stage or fighters */
+/* Flat, horizontal, semi-transparent bottom RPG dialogue bar — never blocks poets' faces or bodies */
 .story-rpg-box {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 350px;
-  max-width: 36%;
-  max-height: calc(100% - 24px);
+  left: 14px;
+  right: 14px;
+  bottom: 8px;
+  top: auto;
+  width: auto;
+  max-width: none;
+  max-height: 116px;
   overflow-y: auto;
   z-index: 12;
-  background: rgba(8, 12, 24, 0.66);
-  border: 1.5px solid rgba(255, 215, 100, 0.52);
+  background: rgba(6, 10, 20, 0.62);
+  border: 1.5px solid rgba(255, 215, 100, 0.48);
   border-radius: 10px;
-  padding: 9px 12px;
+  padding: 7px 14px;
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(4px);
 }
 .story-rpg-box.hidden { display: none !important; }
 .story-rpg-top {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  flex-shrink: 0;
+  max-width: 190px;
 }
 .story-rpg-portrait {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 6px;
   object-fit: cover;
   border: 1.5px solid #ffd86b;
@@ -260,38 +265,39 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 .story-rpg-speaker {
   display: flex;
   flex-direction: column;
   gap: 1px;
+  min-width: 0;
 }
-.story-rpg-speaker b { color: #ffd86b; font-size: 14.5px; }
-.story-rpg-speaker span { color: #a9bde3; font-size: 11px; }
+.story-rpg-speaker b { color: #ffd86b; font-size: 14px; line-height: 1.15; }
+.story-rpg-speaker span { color: #a9bde3; font-size: 11px; line-height: 1.15; }
 .story-sub-fr {
   font-family: Georgia, "Noto Sans TC", serif;
   font-style: italic;
-  font-size: 14.5px;
+  font-size: 14px;
   color: #ffe28a;
-  line-height: 1.38;
+  line-height: 1.26;
 }
-.story-sub-zh { font-size: 14px; font-weight: 700; color: #ffffff; line-height: 1.38; }
-.story-sub-en { font-size: 12.5px; color: #b7c9ec; line-height: 1.35; }
+.story-sub-zh { font-size: 13.5px; font-weight: 700; color: #ffffff; line-height: 1.26; }
+.story-sub-en { font-size: 12px; color: #b7c9ec; line-height: 1.24; }
 .story-sub-narration {
-  font-size: 13.5px;
+  font-size: 13px;
   color: #f4ebd9;
-  line-height: 1.45;
+  line-height: 1.3;
   margin-top: 2px;
   border-top: 1px dashed rgba(255, 215, 100, 0.25);
-  padding-top: 5px;
+  padding-top: 3px;
 }
 .story-rpg-actions {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 2px;
   flex-wrap: wrap;
 }
 
