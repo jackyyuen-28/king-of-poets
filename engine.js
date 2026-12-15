@@ -739,15 +739,77 @@ babel_boss: {
     annVoice(clip){ playSample(clip + '.ogg', 0.85); }
   };
 
-  function say(text){
-    if(SND.muted || !('speechSynthesis' in window)) return;
+  function sanitizeSpeechText(raw){
+    if(!raw) return '';
+    let s = String(raw);
+    // Pause on verse/line separators instead of pronouncing "slash" or symbols
+    s = s.replace(/[／/—–|·•]+/g, ', ');
+    // Strip decorative quotes, brackets, stars, tildes, ellipses, hashes
+    s = s.replace(/[…~〜*#_「」『』《》〈〉【】（）()\[\]“”"❝❞★✦]+/g, ' ');
+    s = s.replace(/\.{2,}/g, ', ');
+    s = s.replace(/\s*,\s*(?:,\s*)+/g, ', ');
+    s = s.replace(/^[,\s]+|[,\s]+$/g, '');
+    s = s.replace(/\s{2,}/g, ' ').trim();
+    if(!/[A-Za-z\u4e00-\u9fff]/.test(s)) return '';
+    return s;
+  }
+
+  function say(text, preferredLang){
+    if(SND.muted || !('speechSynthesis' in window) || !text) return;
     try{
+      const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+      if(!voices || voices.length === 0) return;
+
+      let raw = String(text);
+      const hasEn = /[A-Za-z]/.test(raw);
+      const hasZh = /[\u4e00-\u9fff]/.test(raw);
+      let targetPrefix = '';
+      if(preferredLang && preferredLang.toLowerCase().startsWith('en')){
+        if(!hasEn) return;
+        raw = raw.replace(/[\u4e00-\u9fff]+/g, ' ');
+        targetPrefix = 'en';
+      } else if(preferredLang && preferredLang.toLowerCase().startsWith('zh')){
+        if(!hasZh) return;
+        raw = raw.replace(/[A-Za-z]+/g, ' ');
+        targetPrefix = 'zh';
+      } else {
+        if(hasEn && !hasZh){
+          targetPrefix = 'en';
+        } else if(hasZh && !hasEn){
+          targetPrefix = 'zh';
+        } else if(hasEn && hasZh){
+          // Mixed string: speak only the dominant single language cleanly
+          const enCount = (raw.match(/[A-Za-z]/g) || []).length;
+          if(enCount >= 4){
+            raw = raw.replace(/[\u4e00-\u9fff]+/g, ' ');
+            targetPrefix = 'en';
+          } else {
+            raw = raw.replace(/[A-Za-z]+/g, ' ');
+            targetPrefix = 'zh';
+          }
+        } else {
+          return;
+        }
+      }
+
+      const clean = sanitizeSpeechText(raw);
+      if(!clean) return;
+      if(targetPrefix === 'en' && !/[A-Za-z]/.test(clean)) return;
+      if(targetPrefix === 'zh' && !/[\u4e00-\u9fff]/.test(clean)) return;
+
+      const matchVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(targetPrefix));
+      if(!matchVoice) return;
+
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.volume = 0.75; u.rate = 1.05;
+      const u = new SpeechSynthesisUtterance(clean);
+      u.voice = matchVoice;
+      u.lang = matchVoice.lang;
+      u.volume = 0.75;
+      u.rate = 1.02;
       speechSynthesis.speak(u);
     }catch(e){}
   }
+  try{ if('speechSynthesis' in window) speechSynthesis.getVoices(); }catch(e){}
 
   // === PERSISTENT SAVE PROFILE, VAULT, UPGRADES & UNLOCK SYSTEM ===
   const SAVE_KEY = 'kop_save_v2';
@@ -1262,6 +1324,8 @@ babel_boss: {
   }
 
   function openKeyConfigModal(){
+    const mh = document.querySelector('#modal-card .modal-head h2');
+    if(mh) mh.textContent = 'KEYBOARD CONFIG · 1P / 2P 按鍵自訂 [F2]';
     listeningBind = null;
     const p1Codes = new Set(Object.values(KEYBINDS.p1));
     const p2Codes = new Set(Object.values(KEYBINDS.p2));
@@ -1324,6 +1388,8 @@ babel_boss: {
   if(btnKeys) btnKeys.addEventListener('click', ()=>{ sfx.select(); openKeyConfigModal(); });
 
   function openMoveModal(){
+    const mh = document.querySelector('#modal-card .modal-head h2');
+    if(mh) mh.textContent = 'COMMAND LIST & CONTEMPORARY POETRY MECHANICS · 招式與詩意系統';
     const c1 = (scene === 'fight' && p1) ? p1.char : D.CHARS[coverIdx];
     const c2 = (scene === 'fight' && p2) ? p2.char : null;
     let html = `
@@ -1376,6 +1442,8 @@ babel_boss: {
   }
 
   function openJukeboxModal(){
+    const mh = document.querySelector('#modal-card .modal-head h2');
+    if(mh) mh.textContent = '♫ POET CULTURAL SOUNDTRACK JUKEBOX · 世界詩人主題音樂盒';
     const keys = Object.keys(BGM_THEMES);
     let html = `
       <div class="guide-box" style="margin-bottom:12px;">
@@ -1848,10 +1916,12 @@ babel_boss: {
       def.buffDmg = 1.6; def.buffTime = 3.5; def.buffColor = '#ffd166';
       spawnParticles(def.x, def.y - 110, 34, '#ffd166', 400, 0.85, '反');
       spawnPopup(def.x, def.y - 175, 'PARRY COUNTER!', '詩意當身反擊！', '#ffd166', true);
-      hitStop = 0.16; shake(18, 0.4); sfx.heavy(); say('Still I rise!');
+      hitStop = 0.16; shake(18, 0.4); sfx.heavy();
       const m = def.char.moves.special;
       recordVerse(def, m);
       poemCard = { title: m.name.toUpperCase(), titleZh: m.nameZh, line: m.poem, lineZh: m.poemZh, src: m.src, t: 3.4, color: '#ffd166' };
+      if(m.poem && /[A-Za-z]/.test(m.poem)) say(m.poem, 'en');
+      else if(m.poemZh) say(m.poemZh, 'zh');
       atk.hp -= 18; atk.hitstun = 0.55; atk.vx = (atk.x > def.x ? 1 : -1)*360; atk.vy = -290; atk.onGround = false; atk.attack = null;
       def.meter = Math.min(100, def.meter + 32);
       checkKO(atk, def);
@@ -3234,8 +3304,10 @@ babel_boss: {
           glyph: Math.random()<0.22 ? (sm.glyph||'詩') : null, rot:Math.random()*Math.PI });
       }
       superFX = { id:f.char.id, superType:sm.superType||'onion_tsunami', f, o, t:0, dur:2.3, color: sm.color || f.char.accentCol };
-      sfx.super(); shake(26, 1.0); say(sm.poem.replace(/"/g,''));
-      poemCard = { title:sm.name.toUpperCase(), titleZh:sm.nameZh, line:sm.poem, lineZh:sm.poemZh, src:sm.src, t:4.4, color: sm.color || f.char.accentCol };
+      sfx.super(); shake(26, 1.0);
+      if(cine.quoteEn && /[A-Za-z]/.test(cine.quoteEn)) say(cine.quoteEn, 'en');
+      else if(cine.quoteZh) say(cine.quoteZh, 'zh');
+      poemCard = { title:sm.name.toUpperCase(), titleZh:sm.nameZh, line:cine.quoteEn, lineZh:cine.quoteZh, src:cine.quoteSrc || sm.src, t:4.4, color: sm.color || f.char.accentCol };
     }
   }
 
