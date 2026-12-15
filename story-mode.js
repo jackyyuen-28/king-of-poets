@@ -2639,8 +2639,12 @@
   function winMission(delayOutro) {
     if (!state || state.done) return;
     state.done = true;
+    if (!SAVE.clearedActs) SAVE.clearedActs = {};
+    if (!SAVE.completedActs) SAVE.completedActs = {};
+    if (!SAVE.unlockedStories) SAVE.unlockedStories = {};
     const key = `${currentStory.id}:${state.act.id}`;
     SAVE.clearedActs[key] = true;
+    SAVE.completedActs[state.act.id] = true;
     if (activeActIdx === currentStory.acts.length - 1) SAVE.unlockedStories[currentStory.id] = true;
     persistSave(SAVE);
     toneSfx(780, 0.16, 'triangle', 0.14);
