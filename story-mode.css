@@ -345,3 +345,16 @@
   vertical-align: top;
 }
 .story-fact-table th { color: #ffd86b; }
+
+/* Story Mode v2: Per-Act Unique Gimmick Badge */
+.story-gimmick-pill {
+  display: inline-block;
+  margin: 4px 0 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0b1224;
+  background: linear-gradient(135deg, #ffd86b, #5ce1e6);
+  letter-spacing: 0.3px;
+}

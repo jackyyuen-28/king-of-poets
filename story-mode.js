@@ -130,17 +130,15 @@
             }
           ],
           mission: {
-            type: 'protect_ally',
-            duration: 40,
-            targetKills: 10,
-            maxInterrupts: 3,
+            type: 'seine_catch',
+            gimmickTag: '📜 塞納河撈詩・手稿追捕',
+            objectiveZh: '接住 8 頁飄落的金色法文手稿（同時揮擊驅散搶稿的憂鬱暗影，避開暗紅雜訊）',
+            objectiveEn: 'Catch 8 falling Golden Manuscript Pages while batting away Spleen Wraiths',
             allyId: 'baudelaire',
-            allyName: '波德萊爾（守護目標）',
-            wraithKind: 'dementor',
-            enemyLabel: '憂鬱之影',
-            banishPopup: '驅散憂鬱 +1',
-            interruptText: '波德萊爾被打斷！',
-            failReason: '波德萊爾被打斷 3 次，憂鬱吞沒了左岸！'
+            allyName: '波德萊爾',
+            enemyLabel: '憂鬱暗影',
+            targetPages: 8,
+            pageWords: ['Sous le pont', 'La Seine', 'Nos amours', 'La joie', 'La peine', 'Vienne la nuit', "Sonne l'heure", 'Je demeure']
           },
           outro: [
             {
@@ -178,15 +176,16 @@
             }
           ],
           mission: {
-            type: 'no_harm_crystals',
+            type: 'parry_duel',
+            gimmickTag: '🛡️ 布魯塞爾彈反・以彈破核',
+            objectiveZh: '按 S/↓ 防禦或揮擊彈反執念子彈，將子彈反彈擊碎 3 顆槍聲結晶（亦可跳斬結晶，勿傷兩位詩人）',
+            objectiveEn: 'Parry/reflect bullets with Block (S/↓) or Slash into the 3 Obsession Crystals',
+            crystalLabel: '槍聲執念結晶',
             targetCrystals: 3,
-            targetBlocks: 3,
-            crystalLabel: '執念結晶',
             poetPair: [
               { id: 'verlaine', name: '魏爾倫' },
               { id: 'rimbaud', name: '蘭波' }
-            ],
-            failReason: '體力耗盡，布魯塞爾的槍聲未散。'
+            ]
           },
           outro: [
             {
@@ -225,13 +224,12 @@
             }
           ],
           mission: {
-            type: 'combo_censors',
-            targetKills: 8,
-            wraithKind: 'censor',
-            enemyLabel: '審查暗影',
-            rejectPopup: '格式不合！',
-            breakPopup: '超現實粉碎！',
-            failReason: '被刻板格式淹沒了……'
+            type: 'calligramme_rain',
+            gimmickTag: '🌀 超現實反重力・浮空字母雨',
+            objectiveZh: '低重力跳台＋雙段跳！將 8 名刻板審查官打浮空，或以必殺／4連段震碎成法文字母雨',
+            objectiveEn: 'Low-gravity surreal arena! Launch & shatter 8 Censors via Air Hits, Specials, or 4+ Combos',
+            enemyLabel: '規訓審查官',
+            targetKills: 8
           },
           outro: [
             {
@@ -269,12 +267,12 @@
             }
           ],
           mission: {
-            type: 'boss_duel',
+            type: 'boss_mirabeau',
+            gimmickTag: '🕰️ 午夜十二響・時間靜止環',
+            objectiveZh: '與「不願放手的殘影」1v1 決戰！每 10 秒鐘響出現金色靜止環，站入光環免受倒流並 +35% 氣槽',
+            objectiveEn: '1v1 Duel! Step into the Golden Time-Anchor Ring before the Seine tide strikes for +35% POW',
             bossId: 'guillaume_apollinaire',
-            bossLabel: '執念殘影',
-            tideLabel: '🔔 午夜鐘聲潮汐！雙方氣槽 +20%',
-            rainText: "Il pleut des voix de femmes comme si elles étaient mortes même dans le souvenir ",
-            failReason: '你被自己的遺憾困在午夜的橋上了……'
+            bossLabel: '不願放手的殘影'
           },
           outro: [
             {
@@ -377,17 +375,14 @@
             }
           ],
           mission: {
-            type: 'protect_ally',
-            duration: 40,
-            targetKills: 10,
-            maxInterrupts: 3,
+            type: 'wine_rhythm',
+            gimmickTag: '🍶 斗酒詩百篇・醉意劍氣槽',
+            objectiveZh: '接取玉壺維持「醉意 50–100%」釋放超大青蓮劍氣！滿醉無敵 6 秒，斬破 12 隻俗吏暗影',
+            objectiveEn: 'Drink Jade Wine Gourds to keep Drunk Meter 50–100% for massive Sword Waves & clear 12 Wraiths',
             allyId: 'dufu',
-            allyName: '杜甫（守護目標）',
-            wraithKind: 'dementor',
-            enemyLabel: '仕途幻影',
-            banishPopup: '醉劍破妄 +1',
-            interruptText: '杜甫詩興被打斷！',
-            failReason: '仕途流言淹沒了酒肆！'
+            allyName: '杜甫',
+            enemyLabel: '俗吏暗影',
+            targetKills: 12
           },
           outro: [
             {
@@ -424,15 +419,24 @@
             }
           ],
           mission: {
-            type: 'no_harm_crystals',
-            targetCrystals: 3,
-            targetBlocks: 3,
-            crystalLabel: '功名結晶',
+            type: 'feihua_duel',
+            gimmickTag: '⚡ 曲江飛花令・動作對詩破邪',
+            objectiveZh: '看上方唐詩空缺，跳斬或以劍氣(L/F)射中正確的發光詩牌！答對 5 題引動全屏雷電破除心障',
+            objectiveEn: 'Read the Tang verse blank above & slash/shoot the correct floating Poetry Plaque 5 times!',
+            targetAnswers: 5,
             poetPair: [
-              { id: 'dufu', name: '杜甫' },
-              { id: 'gao_shi', name: '高適' }
+              { id: 'gao_shi', name: '高適' },
+              { id: 'dufu', name: '杜甫' }
             ],
-            failReason: '功名執念反噬，吹台風雪蔽日。'
+            questions: [
+              { verse: '舉頭望＿＿，低頭思故鄉', ans: '明月', decoys: ['浮雲', '長河'] },
+              { verse: '黃河之水＿＿來，奔流到海不復回', ans: '天上', decoys: ['雪山', '雲間'] },
+              { verse: '天生我材＿＿用，千金散盡還復來', ans: '必有', decoys: ['何所', '豈無'] },
+              { verse: '桃花潭水深＿＿，不及汪倫送我情', ans: '千尺', decoys: ['萬丈', '百尋'] },
+              { verse: '兩岸猿聲啼不住，輕舟已過＿＿山', ans: '萬重', decoys: ['千疊', '九重'] },
+              { verse: '孤帆遠影碧空盡，唯見＿＿天際流', ans: '長江', decoys: ['黃河', '湘水'] },
+              { verse: '抽刀斷水水更流，舉杯銷愁＿＿更愁', ans: '愁', decoys: ['酒', '夜'] }
+            ]
           },
           outro: [
             {
@@ -470,13 +474,12 @@
             }
           ],
           mission: {
-            type: 'combo_censors',
-            targetKills: 8,
-            wraithKind: 'censor',
-            enemyLabel: '僵化暗影',
-            rejectPopup: '格律不符！',
-            breakPopup: '狂草破格！',
-            failReason: '詩氣中斷，未能衝破宮門枷鎖……'
+            type: 'sword_lanterns',
+            gimmickTag: '🏮 元宵千燈陣・飛簷點燈連線',
+            objectiveZh: '踩上唐風屋檐雙段跳，揮劍同時點亮 6 盞長安詩燈連成金色星陣（小心風影吹熄燈火！）',
+            objectiveEn: 'Leap across Tang rooftops and light all 6 Chang’an Lanterns simultaneously to form a star array',
+            enemyLabel: '長安風影',
+            targetLanterns: 6
           },
           outro: [
             {
@@ -513,12 +516,12 @@
             }
           ],
           mission: {
-            type: 'boss_duel',
+            type: 'boss_changan',
+            gimmickTag: '🌙 水中撈月・對影成三人分身戰',
+            objectiveZh: '心魔李白會施展「對影成三人」分身！認準腳下帶金色月影的真身重擊破幻，假身一碰即爆',
+            objectiveEn: 'Spot the true Shadow Li Bai by the golden moon reflection beneath his feet during triple-clone phase!',
             bossId: 'libai',
-            bossLabel: '官袍執念李白',
-            tideLabel: '🍶 清酒明月潮！雙方氣槽 +20%',
-            rainText: '舉杯邀明月對影成三人天生我材必有用千金散盡還復來',
-            failReason: '你仍被長安虛名留住了腳步……'
+            bossLabel: '功名心魔·李白'
           },
           outro: [
             {
@@ -621,17 +624,15 @@
             }
           ],
           mission: {
-            type: 'protect_ally',
-            duration: 40,
-            targetKills: 10,
-            maxInterrupts: 3,
+            type: 'origami_morph',
+            gimmickTag: '🦢 摺紙魔法・推土機變玩具',
+            objectiveZh: '用重擊(K/R)或必殺(L/F)把 8 部灰色推土機變成摺紙玩具，並接住 6 顆記憶泡泡送回肥土鎮模型屋！',
+            objectiveEn: 'Morph 8 Bulldozers into Origami Toys (Heavy/Special) and collect 6 Memory Bubbles for the Model House',
             allyId: 'yeshi',
-            allyName: '也斯（守護目標）',
-            wraithKind: 'bulldozer',
+            allyName: '也斯',
             enemyLabel: '推土機暗影',
-            banishPopup: '變回紙摺玩具！',
-            interruptText: '也斯筆記被打斷！',
-            failReason: '舊邨記憶被推土機震碎了！'
+            targetMorphs: 8,
+            targetBubbles: 6
           },
           outro: [
             {
@@ -668,15 +669,12 @@
             }
           ],
           mission: {
-            type: 'no_harm_crystals',
-            targetCrystals: 3,
-            targetBlocks: 3,
-            crystalLabel: '拆遷結晶',
-            poetPair: [
-              { id: 'yeshi', name: '也斯' },
-              { id: 'xixi', name: '西西分身' }
-            ],
-            failReason: '城市圍板淹沒了記憶街角。'
+            type: 'sky_blocks',
+            gimmickTag: '🧱 浮城積木・半空跳台尋物記',
+            objectiveZh: '踩上漂浮彩色積木雙段跳，頂住遺忘強風（按 S/↓ 可穩住身形），收集 6 件香港日常信物！',
+            objectiveEn: 'Platform across bobbing sky blocks, brace against gusts (S/↓), and gather 6 HK everyday treasures',
+            targetItems: 6,
+            treasures: ['🚃 叮叮車票', '⛵ 舊紙船', '🔑 書店鑰匙', '🧸 手縫熊', '📮 舊郵票', '📷 老照片']
           },
           outro: [
             {
@@ -714,13 +712,12 @@
             }
           ],
           mission: {
-            type: 'combo_censors',
-            targetKills: 8,
-            wraithKind: 'bulldozer',
-            enemyLabel: '複製暗影',
-            rejectPopup: '太單調無效！',
-            breakPopup: '摺成紙玩具！',
-            failReason: '被千篇一律的廣告看板淹沒了……'
+            type: 'neon_poetry_rush',
+            gimmickTag: '🌃 霓虹街坊夜・點亮香港詩招牌',
+            objectiveZh: '跳躍揮擊或以必殺(L/F)點亮高空 6 塊香港文學霓虹招牌，同時擊碎遮擋招牌的灰色空洞廣告！',
+            objectiveEn: 'Slash or shoot Special (L/F) to illuminate all 6 HK Literary Neon Signs & smash grey ad shadows',
+            enemyLabel: '空洞廣告影',
+            signs: ['浮城書店', '肥土鎮冰室', '我城戲院', '白髮阿娥', '飛氈郵局', '象是笨蛋']
           },
           outro: [
             {
@@ -757,13 +754,13 @@
             }
           ],
           mission: {
-            type: 'boss_duel',
+            type: 'boss_floating',
+            gimmickTag: '✈️ 顛倒浮城・失重飛翔紙飛機戰',
+            objectiveZh: '每 11 秒浮城翻轉進入「失重漂浮」半空 360° 飛翔對決！接住紙鶴援護星辰，將灰色巨影摺成巨型紙飛機！',
+            objectiveEn: 'Every 11s gravity flips into Zero-G flight! Catch origami stars & fold the Grey Concrete Shadow!',
             bossId: 'xixi',
             bossWraith: 'bulldozer',
-            bossLabel: '推土機巨影',
-            tideLabel: '⛴ 維港渡輪鐘潮！雙方氣槽 +20%',
-            rainText: '紙船紙鶴浮城我城天星碼頭渡輪海風陽光記憶手藝街坊茶室霓虹舊邨',
-            failReason: '海霧掩蓋了碼頭鐘樓……'
+            bossLabel: '灰色推土巨影'
           },
           outro: [
             {
@@ -1290,7 +1287,7 @@
     state = {
       act,
       type: m.type,
-      phase: skipIntro ? 'play' : 'dialogue', // dialogue | play | outro_dialogue
+      phase: skipIntro ? 'play' : 'dialogue',
       dialogueQueue: skipIntro ? [] : act.intro.slice(),
       dialogueIdx: 0,
       t: 0,
@@ -1299,11 +1296,17 @@
       failed: false,
       failReason: '',
       bgSrc: act.stageImg,
+      hitstop: 0,
+      shakeT: 0,
+      shakeMag: 0,
+      sparks: [],
+      platforms: [],
       player: {
         id: currentStory.heroId,
         x: 280, y: FLOOR, vx: 0, vy: 0, dir: 1, hp: 100, maxHp: 100,
-        meter: 45, blocking: false, invuln: 0, atkT: 0, atkKind: '',
-        atkHitIds: new Set(), combo: 0, comboT: 0, hitstun: 0, hitFlash: 0, rollT: 0
+        meter: 50, blocking: false, invuln: 0, atkT: 0, atkKind: '',
+        atkHitIds: new Set(), combo: 0, comboT: 0, hitstun: 0, hitFlash: 0,
+        rollT: 0, jumpsLeft: 2, parryFlash: 0
       },
       enemies: [],
       crystals: [],
@@ -1311,41 +1314,157 @@
       popups: [],
       letterRain: [],
       origamiToys: [],
-      ambientDrops: Array.from({ length: 42 }, () => ({
-        x: Math.random() * W, y: Math.random() * H, sp: 260 + Math.random() * 240
+      ambientDrops: Array.from({ length: 44 }, () => ({
+        x: Math.random() * W, y: Math.random() * H, sp: 240 + Math.random() * 240
       })),
       kills: 0,
-      interrupts: 0,
       spawnTimer: 0.7,
       crystalsBroken: 0,
-      blocksDone: 0,
-      poetHits: 0,
-      bellTimer: 12,
+      parriesDone: 0,
+      bellTimer: 10,
+      timeRing: null,
       tideWave: null,
       boss: null,
-      poets: []
+      clones: [],
+      poets: [],
+      // Story 1 Act 1: Seine Catch
+      pages: [],
+      pagesCaught: 0,
+      pageStreak: 0,
+      // Story 2 Act 1: Wine Rhythm
+      drunk: 45,
+      drunkFrenzyT: 0,
+      wineDrops: [],
+      // Story 2 Act 2: Feihua-ling Action Quiz
+      quizIdx: 0,
+      quizAnswered: 0,
+      quizPlaques: [],
+      quizFlashT: 0,
+      quizLightningT: 0,
+      // Story 2 Act 3: Sword Lanterns
+      lanterns: [],
+      // Story 3 Act 1: Origami Morph + Bubbles
+      morphs: 0,
+      bubbles: [],
+      bubblesHome: 0,
+      // Story 3 Act 2: Sky Blocks Platformer
+      treasures: [],
+      treasuresGot: 0,
+      gustTimer: 5.5,
+      gustActiveT: 0,
+      gustDir: -1,
+      // Story 3 Act 3: Neon Poetry Rush
+      neonSigns: [],
+      // Story 3 Act 4: Zero-G Floating City Boss
+      zeroGT: 0,
+      craneTimer: 4.5,
+      craneStars: []
     };
 
-    if (m.type === 'no_harm_crystals') {
-      // Easy ground-attack / short-hop height so players immediately see & hit all 3 crystals
+    // Per-mechanic stage setup
+    if (m.type === 'seine_catch') {
+      state.player.x = W / 2;
+      state.spawnTimer = 0.5;
+    } else if (m.type === 'parry_duel') {
       state.crystals = [
-        { id: 'c1', x: 380, y: FLOOR - 135, hp: 3, maxHp: 3, flash: 0 },
-        { id: 'c2', x: 640, y: FLOOR - 145, hp: 3, maxHp: 3, flash: 0 },
-        { id: 'c3', x: 900, y: FLOOR - 135, hp: 3, maxHp: 3, flash: 0 }
+        { id: 'c1', x: 390, y: FLOOR - 145, hp: 4, maxHp: 4, flash: 0 },
+        { id: 'c2', x: 640, y: FLOOR - 195, hp: 4, maxHp: 4, flash: 0 },
+        { id: 'c3', x: 890, y: FLOOR - 145, hp: 4, maxHp: 4, flash: 0 }
       ];
       const pair = m.poetPair || [];
-      // Poets stand firmly on left & right flanks (no awkward skating/sliding!)
       state.poets = [
-        { id: pair[0].id, name: pair[0].name, x: 165, dir: 1 },
-        { id: pair[1].id, name: pair[1].name, x: 1115, dir: -1 }
+        { id: pair[0].id, name: pair[0].name, x: 145, dir: 1 },
+        { id: pair[1].id, name: pair[1].name, x: 1135, dir: -1 }
       ];
-      state.player.x = 520;
-    } else if (m.type === 'boss_duel') {
+      state.player.x = 640;
+      state.spawnTimer = 1.0;
+    } else if (m.type === 'calligramme_rain') {
+      state.platforms = [
+        { x: 240, y: FLOOR - 165, w: 220, baseY: FLOOR - 165, amp: 14, spd: 1.8, ph: 0, style: 'surreal' },
+        { x: 820, y: FLOOR - 165, w: 220, baseY: FLOOR - 165, amp: 14, spd: 1.8, ph: 2.1, style: 'surreal' },
+        { x: 520, y: FLOOR - 290, w: 240, baseY: FLOOR - 290, amp: 18, spd: 1.4, ph: 4.2, style: 'surreal' }
+      ];
+    } else if (m.type === 'boss_mirabeau') {
       state.boss = {
         id: m.bossId || currentStory.heroId,
-        x: 960, y: FLOOR, dir: -1, hp: 180, maxHp: 180,
+        x: 960, y: FLOOR, dir: -1, hp: 200, maxHp: 200,
         aiT: 0.7, atkT: 0, hitstun: 0, hitFlash: 0, atkDidHit: false
       };
+      state.bellTimer = 10;
+    } else if (m.type === 'wine_rhythm') {
+      state.drunk = 55;
+      state.player.x = 460;
+      state.spawnTimer = 0.6;
+    } else if (m.type === 'feihua_duel') {
+      const pair = m.poetPair || [];
+      state.poets = [
+        { id: pair[0].id, name: pair[0].name, x: 145, dir: 1 },
+        { id: pair[1].id, name: pair[1].name, x: 1135, dir: -1 }
+      ];
+      state.platforms = [
+        { x: 270, y: FLOOR - 145, w: 190, baseY: FLOOR - 145, amp: 0, spd: 0, ph: 0, style: 'tang' },
+        { x: 545, y: FLOOR - 145, w: 190, baseY: FLOOR - 145, amp: 0, spd: 0, ph: 0, style: 'tang' },
+        { x: 820, y: FLOOR - 145, w: 190, baseY: FLOOR - 145, amp: 0, spd: 0, ph: 0, style: 'tang' }
+      ];
+      state.player.x = 640;
+      spawnFeihuaRound();
+    } else if (m.type === 'sword_lanterns') {
+      state.platforms = [
+        { x: 180, y: FLOOR - 150, w: 230, baseY: FLOOR - 150, amp: 0, spd: 0, ph: 0, style: 'tang' },
+        { x: 525, y: FLOOR - 235, w: 230, baseY: FLOOR - 235, amp: 0, spd: 0, ph: 0, style: 'tang' },
+        { x: 870, y: FLOOR - 150, w: 230, baseY: FLOOR - 150, amp: 0, spd: 0, ph: 0, style: 'tang' }
+      ];
+      const lCoords = [
+        [210, FLOOR - 240], [420, FLOOR - 115], [640, FLOOR - 335],
+        [860, FLOOR - 115], [1070, FLOOR - 240], [640, FLOOR - 125]
+      ];
+      state.lanterns = lCoords.map((pt, i) => ({
+        id: 'L' + i, x: pt[0], y: pt[1], lit: false, litAt: 0, flash: 0
+      }));
+      state.spawnTimer = 1.6;
+    } else if (m.type === 'boss_changan') {
+      state.boss = {
+        id: m.bossId || currentStory.heroId,
+        x: 960, y: FLOOR, dir: -1, hp: 210, maxHp: 210,
+        aiT: 0.8, atkT: 0, hitstun: 0, hitFlash: 0, atkDidHit: false
+      };
+      state.bellTimer = 7.5;
+    } else if (m.type === 'origami_morph') {
+      state.player.x = 460;
+      state.spawnTimer = 0.6;
+    } else if (m.type === 'sky_blocks') {
+      state.platforms = [
+        { x: 140, y: FLOOR - 135, w: 210, baseY: FLOOR - 135, amp: 20, spd: 1.5, ph: 0.0, style: 'block', col: '#ff70a6' },
+        { x: 430, y: FLOOR - 245, w: 210, baseY: FLOOR - 245, amp: 24, spd: 1.8, ph: 1.6, style: 'block', col: '#5ce1e6' },
+        { x: 740, y: FLOOR - 180, w: 210, baseY: FLOOR - 180, amp: 22, spd: 1.6, ph: 3.1, style: 'block', col: '#ffd86b' },
+        { x: 960, y: FLOOR - 310, w: 210, baseY: FLOOR - 310, amp: 26, spd: 2.0, ph: 4.5, style: 'block', col: '#80ed99' }
+      ];
+      state.player.x = 240;
+      spawnNextTreasure();
+    } else if (m.type === 'neon_poetry_rush') {
+      state.platforms = [
+        { x: 180, y: FLOOR - 155, w: 240, baseY: FLOOR - 155, amp: 0, spd: 0, ph: 0, style: 'neon' },
+        { x: 520, y: FLOOR - 255, w: 240, baseY: FLOOR - 255, amp: 0, spd: 0, ph: 0, style: 'neon' },
+        { x: 860, y: FLOOR - 155, w: 240, baseY: FLOOR - 155, amp: 0, spd: 0, ph: 0, style: 'neon' }
+      ];
+      const names = m.signs || ['浮城書店', '肥土鎮冰室', '我城戲院', '白髮阿娥', '飛氈郵局', '象是笨蛋'];
+      const colors = ['#ff5ca8', '#5ce1e6', '#ffd86b', '#80ed99', '#c084fc', '#ff9f43'];
+      const coords = [
+        [240, FLOOR - 250], [420, FLOOR - 115], [640, FLOOR - 355],
+        [860, FLOOR - 115], [1040, FLOOR - 250], [640, FLOOR - 120]
+      ];
+      state.neonSigns = names.map((label, i) => ({
+        id: 'N' + i, label, col: colors[i % colors.length],
+        x: coords[i][0], y: coords[i][1], lit: false, flash: 0
+      }));
+      state.spawnTimer = 1.4;
+    } else if (m.type === 'boss_floating') {
+      state.boss = {
+        id: m.bossId || currentStory.heroId,
+        x: 960, y: FLOOR, dir: -1, hp: 210, maxHp: 210,
+        aiT: 0.7, atkT: 0, hitstun: 0, hitFlash: 0, atkDidHit: false
+      };
+      state.bellTimer = 9;
     }
 
     if (state.phase === 'dialogue') showCurrentDialogue();
@@ -1366,99 +1485,147 @@
 
   function showCurrentDialogue(silentRefresh) {
     if (!state) return;
-    const d = state.dialogueQueue[state.dialogueIdx];
-    if (!d) {
-      finishDialogue();
-      return;
-    }
-    state.bgSrc = d.stage || state.act.stageImg;
-    const box = document.getElementById('story-rpg-box');
-    if (box) box.classList.remove('hidden');
-    document.getElementById('rpg-portrait').src = d.portrait || currentStory.heroPortrait;
-    document.getElementById('rpg-name').textContent = d.speaker;
-    document.getElementById('rpg-role').textContent = `${d.role} (${state.dialogueIdx + 1}/${state.dialogueQueue.length})`;
-    document.getElementById('rpg-orig').textContent = `« ${(d.orig || '').replace(/\n/g, ' / ')} »`;
+    const item = state.dialogueQueue[state.dialogueIdx];
+    const box = document.getElementById('story-dialogue-box');
+    if (!item || !box) return;
+    box.classList.remove('hidden');
 
-    const zhEl = document.getElementById('rpg-zh');
-    const enEl = document.getElementById('rpg-en');
-    const narrEl = document.getElementById('rpg-narr');
-    const narrZh = d.narration || '';
-    const narrEn = d.narrationEn || NARRATION_EN[narrZh] || d.en || '';
+    if (item.stage) state.bgSrc = item.stage;
+
+    const por = document.getElementById('sd-portrait');
+    por.src = item.portrait || currentStory.heroPortrait;
+    document.getElementById('sd-speaker').textContent = item.speaker || '';
+    document.getElementById('sd-orig').textContent = item.orig || '';
+
+    const zhEl = document.getElementById('sd-zh');
+    const enEl = document.getElementById('sd-en');
+    zhEl.textContent = item.zh || '';
+    enEl.textContent = item.en || '';
 
     if (langMode === 'zh') {
       zhEl.style.display = currentStory.reciteLang === 'fr' ? 'block' : 'none';
-      zhEl.textContent = d.zh || '';
       enEl.style.display = 'none';
-      narrEl.textContent = narrZh;
     } else if (langMode === 'en') {
       zhEl.style.display = 'none';
-      enEl.style.display = 'block';
-      enEl.textContent = d.en || '';
-      narrEl.textContent = narrEn;
+      enEl.style.display = item.en ? 'block' : 'none';
     } else {
       zhEl.style.display = currentStory.reciteLang === 'fr' ? 'block' : 'none';
-      zhEl.textContent = d.zh || '';
-      enEl.style.display = 'block';
-      enEl.textContent = d.en || '';
-      narrEl.textContent = narrEn && narrEn !== narrZh ? `${narrZh}  /  ${narrEn}` : narrZh;
+      enEl.style.display = item.en ? 'block' : 'none';
     }
 
-    const nextBtn = document.getElementById('rpg-next');
-    if (nextBtn) {
-      nextBtn.textContent = (state.dialogueIdx + 1 < state.dialogueQueue.length)
-        ? (langMode === 'en' ? 'Next [SPACE] ▶' : '繼續 [SPACE] ▶')
-        : (state.phase === 'dialogue'
-          ? (langMode === 'en' ? 'Start Mission [SPACE] ⚔️' : '開始任務 [SPACE] ⚔️')
-          : (langMode === 'en' ? 'Next Act [SPACE] ▶' : '前往下一幕 [SPACE] ▶'));
-    }
-    if (!silentRefresh) speakVerse(d.orig || d.zh, currentStory.reciteLang);
+    const rBtn = document.getElementById('sd-recite');
+    rBtn.style.display = item.recite ? 'inline-block' : 'none';
+
+    const nextBtn = document.getElementById('sd-next');
+    const isLast = state.dialogueIdx >= state.dialogueQueue.length - 1;
+    nextBtn.textContent = !isLast
+      ? (langMode === 'en' ? 'Next [SPACE] ▶' : '繼續 [SPACE] ▶')
+      : (state.phase === 'dialogue'
+        ? (langMode === 'en' ? 'Start Mission [SPACE] ⚔️' : '開始任務 [SPACE] ⚔️')
+        : (langMode === 'en' ? 'Next Act [SPACE] ▶' : '前往下一幕 [SPACE] ▶'));
+
+    if (!silentRefresh && item.recite) speakVerse(item.recite, currentStory.reciteLang);
   }
 
   function hideDialogueBox() {
-    const box = document.getElementById('story-rpg-box');
+    const box = document.getElementById('story-dialogue-box');
     if (box) box.classList.add('hidden');
   }
 
   function advanceDialogue() {
     if (!state || (state.phase !== 'dialogue' && state.phase !== 'outro_dialogue')) return;
-    state.dialogueIdx++;
-    if (state.dialogueIdx >= state.dialogueQueue.length) {
-      finishDialogue();
-    } else {
+    if (state.dialogueIdx < state.dialogueQueue.length - 1) {
+      state.dialogueIdx++;
       showCurrentDialogue();
+    } else {
+      finishDialogue();
     }
   }
 
   function finishDialogue() {
     if (!state) return;
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
     hideDialogueBox();
     if (state.phase === 'dialogue') {
-      state.bgSrc = state.act.stageImg;
       state.phase = 'play';
-      clearInputs();
+      state.bgSrc = state.act.stageImg;
+      toneSfx(520, 0.14, 'triangle', 0.12);
     } else if (state.phase === 'outro_dialogue') {
-      if (activeActIdx + 1 < currentStory.acts.length) {
+      if (activeActIdx < currentStory.acts.length - 1) {
         launchAct(activeActIdx + 1, false);
       } else {
+        viewMode = 'hub';
         stopLoop();
-        viewMode = 'edu';
         render();
       }
     }
   }
 
   function addPopup(x, y, text, col) {
-    if (state) state.popups.push({ x, y, text, col: col || '#ffd86b', t: 1.05 });
+    if (!state) return;
+    state.popups.push({ x, y, text, col: col || '#ffe28a', t: 1.05 });
   }
+
+  function addSparks(x, y, col, count) {
+    if (!state) return;
+    const n = count || 10;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 90 + Math.random() * 260;
+      state.sparks.push({
+        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60,
+        col: col || '#ffd86b', r: 2.5 + Math.random() * 3.5, life: 0.35 + Math.random() * 0.25
+      });
+    }
+  }
+
+  function triggerShake(mag, dur) {
+    if (!state) return;
+    state.shakeMag = Math.max(state.shakeMag, mag || 7);
+    state.shakeT = Math.max(state.shakeT, dur || 0.16);
+  }
+
   function keyDown(list) { return list.some(k => heldKeys[k]); }
   function keyTap(list) { return list.some(k => justKeys[k]); }
+
+  function spawnFeihuaRound() {
+    const s = state; const m = s.act.mission;
+    const q = m.questions[s.quizIdx % m.questions.length];
+    const opts = [
+      { text: q.ans, correct: true },
+      { text: q.decoys[0], correct: false },
+      { text: q.decoys[1], correct: false }
+    ].sort(() => Math.random() - 0.5);
+    const xs = [360, 640, 920];
+    s.quizPlaques = opts.map((o, i) => ({
+      id: 'q' + s.quizIdx + '_' + i,
+      text: o.text,
+      correct: o.correct,
+      x: xs[i],
+      y: 120 + i * 24,
+      vy: 36 + Math.random() * 14,
+      flash: 0
+    }));
+  }
+
+  function spawnNextTreasure() {
+    const s = state; const m = s.act.mission;
+    const list = m.treasures || ['🚃 叮叮車票', '⛵ 舊紙船', '🔑 書店鑰匙', '🧸 手縫熊', '📮 舊郵票', '📷 老照片'];
+    if (s.treasuresGot >= list.length) return;
+    const plat = s.platforms[(s.treasuresGot + 1) % s.platforms.length];
+    s.treasures = [{
+      label: list[s.treasuresGot],
+      platIdx: (s.treasuresGot + 1) % s.platforms.length,
+      x: plat.x + plat.w / 2,
+      y: plat.y - 54
+    }];
+  }
 
   function updateStage(dt) {
     const s = state;
     s.t += dt;
 
-    // Ambient atmosphere (rain / moon dust / paper)
+    // Ambient atmosphere
     for (const d of s.ambientDrops) {
       d.y += d.sp * dt;
       d.x -= 55 * dt;
@@ -1469,6 +1636,12 @@
       lr.y += lr.vy * dt;
       if (lr.y > H + 30) { lr.y = -20; lr.x = Math.random() * (W + 140); }
     }
+    for (let i = s.sparks.length - 1; i >= 0; i--) {
+      const sp = s.sparks[i];
+      sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.vy += 420 * dt; sp.life -= dt;
+      if (sp.life <= 0) s.sparks.splice(i, 1);
+    }
+    if (s.shakeT > 0) s.shakeT -= dt;
 
     if (s.phase !== 'play') {
       if (keyTap(['Space', 'Enter'])) advanceDialogue();
@@ -1481,84 +1654,145 @@
       return;
     }
 
+    if (s.hitstop > 0) {
+      s.hitstop -= dt;
+      return;
+    }
+
     s.missionT += dt;
     const p = s.player;
     if (p.invuln > 0) p.invuln -= dt;
     if (p.hitstun > 0) p.hitstun -= dt;
     if (p.hitFlash > 0) p.hitFlash -= dt;
     if (p.rollT > 0) p.rollT -= dt;
+    if (p.parryFlash > 0) p.parryFlash -= dt;
     if (p.comboT > 0) {
       p.comboT -= dt;
       if (p.comboT <= 0) p.combo = 0;
     }
 
+    // Bobbing platforms
+    for (const pl of s.platforms) {
+      if (pl.amp) pl.y = pl.baseY + Math.sin(s.t * pl.spd + pl.ph) * pl.amp;
+    }
+
+    const isLowG = s.type === 'calligramme_rain';
+    const isZeroG = s.type === 'boss_floating' && s.zeroGT > 0;
     const moveL = keyDown(['KeyA', 'ArrowLeft']);
     const moveR = keyDown(['KeyD', 'ArrowRight']);
+    const moveU = keyDown(['KeyW', 'ArrowUp']);
+    const moveD = keyDown(['KeyS', 'ArrowDown']);
     const jumpTap = keyTap(['KeyW', 'ArrowUp']);
-    p.blocking = keyDown(['KeyS', 'ArrowDown']) && p.y >= FLOOR - 1 && p.atkT <= 0;
+    p.blocking = moveD && !isZeroG && p.atkT <= 0;
 
     if (p.hitstun <= 0 && p.atkT <= 0) {
-      const spd = p.blocking ? 95 : 410;
+      const spd = p.blocking ? 105 : (s.drunkFrenzyT > 0 ? 520 : 445);
       p.vx = ((moveR ? 1 : 0) - (moveL ? 1 : 0)) * spd;
       if (moveL && !moveR) p.dir = -1;
       if (moveR && !moveL) p.dir = 1;
-      if (jumpTap && p.y >= FLOOR - 1) {
-        p.vy = -780;
-        toneSfx(420, 0.08, 'sine', 0.08);
+
+      if (isZeroG) {
+        p.vy = ((moveD ? 1 : 0) - (moveU ? 1 : 0)) * 360;
+      } else if (jumpTap && p.jumpsLeft > 0) {
+        p.vy = isLowG ? -680 : -800;
+        p.jumpsLeft--;
+        addSparks(p.x, p.y - 10, '#a8e6ff', 5);
+        toneSfx(p.jumpsLeft === 1 ? 420 : 580, 0.08, 'sine', 0.08);
       }
+
       if (keyTap(['KeyI', 'KeyX'])) {
-        p.invuln = 0.38; p.rollT = 0.3;
-        p.vx = p.dir * 690;
+        p.invuln = 0.4; p.rollT = 0.3;
+        p.vx = p.dir * 720;
         p.atkT = 0.24; p.atkKind = 'roll';
+        addSparks(p.x, p.y - 60, '#5ce1e6', 6);
         toneSfx(520, 0.1, 'triangle', 0.09);
       } else if (keyTap(['KeyJ', 'KeyE'])) {
-        p.atkT = 0.24; p.atkKind = 'light'; p.atkHitIds.clear();
-        toneSfx(620, 0.06, 'square', 0.07);
+        p.atkT = 0.22; p.atkKind = 'light'; p.atkHitIds.clear();
+        if (s.type === 'wine_rhythm' && (s.drunk >= 50 || s.drunkFrenzyT > 0)) {
+          s.projectiles.push({ from: 'player', kind: 'wine_wave', x: p.x + p.dir * 65, y: p.y - 120, vx: p.dir * 780, vy: 0, dmg: 26, life: 0.9 });
+        }
+        toneSfx(640, 0.06, 'square', 0.07);
       } else if (keyTap(['KeyK', 'KeyR'])) {
-        p.atkT = 0.36; p.atkKind = 'heavy'; p.atkHitIds.clear();
+        p.atkT = 0.34; p.atkKind = 'heavy'; p.atkHitIds.clear();
+        if (s.type === 'wine_rhythm' && (s.drunk >= 50 || s.drunkFrenzyT > 0)) {
+          s.projectiles.push({ from: 'player', kind: 'wine_wave', x: p.x + p.dir * 70, y: p.y - 125, vx: p.dir * 820, vy: 0, dmg: 38, life: 1.05 });
+        }
         toneSfx(320, 0.11, 'sawtooth', 0.09);
       } else if (keyTap(['KeyL', 'KeyF'])) {
-        p.atkT = 0.38; p.atkKind = 'special'; p.atkHitIds.clear();
-        p.meter = Math.min(100, p.meter + 10);
-        s.projectiles.push({ from: 'player', kind: 'special', x: p.x + p.dir * 65, y: p.y - 125, vx: p.dir * 720, dmg: 22, life: 1.3 });
+        p.atkT = 0.35; p.atkKind = 'special'; p.atkHitIds.clear();
+        p.meter = Math.min(100, p.meter + 12);
+        const aimUp = moveU ? -360 : 0;
+        s.projectiles.push({ from: 'player', kind: 'special', x: p.x + p.dir * 65, y: p.y - 125, vx: p.dir * 740, vy: aimUp, dmg: 24, life: 1.3 });
         toneSfx(740, 0.14, 'triangle', 0.12);
       } else if (keyTap(['Space', 'KeyV']) && p.meter >= 100) {
         p.meter = 0;
-        p.atkT = 0.58; p.atkKind = 'super'; p.atkHitIds.clear(); p.invuln = 0.65;
-        s.projectiles.push({ from: 'player', kind: 'super', x: p.x + p.dir * 75, y: p.y - 135, vx: p.dir * 820, dmg: 54, life: 1.5 });
+        p.atkT = 0.54; p.atkKind = 'super'; p.atkHitIds.clear(); p.invuln = 0.7;
+        s.projectiles.push({ from: 'player', kind: 'super', x: p.x + p.dir * 75, y: p.y - 135, vx: p.dir * 840, vy: 0, dmg: 58, life: 1.5 });
         addPopup(p.x, p.y - 255, 'POETIC MAX SUPER!', '#5ce1e6');
+        addSparks(p.x, p.y - 120, '#5ce1e6', 20);
+        triggerShake(10, 0.25);
         toneSfx(880, 0.28, 'sawtooth', 0.15);
       }
     } else if (p.atkT > 0) {
       p.atkT -= dt;
-      if (p.atkKind !== 'roll') p.vx *= 0.85;
+      if (p.atkKind !== 'roll') p.vx *= 0.86;
     }
 
-    p.x = Math.max(64, Math.min(W - 64, p.x + p.vx * dt));
-    p.vy += 1880 * dt;
-    p.y += p.vy * dt;
-    if (p.y >= FLOOR) { p.y = FLOOR; p.vy = 0; }
+    const prevY = p.y;
+    p.x = Math.max(58, Math.min(W - 58, p.x + p.vx * dt));
+    if (isZeroG) {
+      p.y = Math.max(190, Math.min(FLOOR, p.y + p.vy * dt));
+      p.jumpsLeft = 2;
+    } else {
+      const grav = isLowG ? 980 : 1860;
+      p.vy += grav * dt;
+      p.y += p.vy * dt;
+      // Landing on floating platforms (drop-through if holding Down)
+      if (p.vy >= 0 && !moveD) {
+        for (const pl of s.platforms) {
+          if (p.x >= pl.x - 16 && p.x <= pl.x + pl.w + 16 && prevY <= pl.y + 12 && p.y >= pl.y) {
+            p.y = pl.y;
+            p.vy = 0;
+            p.jumpsLeft = 2;
+          }
+        }
+      }
+      if (p.y >= FLOOR) {
+        p.y = FLOOR; p.vy = 0; p.jumpsLeft = 2;
+      }
+    }
 
     for (let i = s.projectiles.length - 1; i >= 0; i--) {
       const pr = s.projectiles[i];
       pr.x += pr.vx * dt;
+      pr.y += (pr.vy || 0) * dt;
       pr.life -= dt;
-      if (pr.life <= 0 || pr.x < -80 || pr.x > W + 80) s.projectiles.splice(i, 1);
+      if (pr.life <= 0 || pr.x < -90 || pr.x > W + 90 || pr.y < -90 || pr.y > H + 90) s.projectiles.splice(i, 1);
     }
 
-    if (s.type === 'protect_ally') updateProtect(dt);
-    else if (s.type === 'no_harm_crystals') updateCrystals(dt);
-    else if (s.type === 'combo_censors') updateCensors(dt);
-    else if (s.type === 'boss_duel') updateBoss(dt);
+    // Dispatch to the 12 distinct poetic mechanics!
+    if (s.type === 'seine_catch') updateSeineCatch(dt);
+    else if (s.type === 'parry_duel') updateParryDuel(dt);
+    else if (s.type === 'calligramme_rain') updateCalligrammeRain(dt);
+    else if (s.type === 'boss_mirabeau') updateBossMirabeau(dt);
+    else if (s.type === 'wine_rhythm') updateWineRhythm(dt);
+    else if (s.type === 'feihua_duel') updateFeihuaDuel(dt);
+    else if (s.type === 'sword_lanterns') updateSwordLanterns(dt);
+    else if (s.type === 'boss_changan') updateBossChangan(dt);
+    else if (s.type === 'origami_morph') updateOrigamiMorph(dt);
+    else if (s.type === 'sky_blocks') updateSkyBlocks(dt);
+    else if (s.type === 'neon_poetry_rush') updateNeonRush(dt);
+    else if (s.type === 'boss_floating') updateBossFloating(dt);
 
     for (let i = s.popups.length - 1; i >= 0; i--) {
-      s.popups[i].y -= 44 * dt;
+      s.popups[i].y -= 46 * dt;
       s.popups[i].t -= dt;
       if (s.popups[i].t <= 0) s.popups.splice(i, 1);
     }
     for (let i = s.origamiToys.length - 1; i >= 0; i--) {
       const t = s.origamiToys[i];
-      t.y -= 38 * dt;
+      t.x += (t.vx || 0) * dt;
+      t.y -= 42 * dt;
       t.life -= dt;
       if (t.life <= 0) s.origamiToys.splice(i, 1);
     }
@@ -1568,416 +1802,969 @@
   function playerMeleeBox() {
     const p = state.player;
     if (p.atkT <= 0 || p.atkKind === 'roll') return null;
-    const range = p.atkKind === 'heavy' ? 175 : (p.atkKind === 'light' ? 140 : 165);
-    return {
-      x1: p.dir > 0 ? p.x : p.x - range,
-      x2: p.dir > 0 ? p.x + range : p.x,
-      y1: p.y - 245,
-      y2: p.y + 10
-    };
-  }
-  function boxHits(b, x, y, r) {
-    return b && x + r >= b.x1 && x - r <= b.x2 && y + r >= b.y1 && y - r <= b.y2;
+    const range = p.atkKind === 'heavy' ? 185 : (p.atkKind === 'light' ? 150 : 175);
+    const x1 = p.dir > 0 ? p.x - 16 : p.x - range;
+    const x2 = p.dir > 0 ? p.x + range : p.x + 16;
+    return { x1, x2, y1: p.y - 245, y2: p.y + 12 };
   }
 
-  function updateProtect(dt) {
+  function boxHits(b, x, y, r) {
+    if (!b) return false;
+    return x + r >= b.x1 && x - r <= b.x2 && y + r >= b.y1 && y - r <= b.y2;
+  }
+
+  // ── STORY 1 ACT 1: Seine Manuscript Catch & Wraith Bat ──────────────────────
+  function updateSeineCatch(dt) {
     const s = state; const m = s.act.mission; const p = s.player;
     s.spawnTimer -= dt;
-    if (s.spawnTimer <= 0 && s.enemies.length < 5) {
-      s.spawnTimer = 1.9;
-      const fromLeft = Math.random() < 0.5;
+    if (s.spawnTimer <= 0) {
+      s.spawnTimer = 1.35;
+      const isBad = Math.random() < 0.28;
+      const words = m.pageWords || ['La Seine', 'Je demeure'];
+      s.pages.push({
+        id: Math.random(),
+        x: 130 + Math.random() * (W - 260),
+        y: 80,
+        vy: isBad ? 155 : (105 + Math.random() * 45),
+        sway: Math.random() * 6,
+        bad: isBad,
+        word: isBad ? '憂鬱雜訊' : words[s.pagesCaught % words.length]
+      });
+      if (s.enemies.length < 3 && Math.random() < 0.65) {
+        const fromL = Math.random() < 0.5;
+        s.enemies.push({ id: Math.random(), x: fromL ? 35 : W - 35, y: FLOOR, dir: fromL ? 1 : -1, hp: 2, spd: 120, flash: 0, kind: 'spleen' });
+      }
+    }
+
+    const box = playerMeleeBox();
+    for (let i = s.pages.length - 1; i >= 0; i--) {
+      const pg = s.pages[i];
+      pg.y += pg.vy * dt;
+      pg.x += Math.sin(s.t * 3 + pg.sway) * 55 * dt;
+      const hitByPlayer = Math.hypot(pg.x - p.x, pg.y - (p.y - 115)) < 68;
+      const hitBySlash = !pg.bad && boxHits(box, pg.x, pg.y, 44);
+      if (hitByPlayer || hitBySlash) {
+        if (pg.bad) {
+          if (p.invuln <= 0 && !p.blocking) {
+            p.hp -= 10; p.hitFlash = 0.25; p.invuln = 0.6; s.pageStreak = 0;
+            addPopup(p.x, p.y - 200, '憂鬱干擾 -10', '#ff6b81');
+            triggerShake(6, 0.15); toneSfx(180, 0.14, 'sawtooth', 0.1);
+          } else {
+            addPopup(pg.x, pg.y - 20, '彈開雜訊!', '#5ce1e6');
+            toneSfx(520, 0.08, 'triangle', 0.08);
+          }
+        } else {
+          s.pagesCaught++; s.pageStreak++;
+          p.meter = Math.min(100, p.meter + 18);
+          addPopup(pg.x, pg.y - 20, `📜 接住「${pg.word}」${s.pageStreak >= 3 ? ' ×' + s.pageStreak : ''}`, '#ffd86b');
+          addSparks(pg.x, pg.y, '#ffd86b', 12);
+          toneSfx(540 + s.pageStreak * 45, 0.12, 'triangle', 0.12);
+        }
+        s.pages.splice(i, 1);
+        continue;
+      }
+      if (pg.y > FLOOR + 10) s.pages.splice(i, 1);
+    }
+
+    for (let i = s.enemies.length - 1; i >= 0; i--) {
+      const e = s.enemies[i];
+      if (e.flash > 0) e.flash -= dt;
+      // Chase nearest good page or player
+      const target = s.pages.find(pg => !pg.bad) || p;
+      const dx = target.x - e.x;
+      e.dir = dx >= 0 ? 1 : -1;
+      e.x += e.dir * e.spd * dt;
+
+      if (boxHits(box, e.x, e.y - 110, 62) && !p.atkHitIds.has(e.id)) {
+        p.atkHitIds.add(e.id); e.hp -= 2; e.flash = 0.2; e.x -= e.dir * 40;
+        p.combo++; p.comboT = 2.5; s.hitstop = 0.03; addSparks(e.x, e.y - 110, '#c084fc', 8);
+        toneSfx(480, 0.08, 'triangle', 0.1);
+      }
+      for (let j = s.projectiles.length - 1; j >= 0; j--) {
+        const pr = s.projectiles[j];
+        if (pr.from === 'player' && Math.abs(pr.x - e.x) < 68 && Math.abs(pr.y - (e.y - 115)) < 110) {
+          e.hp -= 3; e.flash = 0.2; if (pr.kind !== 'super') s.projectiles.splice(j, 1);
+        }
+      }
+      if (e.hp <= 0) {
+        s.kills++; addPopup(e.x, e.y - 170, '驅散暗影!', '#c084fc');
+        s.enemies.splice(i, 1); continue;
+      }
+      if (Math.abs(e.x - p.x) < 42 && p.y > FLOOR - 65 && p.invuln <= 0 && !p.blocking) {
+        p.hp -= 8; p.hitFlash = 0.22; p.invuln = 0.6;
+        addPopup(p.x, p.y - 190, '-8', '#ff6b81');
+      }
+    }
+
+    if (p.hp <= 0) failMission('體力耗盡，手稿被塞納河水沖散了。');
+    else if (s.pagesCaught >= m.targetPages) winMission(false);
+  }
+
+  // ── STORY 1 ACT 2: Brussels Bullet-Parry Crystal Breaker ────────────────────
+  function updateParryDuel(dt) {
+    const s = state; const m = s.act.mission; const p = s.player;
+    s.spawnTimer -= dt;
+    if (s.spawnTimer <= 0) {
+      s.spawnTimer = 1.65;
+      const fromL = Math.random() < 0.5;
+      const yOff = Math.random() < 0.5 ? (FLOOR - 125) : (FLOOR - 155);
+      s.projectiles.push({
+        from: 'enemy', kind: 'bullet',
+        x: fromL ? 200 : W - 200, y: yOff,
+        vx: (fromL ? 1 : -1) * 390, vy: 0, dmg: 10, life: 3.4
+      });
+      toneSfx(260, 0.08, 'sawtooth', 0.08);
+    }
+
+    const box = playerMeleeBox();
+    // Direct slash/projectile on crystals
+    for (let i = s.crystals.length - 1; i >= 0; i--) {
+      const c = s.crystals[i];
+      if (c.flash > 0) c.flash -= dt;
+      if (boxHits(box, c.x, c.y, 64) && !p.atkHitIds.has(c.id)) {
+        p.atkHitIds.add(c.id);
+        c.hp -= (p.atkKind === 'heavy' || p.atkKind === 'special') ? 2 : 1;
+        c.flash = 0.22; p.meter = Math.min(100, p.meter + 12);
+        addSparks(c.x, c.y, '#5ce1e6', 10); toneSfx(620, 0.09, 'triangle', 0.11);
+      }
+      for (let j = s.projectiles.length - 1; j >= 0; j--) {
+        const pr = s.projectiles[j];
+        if ((pr.from === 'player' || pr.from === 'parry') && Math.hypot(pr.x - c.x, pr.y - c.y) < 75) {
+          c.hp -= pr.from === 'parry' ? 3 : 2;
+          c.flash = 0.28;
+          addPopup(c.x, c.y - 45, pr.from === 'parry' ? '⚡ 彈反爆裂!' : '結晶龜裂', '#ffd86b');
+          addSparks(c.x, c.y, '#ffd86b', 16);
+          if (pr.kind !== 'super') s.projectiles.splice(j, 1);
+        }
+      }
+      if (c.hp <= 0) {
+        s.crystalsBroken++;
+        addPopup(c.x, c.y - 50, '✨ 執念結晶粉碎!', '#5ce1e6');
+        addSparks(c.x, c.y, '#5ce1e6', 22); triggerShake(9, 0.2);
+        toneSfx(860, 0.2, 'sine', 0.14);
+        s.crystals.splice(i, 1);
+      }
+    }
+
+    // Check enemy bullets vs Player Parry (Block / Slash / Roll)
+    for (let i = s.projectiles.length - 1; i >= 0; i--) {
+      const pr = s.projectiles[i];
+      if (pr.from !== 'enemy') continue;
+      const dist = Math.hypot(pr.x - p.x, pr.y - (p.y - 125));
+      if (dist < 76) {
+        if (p.blocking || p.atkT > 0 || p.rollT > 0) {
+          // PARRY REFLECT straight toward nearest crystal!
+          pr.from = 'parry';
+          pr.kind = 'parry_bolt';
+          const tgt = s.crystals[0];
+          if (tgt) {
+            const ang = Math.atan2(tgt.y - pr.y, tgt.x - pr.x);
+            pr.vx = Math.cos(ang) * 760;
+            pr.vy = Math.sin(ang) * 760;
+          } else {
+            pr.vx = -pr.vx * 1.6;
+          }
+          pr.life = 1.6;
+          s.parriesDone++;
+          p.meter = Math.min(100, p.meter + 24);
+          p.parryFlash = 0.28;
+          s.hitstop = 0.055;
+          triggerShake(7, 0.14);
+          addSparks(pr.x, pr.y, '#ffd86b', 16);
+          addPopup(p.x, p.y - 220, '⚡ PERFECT PARRY! 彈反!', '#ffd86b');
+          toneSfx(940, 0.14, 'sine', 0.15);
+        } else if (p.invuln <= 0) {
+          p.hp -= 10; p.hitFlash = 0.25; p.invuln = 0.65;
+          addPopup(p.x, p.y - 200, '按 S/↓ 可彈反子彈!', '#ff6b81');
+          triggerShake(6, 0.15); toneSfx(190, 0.14, 'sawtooth', 0.11);
+          s.projectiles.splice(i, 1);
+        }
+      }
+    }
+
+    if (p.hp <= 0) failMission('被失控執念彈幕擊倒了，試試按 S/↓ 彈反！');
+    else if (s.crystals.length === 0) winMission(false);
+  }
+
+  // ── STORY 1 ACT 3: Low-Gravity Surreal Air-Combo Censors ────────────────────
+  function updateCalligrammeRain(dt) {
+    const s = state; const m = s.act.mission; const p = s.player;
+    s.spawnTimer -= dt;
+    if (s.spawnTimer <= 0 && s.enemies.length < 4) {
+      s.spawnTimer = 1.75;
+      const fromL = Math.random() < 0.5;
+      const onPlat = Math.random() < 0.45 && s.platforms.length;
+      const pl = onPlat ? s.platforms[Math.floor(Math.random() * s.platforms.length)] : null;
       s.enemies.push({
-        id: Math.random(), x: fromLeft ? 30 : W - 30, y: FLOOR,
-        dir: fromLeft ? 1 : -1, hp: 2, maxHp: 2, speed: 120 + Math.random() * 55,
-        label: m.enemyLabel, kind: m.wraithKind || 'dementor', flash: 0
+        id: Math.random(),
+        x: pl ? (pl.x + pl.w / 2) : (fromL ? 45 : W - 45),
+        y: pl ? pl.y : FLOOR,
+        vy: 0, dir: fromL ? 1 : -1, hp: 3, spd: 95, flash: 0, kind: 'censor', launched: false
       });
     }
-    const mb = playerMeleeBox();
+
+    const box = playerMeleeBox();
+    for (let i = s.enemies.length - 1; i >= 0; i--) {
+      const e = s.enemies[i];
+      if (e.flash > 0) e.flash -= dt;
+      if (e.y < FLOOR || e.vy < 0) {
+        e.vy += 860 * dt;
+        e.y += e.vy * dt;
+        if (e.y >= FLOOR) { e.y = FLOOR; e.vy = 0; e.launched = false; }
+      } else {
+        const dx = p.x - e.x;
+        e.dir = dx >= 0 ? 1 : -1;
+        if (Math.abs(dx) > 55) e.x += e.dir * e.spd * dt;
+      }
+
+      if (boxHits(box, e.x, e.y - 115, 66) && !p.atkHitIds.has(e.id)) {
+        p.atkHitIds.add(e.id);
+        p.combo++; p.comboT = 3.2;
+        p.meter = Math.min(100, p.meter + 15);
+        e.flash = 0.22;
+        const isAirOrBreak = p.y < FLOOR - 25 || e.launched || p.atkKind === 'special' || p.atkKind === 'super' || p.combo >= 4;
+        if (isAirOrBreak) {
+          e.hp -= 3;
+          s.hitstop = 0.04; triggerShake(6, 0.12);
+          addSparks(e.x, e.y - 110, '#c084fc', 14);
+        } else {
+          // First hit launches censor into low-G juggle!
+          e.vy = -520; e.launched = true; e.hp -= 1;
+          addPopup(e.x, e.y - 190, '浮空! 空中追擊震碎!', '#5ce1e6');
+          toneSfx(520, 0.1, 'sine', 0.1);
+        }
+      }
+
+      for (let j = s.projectiles.length - 1; j >= 0; j--) {
+        const pr = s.projectiles[j];
+        if (pr.from === 'player' && Math.abs(pr.x - e.x) < 72 && Math.abs(pr.y - (e.y - 115)) < 120) {
+          e.hp -= 3; e.flash = 0.25; p.combo++; p.comboT = 3.2;
+          if (pr.kind !== 'super') s.projectiles.splice(j, 1);
+        }
+      }
+
+      if (e.hp <= 0) {
+        s.kills++;
+        addPopup(e.x, e.y - 190, `✨ 圖象詩破格! (${s.kills}/${m.targetKills})`, '#ffd86b');
+        const chars = 'ILPLEUTSOUSLEPONTMIRABEAU';
+        for (let k = 0; k < 6; k++) {
+          s.letterRain.push({ x: e.x + (Math.random() - 0.5) * 90, y: e.y - 120, vy: 110 + Math.random() * 110, ch: chars[Math.floor(Math.random() * chars.length)] });
+        }
+        toneSfx(780, 0.13, 'triangle', 0.12);
+        s.enemies.splice(i, 1);
+        continue;
+      }
+
+      if (Math.abs(e.x - p.x) < 42 && Math.abs(e.y - p.y) < 55 && p.invuln <= 0 && !p.blocking) {
+        p.hp -= 8; p.hitFlash = 0.22; p.invuln = 0.65;
+        addPopup(p.x, p.y - 195, '-8', '#ff6b81');
+      }
+    }
+
+    if (p.hp <= 0) failMission('被審查暗影壓制了，善用低重力跳躍與必殺技！');
+    else if (s.kills >= m.targetKills) winMission(false);
+  }
+
+  // ── STORY 1 ACT 4: Mirabeau Midnight Bell Time-Anchor Boss ──────────────────
+  function updateBossMirabeau(dt) {
+    const s = state; const p = s.player; const b = s.boss;
+    if (!b) return;
+    s.bellTimer -= dt;
+    if (s.bellTimer <= 3.0 && !s.timeRing) {
+      s.timeRing = { x: 260 + Math.random() * (W - 520), r: 95 };
+      addPopup(s.timeRing.x, FLOOR - 180, '🕰️ 鐘響將至！快站進金色靜止環！', '#ffd86b');
+      toneSfx(660, 0.16, 'sine', 0.12);
+    }
+    if (s.bellTimer <= 0) {
+      s.bellTimer = 10;
+      const inRing = s.timeRing && Math.abs(p.x - s.timeRing.x) < s.timeRing.r;
+      s.tideWave = { t: 1.0 };
+      if (inRing) {
+        p.meter = Math.min(100, p.meter + 35);
+        p.hp = Math.min(p.maxHp, p.hp + 8);
+        b.hitstun = 1.1;
+        addPopup(p.x, p.y - 230, '🕰️ 時間靜止！+35% POW & 殘影僵直！', '#ffd86b');
+        addSparks(p.x, p.y - 100, '#ffd86b', 20);
+        toneSfx(880, 0.25, 'sine', 0.15);
+      } else {
+        p.x = Math.max(80, p.x - 170);
+        addPopup(W / 2, 160, '🌊 塞納河倒流推開了你！', '#5ce1e6');
+        triggerShake(9, 0.25);
+        toneSfx(210, 0.3, 'sine', 0.14);
+      }
+      s.timeRing = null;
+    }
+    if (s.tideWave) { s.tideWave.t -= dt; if (s.tideWave.t <= 0) s.tideWave = null; }
+    runStandardBossCombat(dt, () => {
+      const chars = 'ILPLEUTDESVOIXDEFEMMESCOMME';
+      s.letterRain = Array.from({ length: 48 }, () => ({
+        x: Math.random() * W, y: Math.random() * H * 0.4,
+        vy: 140 + Math.random() * 140, ch: chars[Math.floor(Math.random() * chars.length)]
+      }));
+      winMission(true);
+    });
+  }
+
+  // ── STORY 2 ACT 1: Li Bai Drunk Meter Sword Waves ───────────────────────────
+  function updateWineRhythm(dt) {
+    const s = state; const m = s.act.mission; const p = s.player;
+    if (s.drunkFrenzyT > 0) {
+      s.drunkFrenzyT -= dt;
+      p.invuln = Math.max(p.invuln, 0.15);
+      if (s.drunkFrenzyT <= 0) s.drunk = 65;
+    } else {
+      s.drunk = Math.max(0, s.drunk - 3.6 * dt);
+    }
+
+    s.spawnTimer -= dt;
+    if (s.spawnTimer <= 0) {
+      s.spawnTimer = 1.4;
+      const isSeal = Math.random() < 0.26;
+      s.wineDrops.push({
+        id: Math.random(), x: 130 + Math.random() * (W - 260), y: 80,
+        vy: 125 + Math.random() * 45, bad: isSeal
+      });
+      if (s.enemies.length < 4) {
+        const fromL = Math.random() < 0.5;
+        s.enemies.push({ id: Math.random(), x: fromL ? 35 : W - 35, y: FLOOR, dir: fromL ? 1 : -1, hp: 3, spd: 112, flash: 0, kind: 'spleen' });
+      }
+    }
+
+    const box = playerMeleeBox();
+    for (let i = s.wineDrops.length - 1; i >= 0; i--) {
+      const w = s.wineDrops[i];
+      w.y += w.vy * dt;
+      if (Math.hypot(w.x - p.x, w.y - (p.y - 115)) < 68 || (!w.bad && boxHits(box, w.x, w.y, 40))) {
+        if (w.bad) {
+          s.drunk = Math.max(0, s.drunk - 16);
+          addPopup(w.x, w.y - 20, '俗印解酒 -16%', '#ff6b81');
+          toneSfx(200, 0.1, 'sawtooth', 0.08);
+        } else {
+          s.drunk = Math.min(100, s.drunk + 26);
+          p.hp = Math.min(p.maxHp, p.hp + 8);
+          p.meter = Math.min(100, p.meter + 15);
+          addSparks(w.x, w.y, '#80ed99', 12);
+          if (s.drunk >= 100 && s.drunkFrenzyT <= 0) {
+            s.drunkFrenzyT = 6.0;
+            addPopup(p.x, p.y - 240, '🍶 斗酒詩百篇！6秒醉仙無敵狂劍！', '#ffd86b');
+            triggerShake(9, 0.22); toneSfx(820, 0.22, 'triangle', 0.15);
+          } else {
+            addPopup(w.x, w.y - 20, '🍶 玉壺佳釀！醉意 +26%', '#80ed99');
+            toneSfx(620, 0.1, 'sine', 0.11);
+          }
+        }
+        s.wineDrops.splice(i, 1); continue;
+      }
+      if (w.y > FLOOR + 10) s.wineDrops.splice(i, 1);
+    }
+
+    for (let i = s.enemies.length - 1; i >= 0; i--) {
+      const e = s.enemies[i];
+      if (e.flash > 0) e.flash -= dt;
+      const dx = p.x - e.x; e.dir = dx >= 0 ? 1 : -1;
+      e.x += e.dir * e.spd * dt;
+
+      if (boxHits(box, e.x, e.y - 110, 68) && !p.atkHitIds.has(e.id)) {
+        p.atkHitIds.add(e.id);
+        e.hp -= (s.drunk >= 50 || s.drunkFrenzyT > 0) ? 3 : 1;
+        e.flash = 0.2; e.x -= e.dir * 55; p.combo++; p.comboT = 2.6;
+        addSparks(e.x, e.y - 110, '#5ce1e6', 10); toneSfx(520, 0.08, 'triangle', 0.1);
+      }
+      for (let j = s.projectiles.length - 1; j >= 0; j--) {
+        const pr = s.projectiles[j];
+        if (pr.from === 'player' && Math.abs(pr.x - e.x) < 76 && Math.abs(pr.y - (e.y - 115)) < 120) {
+          e.hp -= 3; e.flash = 0.2; addSparks(e.x, e.y - 110, '#5ce1e6', 10);
+          if (pr.kind !== 'super' && pr.kind !== 'wine_wave') s.projectiles.splice(j, 1);
+        }
+      }
+      if (e.hp <= 0) {
+        s.kills++; addPopup(e.x, e.y - 180, `青蓮劍斬 (${s.kills}/${m.targetKills})`, '#5ce1e6');
+        s.enemies.splice(i, 1); continue;
+      }
+      if (Math.abs(e.x - p.x) < 42 && p.y > FLOOR - 65 && p.invuln <= 0 && !p.blocking) {
+        p.hp -= 8; p.hitFlash = 0.22; p.invuln = 0.65;
+        addPopup(p.x, p.y - 195, '-8', '#ff6b81');
+      }
+    }
+
+    if (p.hp <= 0) failMission('體力不支，記得多接長安玉壺回血兼發劍氣！');
+    else if (s.kills >= m.targetKills) winMission(false);
+  }
+
+  // ── STORY 2 ACT 2: Feihua-ling Action Tang-Poetry Slashing ──────────────────
+  function updateFeihuaDuel(dt) {
+    const s = state; const m = s.act.mission; const p = s.player;
+    if (s.quizFlashT > 0) s.quizFlashT -= dt;
+    if (s.quizLightningT > 0) s.quizLightningT -= dt;
+
+    const box = playerMeleeBox();
+    let roundDone = false;
+    for (let i = s.quizPlaques.length - 1; i >= 0; i--) {
+      const q = s.quizPlaques[i];
+      q.y += q.vy * dt;
+      if (q.y > FLOOR - 80) { q.y = 120; } // loop gently so never soft-locks!
+
+      let hit = boxHits(box, q.x, q.y, 68);
+      for (let j = s.projectiles.length - 1; j >= 0; j--) {
+        const pr = s.projectiles[j];
+        if (pr.from === 'player' && Math.hypot(pr.x - q.x, pr.y - q.y) < 76) {
+          hit = true; s.projectiles.splice(j, 1); break;
+        }
+      }
+
+      if (hit) {
+        if (q.correct) {
+          s.quizAnswered++; s.quizIdx++;
+          s.quizLightningT = 0.45;
+          p.meter = Math.min(100, p.meter + 25);
+          p.hp = Math.min(p.maxHp, p.hp + 6);
+          addPopup(q.x, q.y - 30, `⚡ 飛花令命中！「${q.text}」 (${s.quizAnswered}/${m.targetAnswers})`, '#ffd86b');
+          addSparks(q.x, q.y, '#ffd86b', 24);
+          triggerShake(9, 0.22);
+          toneSfx(880, 0.2, 'triangle', 0.15);
+          roundDone = true;
+          break;
+        } else {
+          p.hp -= 12; p.hitFlash = 0.25; s.quizFlashT = 0.3;
+          addPopup(q.x, q.y - 30, `✕ 誤斬「${q.text}」 -12`, '#ff6b81');
+          triggerShake(7, 0.16);
+          toneSfx(180, 0.18, 'sawtooth', 0.13);
+          s.quizPlaques.splice(i, 1);
+        }
+      }
+    }
+
+    if (p.hp <= 0) { failMission('飛花令失手過多，看清上方詩句空缺再出劍！'); return; }
+    if (s.quizAnswered >= m.targetAnswers) { winMission(false); return; }
+    if (roundDone) spawnFeihuaRound();
+  }
+
+  // ── STORY 2 ACT 3: Chang'an Rooftop Sky-Lantern Constellation ───────────────
+  function updateSwordLanterns(dt) {
+    const s = state; const p = s.player;
+    const box = playerMeleeBox();
+
+    for (const l of s.lanterns) {
+      if (l.flash > 0) l.flash -= dt;
+      let hit = boxHits(box, l.x, l.y, 58) && !p.atkHitIds.has(l.id);
+      for (let j = s.projectiles.length - 1; j >= 0; j--) {
+        const pr = s.projectiles[j];
+        if (pr.from === 'player' && Math.hypot(pr.x - l.x, pr.y - l.y) < 62) {
+          hit = true; if (pr.kind !== 'super') s.projectiles.splice(j, 1); break;
+        }
+      }
+      if (hit && !l.lit) {
+        p.atkHitIds.add(l.id);
+        l.lit = true; l.litAt = s.t; l.flash = 0.35;
+        p.meter = Math.min(100, p.meter + 18);
+        addSparks(l.x, l.y, '#ffd86b', 16);
+        addPopup(l.x, l.y - 40, '🏮 點亮長安燈！', '#ffd86b');
+        toneSfx(640 + s.lanterns.filter(x => x.lit).length * 70, 0.14, 'sine', 0.13);
+      }
+    }
+
+    s.spawnTimer -= dt;
+    if (s.spawnTimer <= 0 && s.enemies.length < 3) {
+      s.spawnTimer = 2.6;
+      const fromL = Math.random() < 0.5;
+      s.enemies.push({ id: Math.random(), x: fromL ? 30 : W - 30, y: FLOOR - 140 - Math.random() * 160, dir: fromL ? 1 : -1, hp: 2, spd: 88, flash: 0, kind: 'spleen' });
+    }
+
+    for (let i = s.enemies.length - 1; i >= 0; i--) {
+      const e = s.enemies[i];
+      if (e.flash > 0) e.flash -= dt;
+      const litL = s.lanterns.find(x => x.lit);
+      const tgt = litL || { x: p.x, y: p.y - 100 };
+      const ang = Math.atan2(tgt.y - e.y, tgt.x - e.x);
+      e.x += Math.cos(ang) * e.spd * dt;
+      e.y += Math.sin(ang) * e.spd * dt;
+      e.dir = Math.cos(ang) >= 0 ? 1 : -1;
+
+      if (boxHits(box, e.x, e.y, 64) && !p.atkHitIds.has(e.id)) {
+        p.atkHitIds.add(e.id); e.hp -= 2; e.flash = 0.2; addSparks(e.x, e.y, '#5ce1e6', 10);
+      }
+      for (let j = s.projectiles.length - 1; j >= 0; j--) {
+        const pr = s.projectiles[j];
+        if (pr.from === 'player' && Math.hypot(pr.x - e.x, pr.y - e.y) < 68) {
+          e.hp -= 3; if (pr.kind !== 'super') s.projectiles.splice(j, 1);
+        }
+      }
+      if (e.hp <= 0) { s.enemies.splice(i, 1); toneSfx(520, 0.08, 'triangle', 0.09); continue; }
+      if (litL && Math.hypot(e.x - litL.x, e.y - litL.y) < 42) {
+        litL.lit = false;
+        addPopup(litL.x, litL.y - 35, '💨 風影吹熄了詩燈！', '#ff6b81');
+        toneSfx(210, 0.14, 'sawtooth', 0.1);
+        s.enemies.splice(i, 1);
+      }
+    }
+
+    if (s.lanterns.every(x => x.lit)) {
+      addPopup(W / 2, 180, '✨ 千燈星陣貫通長安！', '#ffd86b');
+      triggerShake(8, 0.25);
+      winMission(false);
+    }
+  }
+
+  // ── STORY 2 ACT 4: Moon Reflection Triple-Clone Li Bai Boss ─────────────────
+  function updateBossChangan(dt) {
+    const s = state; const p = s.player; const b = s.boss;
+    if (!b) return;
+    s.bellTimer -= dt;
+    if (s.bellTimer <= 0) {
+      s.bellTimer = 9.0;
+      const slots = [260, 640, 1020].sort(() => Math.random() - 0.5);
+      b.x = slots[0];
+      s.clones = [
+        { id: Math.random(), x: slots[1], y: FLOOR, dir: p.x < slots[1] ? -1 : 1, life: 6.5 },
+        { id: Math.random(), x: slots[2], y: FLOOR, dir: p.x < slots[2] ? -1 : 1, life: 6.5 }
+      ];
+      addPopup(W / 2, 165, '🌙 對影成三人！認準腳下帶「金色月影」的真身！', '#ffd86b');
+      toneSfx(720, 0.2, 'sine', 0.14);
+    }
+
+    const box = playerMeleeBox();
+    for (let i = s.clones.length - 1; i >= 0; i--) {
+      const cl = s.clones[i];
+      cl.life -= dt;
+      let hit = boxHits(box, cl.x, cl.y - 120, 62);
+      for (let j = s.projectiles.length - 1; j >= 0; j--) {
+        const pr = s.projectiles[j];
+        if (pr.from === 'player' && Math.abs(pr.x - cl.x) < 62) { hit = true; break; }
+      }
+      if (hit) {
+        p.meter = Math.min(100, p.meter + 12);
+        addPopup(cl.x, cl.y - 200, '🫧 墨影假身！+12% POW', '#a8d8ff');
+        addSparks(cl.x, cl.y - 110, '#a8d8ff', 14);
+        toneSfx(460, 0.1, 'sine', 0.1);
+        s.clones.splice(i, 1);
+      } else if (cl.life <= 0) {
+        s.clones.splice(i, 1);
+      }
+    }
+
+    runStandardBossCombat(dt, () => winMission(false), s.clones.length > 0 ? 1.65 : 1.0);
+  }
+
+  // ── STORY 3 ACT 1: Xi Xi Origami Morph & Memory Bubbles ─────────────────────
+  function updateOrigamiMorph(dt) {
+    const s = state; const m = s.act.mission; const p = s.player;
+    s.spawnTimer -= dt;
+    if (s.spawnTimer <= 0 && s.enemies.length < 4) {
+      s.spawnTimer = 1.65;
+      const fromL = Math.random() < 0.5;
+      s.enemies.push({ id: Math.random(), x: fromL ? 35 : W - 35, y: FLOOR, dir: fromL ? 1 : -1, hp: 2, spd: 88, flash: 0, kind: 'bulldozer' });
+    }
+
+    const box = playerMeleeBox();
     for (let i = s.enemies.length - 1; i >= 0; i--) {
       const e = s.enemies[i];
       if (e.flash > 0) e.flash -= dt;
       const dx = (W / 2) - e.x;
       e.dir = dx >= 0 ? 1 : -1;
-      e.x += e.dir * e.speed * dt;
-      let hit = false;
-      if (mb && !p.atkHitIds.has(e.id) && boxHits(mb, e.x, e.y - 120, 62)) {
+      e.x += e.dir * e.spd * dt;
+
+      const isMorphHit = (p.atkKind === 'heavy' || p.atkKind === 'special' || p.atkKind === 'super');
+      if (boxHits(box, e.x, e.y - 110, 72) && !p.atkHitIds.has(e.id)) {
         p.atkHitIds.add(e.id);
-        e.hp -= (p.atkKind === 'heavy' || p.atkKind === 'special' || p.atkKind === 'super') ? 2 : 1;
-        e.x -= e.dir * 52;
-        hit = true;
-      }
-      for (const pr of s.projectiles) {
-        if (pr.from === 'player' && Math.abs(pr.x - e.x) < 68 && Math.abs(pr.y - (e.y - 120)) < 110) {
-          e.hp -= 2; hit = true;
-        }
-      }
-      if (hit) { e.flash = 0.16; p.meter = Math.min(100, p.meter + 12); toneSfx(240, 0.08, 'square', 0.08); }
-      if (e.hp <= 0) {
-        s.kills++;
-        addPopup(e.x, e.y - 210, m.banishPopup || '驅散暗影 +1', '#5ce1e6');
-        if (currentStory.id === 'floating_city') {
-          s.origamiToys.push({ x: e.x, y: e.y - 120, icon: ['🦢', '⛵', '✈', '🎐'][s.kills % 4], life: 1.6 });
-        }
-        s.enemies.splice(i, 1);
-        continue;
-      }
-      if (Math.abs(e.x - W / 2) < 58) {
-        s.interrupts++;
-        addPopup(W / 2, FLOOR - 260, `${m.interruptText} (${s.interrupts}/3)`, '#ff6b81');
-        toneSfx(140, 0.22, 'sawtooth', 0.14);
-        s.enemies.splice(i, 1);
-      }
-    }
-    if (s.interrupts >= 3) failMission(m.failReason);
-    else if (s.kills >= m.targetKills || s.missionT >= m.duration) winMission(false);
-  }
-
-  function updateCrystals(dt) {
-    const s = state; const m = s.act.mission; const p = s.player;
-    s.spawnTimer -= dt;
-    if (s.spawnTimer <= 0) {
-      s.spawnTimer = 2.4;
-      const shooter = s.poets[Math.floor(Math.random() * s.poets.length)];
-      const dirToP = p.x >= shooter.x ? 1 : -1;
-      s.projectiles.push({ from: 'obsession', x: shooter.x + dirToP * 40, y: FLOOR - 125, vx: dirToP * 340, life: 3.5, warned: false });
-    }
-    // Poets stand firmly in place facing the player (zero sliding!)
-    s.poets.forEach(po => {
-      po.dir = p.x >= po.x ? 1 : -1;
-    });
-
-    const mb = playerMeleeBox();
-    for (const po of s.poets) {
-      const pid = 'poet_' + po.name;
-      if (mb && !p.atkHitIds.has(pid) && boxHits(mb, po.x, FLOOR - 120, 48)) {
-        p.atkHitIds.add(pid);
-        s.poetHits++;
-        addPopup(po.x, FLOOR - 260, `勿攻擊 ${po.name}！請打中間紅晶`, '#ffd86b');
-        toneSfx(180, 0.14, 'triangle', 0.1);
-      }
-    }
-    for (let i = s.crystals.length - 1; i >= 0; i--) {
-      const c = s.crystals[i];
-      if (c.flash > 0) c.flash -= dt;
-      let hit = false;
-      if (mb && !p.atkHitIds.has(c.id) && boxHits(mb, c.x, c.y, 70)) {
-        p.atkHitIds.add(c.id);
-        c.hp -= (p.atkKind === 'heavy' || p.atkKind === 'special' || p.atkKind === 'super') ? 2 : 1;
-        hit = true;
+        e.hp -= isMorphHit ? 2 : 1;
+        e.flash = 0.22; e.x -= e.dir * 45;
+        p.meter = Math.min(100, p.meter + 14);
+        toneSfx(520, 0.08, 'triangle', 0.1);
       }
       for (let j = s.projectiles.length - 1; j >= 0; j--) {
         const pr = s.projectiles[j];
-        if (pr.from === 'player' && Math.hypot(pr.x - c.x, pr.y - c.y) < 82) {
-          c.hp -= 2; s.projectiles.splice(j, 1); hit = true;
-        }
-      }
-      if (hit) { c.flash = 0.2; p.meter = Math.min(100, p.meter + 18); toneSfx(780, 0.12, 'triangle', 0.12); }
-      if (c.hp <= 0) {
-        s.crystalsBroken++;
-        addPopup(c.x, c.y - 65, `紅晶碎裂！(${s.crystalsBroken}/3)`, '#5ce1e6');
-        s.crystals.splice(i, 1);
-      }
-    }
-    for (let i = s.projectiles.length - 1; i >= 0; i--) {
-      const pr = s.projectiles[i];
-      if (pr.from !== 'obsession') continue;
-      if (!pr.warned && Math.abs(pr.x - p.x) < 250 && s.blocksDone < m.targetBlocks) {
-        pr.warned = true;
-        addPopup(p.x, p.y - 265, '🛡 按住 S / ↓ 防禦紅球！', '#8be99a');
-      }
-      if (Math.abs(pr.x - p.x) < 58 && Math.abs(pr.y - (p.y - 120)) < 120) {
-        if (p.invuln > 0) { addPopup(p.x, p.y - 240, '幻影閃過！', '#b8c4e0'); continue; }
-        s.projectiles.splice(i, 1);
-        if (p.blocking) {
-          s.blocksDone++; p.meter = Math.min(100, p.meter + 20); p.hp = Math.min(p.maxHp, p.hp + 8);
-          addPopup(p.x, p.y - 240, `✓ 成功防禦 (${s.blocksDone}/${m.targetBlocks}) +HP`, '#8be99a');
-          toneSfx(540, 0.1, 'triangle', 0.12);
-        } else {
-          p.hp = Math.max(0, p.hp - 10); p.hitstun = 0.18; p.hitFlash = 0.18;
-          addPopup(p.x, p.y - 240, '按住 S 可防禦！', '#ff6b81');
-          toneSfx(180, 0.14, 'sawtooth', 0.11);
-        }
-      }
-    }
-    if (p.hp <= 0) failMission(m.failReason);
-    else if (s.crystalsBroken >= m.targetCrystals && s.blocksDone >= m.targetBlocks) winMission(false);
-  }
-
-  function updateCensors(dt) {
-    const s = state; const m = s.act.mission; const p = s.player;
-    s.spawnTimer -= dt;
-    if (s.spawnTimer <= 0 && s.enemies.length < 4) {
-      s.spawnTimer = 2.0;
-      const fromLeft = Math.random() < 0.5;
-      s.enemies.push({
-        id: Math.random(), x: fromLeft ? 40 : W - 40, y: FLOOR,
-        dir: fromLeft ? 1 : -1, hp: 3, maxHp: 3, speed: 105 + Math.random() * 40,
-        label: m.enemyLabel, kind: m.wraithKind || 'censor', flash: 0
-      });
-    }
-    const mb = playerMeleeBox();
-    for (let i = s.enemies.length - 1; i >= 0; i--) {
-      const e = s.enemies[i];
-      if (e.flash > 0) e.flash -= dt;
-      const dx = p.x - e.x;
-      e.dir = dx >= 0 ? 1 : -1;
-      e.x += e.dir * e.speed * dt;
-      if (mb && !p.atkHitIds.has(e.id) && boxHits(mb, e.x, e.y - 120, 62)) {
-        p.atkHitIds.add(e.id);
-        p.combo++; p.comboT = 2.2; p.meter = Math.min(100, p.meter + 14);
-        e.flash = 0.16;
-        if (p.atkKind === 'special' || p.atkKind === 'super' || p.combo >= 5) {
-          e.hp -= 3;
-          addPopup(e.x, e.y - 220, p.combo >= 5 ? `${p.combo} HIT ${m.breakPopup}` : m.breakPopup, '#5ce1e6');
-          toneSfx(700, 0.12, 'triangle', 0.12);
-        } else {
-          addPopup(e.x, e.y - 220, `${m.rejectPopup || '格式不合！'} (連段 ${p.combo}/5)`, '#ffd86b');
-          e.x -= e.dir * 42;
-          toneSfx(260, 0.06, 'square', 0.07);
-        }
-      }
-      for (const pr of s.projectiles) {
-        if (pr.from === 'player' && Math.abs(pr.x - e.x) < 68 && Math.abs(pr.y - (e.y - 120)) < 110) {
-          e.hp -= 3; p.combo++; p.comboT = 2.2;
-          addPopup(e.x, e.y - 220, m.breakPopup || '詩藝破格！', '#5ce1e6');
+        if (pr.from === 'player' && Math.abs(pr.x - e.x) < 74 && Math.abs(pr.y - (e.y - 110)) < 115) {
+          e.hp -= 2; e.flash = 0.22; if (pr.kind !== 'super') s.projectiles.splice(j, 1);
         }
       }
       if (e.hp <= 0) {
-        s.kills++;
-        if (currentStory.id === 'floating_city') {
-          s.origamiToys.push({ x: e.x, y: e.y - 120, icon: ['🦢', '⛵', '✈', '🎐'][s.kills % 4], life: 1.6 });
-        }
+        s.morphs++;
+        s.origamiToys.push({ x: e.x, y: e.y - 95, vx: (Math.random() - 0.5) * 90, kind: s.morphs % 2 === 0 ? 'crane' : 'boat', life: 2.2 });
+        s.bubbles.push({ id: Math.random(), x: e.x, y: FLOOR - 140, vy: -40, returning: false });
+        addPopup(e.x, e.y - 185, '🦢 推土機變成紙鶴！快碰記憶泡！', '#ffd86b');
+        addSparks(e.x, e.y - 100, '#ff70a6', 14);
+        toneSfx(740, 0.14, 'sine', 0.13);
+        s.enemies.splice(i, 1); continue;
+      }
+      if (Math.abs(e.x - W / 2) < 55) {
+        p.hp -= 12;
+        addPopup(W / 2, FLOOR - 190, '推土機撞到肥土鎮模型屋！ -12', '#ff6b81');
+        triggerShake(8, 0.18); toneSfx(180, 0.18, 'sawtooth', 0.12);
         s.enemies.splice(i, 1);
-        continue;
-      }
-      if (Math.abs(e.x - p.x) < 56 && p.invuln <= 0 && p.hitstun <= 0) {
-        if (!p.blocking) {
-          p.hp = Math.max(0, p.hp - 10); p.hitstun = 0.25; p.hitFlash = 0.2; p.combo = 0;
-          addPopup(p.x, p.y - 240, '被打斷連段！', '#ff6b81');
-        } else {
-          addPopup(p.x, p.y - 240, '防禦！', '#8be99a');
-        }
-        e.x -= e.dir * 95;
       }
     }
-    if (p.hp <= 0) failMission(m.failReason);
-    else if (s.kills >= m.targetKills) winMission(false);
-  }
 
-  function updateBoss(dt) {
-    const s = state; const m = s.act.mission; const p = s.player; const b = s.boss;
-    s.bellTimer -= dt;
-    if (s.bellTimer <= 0) {
-      s.bellTimer = 12;
-      p.meter = Math.min(100, p.meter + 20);
-      s.tideWave = { t: 1.2 };
-      p.x = Math.max(64, Math.min(W - 64, p.x + (p.x < W / 2 ? -170 : 170)));
-      b.x = Math.max(64, Math.min(W - 64, b.x + (b.x < W / 2 ? -170 : 170)));
-      addPopup(W / 2, 180, m.tideLabel || '🔔 鐘聲潮汐！雙方氣槽 +20%', '#5ce1e6');
-      toneSfx(330, 0.45, 'sine', 0.16);
-    }
-    if (s.tideWave) { s.tideWave.t -= dt; if (s.tideWave.t <= 0) s.tideWave = null; }
-    if (b.hitFlash > 0) b.hitFlash -= dt;
-    if (b.hitstun > 0) b.hitstun -= dt;
-    else {
-      const dx = p.x - b.x;
-      b.dir = dx >= 0 ? 1 : -1;
-      if (b.atkT > 0) {
-        b.atkT -= dt;
-        if (b.atkT < 0.22 && !b.atkDidHit && Math.abs(dx) < 155 && Math.abs(p.y - b.y) < 120) {
-          b.atkDidHit = true;
-          if (p.invuln <= 0) {
-            const dmg = p.blocking ? 4 : 13;
-            p.hp = Math.max(0, p.hp - dmg);
-            if (!p.blocking) { p.hitstun = 0.2; p.hitFlash = 0.2; }
-            addPopup(p.x, p.y - 240, p.blocking ? '防禦 -4' : '執念斬 -13', p.blocking ? '#8be99a' : '#ff6b81');
-          }
+    for (let i = s.bubbles.length - 1; i >= 0; i--) {
+      const b = s.bubbles[i];
+      if (b.returning) {
+        const ang = Math.atan2((FLOOR - 90) - b.y, (W / 2) - b.x);
+        b.x += Math.cos(ang) * 420 * dt; b.y += Math.sin(ang) * 420 * dt;
+        if (Math.hypot(b.x - W / 2, b.y - (FLOOR - 90)) < 48) {
+          s.bubblesHome++;
+          p.hp = Math.min(p.maxHp, p.hp + 5);
+          addPopup(W / 2, FLOOR - 160, `🏠 記憶泡回到模型屋 (${s.bubblesHome}/${m.targetBubbles})`, '#80ed99');
+          toneSfx(840, 0.12, 'sine', 0.12);
+          s.bubbles.splice(i, 1);
         }
       } else {
-        b.aiT -= dt;
-        if (Math.abs(dx) > 140) b.x += b.dir * 210 * dt;
-        if (b.aiT <= 0) {
-          b.aiT = 1.1 + Math.random() * 0.7;
-          if (Math.abs(dx) < 170) { b.atkT = 0.44; b.atkDidHit = false; }
-          else s.projectiles.push({ from: 'boss', x: b.x + b.dir * 55, y: FLOOR - 125, vx: b.dir * 500, life: 2.2 });
+        b.y = FLOOR - 135 + Math.sin(s.t * 4 + b.id * 9) * 22;
+        if (Math.hypot(b.x - p.x, b.y - (p.y - 110)) < 75) {
+          b.returning = true;
+          addSparks(b.x, b.y, '#80ed99', 10);
+          toneSfx(620, 0.08, 'sine', 0.1);
         }
       }
     }
-    const mb = playerMeleeBox();
-    if (mb && !p.atkHitIds.has('boss') && boxHits(mb, b.x, b.y - 120, 62)) {
-      p.atkHitIds.add('boss');
-      const dmg = p.atkKind === 'heavy' ? 18 : 11;
-      b.hp = Math.max(0, b.hp - dmg); b.hitstun = 0.18; b.hitFlash = 0.16; b.x += p.dir * 34;
-      p.meter = Math.min(100, p.meter + 12);
-      addPopup(b.x, b.y - 250, `-${dmg}`, '#ffd86b');
-      toneSfx(220, 0.09, 'square', 0.09);
+
+    if (p.hp <= 0) failMission('模型屋受損過重，多用重擊/必殺把推土機變成紙玩具！');
+    else if (s.morphs >= m.targetMorphs && s.bubblesHome >= m.targetBubbles) winMission(false);
+  }
+
+  // ── STORY 3 ACT 2: Floating City Sky-Block Platformer ───────────────────────
+  function updateSkyBlocks(dt) {
+    const s = state; const m = s.act.mission; const p = s.player;
+    s.gustTimer -= dt;
+    if (s.gustTimer <= 0) {
+      s.gustTimer = 6.2;
+      s.gustActiveT = 2.2;
+      s.gustDir = Math.random() < 0.5 ? -1 : 1;
+      addPopup(W / 2, 145, s.gustDir < 0 ? '💨 遺忘強風向左吹！按 S/↓ 穩住！' : '💨 遺忘強風向右吹！按 S/↓ 穩住！', '#a8e6ff');
+      toneSfx(320, 0.25, 'sine', 0.1);
     }
+    if (s.gustActiveT > 0) {
+      s.gustActiveT -= dt;
+      if (!p.blocking) p.x = Math.max(58, Math.min(W - 58, p.x + s.gustDir * 175 * dt));
+    }
+
+    for (let i = s.treasures.length - 1; i >= 0; i--) {
+      const tr = s.treasures[i];
+      const pl = s.platforms[tr.platIdx];
+      if (pl) { tr.x = pl.x + pl.w / 2; tr.y = pl.y - 52 + Math.sin(s.t * 4) * 8; }
+      if (Math.hypot(tr.x - p.x, tr.y - (p.y - 105)) < 72) {
+        s.treasuresGot++;
+        p.meter = Math.min(100, p.meter + 20);
+        addPopup(tr.x, tr.y - 30, `✨ 尋回「${tr.label}」 (${s.treasuresGot}/${m.targetItems})`, '#ffd86b');
+        addSparks(tr.x, tr.y, '#ffd86b', 18);
+        toneSfx(640 + s.treasuresGot * 65, 0.15, 'triangle', 0.14);
+        s.treasures.splice(i, 1);
+        if (s.treasuresGot >= m.targetItems) { winMission(false); return; }
+        spawnNextTreasure();
+      }
+    }
+  }
+
+  // ── STORY 3 ACT 3: HK Neon Literary Signs Rush ──────────────────────────────
+  function updateNeonRush(dt) {
+    const s = state; const p = s.player;
+    const box = playerMeleeBox();
+
+    for (const ns of s.neonSigns) {
+      if (ns.flash > 0) ns.flash -= dt;
+      let hit = boxHits(box, ns.x, ns.y, 70) && !p.atkHitIds.has(ns.id);
+      for (let j = s.projectiles.length - 1; j >= 0; j--) {
+        const pr = s.projectiles[j];
+        if (pr.from === 'player' && Math.hypot(pr.x - ns.x, pr.y - ns.y) < 76) {
+          hit = true; if (pr.kind !== 'super') s.projectiles.splice(j, 1); break;
+        }
+      }
+      if (hit && !ns.lit) {
+        p.atkHitIds.add(ns.id);
+        ns.lit = true; ns.flash = 0.4;
+        p.meter = Math.min(100, p.meter + 18);
+        addPopup(ns.x, ns.y - 42, `🌃 點亮「${ns.label}」！`, ns.col);
+        addSparks(ns.x, ns.y, ns.col, 18);
+        toneSfx(580 + s.neonSigns.filter(x => x.lit).length * 75, 0.16, 'triangle', 0.14);
+      }
+    }
+
+    s.spawnTimer -= dt;
+    if (s.spawnTimer <= 0 && s.enemies.length < 3) {
+      s.spawnTimer = 2.4;
+      const fromL = Math.random() < 0.5;
+      s.enemies.push({ id: Math.random(), x: fromL ? 30 : W - 30, y: FLOOR, dir: fromL ? 1 : -1, hp: 2, spd: 115, flash: 0, kind: 'censor' });
+    }
+    for (let i = s.enemies.length - 1; i >= 0; i--) {
+      const e = s.enemies[i];
+      if (e.flash > 0) e.flash -= dt;
+      e.dir = p.x >= e.x ? 1 : -1; e.x += e.dir * e.spd * dt;
+      if (boxHits(box, e.x, e.y - 110, 68) && !p.atkHitIds.has(e.id)) {
+        p.atkHitIds.add(e.id); e.hp -= 2; addSparks(e.x, e.y - 110, '#ff5ca8', 10);
+      }
+      for (let j = s.projectiles.length - 1; j >= 0; j--) {
+        const pr = s.projectiles[j];
+        if (pr.from === 'player' && Math.abs(pr.x - e.x) < 72 && Math.abs(pr.y - (e.y - 110)) < 115) {
+          e.hp -= 2; if (pr.kind !== 'super') s.projectiles.splice(j, 1);
+        }
+      }
+      if (e.hp <= 0) {
+        addPopup(e.x, e.y - 180, '擊碎空洞廣告!', '#5ce1e6'); s.enemies.splice(i, 1); continue;
+      }
+      if (Math.abs(e.x - p.x) < 42 && p.y > FLOOR - 65 && p.invuln <= 0 && !p.blocking) {
+        p.hp -= 8; p.hitFlash = 0.22; p.invuln = 0.6;
+        addPopup(p.x, p.y - 190, '-8', '#ff6b81');
+      }
+    }
+
+    if (p.hp <= 0) failMission('被灰色廣告暗影撞倒了，善用跳台與必殺技點亮招牌！');
+    else if (s.neonSigns.every(x => x.lit)) winMission(false);
+  }
+
+  // ── STORY 3 ACT 4: Zero-G Floating City Paper-Plane Boss ────────────────────
+  function updateBossFloating(dt) {
+    const s = state; const p = s.player; const b = s.boss;
+    if (!b) return;
+    s.bellTimer -= dt;
+    if (s.bellTimer <= 0) {
+      s.bellTimer = 11;
+      s.zeroGT = 5.2;
+      addPopup(W / 2, 160, '✈️ 浮城失重翻轉！方向鍵 360° 空中飛翔對決！', '#5ce1e6');
+      triggerShake(8, 0.22);
+      toneSfx(540, 0.25, 'sine', 0.14);
+    }
+    if (s.zeroGT > 0) {
+      s.zeroGT -= dt;
+      b.y = FLOOR - 160 + Math.sin(s.t * 2.5) * 90;
+    } else {
+      b.y += (FLOOR - b.y) * Math.min(1, dt * 7);
+    }
+
+    s.craneTimer -= dt;
+    if (s.craneTimer <= 0) {
+      s.craneTimer = 5.0;
+      s.craneStars.push({ x: 180 + Math.random() * (W - 360), y: 120, vy: 85 });
+    }
+    for (let i = s.craneStars.length - 1; i >= 0; i--) {
+      const st = s.craneStars[i];
+      st.y += st.vy * dt;
+      if (Math.hypot(st.x - p.x, st.y - (p.y - 105)) < 68) {
+        p.hp = Math.min(p.maxHp, p.hp + 12);
+        p.meter = Math.min(100, p.meter + 22);
+        addPopup(st.x, st.y - 20, '🦢 紙鶴星辰 +12HP +22%POW', '#ffd86b');
+        addSparks(st.x, st.y, '#ffd86b', 14);
+        toneSfx(780, 0.12, 'sine', 0.12);
+        s.craneStars.splice(i, 1); continue;
+      }
+      if (st.y > FLOOR + 10) s.craneStars.splice(i, 1);
+    }
+
+    runStandardBossCombat(dt, () => {
+      for (let k = 0; k < 14; k++) {
+        s.origamiToys.push({ x: b.x + (Math.random() - 0.5) * 140, y: b.y - 120, vx: (Math.random() - 0.5) * 180, kind: 'crane', life: 2.8 });
+      }
+      winMission(true);
+    });
+  }
+
+  // Shared responsive 1v1 boss AI + hit detection used by the 3 unique boss gimmicks
+  function runStandardBossCombat(dt, onWin, dmgMult) {
+    const s = state; const p = s.player; const b = s.boss;
+    const mult = dmgMult || 1.0;
+    if (b.hitstun > 0) b.hitstun -= dt;
+    if (b.hitFlash > 0) b.hitFlash -= dt;
+    if (b.atkT > 0) b.atkT -= dt;
+
+    const dx = p.x - b.x;
+    b.dir = dx >= 0 ? 1 : -1;
+    if (b.hitstun <= 0 && b.atkT <= 0) {
+      if (Math.abs(dx) > 155) b.x += b.dir * 205 * dt;
+      b.aiT -= dt;
+      if (b.aiT <= 0) {
+        b.aiT = 1.15 + Math.random() * 0.7;
+        if (Math.abs(dx) < 175) {
+          b.atkT = 0.36; b.atkDidHit = false;
+          toneSfx(260, 0.1, 'sawtooth', 0.1);
+        } else {
+          const ang = Math.atan2((p.y - 125) - (b.y - 125), dx);
+          s.projectiles.push({ from: 'boss', kind: 'dark', x: b.x + b.dir * 60, y: b.y - 125, vx: Math.cos(ang) * 510, vy: Math.sin(ang) * 510, dmg: 12, life: 2.0 });
+          toneSfx(290, 0.12, 'triangle', 0.1);
+        }
+      }
+    }
+
+    if (b.atkT > 0.12 && !b.atkDidHit && Math.abs(dx) < 160 && Math.abs(b.y - p.y) < 110) {
+      b.atkDidHit = true;
+      if (p.invuln <= 0) {
+        const dmg = p.blocking ? 3 : 12;
+        p.hp -= dmg; p.hitFlash = 0.22; p.invuln = 0.55;
+        addPopup(p.x, p.y - 210, p.blocking ? '🛡 格擋 -3' : '-12', p.blocking ? '#5ce1e6' : '#ff6b81');
+        triggerShake(6, 0.14); toneSfx(p.blocking ? 520 : 180, 0.12, 'square', 0.1);
+      }
+    }
+
+    const box = playerMeleeBox();
+    if (boxHits(box, b.x, b.y - 125, 68) && !p.atkHitIds.has('boss')) {
+      p.atkHitIds.add('boss');
+      const base = p.atkKind === 'heavy' ? 20 : 12;
+      const dmg = Math.round(base * mult);
+      b.hp -= dmg; b.hitFlash = 0.2; b.hitstun = 0.22;
+      p.meter = Math.min(100, p.meter + 15);
+      p.combo++; p.comboT = 2.6;
+      s.hitstop = 0.035; triggerShake(6, 0.12);
+      addSparks(b.x, b.y - 120, '#ffd86b', 12);
+      addPopup(b.x, b.y - 215, mult > 1.2 ? `💥 識破真身 -${dmg}!` : `-${dmg}`, '#ffd86b');
+      toneSfx(520, 0.09, 'triangle', 0.11);
+    }
+
     for (let i = s.projectiles.length - 1; i >= 0; i--) {
       const pr = s.projectiles[i];
-      if (pr.from === 'player' && Math.abs(pr.x - b.x) < 66 && Math.abs(pr.y - (b.y - 120)) < 115) {
-        b.hp = Math.max(0, b.hp - pr.dmg); b.hitstun = 0.25; b.hitFlash = 0.18;
-        addPopup(b.x, b.y - 255, `-${pr.dmg}`, '#5ce1e6');
+      if (pr.from === 'player' && Math.hypot(pr.x - b.x, pr.y - (b.y - 125)) < 85) {
+        const dmg = Math.round(pr.dmg * mult);
+        b.hp -= dmg; b.hitFlash = 0.25; b.hitstun = 0.28;
+        addSparks(b.x, b.y - 120, '#5ce1e6', 16);
+        addPopup(b.x, b.y - 225, pr.kind === 'super' ? `MAX SUPER -${dmg}!` : `-${dmg}`, '#5ce1e6');
+        triggerShake(8, 0.16); toneSfx(620, 0.14, 'sawtooth', 0.12);
         s.projectiles.splice(i, 1);
-      } else if (pr.from === 'boss' && Math.abs(pr.x - p.x) < 48 && Math.abs(pr.y - (p.y - 120)) < 110) {
-        s.projectiles.splice(i, 1);
+      } else if (pr.from === 'boss' && Math.hypot(pr.x - p.x, pr.y - (p.y - 120)) < 64) {
         if (p.invuln <= 0) {
           const dmg = p.blocking ? 3 : 11;
-          p.hp = Math.max(0, p.hp - dmg);
-          if (!p.blocking) p.hitFlash = 0.18;
-          addPopup(p.x, p.y - 240, p.blocking ? '防禦 -3' : '執念彈 -11', p.blocking ? '#8be99a' : '#ff6b81');
+          p.hp -= dmg; p.hitFlash = 0.2; p.invuln = 0.5;
+          addPopup(p.x, p.y - 205, p.blocking ? '🛡 格擋 -3' : '-11', p.blocking ? '#5ce1e6' : '#ff6b81');
         }
+        s.projectiles.splice(i, 1);
       }
     }
-    if (p.hp <= 0) failMission(m.failReason);
-    else if (b.hp <= 0) {
-      const letters = (m.rainText || '詩心永存').split('');
-      s.letterRain = Array.from({ length: 85 }, () => ({
-        ch: letters[Math.floor(Math.random() * letters.length)],
-        x: Math.random() * (W + 140), y: Math.random() * H, vy: 160 + Math.random() * 170
-      }));
-      winMission(true);
-    }
+
+    if (p.hp <= 0) failMission('惜敗於執念頭目，按「重試此幕」再戰一次！');
+    else if (b.hp <= 0) { b.hp = 0; onWin(); }
   }
 
   function winMission(delayOutro) {
-    const s = state;
-    if (!s || s.done) return;
-    s.done = true;
-    SAVE.completedActs[s.act.id] = true;
+    if (!state || state.done) return;
+    state.done = true;
+    const key = `${currentStory.id}:${state.act.id}`;
+    SAVE.clearedActs[key] = true;
     if (activeActIdx === currentStory.acts.length - 1) SAVE.unlockedStories[currentStory.id] = true;
     persistSave(SAVE);
-    toneSfx(660, 0.24, 'triangle', 0.14);
+    toneSfx(780, 0.16, 'triangle', 0.14);
+    setTimeout(() => toneSfx(1040, 0.26, 'sine', 0.15), 140);
+    addPopup(W / 2, H / 2 - 40, '✨ ACT CLEAR · 任務達成！', '#ffd86b');
 
-    setTimeout(() => {
+    const startOutro = () => {
       if (!state) return;
-      const outro = state.act.outro ? state.act.outro.slice() : [];
-      if (outro.length) {
-        state.phase = 'outro_dialogue';
-        state.dialogueQueue = outro;
-        state.dialogueIdx = 0;
-        showCurrentDialogue();
-      } else {
-        viewMode = 'hub';
-        stopLoop();
-        render();
-      }
-    }, delayOutro ? 1700 : 700);
+      state.phase = 'outro_dialogue';
+      state.dialogueQueue = state.act.outro.slice();
+      state.dialogueIdx = 0;
+      showCurrentDialogue();
+    };
+    setTimeout(startOutro, delayOutro ? 1500 : 850);
   }
 
   function failMission(reason) {
+    if (!state || state.failed) return;
     state.failed = true;
     state.failReason = reason;
-    addPopup(W / 2, 260, reason, '#ff6b81');
+    toneSfx(160, 0.35, 'sawtooth', 0.14);
   }
 
   function updateHudText() {
-    const sub = document.getElementById('story-hud-sub');
-    if (!sub || !state) return;
+    const objEl = document.getElementById('stage-obj-text');
+    const progEl = document.getElementById('stage-prog-text');
+    if (!objEl || !progEl || !state) return;
     const s = state; const m = s.act.mission; const p = s.player;
     if (s.phase === 'dialogue' || s.phase === 'outro_dialogue') {
-      sub.textContent = '📖 RPG 實景劇情與詩朗誦中（按 SPACE 或點擊「繼續」推進）';
+      objEl.textContent = s.phase === 'dialogue' ? '📖 劇情朗誦與對話（按空白鍵繼續）' : '✨ 任務達成！尾聲朗誦';
+      progEl.textContent = `${m.gimmickTag || ''} · 第 ${activeActIdx + 1} 幕`;
       return;
     }
-    if (s.failed) { sub.textContent = `✕ 任務失敗：${s.failReason}（按「↺ 重開此幕」）`; return; }
-    if (s.done) { sub.textContent = '✓ 結界淨化完成！'; return; }
-    if (s.type === 'protect_ally') {
-      const left = Math.max(0, Math.ceil(m.duration - s.missionT));
-      sub.textContent = `剩餘：${left}s ｜ 已驅散：${s.kills}/${m.targetKills} ｜ 詩人受擾：${s.interrupts}/3 ｜ 氣槽：${Math.floor(p.meter)}%`;
-    } else if (s.type === 'no_harm_crystals') {
-      const cOk = s.crystalsBroken >= m.targetCrystals ? '✓' : '①';
-      const bOk = s.blocksDone >= m.targetBlocks ? '✓' : '②';
-      sub.textContent = `${cOk} 打碎紅晶：${s.crystalsBroken}/${m.targetCrystals}（按 J/K/L）  ｜  ${bOk} 按住 S 防禦紅球：${s.blocksDone}/${m.targetBlocks}`;
-    } else if (s.type === 'combo_censors') {
-      sub.textContent = `HP：${p.hp}% ｜ 已擊破：${s.kills}/${m.targetKills} ｜ 連段：${p.combo} Hit ｜ 氣槽：${Math.floor(p.meter)}%`;
-    } else if (s.type === 'boss_duel') {
-      sub.textContent = `HP：${p.hp}% ｜ 對手 HP：${s.boss.hp}/${s.boss.maxHp} ｜ 潮汐倒數：${Math.ceil(s.bellTimer)}s ｜ 氣槽：${Math.floor(p.meter)}%`;
-    }
+    objEl.textContent = langMode === 'en' ? m.objectiveEn : m.objectiveZh;
+    if (s.type === 'seine_catch') progEl.textContent = `📜 手稿 ${s.pagesCaught}/${m.targetPages} · 連接 ×${s.pageStreak}`;
+    else if (s.type === 'parry_duel') progEl.textContent = `💎 結晶 ${s.crystalsBroken}/${m.targetCrystals} · ⚡ 彈反 ${s.parriesDone} 次`;
+    else if (s.type === 'calligramme_rain') progEl.textContent = `🌀 震碎 ${s.kills}/${m.targetKills} · COMBO ${p.combo}`;
+    else if (s.type === 'boss_mirabeau') progEl.textContent = `🕰️ 殘影 HP ${s.boss ? s.boss.hp : 0} · 鐘響 ${Math.ceil(s.bellTimer)}s`;
+    else if (s.type === 'wine_rhythm') progEl.textContent = `🍶 醉意 ${Math.round(s.drunk)}%${s.drunkFrenzyT > 0 ? ' (無敵狂劍!)' : ''} · 斬破 ${s.kills}/${m.targetKills}`;
+    else if (s.type === 'feihua_duel') progEl.textContent = `⚡ 飛花令 ${s.quizAnswered}/${m.targetAnswers}`;
+    else if (s.type === 'sword_lanterns') progEl.textContent = `🏮 已點亮 ${s.lanterns.filter(x => x.lit).length}/${s.lanterns.length}`;
+    else if (s.type === 'boss_changan') progEl.textContent = `🌙 心魔 HP ${s.boss ? s.boss.hp : 0}${s.clones.length ? ' · 分身現身!' : ''}`;
+    else if (s.type === 'origami_morph') progEl.textContent = `🦢 變形 ${s.morphs}/${m.targetMorphs} · 🫧 記憶泡 ${s.bubblesHome}/${m.targetBubbles}`;
+    else if (s.type === 'sky_blocks') progEl.textContent = `🧱 信物 ${s.treasuresGot}/${m.targetItems}`;
+    else if (s.type === 'neon_poetry_rush') progEl.textContent = `🌃 霓虹招牌 ${s.neonSigns.filter(x => x.lit).length}/${s.neonSigns.length}`;
+    else if (s.type === 'boss_floating') progEl.textContent = `✈️ 巨影 HP ${s.boss ? s.boss.hp : 0}${s.zeroGT > 0 ? ' · 失重飛翔!' : ''}`;
   }
 
-  // Draw authentic ~245px poet via engine's POET_SPRITES.drawFighter
   function drawPoetFullScale(ctx, fighterObj, t, label, isShadow) {
+    const SPRITES = window.POET_SPRITES;
     ctx.save();
-    if (isShadow) {
-      ctx.globalAlpha = 0.8;
-      ctx.filter = 'brightness(0.45) contrast(1.4) hue-rotate(190deg)';
-    }
-    if (window.POET_SPRITES && window.POET_SPRITES.drawFighter) {
-      window.POET_SPRITES.drawFighter(ctx, fighterObj, t, FLOOR);
+    if (isShadow) ctx.filter = 'brightness(0.42) saturate(0.28) hue-rotate(210deg) drop-shadow(0 0 18px #6c4dff)';
+    if (SPRITES && typeof SPRITES.drawChar === 'function') {
+      SPRITES.drawChar(ctx, fighterObj, t, false);
     } else {
-      ctx.fillStyle = '#ffd86b';
-      ctx.fillRect(fighterObj.x - 40, fighterObj.y - 230, 80, 230);
+      ctx.fillStyle = isShadow ? '#3b245e' : '#ffd86b';
+      ctx.fillRect(fighterObj.x - 28, fighterObj.y - 180, 56, 180);
     }
     ctx.restore();
     if (label) {
       ctx.save();
-      ctx.font = 'bold 16px "Noto Sans TC", sans-serif';
+      ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(0,0,0,0.75)';
-      ctx.fillText(label, fighterObj.x + 2, fighterObj.y - 266);
-      ctx.fillStyle = isShadow ? '#b49bff' : '#ffe28a';
-      ctx.fillText(label, fighterObj.x, fighterObj.y - 268);
+      const w = Math.max(76, ctx.measureText(label).width + 20);
+      ctx.fillStyle = 'rgba(8, 12, 24, 0.84)';
+      ctx.fillRect(fighterObj.x - w / 2, fighterObj.y - 266, w, 24);
+      ctx.strokeStyle = isShadow ? '#a48aff' : '#ffd86b';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(fighterObj.x - w / 2, fighterObj.y - 266, w, 24);
+      ctx.fillStyle = isShadow ? '#e0d4ff' : '#ffe28a';
+      ctx.fillText(label, fighterObj.x, fighterObj.y - 249);
       ctx.restore();
     }
   }
 
-  // Draw Dementor / Censor / Bulldozer Shadow Wraith (bespoke PNG + floating aura)
   function drawWraith(ctx, e, t) {
-    const bob = Math.sin(t * 4.5 + e.x * 0.02) * 14;
     const isBull = e.kind === 'bulldozer';
     const img = getImg(isBull ? WRAITH_BULLDOZER_SRC : WRAITH_DEMENTOR_SRC);
-
+    const bob = isBull ? Math.sin(t * 9 + e.x * 0.02) * 3 : Math.sin(t * 4.5 + e.x * 0.02) * 11;
+    const drawW = isBull ? 210 : 185;
+    const drawH = isBull ? 175 : 225;
+    const cx = e.x;
+    const cy = e.y - drawH * 0.5 + bob;
     ctx.save();
-    ctx.translate(e.x, e.y - 18 + bob);
-    // Ground shadow
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
-    ctx.beginPath();
-    ctx.ellipse(0, 14 - bob, 56, 14, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Dark ink aura behind Dementor
-    const aura = ctx.createRadialGradient(0, -110, 16, 0, -110, 115);
+    const aura = ctx.createRadialGradient(cx, cy, 12, cx, cy, drawW * 0.62);
     aura.addColorStop(0, e.kind === 'censor' ? 'rgba(220, 45, 75, 0.34)' : 'rgba(95, 65, 195, 0.34)');
-    aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = aura;
-    ctx.beginPath();
-    ctx.arc(0, -110, 115, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.scale(e.dir, 1);
+    ctx.beginPath(); ctx.arc(cx, cy, drawW * 0.62, 0, Math.PI * 2); ctx.fill();
     if (e.flash > 0) ctx.filter = 'brightness(2.4)';
     if (img && img.complete && img.naturalWidth > 0) {
-      ctx.drawImage(img, -118, -238, 236, 236);
+      ctx.translate(cx, cy);
+      if (e.dir < 0) ctx.scale(-1, 1);
+      ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
     } else {
-      // Hooded Dementor fallback cloak (never a grey box)
-      ctx.fillStyle = '#13101f';
-      ctx.beginPath();
-      ctx.moveTo(0, -215);
-      ctx.quadraticCurveTo(58, -145, 42, -10);
-      ctx.lineTo(-42, -10);
-      ctx.quadraticCurveTo(-58, -145, 0, -215);
-      ctx.fill();
-      ctx.fillStyle = '#5ce1e6';
-      ctx.beginPath(); ctx.arc(12, -172, 5, 0, Math.PI * 2); ctx.arc(-4, -172, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = e.kind === 'censor' ? '#7a1f36' : '#2a1d44';
+      ctx.beginPath(); ctx.ellipse(cx, cy, 38, 66, 0, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
+  }
 
-    // Crimson censor seal ring for Act 3 censors
-    if (e.kind === 'censor') {
+  function drawPlatforms(ctx, s) {
+    for (const pl of s.platforms) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(255, 77, 109, 0.85)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(e.x, e.y - 135 + bob, 44, t * 2, t * 2 + Math.PI * 1.4);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    if (e.label) {
-      ctx.save();
-      ctx.font = 'bold 15px "Noto Sans TC", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(`${e.label} (${e.hp})`, e.x, e.y - 252 + bob);
+      if (pl.style === 'block') {
+        ctx.fillStyle = pl.col || '#5ce1e6';
+        ctx.fillRect(pl.x, pl.y, pl.w, 22);
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+        ctx.strokeRect(pl.x, pl.y, pl.w, 22);
+        // Toy block studs
+        for (let sx = pl.x + 18; sx < pl.x + pl.w - 14; sx += 34) {
+          ctx.fillStyle = pl.col || '#5ce1e6';
+          ctx.fillRect(sx, pl.y - 7, 18, 7);
+          ctx.strokeRect(sx, pl.y - 7, 18, 7);
+        }
+      } else if (pl.style === 'tang') {
+        ctx.fillStyle = '#3b1c1c';
+        ctx.fillRect(pl.x, pl.y, pl.w, 16);
+        ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2;
+        ctx.strokeRect(pl.x, pl.y, pl.w, 16);
+      } else if (pl.style === 'neon') {
+        ctx.fillStyle = 'rgba(14, 22, 46, 0.92)';
+        ctx.fillRect(pl.x, pl.y, pl.w, 14);
+        ctx.strokeStyle = '#5ce1e6'; ctx.lineWidth = 2.5;
+        ctx.shadowColor = '#5ce1e6'; ctx.shadowBlur = 12;
+        ctx.strokeRect(pl.x, pl.y, pl.w, 14);
+      } else {
+        ctx.fillStyle = 'rgba(130, 90, 220, 0.52)';
+        ctx.fillRect(pl.x, pl.y, pl.w, 14);
+        ctx.strokeStyle = '#e0c3ff'; ctx.lineWidth = 2;
+        ctx.strokeRect(pl.x, pl.y, pl.w, 14);
+      }
       ctx.restore();
     }
   }
@@ -1986,77 +2773,244 @@
     const canvas = document.getElementById('story-canvas');
     if (!canvas || !state) return;
     const ctx = canvas.getContext('2d');
-    const s = state;
-    const m = s.act.mission;
-    const p = s.player;
+    const s = state; const m = s.act.mission; const p = s.player;
 
-    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    if (s.shakeT > 0) {
+      ctx.translate((Math.random() - 0.5) * s.shakeMag * 2, (Math.random() - 0.5) * s.shakeMag * 2);
+    }
+
+    ctx.clearRect(-20, -20, W + 40, H + 40);
     const bg = getImg(s.bgSrc || s.act.stageImg);
     if (bg && bg.complete && bg.naturalWidth > 0) {
       ctx.drawImage(bg, 0, 0, W, H);
-      ctx.fillStyle = 'rgba(6, 10, 22, 0.24)';
+      ctx.fillStyle = s.zeroGT > 0 ? 'rgba(20, 12, 48, 0.42)' : 'rgba(6, 10, 22, 0.26)';
       ctx.fillRect(0, 0, W, H);
     } else {
-      ctx.fillStyle = '#0e1322';
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#0e1322'; ctx.fillRect(0, 0, W, H);
     }
 
-    // Subtle rain / atmospheric particles
+    // Rain / atmospheric drops
     ctx.save();
     ctx.strokeStyle = currentStory.atmosphere === 'rain' ? 'rgba(180, 220, 255, 0.22)' : 'rgba(255, 232, 163, 0.2)';
     ctx.lineWidth = 1.5;
     for (const d of s.ambientDrops) {
-      ctx.beginPath();
-      ctx.moveTo(d.x, d.y);
-      ctx.lineTo(d.x - 6, d.y + 18);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 6, d.y + 18); ctx.stroke();
     }
     ctx.restore();
 
-    // Dialogue phase: draw live full-scale poets standing on the 1280x720 stage!
     if (s.phase === 'dialogue' || s.phase === 'outro_dialogue') {
       const curD = s.dialogueQueue[s.dialogueIdx];
       const actors = (curD && curD.actors) || [{ id: currentStory.heroId, x: 460, facing: 1 }];
-      actors.forEach(a => {
-        const fo = makeDrawFighter(a.id, a.x, FLOOR, a.facing);
-        drawPoetFullScale(ctx, fo, s.t, '', !!a.shadow);
-      });
+      actors.forEach(a => drawPoetFullScale(ctx, makeDrawFighter(a.id, a.x, FLOOR, a.facing), s.t, '', !!a.shadow));
       if (curD && curD.previewWraiths) {
         drawWraith(ctx, { x: 1080, y: FLOOR, dir: -1, kind: curD.previewWraiths, flash: 0 }, s.t);
         drawWraith(ctx, { x: 180, y: FLOOR, dir: 1, kind: curD.previewWraiths, flash: 0 }, s.t + 1.2);
       }
+      ctx.restore();
       return;
     }
 
-    // Tide wave in Act 4
-    if (s.tideWave) {
-      ctx.fillStyle = `rgba(92, 225, 230, ${0.32 * s.tideWave.t})`;
-      ctx.fillRect(0, FLOOR - 140, W, 140);
+    // Platforms
+    drawPlatforms(ctx, s);
+
+    // Mechanic-specific world visuals!
+    if (s.type === 'seine_catch') {
+      for (const pg of s.pages) {
+        ctx.save();
+        ctx.translate(pg.x, pg.y);
+        ctx.rotate(Math.sin(s.t * 4 + pg.sway) * 0.2);
+        ctx.fillStyle = pg.bad ? 'rgba(180, 25, 55, 0.9)' : 'rgba(255, 234, 160, 0.95)';
+        ctx.fillRect(-48, -18, 96, 36);
+        ctx.strokeStyle = pg.bad ? '#ff7a90' : '#fff'; ctx.lineWidth = 2;
+        ctx.strokeRect(-48, -18, 96, 36);
+        ctx.fillStyle = pg.bad ? '#fff' : '#2a1a05';
+        ctx.font = 'bold 12px Georgia, "Noto Sans TC", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pg.word, 0, 4);
+        ctx.restore();
+      }
     }
 
-    // Allies / Poets in Mission
-    if (s.type === 'protect_ally') {
-      const allyF = makeDrawFighter(m.allyId, W / 2, FLOOR, 1);
-      drawPoetFullScale(ctx, allyF, s.t, m.allyName, false);
-    }
-    if (s.type === 'no_harm_crystals') {
-      s.poets.forEach(po => {
-        const pf = makeDrawFighter(po.id, po.x, FLOOR, po.dir);
-        drawPoetFullScale(ctx, pf, s.t, `${po.name}（勿攻擊）`, false);
-      });
+    if (s.type === 'parry_duel') {
+      s.poets.forEach(po => drawPoetFullScale(ctx, makeDrawFighter(po.id, po.x, FLOOR, po.dir), s.t, po.name, false));
       s.crystals.forEach(c => drawCrystal(ctx, c, s.t, m.crystalLabel || '執念結晶'));
     }
 
-    // Dementor / Bulldozer Wraith Enemies
-    s.enemies.forEach(e => drawWraith(ctx, e, s.t));
+    if (s.type === 'boss_mirabeau') {
+      if (s.timeRing) {
+        ctx.save();
+        ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 4;
+        ctx.shadowColor = '#ffd86b'; ctx.shadowBlur = 18;
+        ctx.beginPath(); ctx.ellipse(s.timeRing.x, FLOOR - 6, s.timeRing.r, 24, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(255, 216, 107, 0.16)'; ctx.fill();
+        ctx.fillStyle = '#ffe28a'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🕰️ 站入時間靜止環', s.timeRing.x, FLOOR - 42);
+        ctx.restore();
+      }
+      if (s.tideWave) {
+        ctx.fillStyle = `rgba(92, 225, 230, ${0.35 * s.tideWave.t})`;
+        ctx.fillRect(0, FLOOR - 150, W, 150);
+      }
+    }
 
-    // Folded origami paper cranes / boats (Story 3)
+    if (s.type === 'wine_rhythm') {
+      for (const w of s.wineDrops) {
+        ctx.save();
+        ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(w.bad ? '📕' : '🍶', w.x, w.y);
+        ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+        ctx.fillStyle = w.bad ? '#ff8fa3' : '#80ed99';
+        ctx.fillText(w.bad ? '俗印' : '玉壺', w.x, w.y + 18);
+        ctx.restore();
+      }
+    }
+
+    if (s.type === 'feihua_duel') {
+      s.poets.forEach(po => drawPoetFullScale(ctx, makeDrawFighter(po.id, po.x, FLOOR, po.dir), s.t, po.name, false));
+      if (s.quizLightningT > 0) {
+        ctx.fillStyle = `rgba(255, 240, 170, ${s.quizLightningT * 0.7})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+      const curQ = m.questions[s.quizIdx % m.questions.length];
+      // Golden Tang Verse Scroll Banner
+      ctx.save();
+      ctx.fillStyle = 'rgba(18, 12, 28, 0.92)';
+      ctx.fillRect(W / 2 - 290, 86, 580, 52);
+      ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2.5;
+      ctx.strokeRect(W / 2 - 290, 86, 580, 52);
+      ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 24px "Noto Serif TC", "Noto Sans TC", serif'; ctx.textAlign = 'center';
+      ctx.fillText(`飛花令：${curQ.verse}`, W / 2, 121);
+      ctx.restore();
+
+      for (const q of s.quizPlaques) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(28, 18, 42, 0.92)';
+        ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2.5;
+        ctx.shadowColor = '#ffd86b'; ctx.shadowBlur = 14;
+        ctx.fillRect(q.x - 52, q.y - 28, 104, 56);
+        ctx.strokeRect(q.x - 52, q.y - 28, 104, 56);
+        ctx.fillStyle = '#fff5d6'; ctx.font = 'bold 26px "Noto Serif TC", serif'; ctx.textAlign = 'center';
+        ctx.fillText(q.text, q.x, q.y + 9);
+        ctx.restore();
+      }
+    }
+
+    if (s.type === 'sword_lanterns') {
+      // Golden constellation lines connecting lit lanterns
+      const lit = s.lanterns.filter(x => x.lit);
+      if (lit.length >= 2) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 216, 107, 0.85)'; ctx.lineWidth = 3.5;
+        ctx.shadowColor = '#ffd86b'; ctx.shadowBlur = 16;
+        ctx.beginPath();
+        lit.forEach((l, i) => i === 0 ? ctx.moveTo(l.x, l.y) : ctx.lineTo(l.x, l.y));
+        ctx.stroke();
+        ctx.restore();
+      }
+      for (const l of s.lanterns) {
+        ctx.save();
+        if (l.lit) { ctx.shadowColor = '#ffae00'; ctx.shadowBlur = 24; }
+        ctx.fillStyle = l.lit ? '#ffd86b' : 'rgba(60, 68, 92, 0.85)';
+        ctx.beginPath(); ctx.ellipse(l.x, l.y, 24, 30, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = l.lit ? '#fff' : '#8899bb'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = l.lit ? '#421600' : '#cbd5e1'; ctx.font = 'bold 16px serif'; ctx.textAlign = 'center';
+        ctx.fillText(l.lit ? '詩' : '熄', l.x, l.y + 6);
+        ctx.restore();
+      }
+    }
+
+    if (s.type === 'origami_morph') {
+      // Fertile Town Model House in Center
+      ctx.save();
+      ctx.fillStyle = '#3b2416'; ctx.fillRect(W / 2 - 52, FLOOR - 78, 104, 78);
+      ctx.fillStyle = '#ff70a6';
+      ctx.beginPath(); ctx.moveTo(W / 2 - 66, FLOOR - 78); ctx.lineTo(W / 2, FLOOR - 126); ctx.lineTo(W / 2 + 66, FLOOR - 78); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffd86b'; ctx.fillRect(W / 2 - 14, FLOOR - 42, 28, 42);
+      ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🏠 肥土鎮模型屋', W / 2, FLOOR - 134);
+      ctx.restore();
+
+      for (const b of s.bubbles) {
+        ctx.save();
+        ctx.strokeStyle = '#80ed99'; ctx.lineWidth = 2.5;
+        ctx.fillStyle = 'rgba(128, 237, 153, 0.25)';
+        ctx.beginPath(); ctx.arc(b.x, b.y, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('記憶泡', b.x, b.y + 4);
+        ctx.restore();
+      }
+    }
+
+    if (s.type === 'sky_blocks') {
+      if (s.gustActiveT > 0) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(168, 230, 255, 0.55)'; ctx.lineWidth = 2;
+        for (let k = 0; k < 12; k++) {
+          const wy = 120 + k * 42;
+          const wx = ((s.t * 580 * s.gustDir + k * 130) % W + W) % W;
+          ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + s.gustDir * 95, wy); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      for (const tr of s.treasures) {
+        ctx.save();
+        ctx.shadowColor = '#ffd86b'; ctx.shadowBlur = 18;
+        ctx.fillStyle = 'rgba(20, 26, 48, 0.92)';
+        ctx.fillRect(tr.x - 66, tr.y - 22, 132, 44);
+        ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2.5;
+        ctx.strokeRect(tr.x - 66, tr.y - 22, 132, 44);
+        ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 16px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(tr.label, tr.x, tr.y + 6);
+        ctx.restore();
+      }
+    }
+
+    if (s.type === 'neon_poetry_rush') {
+      for (const ns of s.neonSigns) {
+        ctx.save();
+        if (ns.lit) { ctx.shadowColor = ns.col; ctx.shadowBlur = 24; }
+        ctx.fillStyle = ns.lit ? 'rgba(14, 10, 28, 0.92)' : 'rgba(30, 34, 46, 0.78)';
+        ctx.fillRect(ns.x - 68, ns.y - 24, 136, 48);
+        ctx.strokeStyle = ns.lit ? ns.col : '#5b6478'; ctx.lineWidth = ns.lit ? 3 : 1.5;
+        ctx.strokeRect(ns.x - 68, ns.y - 24, 136, 48);
+        ctx.fillStyle = ns.lit ? ns.col : '#7c869c';
+        ctx.font = 'bold 18px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(ns.label, ns.x, ns.y + 7);
+        ctx.restore();
+      }
+    }
+
+    if (s.type === 'boss_floating') {
+      for (const st of s.craneStars) {
+        ctx.save();
+        ctx.font = '28px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🦢', st.x, st.y);
+        ctx.restore();
+      }
+    }
+
+    // Enemies & Origami Toys
+    s.enemies.forEach(e => drawWraith(ctx, e, s.t));
     s.origamiToys.forEach(t => drawOrigamiToy(ctx, t, s.t));
 
-    // Boss (Act 4)
+    // Boss & Clones
+    if (s.clones.length > 0) {
+      s.clones.forEach(cl => {
+        drawPoetFullScale(ctx, makeDrawFighter(s.boss.id, cl.x, cl.y, cl.dir), s.t, '水月幻影', true);
+      });
+    }
     if (s.boss) {
+      if (s.type === 'boss_changan' && s.clones.length > 0) {
+        // Golden Moon Reflection tells players which one is the real Boss!
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 224, 110, 0.42)';
+        ctx.shadowColor = '#ffd86b'; ctx.shadowBlur = 20;
+        ctx.beginPath(); ctx.ellipse(s.boss.x, FLOOR + 2, 58, 16, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
       if (m.bossWraith) {
-        drawWraith(ctx, { x: s.boss.x, y: s.boss.y, dir: s.boss.dir, kind: m.bossWraith, hp: s.boss.hp, label: m.bossLabel, flash: s.boss.hitFlash }, s.t);
+        drawWraith(ctx, { x: s.boss.x, y: s.boss.y, dir: s.boss.dir, kind: m.bossWraith, hp: s.boss.hp, flash: s.boss.hitFlash }, s.t);
       } else {
         const bf = makeDrawFighter(s.boss.id, s.boss.x, s.boss.y, s.boss.dir, {
           hitstun: s.boss.hitstun, hitFlash: s.boss.hitFlash,
@@ -2066,224 +3020,224 @@
       }
     }
 
-    // Player (full ~245px scale!)
+    // Player
     const pf = makeDrawFighter(p.id, p.x, p.y, p.dir, {
       vx: p.vx, vy: p.vy, blocking: p.blocking, hitstun: p.hitstun,
       hitFlash: p.hitFlash, rollT: p.rollT,
       attack: (p.atkT > 0 && p.atkKind !== 'roll') ? { kind: p.atkKind, t: 0.12, startup: 0.06 } : null
     });
     ctx.save();
-    if (p.invuln > 0) ctx.globalAlpha = 0.65;
-    drawPoetFullScale(ctx, pf, s.t, p.blocking ? '🛡 防禦中' : currentStory.heroShort, false);
+    if (p.invuln > 0) ctx.globalAlpha = 0.7;
+    if (s.drunkFrenzyT > 0) ctx.filter = 'drop-shadow(0 0 18px #ffd86b)';
+    drawPoetFullScale(ctx, pf, s.t, p.blocking ? '🛡 防禦／彈反' : currentStory.heroShort, false);
     ctx.restore();
 
-    // Styled crescent ink/gold slash arc (replaces rectangular hitbox!)
-    if (p.atkT > 0 && p.atkKind !== 'roll') {
-      drawSlashArc(ctx, p, s.t);
+    if (p.parryFlash > 0) {
+      ctx.save();
+      ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(p.x, p.y - 120, 90 * (1.2 - p.parryFlash), 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
     }
 
-    // Styled luminous calligraphy projectiles
+    if (p.atkT > 0 && p.atkKind !== 'roll') drawSlashArc(ctx, p, s.t);
     s.projectiles.forEach(pr => drawProjectile(ctx, pr, s.t));
 
-    // Finale letter rain (Il pleut / Tang verse / HK paper cranes)
-    if (s.letterRain.length) {
+    // Sparks
+    for (const sp of s.sparks) {
       ctx.save();
-      ctx.fillStyle = '#ffe28a';
-      ctx.font = 'italic bold 26px Georgia, "Noto Sans TC", serif';
-      s.letterRain.forEach(lr => ctx.fillText(lr.ch, lr.x, lr.y));
+      ctx.globalAlpha = Math.max(0, sp.life * 2);
+      ctx.fillStyle = sp.col;
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
-    // Popups
-    s.popups.forEach(pp => {
+    // Calligrammes Letter Rain
+    if (s.letterRain.length) {
       ctx.save();
-      ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(0,0,0,0.8)';
-      ctx.fillText(pp.text, pp.x + 2, pp.y + 2);
-      ctx.fillStyle = pp.col;
-      ctx.fillText(pp.text, pp.x, pp.y);
+      ctx.font = 'italic bold 22px Georgia, serif';
+      ctx.fillStyle = 'rgba(255, 224, 130, 0.9)';
+      for (const lr of s.letterRain) ctx.fillText(lr.ch, lr.x, lr.y);
       ctx.restore();
-    });
+    }
 
-    // SNK Arcade Fighting-Style HP & MP (POW) HUD
+    // Floating Popups
+    ctx.save();
+    ctx.font = 'bold 20px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+    for (const pop of s.popups) {
+      ctx.globalAlpha = Math.min(1, pop.t * 1.4);
+      ctx.fillStyle = '#000'; ctx.fillText(pop.text, pop.x + 2, pop.y + 2);
+      ctx.fillStyle = pop.col; ctx.fillText(pop.text, pop.x, pop.y);
+    }
+    ctx.restore();
+
     drawArcadeHUD(ctx, s);
+
+    if (s.failed) {
+      ctx.fillStyle = 'rgba(6, 8, 16, 0.78)'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#ff6b81'; ctx.font = 'bold 42px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('任務失敗', W / 2, H / 2 - 22);
+      ctx.fillStyle = '#f4ebd9'; ctx.font = '20px "Noto Sans TC", sans-serif';
+      ctx.fillText(s.failReason, W / 2, H / 2 + 24);
+      ctx.fillStyle = '#ffd86b'; ctx.font = '16px "Noto Sans TC", sans-serif';
+      ctx.fillText('請點擊上方「↻ 重試此幕」再戰一次', W / 2, H / 2 + 64);
+    }
+
+    ctx.restore();
   }
 
   function drawSlashArc(ctx, p) {
     ctx.save();
-    ctx.translate(p.x + p.dir * 52, p.y - 125);
-    ctx.scale(p.dir, 1);
+    ctx.translate(p.x + p.dir * 38, p.y - 125);
+    if (p.dir < 0) ctx.scale(-1, 1);
     const isHeavy = p.atkKind === 'heavy' || p.atkKind === 'super';
-    const radius = isHeavy ? 105 : 78;
-    const col = isHeavy ? '#ffd86b' : '#5ce1e6';
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.strokeStyle = col;
-    ctx.shadowColor = col;
-    ctx.shadowBlur = 18;
-    ctx.lineWidth = isHeavy ? 12 : 7;
+    ctx.strokeStyle = isHeavy ? '#ffd86b' : '#5ce1e6';
+    ctx.lineWidth = isHeavy ? 14 : 9;
     ctx.lineCap = 'round';
+    ctx.shadowColor = isHeavy ? '#ffae00' : '#5ce1e6';
+    ctx.shadowBlur = 18;
     ctx.beginPath();
-    ctx.arc(0, 0, radius, -1.15, 0.78);
-    ctx.stroke();
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = isHeavy ? 4 : 2.5;
-    ctx.beginPath();
-    ctx.arc(4, 0, radius - 5, -0.95, 0.58);
+    ctx.arc(0, 0, isHeavy ? 128 : 98, -Math.PI * 0.42, Math.PI * 0.38);
     ctx.stroke();
     ctx.restore();
   }
 
   function drawCrystal(ctx, c, t, label) {
-    const cy = c.y + Math.sin(t * 3.8 + c.x) * 10;
-    const img = getImg(CRYSTAL_PROP_SRC);
+    const pulse = Math.sin(t * 5 + c.x) * 6;
     ctx.save();
-    ctx.translate(c.x, cy);
-
-    // Pulsing crimson ground halo & aura
-    const g = ctx.createRadialGradient(0, 0, 12, 0, 0, 88);
-    g.addColorStop(0, 'rgba(255, 77, 109, 0.45)');
-    g.addColorStop(1, 'rgba(255, 77, 109, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(0, 0, 88, 0, Math.PI * 2); ctx.fill();
-
-    if (c.flash > 0) ctx.filter = 'brightness(2.4)';
-    if (img && img.complete && img.naturalWidth > 0) {
-      ctx.drawImage(img, -74, -74, 148, 148);
-    } else {
-      ctx.fillStyle = '#e62e5c';
-      ctx.beginPath(); ctx.moveTo(0, -46); ctx.lineTo(30, 0); ctx.lineTo(0, 46); ctx.lineTo(-30, 0); ctx.closePath(); ctx.fill();
-    }
-    ctx.filter = 'none';
-
-    // Clear bouncing target arrow so players immediately know to strike it!
-    const arrowBob = Math.sin(t * 7) * 5;
-    ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#ffe28a';
-    ctx.fillText(`▼ 攻擊打碎！(${c.hp}/${c.maxHp})`, 0, -78 + arrowBob);
+    ctx.translate(c.x, c.y + pulse);
+    ctx.fillStyle = c.flash > 0 ? '#ffffff' : 'rgba(220, 48, 96, 0.88)';
+    ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 3;
+    ctx.shadowColor = '#ff4d6d'; ctx.shadowBlur = 18;
+    ctx.beginPath();
+    ctx.moveTo(0, -44); ctx.lineTo(28, 0); ctx.lineTo(0, 44); ctx.lineTo(-28, 0);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`${label} (${c.hp})`, 0, 62);
     ctx.restore();
   }
 
   function drawProjectile(ctx, pr, t) {
-    const dir = pr.vx >= 0 ? 1 : -1;
-    const isPlayer = pr.from === 'player';
-    const isSuper = pr.kind === 'super';
-    const col = isPlayer ? (isSuper ? '#ffd86b' : '#5ce1e6') : '#ff4d6d';
     ctx.save();
-    ctx.translate(pr.x, pr.y);
-    ctx.scale(dir, 1);
-    ctx.globalCompositeOperation = 'lighter';
-    // Tapering comet energy trail
-    const grad = ctx.createLinearGradient(20, 0, isSuper ? -120 : -75, 0);
-    grad.addColorStop(0, col);
-    grad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(isSuper ? 34 : 20, 0);
-    ctx.quadraticCurveTo(-20, isSuper ? -28 : -16, isSuper ? -120 : -75, 0);
-    ctx.quadraticCurveTo(-20, isSuper ? 28 : 16, isSuper ? 34 : 20, 0);
-    ctx.fill();
-    // Bright core ring
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = isSuper ? 4 : 2.5;
-    ctx.beginPath();
-    ctx.arc(0, 0, isSuper ? 22 : 12, t * 5, t * 5 + Math.PI * 1.5);
-    ctx.stroke();
+    const isPlayer = pr.from === 'player' || pr.from === 'parry';
+    const isSuper = pr.kind === 'super';
+    const isWine = pr.kind === 'wine_wave';
+    const col = pr.from === 'parry' ? '#ffd86b' : (isWine ? '#80ed99' : (isPlayer ? (isSuper ? '#ffe28a' : '#5ce1e6') : '#ff4d6d'));
+    const r = isSuper ? 38 : (isWine ? 28 : 16);
+    ctx.shadowColor = col; ctx.shadowBlur = 20;
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = `bold ${isSuper ? 26 : 16}px "Noto Serif TC", serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(pr.from === 'parry' ? '反' : (isWine ? '醉' : (isPlayer ? '詩' : '彈')), pr.x, pr.y + 6);
     ctx.restore();
   }
 
   function drawOrigamiToy(ctx, toy, t) {
-    const img = getImg(ORIGAMI_PROP_SRC);
     ctx.save();
     ctx.translate(toy.x, toy.y);
-    ctx.rotate(Math.sin(t * 5 + toy.x) * 0.16);
-    ctx.globalAlpha = Math.min(1, toy.life);
-    if (img && img.complete && img.naturalWidth > 0) {
-      ctx.drawImage(img, -48, -48, 96, 96);
-    } else {
-      ctx.fillStyle = '#fff4d2';
-      ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(24, -6); ctx.lineTo(0, 10); ctx.lineTo(-24, -6); ctx.closePath(); ctx.fill();
-    }
+    ctx.rotate(Math.sin(t * 6 + toy.x) * 0.25);
+    ctx.fillStyle = toy.kind === 'crane' ? '#ffd86b' : '#5ce1e6';
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, -18); ctx.lineTo(24, 6); ctx.lineTo(0, 14); ctx.lineTo(-24, 6);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
 
   function drawArcadeHUD(ctx, s) {
-    const p = s.player;
-    const m = s.act.mission;
+    const p = s.player; const m = s.act.mission;
     ctx.save();
 
-    // Left: Player Portrait + HP + POW/MP Bar
+    // Left: Player Portrait + HP + POW Bar
     const por = getImg(currentStory.heroPortrait);
-    ctx.fillStyle = 'rgba(8, 12, 24, 0.86)';
+    ctx.fillStyle = 'rgba(8, 12, 24, 0.88)';
     ctx.fillRect(22, 14, 468, 60);
     ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2;
     ctx.strokeRect(22, 14, 468, 60);
-    if (por && por.complete && por.naturalWidth > 0) {
-      ctx.drawImage(por, 26, 18, 52, 52);
-    }
+    if (por && por.complete && por.naturalWidth > 0) ctx.drawImage(por, 26, 18, 52, 52);
     ctx.fillStyle = '#ffd86b'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif'; ctx.textAlign = 'left';
     ctx.fillText(`1P · ${currentStory.heroShort}`, 88, 32);
-    // HP bar
+
     const hpPct = Math.max(0, Math.min(1, p.hp / p.maxHp));
     ctx.fillStyle = '#241822'; ctx.fillRect(88, 38, 390, 14);
     const hpGrad = ctx.createLinearGradient(88, 0, 478, 0);
     hpGrad.addColorStop(0, '#ff4d6d'); hpGrad.addColorStop(0.5, '#ffd86b'); hpGrad.addColorStop(1, '#52e58e');
     ctx.fillStyle = hpGrad; ctx.fillRect(88, 38, 390 * hpPct, 14);
     ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1; ctx.strokeRect(88, 38, 390, 14);
-    // MP / POW bar
-    const mpPct = Math.max(0, Math.min(1, p.meter / 100));
+
+    // Second bar: Drunk Meter for Li Bai Act 1, otherwise POW bar
+    const isWine = s.type === 'wine_rhythm';
+    const mpPct = isWine ? Math.max(0, Math.min(1, s.drunk / 100)) : Math.max(0, Math.min(1, p.meter / 100));
     ctx.fillStyle = '#111a2e'; ctx.fillRect(88, 56, 310, 10);
-    ctx.fillStyle = mpPct >= 1 ? '#ff70a6' : '#5ce1e6';
+    ctx.fillStyle = isWine ? (s.drunk >= 50 ? '#80ed99' : '#64748b') : (mpPct >= 1 ? '#ff70a6' : '#5ce1e6');
     ctx.fillRect(88, 56, 310 * mpPct, 10);
     ctx.fillStyle = mpPct >= 1 ? '#ffe28a' : '#a8d8ff';
     ctx.font = 'bold 11px monospace';
-    ctx.fillText(mpPct >= 1 ? 'MAX READY!' : `POW ${Math.floor(p.meter)}%`, 406, 65);
+    ctx.fillText(isWine ? `DRK ${Math.round(s.drunk)}%` : (mpPct >= 1 ? 'MAX READY!' : `POW ${Math.floor(p.meter)}%`), 406, 65);
 
-    // Center: Timer / Act Badge
+    // Center Badge
     ctx.fillStyle = 'rgba(8, 12, 24, 0.9)';
-    ctx.fillRect(W / 2 - 44, 14, 88, 54);
+    ctx.fillRect(W / 2 - 48, 14, 96, 54);
     ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2;
-    ctx.strokeRect(W / 2 - 44, 14, 88, 54);
+    ctx.strokeRect(W / 2 - 48, 14, 96, 54);
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#ffe28a'; ctx.font = 'bold 26px Impact, sans-serif';
-    const timerVal = s.type === 'protect_ally'
-      ? Math.max(0, Math.ceil(m.duration - s.missionT))
-      : (s.type === 'boss_duel' ? Math.ceil(s.bellTimer) : `A${activeActIdx + 1}`);
-    ctx.fillText(String(timerVal), W / 2, 48);
+    ctx.fillStyle = '#ffe28a'; ctx.font = 'bold 24px Impact, sans-serif';
+    const isBoss = !!s.boss;
+    ctx.fillText(isBoss ? `${Math.ceil(s.bellTimer)}s` : `ACT ${activeActIdx + 1}`, W / 2, 46);
     ctx.fillStyle = '#9fb3d9'; ctx.font = 'bold 10px sans-serif';
-    ctx.fillText(s.type === 'boss_duel' ? 'TIDE' : (s.type === 'protect_ally' ? 'TIME' : 'MISSION'), W / 2, 62);
+    ctx.fillText(isBoss ? 'GIMMICK' : (p.combo >= 2 ? `${p.combo} HIT!` : 'STORY V2'), W / 2, 62);
 
-    // Right: Target / Boss / Objective Progress Bar
-    ctx.fillStyle = 'rgba(8, 12, 24, 0.86)';
+    // Right: Dynamic Mission Progress Bar
+    ctx.fillStyle = 'rgba(8, 12, 24, 0.88)';
     ctx.fillRect(W - 490, 14, 468, 60);
-    ctx.strokeStyle = '#ff6b81'; ctx.lineWidth = 2;
+    ctx.strokeStyle = isBoss ? '#ff6b81' : '#5ce1e6'; ctx.lineWidth = 2;
     ctx.strokeRect(W - 490, 14, 468, 60);
-    let rTitle = 'OBJECTIVE';
-    let rPct = 1;
+
+    let rTitle = m.gimmickTag || 'MISSION';
+    let rPct = 0;
     let rSub = '';
-    if (s.type === 'boss_duel' && s.boss) {
+    if (isBoss && s.boss) {
       rTitle = `BOSS · ${m.bossLabel}`;
       rPct = Math.max(0, s.boss.hp / s.boss.maxHp);
       rSub = `HP ${s.boss.hp} / ${s.boss.maxHp}`;
-    } else if (s.type === 'protect_ally') {
-      rTitle = `守護 · ${m.allyName.replace('（守護目標）', '')}`;
-      rPct = Math.max(0, (3 - s.interrupts) / 3);
-      rSub = `驅散 ${s.kills}/${m.targetKills} · 耐力 ${3 - s.interrupts}/3`;
-    } else if (s.type === 'no_harm_crystals') {
-      rTitle = `破障 · ${m.crystalLabel}`;
-      rPct = Math.min(1, (s.crystalsBroken + s.blocksDone) / (m.targetCrystals + m.targetBlocks));
-      rSub = `結晶 ${s.crystalsBroken}/${m.targetCrystals} · 防禦 ${s.blocksDone}/${m.targetBlocks}`;
-    } else if (s.type === 'combo_censors') {
-      rTitle = `連段試煉 · ${m.enemyLabel}`;
+    } else if (s.type === 'seine_catch') {
+      rPct = Math.min(1, s.pagesCaught / m.targetPages);
+      rSub = `手稿 ${s.pagesCaught} / ${m.targetPages}`;
+    } else if (s.type === 'parry_duel') {
+      rPct = Math.min(1, s.crystalsBroken / m.targetCrystals);
+      rSub = `破核 ${s.crystalsBroken}/${m.targetCrystals} · 彈反 ${s.parriesDone} 次`;
+    } else if (s.type === 'calligramme_rain') {
       rPct = Math.min(1, s.kills / m.targetKills);
-      rSub = `擊破 ${s.kills}/${m.targetKills} · COMBO ${p.combo}`;
+      rSub = `浮空震碎 ${s.kills} / ${m.targetKills}`;
+    } else if (s.type === 'wine_rhythm') {
+      rPct = Math.min(1, s.kills / m.targetKills);
+      rSub = `醉劍斬影 ${s.kills} / ${m.targetKills}`;
+    } else if (s.type === 'feihua_duel') {
+      rPct = Math.min(1, s.quizAnswered / m.targetAnswers);
+      rSub = `飛花令命中 ${s.quizAnswered} / ${m.targetAnswers}`;
+    } else if (s.type === 'sword_lanterns') {
+      const litN = s.lanterns.filter(x => x.lit).length;
+      rPct = litN / Math.max(1, s.lanterns.length);
+      rSub = `已點亮長安燈 ${litN} / ${s.lanterns.length}`;
+    } else if (s.type === 'origami_morph') {
+      rPct = Math.min(1, (s.morphs + s.bubblesHome) / (m.targetMorphs + m.targetBubbles));
+      rSub = `摺紙 ${s.morphs}/${m.targetMorphs} · 記憶泡 ${s.bubblesHome}/${m.targetBubbles}`;
+    } else if (s.type === 'sky_blocks') {
+      rPct = Math.min(1, s.treasuresGot / m.targetItems);
+      rSub = `尋回香港信物 ${s.treasuresGot} / ${m.targetItems}`;
+    } else if (s.type === 'neon_poetry_rush') {
+      const litN = s.neonSigns.filter(x => x.lit).length;
+      rPct = litN / Math.max(1, s.neonSigns.length);
+      rSub = `點亮霓虹招牌 ${litN} / ${s.neonSigns.length}`;
     }
+
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#ff9eb1'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+    ctx.fillStyle = isBoss ? '#ff9eb1' : '#7ee8fa';
+    ctx.font = 'bold 13.5px "Noto Sans TC", sans-serif';
     ctx.fillText(rTitle, W - 36, 32);
     ctx.fillStyle = '#241822'; ctx.fillRect(W - 476, 38, 440, 14);
-    ctx.fillStyle = s.type === 'boss_duel' ? '#ff4d6d' : '#9b6bff';
+    ctx.fillStyle = isBoss ? '#ff4d6d' : '#5ce1e6';
     ctx.fillRect(W - 476 + 440 * (1 - rPct), 38, 440 * rPct, 14);
     ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1; ctx.strokeRect(W - 476, 38, 440, 14);
     ctx.fillStyle = '#dce3f2'; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
