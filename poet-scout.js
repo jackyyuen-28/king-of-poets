@@ -1,23 +1,24 @@
 /* ============================================================================
    THE KING OF POETS — Balanced 5-Axis Stat Radar, MBTI & Zodiac Tactical Scout
    Zero modifications to data.js / engine.js!
-   - Gives every poet (all 697+) a distinct 5-axis stat profile:
-       ATK (攻擊), SPD (速度), DEF (防守), HP (血量), SP (絕技)
+   - Single Source of Truth: Reads authoritative MBTI, Zodiac, zodiacBasis, and
+     mbtiNoteZh directly from window.POET_PERSONALITY (data/personality.js +
+     data/personality-ext.js). NEVER randomly hashes or fabricates MBTI/Zodiac!
+     When a poet's exact birth month/day is undocumented, shows "星座不詳".
+   - Gives every poet (all 701) a distinct 5-axis stat profile:
+       ATK (攻擊), SPD (速度), SP (絕技), DEF (防守), HP (血量)
      strictly normalized so the total sum is ALWAYS 350 / 500 (fair & balanced!).
-   - Syncs normalized SPD/ATK/SP back onto CHARACTERS so gameplay reflects stats.
-   - Provides MBTI (16 types + 4-axis scales), Zodiac (real birthdates where known),
-     SVG Pentagon Radar Chart, 1v1 Overlay Comparison, and Tactical Scouting Report.
+   - Syncs normalized SPD/ATK/SP back onto POET_DATA.CHARS so gameplay reflects stats.
    ============================================================================ */
 'use strict';
 
+(function(){
   function getChars() {
     if (window.POET_DATA && Array.isArray(window.POET_DATA.CHARS)) return window.POET_DATA.CHARS;
     if (Array.isArray(window.CHARACTERS)) return window.CHARACTERS;
     return [];
   }
 
-
-(function(){
   const TARGET_SUM = 350;
   const MIN_STAT = 44;
   const MAX_STAT = 94;
@@ -45,51 +46,18 @@
     { id: 'pisces',      zh: '雙魚座', sym: '♓', elem: '水象', trait: '夢幻抒情、絕技綿長',       bias: { atk: -4, spd: 1, sp: 6, def: -2, hp: -1 } }
   ];
 
-  // Verified real birthdates → Zodiac index (0=Aries..11=Pisces) for notable poets
-  const KNOWN_ZODIAC = {
-    jacky_yuen: 'libra',         // Oct 16
-    li_bai: 'pisces',            // Feb 28 (trad.)
-    du_fu: 'aquarius',           // Feb 12
-    su_shi: 'capricorn',         // Jan 8
-    li_qingzhao: 'pisces',       // Mar 13
-    xin_qiji: 'gemini',          // May 28
-    shakespeare: 'taurus',       // Apr 23
-    neruda: 'cancer',            // Jul 12
-    szymborska: 'cancer',        // Jul 2
-    plath: 'scorpio',            // Oct 27
-    dickinson: 'sagittarius',    // Dec 10
-    whitman: 'gemini',           // May 31
-    poe: 'capricorn',            // Jan 19
-    baudelaire: 'aries',         // Apr 9
-    rimbaud: 'libra',            // Oct 20
-    rilke: 'sagittarius',        // Dec 4
-    tagore: 'taurus',            // May 7
-    borges: 'virgo',             // Aug 24
-    frost: 'aries',              // Mar 26
-    yeats: 'gemini',             // Jun 13
-    eliot: 'libra',              // Sep 26
-    audens: 'pisces',            // Feb 21
-    xu_zhimo: 'capricorn',       // Jan 15
-    yu_guangzhong: 'scorpio',    // Oct 21
-    bei_dao: 'leo',              // Aug 2
-    haizi: 'aries',              // Mar 24
-    shen_haobo: 'pisces',        // 1976
-    jonathan_lee: 'cancer',      // Jul 19
-    poon_yuen_leung: 'gemini',   // Jun 8
-    robert_hayden: 'leo',        // Aug 4
-    siegfried_sassoon: 'virgo',  // Sep 8
-    robinson_jeffers: 'capricorn', // Jan 10
-    mark_strand: 'aries',        // Apr 11
-    rafael_alberti: 'sagittarius', // Dec 16
-    giovanni_pascoli: 'capricorn', // Dec 31
-    stefan_george: 'cancer',     // Jul 12
-    philip_sidney: 'sagittarius', // Nov 30
-    rong_zi: 'taurus',           // May 4
-    qin_zihao: 'capricorn',      // Jan 12
-    huang_jingren: 'aquarius',   // Feb 20
-    yang_shen: 'sagittarius',    // Dec 8
-    he_qifang: 'aquarius'        // Feb 5
+  const UNKNOWN_ZODIAC = {
+    id: 'unknown', zh: '星座不詳', sym: '✦', elem: '無屬性',
+    trait: '生卒確切公曆月日無考，不設額外星象偏向，全憑詩藝與性格本色作戰',
+    bias: { atk: 0, spd: 0, sp: 0, def: 0, hp: 0 }
   };
+
+  const ZODIAC_BY_ZH = {};
+  ZODIACS.forEach(z => { ZODIAC_BY_ZH[z.zh] = z; });
+  ZODIAC_BY_ZH['牡羊座'] = ZODIAC_BY_ZH['白羊座'];
+  ZODIAC_BY_ZH['山羊座'] = ZODIAC_BY_ZH['摩羯座'];
+  ZODIAC_BY_ZH['人馬座'] = ZODIAC_BY_ZH['射手座'];
+  ZODIAC_BY_ZH['寶瓶座'] = ZODIAC_BY_ZH['水瓶座'];
 
   const MBTI_INFO = {
     INTJ: { title: '策士詩建築師', role: '精密控場型', desc: '擅長以嚴密意象與節奏佈局壓縮對手空間，後手反擊極具威脅。', partner: 'ENFP / ESFP（互補開局搶攻）' },
@@ -122,38 +90,34 @@
   function pickProfile(c) {
     const id = String(c.id || c.name || 'poet');
     const h = hashStr(id);
-    const text = `${c.archetype || ''} ${c.style || ''} ${c.bioZh || ''} ${c.bio || ''}`.toLowerCase();
 
-    // 1. Zodiac (real birthdate if known, else deterministic hash)
-    const zId = KNOWN_ZODIAC[id];
-    const zodiac = zId ? (ZODIACS.find(z => z.id === zId) || ZODIACS[h % 12]) : ZODIACS[(h >>> 4) % 12];
+    // 1. Authoritative Personality & Zodiac directly from window.POET_PERSONALITY
+    const reg = (window.POET_PERSONALITY && window.POET_PERSONALITY[id]) ? window.POET_PERSONALITY[id] : null;
 
-    // 2. MBTI 4-axis scores (0..100 where >=50 selects first letter: E/N/F/J)
-    let eScore = 36 + ((h >>> 8) % 29);   // base 36..64
-    let nScore = 54 + ((h >>> 13) % 34);  // poets lean intuitive, still varied 54..87 (some S poets!)
-    let fScore = 44 + ((h >>> 18) % 40);  // 44..83
-    let jScore = 34 + ((h >>> 23) % 36);  // 34..69
+    // Zodiac: strictly documented birthdate only; otherwise UNKNOWN_ZODIAC (never randomly hashed!)
+    const rawZodiacZh = reg && reg.zodiac ? String(reg.zodiac).trim() : '不詳';
+    const zodiac = ZODIAC_BY_ZH[rawZodiacZh] || UNKNOWN_ZODIAC;
+    const zodiacBasis = (reg && reg.zodiacBasis) ? reg.zodiacBasis : '生卒確切公曆月日不詳';
 
-    if (/邊塞|將軍|豪放|狂|俠|戰|酒|搖滾|浪子|先鋒|反叛|sword|rebel|warrior|punk|rock/.test(text)) { eScore += 18; jScore -= 8; }
-    if (/隱居|孤獨|田園|山水|沉默|內斂|苦行|極簡|墓園|hermit|solitude|ascetic|quiet|minimal/.test(text)) { eScore -= 18; }
-    if (/田園|寫實|現實|民生|史|格律|古典|諷諭|satire|realis|pastoral|classic/.test(text)) { nScore -= 24; jScore += 14; }
-    if (/超現實|象徵|夢|先鋒|神話|宇宙|魔幻|surreal|symbol|mystic|avant|dream/.test(text)) { nScore += 14; jScore -= 12; }
-    if (/哲|思辨|科學|評論|學者|諷|logic|philosoph|scholar|critic|science/.test(text)) { fScore -= 20; }
-    if (/抒情|愛情|柔|花|月|悲|深情|lyric|love|romantic|elegy/.test(text)) { fScore += 14; }
+    // MBTI: strictly from authoritative registry (fallback to INFP only if an unregistered custom poet appears)
+    const rawMbti = (reg && reg.mbti && MBTI_INFO[reg.mbti]) ? reg.mbti : 'INFP';
+    const mbti = rawMbti;
+    const mbtiMeta = MBTI_INFO[mbti];
+    const mbtiNoteZh = (reg && reg.mbtiNoteZh) ? reg.mbtiNoteZh : mbtiMeta.desc;
+    const relationZh = (reg && reg.relationZh) ? reg.relationZh : '';
 
-    // Special curated tweak for developer Jacky Yuen (10/16 Libra, reflective bio-poet)
-    if (id === 'jacky_yuen') { eScore = 42; nScore = 76; fScore = 58; jScore = 62; }
+    // 2. MBTI 4-axis percentage scales (strictly consistent with the 4 authoritative letters!)
+    //    First letter (E/N/F/J) => 58..86%, Second letter (I/S/T/P) => 14..42% (so right side shows 58..86%)
+    const axisVal = (isFirst, shift) => {
+      const mag = 58 + ((h >>> shift) % 27); // 58..84%
+      return isFirst ? mag : (100 - mag);
+    };
+    const eScore = axisVal(mbti[0] === 'E', 8);
+    const nScore = axisVal(mbti[1] === 'N', 13);
+    const fScore = axisVal(mbti[2] === 'F', 18);
+    const jScore = axisVal(mbti[3] === 'J', 23);
 
-    const clampPct = v => Math.max(18, Math.min(88, Math.round(v)));
-    eScore = clampPct(eScore);
-    nScore = clampPct(nScore);
-    fScore = clampPct(fScore);
-    jScore = clampPct(jScore);
-
-    const mbti = (eScore >= 50 ? 'E' : 'I') + (nScore >= 50 ? 'N' : 'S') + (fScore >= 50 ? 'F' : 'T') + (jScore >= 50 ? 'J' : 'P');
-    const mbtiMeta = MBTI_INFO[mbti] || MBTI_INFO.INFP;
-
-    // 3. Raw 5-axis stats from original stats + archetype + MBTI + Zodiac + hash
+    // 3. Raw 5-axis stats from original stats + authoritative MBTI + documented Zodiac + subtle hash variance
     const st = Array.isArray(c.stats) ? c.stats : [4, 4, 4, 4];
     const raw = {
       atk: 54 + (st[0] || 4) * 5 + (((h >>> 2) % 15) - 7) + (zodiac.bias.atk || 0),
@@ -184,7 +148,6 @@
       curSum += stats5[k];
     });
 
-    // Exact remainder distribution so sum is ALWAYS 350
     let guard = 0;
     while (curSum !== TARGET_SUM && guard < 120) {
       const k = keys[(h + guard) % 5];
@@ -193,7 +156,6 @@
       guard++;
     }
 
-    // Identify strongest & weakest axis for tactical summary
     const sorted = keys.slice().sort((a, b) => stats5[b] - stats5[a]);
     const topAxis = AXES.find(a => a.key === sorted[0]);
     const secAxis = AXES.find(a => a.key === sorted[1]);
@@ -207,8 +169,11 @@
       total: curSum,
       mbti,
       mbtiMeta,
+      mbtiNoteZh,
+      relationZh,
       axesPct: { E: eScore, N: nScore, F: fScore, J: jScore },
       zodiac,
+      zodiacBasis,
       topAxis,
       secAxis,
       lowAxis,
@@ -216,17 +181,17 @@
     };
   }
 
-  // Sync balanced 5-axis stats onto CHARACTERS so engine.js uses real speed & move damage differentiation
+  // Sync balanced 5-axis stats onto POET_DATA.CHARS so engine.js uses real speed & move damage differentiation
   const PROFILES = new Map();
   function initAllProfiles() {
-    const chars = getChars(); if (!chars.length) return;
+    const chars = getChars();
+    if (!chars.length) return;
     chars.forEach(c => {
       if (!c || !c.id || PROFILES.has(c.id)) return;
       const prof = pickProfile(c);
       PROFILES.set(c.id, prof);
       c._scout = prof;
 
-      // Map 44..94 → 1.5..6.0 for engine.js speed formula (0.88 + stats[1]*0.06)
       const toEngine = v => Number((1.4 + ((v - 44) / 50) * 4.4).toFixed(2));
       c.stats = [
         toEngine(prof.stats5.atk),
@@ -235,10 +200,9 @@
         toEngine(prof.stats5.def)
       ];
 
-      // Subtle balanced damage tuning (±12%) based on ATK & SP axes
       if (c.moves && !c._movesBalanced) {
-        const atkMult = 0.88 + ((prof.stats5.atk - 44) / 50) * 0.24; // 0.88..1.12
-        const spMult  = 0.88 + ((prof.stats5.sp  - 44) / 50) * 0.24; // 0.88..1.12
+        const atkMult = 0.88 + ((prof.stats5.atk - 44) / 50) * 0.24;
+        const spMult  = 0.88 + ((prof.stats5.sp  - 44) / 50) * 0.24;
         ['light', 'heavy'].forEach(mk => {
           if (c.moves[mk] && typeof c.moves[mk].dmg === 'number') {
             c.moves[mk].dmg = Math.max(4, Math.round(c.moves[mk].dmg * atkMult));
@@ -254,7 +218,6 @@
     });
   }
 
-  // Build crisp SVG Pentagon Radar Chart (supports 1 poet or 2 overlaid poets!)
   function buildRadarSVG(profA, colA, profB, colB, size) {
     const S = size || 210;
     const cx = S / 2, cy = S / 2 + 4;
@@ -303,13 +266,20 @@
     return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
 
+  function zodiacBadgeText(p) {
+    return p.zodiac.id === 'unknown'
+      ? `${p.zodiac.sym} 星座不詳`
+      : `${p.zodiac.sym} ${p.zodiac.zh}（${p.zodiac.elem}）`;
+  }
+
   // ── Floating Dock on Character Select ──────────────────────────────────────
   let dockEl = null;
   let currentPoetId = null;
 
   function renderDock(poetId) {
     if (!dockEl) return;
-    const c = getChars().find(x => x.id === poetId) || getChars()[0];
+    const chars = getChars();
+    const c = chars.find(x => x.id === poetId) || chars[0];
     if (!c) return;
     currentPoetId = c.id;
     const prof = PROFILES.get(c.id) || pickProfile(c);
@@ -325,7 +295,7 @@
       </div>
       <div class="ksd-badges">
         <span class="ksd-badge ksd-badge-mbti">🧠 ${prof.mbti} · ${prof.mbtiMeta.role}</span>
-        <span class="ksd-badge ksd-badge-zodiac">${prof.zodiac.sym} ${prof.zodiac.zh}（${prof.zodiac.elem}）</span>
+        <span class="ksd-badge ksd-badge-zodiac" title="${esc(prof.zodiacBasis)}">${zodiacBadgeText(prof)}</span>
         <span class="ksd-badge ksd-badge-sum">⚖️ 總和 ${prof.total}</span>
       </div>
       <div class="ksd-radar-wrap">${buildRadarSVG(prof, c.accentCol || '#fbbf24', null, null, 196)}</div>
@@ -364,7 +334,6 @@
       openScoutModal(currentPoetId);
     });
 
-    // Sync visibility with #select-overlay so it doesn't obstruct active fighting
     const syncVis = () => {
       const ov = document.getElementById('select-overlay');
       if (!ov) return;
@@ -377,13 +346,13 @@
       syncVis();
     }
 
-    // Hook #sel-poet dropdown so picking any poet updates the radar live
     const selPoet = document.getElementById('sel-poet');
     if (selPoet) {
       const readSel = () => {
         const idx = parseInt(selPoet.value, 10);
-        if (!isNaN(idx) && getChars()[idx]) {
-          renderDock(getChars()[idx].id);
+        const chars = getChars();
+        if (!isNaN(idx) && chars[idx]) {
+          renderDock(chars[idx].id);
         } else if (selPoet.value && PROFILES.has(selPoet.value)) {
           renderDock(selPoet.value);
         }
@@ -415,19 +384,20 @@
         <div class="ksm-header">
           <div>
             <h2>📊 詩人五維能力雷達・MBTI 人格與星座戰術報告</h2>
-            <p>全遊戲 ${getChars().length} 位詩人總能力均嚴格平衡於 350 分，各具攻／速／絕／防／血特色，支援雙詩人疊圖比較</p>
+            <p>全遊戲 ${getChars().length} 位詩人總能力均嚴格平衡於 350 分；星座嚴格依有據公曆生日判定（無考者標示「星座不詳」），與遊戲內相生相剋系統完全同步</p>
           </div>
           <button type="button" class="ksm-close" id="ksm-close">✕ 關閉</button>
         </div>
         <div class="ksm-filters">
-          <input type="text" id="ksm-search" placeholder="搜尋詩人中英文名（如：阮文略、李白、沈浩波、Neruda）..." />
+          <input type="text" id="ksm-search" placeholder="搜尋詩人中英文名（如：阮文略、李白、崑南、Neruda）..." />
           <select id="ksm-mbti">
             <option value="">全部 MBTI（16 型）</option>
             ${Object.keys(MBTI_INFO).map(m => `<option value="${m}">${m} · ${MBTI_INFO[m].title}</option>`).join('')}
           </select>
           <select id="ksm-zodiac">
-            <option value="">全部星座（12 星座）</option>
+            <option value="">全部星座（含不詳）</option>
             ${ZODIACS.map(z => `<option value="${z.id}">${z.sym} ${z.zh}（${z.elem}）</option>`).join('')}
+            <option value="unknown">✦ 星座不詳（公曆月日無考）</option>
           </select>
           <select id="ksm-sort">
             <option value="default">預設排序</option>
@@ -455,7 +425,8 @@
   }
 
   function renderModalList() {
-    const allChars = getChars(); if (!modalEl || !allChars.length) return;
+    const allChars = getChars();
+    if (!modalEl || !allChars.length) return;
     const q = (modalEl.querySelector('#ksm-search').value || '').trim().toLowerCase();
     const fMbti = modalEl.querySelector('#ksm-mbti').value;
     const fZod = modalEl.querySelector('#ksm-zodiac').value;
@@ -504,10 +475,11 @@
 
   function renderModalDetail() {
     if (!modalEl) return;
-    const c = getChars().find(x => x.id === modalPoetId) || getChars()[0];
+    const chars = getChars();
+    const c = chars.find(x => x.id === modalPoetId) || chars[0];
     if (!c) return;
     const p = PROFILES.get(c.id);
-    const cmpChar = comparePoetId ? getChars().find(x => x.id === comparePoetId) : null;
+    const cmpChar = comparePoetId ? chars.find(x => x.id === comparePoetId) : null;
     const cmpProf = cmpChar ? PROFILES.get(cmpChar.id) : null;
 
     const barRow = (lLabel, rLabel, pct) => `
@@ -518,7 +490,7 @@
       </div>
     `;
 
-    const cmpOptions = getChars().map(x =>
+    const cmpOptions = chars.map(x =>
       `<option value="${esc(x.id)}" ${x.id === comparePoetId ? 'selected' : ''}>${esc(x.nameZh || x.name)} (${PROFILES.get(x.id)?.mbti || ''})</option>`
     ).join('');
 
@@ -541,17 +513,17 @@
         </div>
 
         <div class="ksm-profile-card">
-          <div style="font-size:20px;font-weight:800;color:#fff">${esc(c.flag || '')} ${esc(c.nameZh || c.name)} <span style="font-size:13px;color:#94a3b8;font-weight:500">${esc(c.name)} (${esc(c.years || '')})</span></div>
-          <div style="font-size:12px;color:#fbbf24;margin:3px 0 10px">${esc(c.archetype || '')}</div>
+          <div style="font-size:20px;font-weight:800;color:#fff">${esc(c.flag || '')} ${esc(c.nameZh || c.name)} <span style="font-size:13px;color:#94a3b8;font-weight:500">${esc(c.name)} (${esc(c.years || c.era || '')})</span></div>
+          <div style="font-size:12px;color:#fbbf24;margin:3px 0 10px">${esc(c.archetype || c.school || '')}</div>
           <div class="ksd-badges" style="margin-bottom:10px">
             <span class="ksd-badge ksd-badge-mbti">🧠 ${p.mbti} · ${p.mbtiMeta.title}</span>
-            <span class="ksd-badge ksd-badge-zodiac">${p.zodiac.sym} ${p.zodiac.zh}（${p.zodiac.elem}）</span>
+            <span class="ksd-badge ksd-badge-zodiac">${zodiacBadgeText(p)}</span>
             <span class="ksd-badge ksd-badge-sum">⚖️ 五維總和 ${p.total} / 500</span>
           </div>
           <div class="ksd-stat-chips" style="margin-bottom:10px">
             ${AXES.map(a => `<div class="ksd-stat-chip"><span class="k">${a.label} (${a.en})</span><span class="v" style="color:${a.color}">${p.stats5[a.key]}</span></div>`).join('')}
           </div>
-          <div style="font-size:12px;font-weight:700;color:#e2e8f0;margin-top:8px">MBTI 四維性格量表</div>
+          <div style="font-size:12px;font-weight:700;color:#e2e8f0;margin-top:8px">MBTI 四維性格量表（與遊戲內人格檔案完全同步）</div>
           <div class="ksm-mbti-bars">
             ${barRow('外向 E', '內向 I', p.axesPct.E)}
             ${barRow('直覺 N', '實感 S', p.axesPct.N)}
@@ -563,20 +535,20 @@
 
       <div class="ksm-report-grid">
         <div class="ksm-report-box">
-          <h4>⚔️ 戰術定位與打法報告（${p.mbtiMeta.role}）</h4>
-          <p>${esc(p.mbtiMeta.desc)} ${esc(p.tacticalNote)}</p>
+          <h4>🧠 MBTI 評析與依據（${p.mbti}・${p.mbtiMeta.role}）</h4>
+          <p>${esc(p.mbtiNoteZh)}</p>
         </div>
         <div class="ksm-report-box">
-          <h4>✨ 星座氣質與實戰加成（${p.zodiac.sym} ${p.zodiac.zh}・${p.zodiac.elem}）</h4>
-          <p><strong>${p.zodiac.trait}</strong>。此星座傾向令角色在五維均衡總和 350 分框架內呈現鮮明風格，${p.topAxis.label}（${p.stats5[p.topAxis.key]}）尤為突出。</p>
+          <h4>✨ 星座考證與實戰風格（${zodiacBadgeText(p)}）</h4>
+          <p><strong>依據：${esc(p.zodiacBasis)}</strong>。${esc(p.zodiac.trait)}。</p>
         </div>
         <div class="ksm-report-box">
-          <h4>🤝 3v3 最佳組隊互補建議</h4>
-          <p>推薦搭配 <strong>${esc(p.mbtiMeta.partner)}</strong> 類型詩人出戰，填補其 <strong>${p.lowAxis.label}（${p.stats5[p.lowAxis.key]}）</strong> 短板，形成進退自如的黃金鐵三角。</p>
+          <h4>⚔️ 戰術定位與 3v3 最佳組隊</h4>
+          <p>${esc(p.tacticalNote)}</p>
         </div>
         <div class="ksm-report-box">
-          <h4>📜 詩人風格與必殺亮點</h4>
-          <p>${esc(c.bioZh || c.bio || '')}</p>
+          <h4>📜 詩人小傳與作品脈絡</h4>
+          <p>${esc(c.bioZh || c.bio || '')}${p.relationZh ? ' ' + esc(p.relationZh) : ''}</p>
         </div>
       </div>
     `;
@@ -588,7 +560,6 @@
     });
   }
 
-  // Expose public API
   window.KOP_SCOUT = {
     getProfile: id => PROFILES.get(id),
     open: openScoutModal,
