@@ -295,10 +295,10 @@
     {
       id: 'changan_moon',
       titleZh: '長安月下',
-      titleSub: 'Under the Chang’an Moon · 粵語詩韻篇',
-      reciteLang: 'zh-HK',
+      titleSub: 'Under the Chang’an Moon · 國語詩韻篇',
+      reciteLang: 'zh-CN',
       voiceGender: 'male',
-      reciteBtnLabel: '🔊 重聽粵語朗誦 / Replay Cantonese',
+      reciteBtnLabel: '🔊 重聽國語朗誦 / Replay Mandarin',
       heroId: 'libai',
       heroShort: '李白',
       heroPortrait: 'assets/portraits/libai.jpg',
@@ -843,9 +843,17 @@
         const n = v.name || '';
         return l.includes('hk') || l.startsWith('yue') || /cantonese|粵|香港/i.test(n);
       });
+    } else if (lang === 'zh-CN' || lang === 'zh-TW') {
+      pool = voices.filter(v => {
+        const l = (v.lang || '').toLowerCase();
+        const n = v.name || '';
+        return l.startsWith('zh') && !l.includes('hk') && !l.startsWith('yue') && !/cantonese|粵|香港/i.test(n);
+      });
+    } else if (lang === 'en') {
+      pool = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
     }
     if (!pool.length) return null;
-    const isMaleName = n => /\b(paul|henri|thomas|remy|nicolas|daniel|claude|antoine|alain|guillaume|wanlung|danny|male|man)\b|男/i.test(n || '');
+    const isMaleName = n => /\b(paul|henri|thomas|remy|nicolas|daniel|claude|antoine|alain|guillaume|wanlung|danny|yunxi|yunjian|yunyang|kangkang|male|man)\b|男/i.test(n || '');
     const isFemaleName = n => /\b(denise|hortense|julie|amelie|audrey|celine|marie|hiugaai|hiumaan|tracy|sin-ji|female|woman)\b|女/i.test(n || '');
     if (gender === 'male') {
       const explicitMale = pool.find(v => isMaleName(v.name));

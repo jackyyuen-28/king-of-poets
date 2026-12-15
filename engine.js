@@ -767,29 +767,33 @@ babel_boss: {
       let raw = String(text);
       const hasEn = /[A-Za-z]/.test(raw);
       const hasZh = /[\u4e00-\u9fff]/.test(raw);
-      let targetPrefix = '';
-      if(preferredLang && preferredLang.toLowerCase().startsWith('en')){
+      let targetMode = '';
+      const pl = (preferredLang || '').toLowerCase();
+      if(pl.startsWith('en')){
         if(!hasEn) return;
         raw = raw.replace(/[\u4e00-\u9fff]+/g, ' ');
-        targetPrefix = 'en';
-      } else if(preferredLang && preferredLang.toLowerCase().startsWith('zh')){
+        targetMode = 'en';
+      } else if(pl === 'zh-hk' || pl === 'yue'){
         if(!hasZh) return;
         raw = raw.replace(/[A-Za-z]+/g, ' ');
-        targetPrefix = 'zh';
+        targetMode = 'zh-hk';
+      } else if(pl.startsWith('zh')){
+        if(!hasZh) return;
+        raw = raw.replace(/[A-Za-z]+/g, ' ');
+        targetMode = 'zh-mandarin';
       } else {
         if(hasEn && !hasZh){
-          targetPrefix = 'en';
+          targetMode = 'en';
         } else if(hasZh && !hasEn){
-          targetPrefix = 'zh';
+          targetMode = 'zh-mandarin';
         } else if(hasEn && hasZh){
-          // Mixed string: speak only the dominant single language cleanly
           const enCount = (raw.match(/[A-Za-z]/g) || []).length;
           if(enCount >= 4){
             raw = raw.replace(/[\u4e00-\u9fff]+/g, ' ');
-            targetPrefix = 'en';
+            targetMode = 'en';
           } else {
             raw = raw.replace(/[A-Za-z]+/g, ' ');
-            targetPrefix = 'zh';
+            targetMode = 'zh-mandarin';
           }
         } else {
           return;
@@ -798,10 +802,25 @@ babel_boss: {
 
       const clean = sanitizeSpeechText(raw);
       if(!clean) return;
-      if(targetPrefix === 'en' && !/[A-Za-z]/.test(clean)) return;
-      if(targetPrefix === 'zh' && !/[\u4e00-\u9fff]/.test(clean)) return;
+      if(targetMode === 'en' && !/[A-Za-z]/.test(clean)) return;
+      if(targetMode.startsWith('zh') && !/[\u4e00-\u9fff]/.test(clean)) return;
 
-      const matchVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(targetPrefix));
+      let matchVoice = null;
+      if(targetMode === 'en'){
+        matchVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      } else if(targetMode === 'zh-hk'){
+        matchVoice = voices.find(v => {
+          const l = (v.lang || '').toLowerCase();
+          const n = v.name || '';
+          return l.includes('hk') || l.startsWith('yue') || /cantonese|粵|香港/i.test(n);
+        });
+      } else if(targetMode === 'zh-mandarin'){
+        matchVoice = voices.find(v => {
+          const l = (v.lang || '').toLowerCase();
+          const n = v.name || '';
+          return l.startsWith('zh') && !l.includes('hk') && !l.startsWith('yue') && !/cantonese|粵|香港/i.test(n);
+        });
+      }
       if(!matchVoice) return;
 
       speechSynthesis.cancel();
@@ -812,6 +831,21 @@ babel_boss: {
       u.rate = 1.02;
       speechSynthesis.speak(u);
     }catch(e){}
+  }
+
+  function getPoetSpeechLang(c){
+    if(!c) return 'en';
+    const meta = [c.id, c.country, c.region, c.faction, c.era, c.bio, c.bgmTheme, c.homeStage].filter(Boolean).join(' ');
+    if(/香港|澳門|hong\s*kong|macau|macao|hk_nocturne|hk_/i.test(meta)) return 'zh-HK';
+    if(/中國|台灣|臺灣|華語|華夏|古典|唐|宋|漢|魏|晉|先秦|清|明|元|china|taiwan|sinophone|changan|tang_epic|jiangnan_guzheng|taiwan_ink|haizi_dawn/i.test(meta)) return 'zh-CN';
+    return 'en';
+  }
+
+  function sayPoetVerse(c, enText, zhText){
+    const lang = getPoetSpeechLang(c);
+    if(lang === 'zh-HK') say(zhText, 'zh-HK');
+    else if(lang === 'zh-CN') say(zhText, 'zh-CN');
+    else say(enText, 'en');
   }
   try{ if('speechSynthesis' in window) speechSynthesis.getVoices(); }catch(e){}
 
@@ -1926,8 +1960,7 @@ babel_boss: {
       const m = def.char.moves.special;
       recordVerse(def, m);
       poemCard = { title: m.name.toUpperCase(), titleZh: m.nameZh, line: m.poem, lineZh: m.poemZh, src: m.src, t: 3.4, color: '#ffd166' };
-      if(m.poem && /[A-Za-z]/.test(m.poem)) say(m.poem, 'en');
-      else if(m.poemZh) say(m.poemZh, 'zh');
+      sayPoetVerse(def.char, m.poem, m.poemZh);
       atk.hp -= 18; atk.hitstun = 0.55; atk.vx = (atk.x > def.x ? 1 : -1)*360; atk.vy = -290; atk.onGround = false; atk.attack = null;
       def.meter = Math.min(100, def.meter + 32);
       checkKO(atk, def);
@@ -3311,8 +3344,7 @@ babel_boss: {
       }
       superFX = { id:f.char.id, superType:sm.superType||'onion_tsunami', f, o, t:0, dur:2.3, color: sm.color || f.char.accentCol };
       sfx.super(); shake(26, 1.0);
-      if(cine.quoteEn && /[A-Za-z]/.test(cine.quoteEn)) say(cine.quoteEn, 'en');
-      else if(cine.quoteZh) say(cine.quoteZh, 'zh');
+      sayPoetVerse(f.char, cine.quoteEn, cine.quoteZh);
       poemCard = { title:sm.name.toUpperCase(), titleZh:sm.nameZh, line:cine.quoteEn, lineZh:cine.quoteZh, src:cine.quoteSrc || sm.src, t:4.4, color: sm.color || f.char.accentCol };
     }
   }
