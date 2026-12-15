@@ -107,6 +107,17 @@
             },
             {
               speaker: '紀堯姆·阿波利奈爾',
+              role: '獨白 · 瑪麗·羅蘭珊的背影',
+              portrait: 'assets/portraits/guillaume_apollinaire.jpg',
+              stage: 'assets/stages/guillaume_apollinaire_stage.jpg',
+              actors: [{ id: 'guillaume_apollinaire', x: 460, facing: 1 }],
+              orig: 'Faut-il qu’il m’en souvienne / La joie venait toujours après la peine',
+              zh: '難道我還須記起／歡樂總在痛苦之後來到',
+              en: 'Must I still remember it / Joy always came after pain',
+              narration: '五年戀情散盡，風衣口袋裡還留著半張未寄出的戲票。如果連《醇酒集》的手稿也沉進塞納河底，還有誰替這座橋記住愛過的人？'
+            },
+            {
+              speaker: '紀堯姆·阿波利奈爾',
               role: '獨白 · 踏入 1860s 左岸灰霧',
               portrait: 'assets/portraits/guillaume_apollinaire.jpg',
               stage: 'assets/stages/baudelaire_paris_arcades.jpg',
@@ -173,6 +184,17 @@
               zh: '手挽著手面對面站著／而在我們手臂搭成的橋下／流過永恆凝視的疲憊波浪',
               en: 'Hand in hand let us stand face to face / While beneath the bridge of our arms passes the weary wave of eternal gazes',
               narration: '雨夜中魏爾倫與蘭波正被半空的赤紅「執念結晶」束縛，歷史上那聲槍響不斷重演——切勿傷害他們，擊碎結晶並防禦震波！'
+            },
+            {
+              speaker: '保羅·魏爾倫 & 亞瑟·蘭波',
+              role: '互動 · 音樂先於一切',
+              portrait: 'assets/portraits/verlaine.jpg',
+              stage: 'assets/stages/verlaine_stage.jpg',
+              actors: [{ id: 'guillaume_apollinaire', x: 260, facing: 1 }, { id: 'verlaine', x: 720, facing: -1 }, { id: 'rimbaud', x: 960, facing: -1 }],
+              orig: 'De la musique avant toute chose',
+              zh: '音樂先於一切——卻偏偏被佔有慾撕裂',
+              en: 'Music above all else—yet torn apart by jealousy',
+              narration: '蘭波冷冷望著地上的煙硝：「詩人不該用鎖鏈去拴住風。」按下 S/↓ 防禦將子彈彈回三顆赤紅執念結晶，替兩人解開死結！'
             }
           ],
           mission: {
@@ -221,6 +243,18 @@
               zh: '愛情像這流水一樣逝去／生命多麼緩慢／希望多麼激烈',
               en: 'Love goes away like this flowing water / How slow life is / And how violent Hope is',
               narration: '布勒東向你致意：「前輩，你發明的『超現實主義』正在未來燃燒——用破格的連段與必殺技，撕碎這些想刪光無標點詩的審查暗影！」'
+            },
+            {
+              speaker: '紀堯姆·阿波利奈爾',
+              role: '獨白 · 抹去所有標點符號',
+              portrait: 'assets/portraits/guillaume_apollinaire.jpg',
+              stage: 'assets/stages/breton_paris_surreal_passage.jpg',
+              actors: [{ id: 'guillaume_apollinaire', x: 360, facing: 1 }, { id: 'andre_breton', x: 860, facing: -1 }],
+              previewWraiths: 'censor',
+              orig: 'Et comme l’Espérance est violente',
+              zh: '在無重力的夢境裡，逗號與句號都留不住希望',
+              en: 'In weightless dreams, neither commas nor periods can cage hope',
+              narration: '這條走廊重力只有尋常的一半！躍上浮空詩石階、打出連段或把審查官挑飛至空中，讓它們化作漫天字母雨！'
             }
           ],
           mission: {
@@ -372,6 +406,17 @@
               zh: '花間一壺酒，獨酌無相親。舉杯邀明月，對影成三人。',
               en: 'A pot of wine among the flowers; raising my cup to the moon, with my shadow we make three.',
               narration: '李白醉步踏入長安酒肆，卻見窗外湧進一群如黑霧幽魂的「仕途幻影」朝正在題詩的杜甫撲去！'
+            },
+            {
+              speaker: '杜甫',
+              role: '互動 · 飲中八仙之首',
+              portrait: 'assets/portraits/dufu.jpg',
+              stage: 'assets/stages/changan.jpg',
+              actors: [{ id: 'libai', x: 380, facing: 1 }, { id: 'dufu', x: 840, facing: -1 }],
+              orig: '天子呼來不上船，自稱臣是酒中仙。',
+              zh: '天子呼來不上船，自稱臣是酒中仙。',
+              en: 'Summoned by the Emperor he boards not the royal boat, calling himself an Immortal of Wine.',
+              narration: '杜甫指著半空飄落的碧玉酒壺笑道：「太白兄，接住玉壺保持五分醉意，你的青蓮劍氣才會化實為龍——但小心別誤接紅印『俗世官印』！」'
             }
           ],
           mission: {
@@ -416,6 +461,17 @@
               zh: '天生我材必有用，千金散盡還復來。',
               en: 'Heaven has made my talents for a purpose; a thousand gold pieces spent will return.',
               narration: '梁宋風雪間浮現「功名執念結晶」，切勿傷到兩位知交，揮劍擊碎結晶並以防禦化解衝擊波！'
+            },
+            {
+              speaker: '高適',
+              role: '互動 · 飛花對詩破心障',
+              portrait: 'assets/portraits/gao_shi.jpg',
+              stage: 'assets/stages/gao_yumen.jpg',
+              actors: [{ id: 'libai', x: 260, facing: 1 }, { id: 'dufu', x: 720, facing: -1 }, { id: 'gao_shi', x: 960, facing: -1 }],
+              orig: '莫愁前路無知己，天下誰人不識君。',
+              zh: '以詩相和，方知天地之大',
+              en: 'Answer verse with verse, and know the vastness of heaven and earth',
+              narration: '吹台狂風捲起古詩牌匾！看準上方空缺，跳上石階揮劍或發劍氣擊中正確詩牌，五道詩雷便能劈開長安迷障！'
             }
           ],
           mission: {
@@ -555,8 +611,8 @@
       bgm: 'assets/bgm/nocturne.mp3',
       rewardTitle: '浮城摺紙師',
       atmosphere: 'paper',
-      poemAuthorMeta: '作者：西西（1937–2022）× 也斯（梁秉鈞，1949–2013） · 致敬香港都市文學',
-      summaryZh: '八十年代香港舊區與新市鎮交界，鋼鐵幽靈般的「推土機暗影」正吞噬屋邨與渡輪記憶。西西與也斯並肩穿梭舊香港舞台，把它們重新變回飛舞的紙摺玩具！',
+      poemAuthorMeta: '作者：西西 × 也斯 × 飲江 × 崑南 × 蔡炎培 × 廖偉棠 · 致敬多元豐富的香港現代詩壇',
+      summaryZh: '八十年代香港舊區與新市鎮交界，西西聯同也斯、飲江、崑南、蔡炎培、廖偉棠守護維港兩岸的記憶與想像力，把灰色推土機與空洞廣告重新變回紙飛機、記憶泡與霓虹詩行！',
       fullPoem: [
         {
           label: '西西《浮城誌異》意象選讀',
@@ -567,14 +623,6 @@
           note: '西西以寓言筆法寫八十年代香港的懸浮感，蘊含溫厚的民間韌力。'
         },
         {
-          label: '西西《可不可以說》日常詩心',
-          recite: '可不可以說，每一枚紙摺小船，都裝得下一個下午的陽光與微風。',
-          orig: '可不可以說，每一枚紙摺小船，／都裝得下一個下午的陽光與微風。',
-          zh: '可不可以說，每一枚紙摺小船，都裝得下一個下午的陽光、書本與街坊問候。',
-          en: 'May we say that every folded paper boat holds an entire afternoon of sunlight and breeze?',
-          note: '將沉重時代感輕盈轉化為手作玩具與日常微小事物。'
-        },
-        {
           label: '也斯《街巷書寫》都市感性',
           recite: '在舊樓與新牆之間，我們重新學習觀看霓虹、茶餐廳與雨水裡的香港。',
           orig: '在舊樓與新牆之間，／我們重新學習觀看霓虹、茶餐廳與雨水裡的香港。',
@@ -583,196 +631,232 @@
           note: '拒絕宏大口號，從具體生活細節守住城市靈魂。'
         },
         {
-          label: '雙城共鳴（渡輪與紙鶴）',
-          recite: '記憶不會被推土機抹去，它只是摺成紙鶴，飛回維港上空。',
-          orig: '記憶不會被推土機抹去，／它只是摺成紙鶴，飛回維港上空。',
-          zh: '記憶不會被推土機抹去，它只是摺成紙鶴，飛回天星碼頭與海風之上。',
-          en: 'Memory cannot be erased by bulldozers; it folds into paper cranes over Victoria Harbour.',
-          note: '戰鬥不是毀滅，而是把冰冷鋼鐵變回有溫度的紙摺玩具。'
+          label: '飲江《於是你沿街看》日常幽默',
+          recite: '於是你沿街看，看見一隻狗在斑馬線上思考，是不是所有的路都可以過。',
+          orig: '於是你沿街看，／看見生活裡微小又奇異的停頓與轉折。',
+          zh: '飲江擅以日常香港粵語口語、反覆詠嘆與荒誕機智，把街市、電車與草根悲喜變成輕快又深邃的詩行。',
+          en: 'Yin Jiang turns Hong Kong street speech, repetition, and gentle absurdity into luminous urban lyricism.',
+          note: '《於是你沿街看風景》與《搬家》等名篇展現香港詩歌獨一無二的口語節奏感。'
+        },
+        {
+          label: '崑南《地的門》香港現代先鋒',
+          recite: '我們在鋼鐵與爵士的裂縫之間，推開屬於這座海港的第一扇現代之門。',
+          orig: '我們在鋼鐵與霓虹的裂縫之間，／推開屬於這座海港的現代詩之門。',
+          zh: '早於 1950–60 年代，崑南創辦《詩朵》《好望角》並寫就《地的門》，把存在主義與爵士節奏帶入香港。',
+          en: 'Since the 1950s, Kun Nan brought existentialism, jazz cadence, and avant-garde daring to Hong Kong poetry.',
+          note: '崑南代表香港早於半世紀前的現代主義實驗精神。'
+        },
+        {
+          label: '蔡炎培《維港夜色與七弦琴》',
+          recite: '海風吹過渡輪甲板，每一盞遠岸燈火都是一句尚未寫完的古典與新詩。',
+          orig: '海風吹過渡輪甲板，／每一盞遠岸燈火都是一句未竟的詩。',
+          zh: '「詩壇頑童」蔡炎培把古典格律、新聞感性與市井情義共冶一爐，瀟灑書寫香港時代變遷。',
+          en: 'Choi Yan-pui fuses classical lyricism, journalistic wit, and Cantonese warmth across decades of Hong Kong verse.',
+          note: '與廖偉棠、飲江、崑南、也斯、西西同台輝映，勾勒香港詩歌跨世代的熱鬧圖景。'
         }
       ],
       historyFacts: [
         {
-          fact: '西西 1986 年發表《浮城誌異》、1975 年發表《我城》，晚年改練左手寫作並親手縫製布偶「縫熊」。',
-          fantasy: '遊戲把她「以手作玩具抗衡冰冷現代化」的精神化作戰鬥魔法——推土機暗影被擊倒後會變回紙摺玩具！'
+          fact: '西西（1937–2022）與也斯（1949–2013）開拓香港城市敘事；飲江以口語幽默著稱；崑南早於 1950 年代創立現代派刊物《詩朵》；蔡炎培被譽為「香港詩壇頑童」；廖偉棠則把攝影與跨文化歷史寫入當代港詩。',
+          fantasy: '遊戲集結六位香港詩人同場接力，讓推土機變回紙飛機與紙鶴，並以每位詩人的名作點亮香港文學霓虹招牌！'
         },
         {
-          fact: '也斯（梁秉鈞）大量書寫香港茶室、舊區街道與食物記憶，與西西同為香港本土現代文學雙璧。',
-          fantasy: '西西與也斯在八十年代屋邨、沙田中心與天星碼頭並肩守護城市記憶。'
+          fact: '八十年代香港隨地鐵通車與沙田等新市鎮興建，舊式屋邨、天星碼頭與傳統士多面臨快速轉型。',
+          fantasy: '關卡穿梭公屋、高空積木陣、沙田霓虹廣場與天星碼頭，用詩歌與手藝抵抗遺忘。'
         }
       ],
       acts: [
         {
           id: 'hk_act1',
           name: '第一幕：八十年代舊邨午後',
-          subTitle: '西西 × 也斯 · 把「推土機暗影」變回紙摺玩具',
-          verseHint: '可不可以說，每一枚紙摺小船，都裝得下一個下午的陽光',
-          objectiveSummary: '守護轉化戰：保護在屋邨寫筆記的也斯 40 秒，或把 10 隻「推土機暗影」打回紙摺玩具（勿被打斷 3 次）。',
+          subTitle: '西西 × 也斯 × 飲江 · 推土機變紙摺玩具',
+          verseHint: '於是你沿街看，每枚紙鶴都裝得下一個下午的陽光',
+          objectiveSummary: '守護轉化戰：把 10 隻「推土機暗影」打回紙鶴／紙飛機，並接住 6 顆記憶泡送回也斯身旁！',
           stageImg: 'assets/stages/hk_estate_80s.jpg',
           intro: [
             {
               speaker: '西西',
-              role: '獨白與互動 · 八十年代舊屋邨',
+              role: '獨白 · 八十年代舊屋邨',
               portrait: 'assets/portraits/xixi.jpg',
               stage: 'assets/stages/hk_estate_80s.jpg',
-              actors: [{ id: 'xixi', x: 360, facing: 1 }, { id: 'yeshi', x: 840, facing: -1 }],
+              actors: [{ id: 'xixi', x: 320, facing: 1 }, { id: 'yeshi', x: 660, facing: -1 }, { id: 'yin_jiang', x: 960, facing: -1 }],
               previewWraiths: 'bulldozer',
               orig: '浮城既不沉沒，也不上升，／只是懸在雲層之間，靠居民的記憶與雙手維持平衡。',
               zh: '浮城既不沉沒，也不上升，只是懸在雲層之間，靠居民的記憶與雙手維持平衡。',
               en: 'The floating city neither sinks nor rises, balanced by the hands and memories of its people.',
-              narration: '午後屋邨天井飄進數隻鋼鐵幽靈般的「推土機暗影」！西西對也斯笑道：「你繼續記錄街坊故事，我把它們通通變回紙摺玩具！」'
+              narration: '午後屋邨天井飄進數隻灰色鋼鐵「推土機暗影」！西西微笑迎戰，對站在街角記錄日常的也斯與飲江說：且看我把它們變回紙玩具！'
+            },
+            {
+              speaker: '飲江',
+              role: '詩人互動 · 沿街看風景',
+              portrait: 'assets/portraits/yin_jiang.jpg',
+              stage: 'assets/stages/hk_estate_80s.jpg',
+              actors: [{ id: 'xixi', x: 320, facing: 1 }, { id: 'yeshi', x: 660, facing: -1 }, { id: 'yin_jiang', x: 960, facing: -1 }],
+              orig: '於是你沿街看／看著推土機也可以變成一隻不吃泥土只吃風的紙鶴',
+              zh: '於是你沿街看／推土機也可以變成只吃風的紙鶴',
+              en: 'So you walk down the street and watch even bulldozers fold into wind-fed paper cranes.',
+              narration: '飲江笑著揮揮手裡的街市紙袋：「用重擊（K/R）或必殺（L/F）把推土機敲成紙鶴，再記得碰一下散落的『記憶泡』送回也斯身邊呀！」'
             }
           ],
           mission: {
             type: 'origami_morph',
             gimmickTag: '🦢 摺紙魔法・推土機變玩具',
-            objectiveZh: '用重擊(K/R)或必殺(L/F)把 8 部灰色推土機變成摺紙玩具，並接住 6 顆記憶泡泡送回肥土鎮模型屋！',
-            objectiveEn: 'Morph 8 Bulldozers into Origami Toys (Heavy/Special) and collect 6 Memory Bubbles for the Model House',
+            objectiveZh: '用重擊(K/R)或必殺(L/F)把 10 部灰色推土機變成摺紙玩具，並碰觸 6 顆記憶泡泡送回也斯！',
+            objectiveEn: 'Morph 10 Bulldozers into Origami Toys (Heavy/Special) and bump 6 Memory Bubbles back to Ye Si!',
             allyId: 'yeshi',
             allyName: '也斯',
             enemyLabel: '推土機暗影',
-            targetMorphs: 8,
+            targetMorphs: 10,
             targetBubbles: 6
           },
           outro: [
             {
-              speaker: '也斯',
+              speaker: '也斯 & 飲江',
               role: '互動 · 街巷筆記保全',
               portrait: 'assets/portraits/yeshi.jpg',
               stage: 'assets/stages/hk_estate_80s.jpg',
-              actors: [{ id: 'xixi', x: 420, facing: 1 }, { id: 'yeshi', x: 800, facing: -1 }],
+              actors: [{ id: 'xixi', x: 360, facing: 1 }, { id: 'yeshi', x: 680, facing: -1 }, { id: 'yin_jiang', x: 940, facing: -1 }],
               orig: '在舊樓與新牆之間，／我們重新學習觀看霓虹、茶餐廳與雨水裡的香港。',
               zh: '在舊樓與新牆之間，我們重新學習觀看霓虹、茶餐廳與雨水裡的香港。',
               en: 'Between old buildings and new walls, we relearn how to see Hong Kong in neon and rain.',
-              narration: '也斯拾起地上的紙摺巴士，點頭微笑：「鋼鐵只要放進你的故事裡，就重獲溫度了。」'
+              narration: '也斯拾起地上的紙摺巴士，飲江也拍拍手：「鋼鐵只要放進香港人的詩裡，就連水泥地都會長出翅膀！」'
             }
           ]
         },
         {
           id: 'hk_act2',
-          name: '第二幕：圍板與記憶',
-          subTitle: '零殺傷 · 擊碎「拆遷結晶」',
-          verseHint: '每一枚紙摺小船，都裝得下一個下午的陽光與微風',
-          objectiveSummary: '零殺傷破障戰：不可誤傷在場守護書攤的也斯！擊碎 3 顆紅色「拆遷結晶」，並防禦（S / ↓）擋下 3 次震波。',
+          name: '第二幕：浮城積木與地的門',
+          subTitle: '西西 × 崑南 · 半空石階尋物記',
+          verseHint: '推開現代詩的浮空之門',
+          objectiveSummary: '頂住遺忘強風，踏上浮空石階收集 7 件香港日常記憶信物！',
           stageImg: 'assets/stages/hongkong_1980.jpg',
           intro: [
             {
-              speaker: '西西 & 也斯',
-              role: '互動 · 舊區街角圍板',
-              portrait: 'assets/portraits/xixi.jpg',
+              speaker: '崑南',
+              role: '互動 · 1950–80s 香港現代先鋒',
+              portrait: 'assets/portraits/kun_nan.jpg',
               stage: 'assets/stages/hongkong_1980.jpg',
-              actors: [{ id: 'xixi', x: 300, facing: 1 }, { id: 'yeshi', x: 820, facing: -1 }],
-              orig: '可不可以說，每一枚紙摺小船，／都裝得下一個下午的陽光與微風。',
-              zh: '可不可以說，每一枚紙摺小船，都裝得下一個下午的陽光與微風。',
-              en: 'May we say each folded paper boat holds an afternoon of sunlight and breeze?',
-              narration: '圍板周圍浮現 3 顆紅色「拆遷結晶」，請專心擊碎結晶並以防禦擋下推土震波！'
+              actors: [{ id: 'xixi', x: 340, facing: 1 }, { id: 'kun_nan', x: 880, facing: -1 }],
+              orig: '我們在鋼鐵與霓虹的裂縫之間，／推開屬於這座海港的現代詩之門。',
+              zh: '我們在鋼鐵與霓虹的裂縫之間，推開屬於這座海港的現代詩之門。',
+              en: 'Between cracks of steel and neon, we push open the modern gate of this harbour.',
+              narration: '戰後香港現代派先驅崑南靠在街燈旁望著半空石階：「遺忘的強風馬上就要吹過來啦！記得吹風時按住 S/↓ 穩住下盤，跳上石階搶回七件香港信物！」'
             }
           ],
           mission: {
             type: 'sky_blocks',
-            gimmickTag: '🧱 浮城積木・半空跳台尋物記',
-            objectiveZh: '踩上漂浮彩色積木雙段跳，頂住遺忘強風（按 S/↓ 可穩住身形），收集 6 件香港日常信物！',
-            objectiveEn: 'Platform across bobbing sky blocks, brace against gusts (S/↓), and gather 6 HK everyday treasures',
-            targetItems: 6,
-            treasures: ['🚃 叮叮車票', '⛵ 舊紙船', '🔑 書店鑰匙', '🧸 手縫熊', '📮 舊郵票', '📷 老照片']
+            gimmickTag: '🧱 浮城石階・頂風尋回香港信物',
+            objectiveZh: '踩上漂浮石階雙段跳，頂住強風（按 S/↓ 穩住身形），收集 7 枚藏著香港記憶的寶物泡泡！',
+            objectiveEn: 'Leap across floating stone platforms, brace against gusts (S/↓), and collect 7 HK Memory Treasures!',
+            allyId: 'kun_nan',
+            allyName: '崑南',
+            targetItems: 7,
+            treasures: ['🚃 叮叮車票', '⛵ 舊紙船', '🔑 詩朵鑰匙', '🧸 手縫熊', '📮 舊郵票', '📷 老照片', '🎷 爵士唱片']
           },
           outro: [
             {
-              speaker: '也斯',
-              role: '互動 · 書攤重現燈火',
-              portrait: 'assets/portraits/yeshi.jpg',
+              speaker: '崑南 & 西西',
+              role: '互動 · 老街記憶不滅',
+              portrait: 'assets/portraits/kun_nan.jpg',
               stage: 'assets/stages/hongkong_1980.jpg',
-              actors: [{ id: 'xixi', x: 420, facing: 1 }, { id: 'yeshi', x: 800, facing: -1 }],
+              actors: [{ id: 'xixi', x: 380, facing: 1 }, { id: 'kun_nan', x: 840, facing: -1 }],
               orig: '記憶不會被推土機抹去，／它只是摺成紙鶴，飛回維港上空。',
               zh: '記憶不會被推土機抹去，它只是摺成紙鶴，飛回維港上空。',
               en: 'Memory cannot be erased by bulldozers; it folds into paper cranes above Victoria Harbour.',
-              narration: '結晶裂成紙鶴飛散，老書攤與涼茶舖重新亮起暖黃燈光。'
+              narration: '七件信物齊集，老書攤、爵士樂與涼茶舖的燈光在街角重新亮起。'
             }
           ]
         },
         {
           id: 'hk_act3',
-          name: '第三幕：商場幻境',
-          subTitle: '摺疊「千篇一律暗影」',
-          verseHint: '把鋼鐵壓迫摺成靈巧玩具！',
-          objectiveSummary: '詩藝連段試煉：複製暗影無視單發普攻！用必殺技（L / F）、大絕招或 5 Hit 連段把 8 隻暗影摺成紙玩具！',
+          name: '第三幕：霓虹詩招牌夜',
+          subTitle: '西西 × 蔡炎培 × 廖偉棠 · 點亮六大港詩霓虹',
+          verseHint: '海風吹過，每塊霓虹招牌都是一首詩！',
+          objectiveSummary: '踩上浮空霓虹台或發射必殺(L/F)，點亮全場 6 塊香港詩人霓虹招牌並擊退空洞廣告影！',
           stageImg: 'assets/stages/hk_shatin_center.jpg',
           intro: [
             {
-              speaker: '西西',
-              role: '獨白 · 沙田新市鎮天橋',
-              portrait: 'assets/portraits/xixi.jpg',
+              speaker: '蔡炎培',
+              role: '互動 · 詩壇頑童登場',
+              portrait: 'assets/portraits/choi_yan_pui.jpg',
               stage: 'assets/stages/hk_shatin_center.jpg',
-              actors: [{ id: 'xixi', x: 400, facing: 1 }],
-              previewWraiths: 'bulldozer',
-              orig: '記憶不會被推土機抹去，／它只是摺成紙鶴，飛回維港上空。',
-              zh: '記憶不會被推土機抹去，它只是摺成紙鶴，飛回維港上空。',
-              en: 'Memory folds into paper cranes over the harbour.',
-              narration: '商場裡走出面目模糊的「複製暗影」，以想像力連段把它們統統摺成紙風車與紙船！'
+              actors: [{ id: 'xixi', x: 300, facing: 1 }, { id: 'choi_yan_pui', x: 680, facing: -1 }, { id: 'liaowei', x: 980, facing: -1 }],
+              orig: '海風吹過渡輪甲板，／每一盞遠岸燈火都是一句未竟的詩。',
+              zh: '海風吹過渡輪甲板，每一盞遠岸燈火都是一句未竟的詩。',
+              en: 'Harbour winds sweep the ferry deck; every distant lamp is a poem still unfolding.',
+              narration: '蔡炎培指著頭頂熄滅的巨型招牌大笑，身旁背著單鏡反光相機的廖偉棠也舉起鏡頭：「灰色廣告把招牌全遮黑了！我們一起把香港詩壇的六塊大招牌逐一照亮！」'
             }
           ],
           mission: {
             type: 'neon_poetry_rush',
-            gimmickTag: '🌃 霓虹街坊夜・點亮香港詩招牌',
-            objectiveZh: '跳躍揮擊或以必殺(L/F)點亮高空 6 塊香港文學霓虹招牌，同時擊碎遮擋招牌的灰色空洞廣告！',
-            objectiveEn: 'Slash or shoot Special (L/F) to illuminate all 6 HK Literary Neon Signs & smash grey ad shadows',
+            gimmickTag: '🌃 霓虹街坊夜・六大港詩招牌',
+            objectiveZh: '跳躍揮擊或用必殺(L/F)點亮 6 塊港詩霓虹招牌（西西·也斯·飲江·崑南·蔡炎培·廖偉棠），擊碎空洞廣告影！',
+            objectiveEn: 'Illuminate all 6 HK Poets Neon Signs via slashes or Specials while smashing hollow ad wraiths!',
             enemyLabel: '空洞廣告影',
-            signs: ['浮城書店', '肥土鎮冰室', '我城戲院', '白髮阿娥', '飛氈郵局', '象是笨蛋']
+            signs: ['西西·浮城', '也斯·街巷', '飲江·沿街', '崑南·地門', '蔡炎培·港夜', '廖偉棠·天台'],
+            signQuotes: [
+              '西西：「我城裡每扇窗都有故事」',
+              '也斯：「茶室與雨夜裡的香港」',
+              '飲江：「於是你沿街看風景」',
+              '崑南：「推開海港現代詩之門」',
+              '蔡炎培：「遠岸燈火皆為未竟詩」',
+              '廖偉棠：「於天台暗房顯影港城」'
+            ]
           },
           outro: [
             {
-              speaker: '西西',
-              role: '獨白 · 玩具重回街角',
-              portrait: 'assets/portraits/xixi.jpg',
+              speaker: '蔡炎培 & 廖偉棠',
+              role: '互動 · 維港燈火重燃',
+              portrait: 'assets/portraits/liaowei.jpg',
               stage: 'assets/stages/hk_shatin_center.jpg',
-              actors: [{ id: 'xixi', x: 640, facing: 1 }],
+              actors: [{ id: 'xixi', x: 320, facing: 1 }, { id: 'choi_yan_pui', x: 660, facing: -1 }, { id: 'liaowei', x: 960, facing: -1 }],
               orig: '可不可以說，每一枚紙摺小船，／都裝得下一個下午的陽光與微風。',
-              zh: '可不可以說，每一枚紙摺小船，都裝得下一個下午的陽光與微風。',
-              en: 'Every paper boat holds sunlight and breeze.',
-              narration: '下一站，前往維港天星碼頭！'
+              zh: '廖偉棠按下快門：「把這整夜不滅的港詩霓虹拍下來——我們去天星碼頭壓軸了！」',
+              en: 'Liao Weitang snaps the shutter: "Let us capture this blazing Hong Kong poetry night—next stop, Star Ferry Pier!"',
+              narration: '六塊港詩霓虹同時照徹沙田與九龍夜空，所有廣告黑影悄然退散。'
             }
           ]
         },
         {
           id: 'hk_act4',
-          name: '終章：浮城天際',
-          subTitle: '對決「記憶推土機巨影」',
-          verseHint: '靠居民的記憶與雙手維持平衡',
-          objectiveSummary: '1v1 浮城守護戰：擊敗「記憶推土機巨影」。每 12 秒「維港渡輪鐘潮」推開雙方並補充 +20% 氣槽！',
+          name: '終章：浮城天際·群詩合鳴',
+          subTitle: '香港眾詩人 × 記憶推土機巨影',
+          verseHint: '記憶不會被抹去，它摺成紙飛機飛越維港',
+          objectiveSummary: '每 11 秒進入「失重漂浮」飛翔決戰！接住半空紙飛機／紙鶴，召喚也斯·飲江·崑南·蔡炎培詩氣援護重創巨影！',
           stageImg: 'assets/stages/hk_starferry_80s.jpg',
           intro: [
             {
-              speaker: '記憶推土機巨影',
-              role: '終章對峙 · 1980s 天星碼頭',
+              speaker: '西西 & 香港眾詩人',
+              role: '終章集結 · 1980s 天星碼頭',
               portrait: 'assets/portraits/xixi.jpg',
               stage: 'assets/stages/hk_starferry_80s.jpg',
-              actors: [{ id: 'xixi', x: 340, facing: 1 }, { id: 'xixi', x: 920, facing: -1, shadow: true }],
+              actors: [{ id: 'xixi', x: 240, facing: 1 }, { id: 'yeshi', x: 460, facing: 1 }, { id: 'yin_jiang', x: 660, facing: 1 }, { id: 'kun_nan', x: 840, facing: -1 }, { id: 'choi_yan_pui', x: 1030, facing: -1 }],
               orig: '浮城既不沉沒，也不上升，／只是懸在雲層之間，靠居民的記憶與雙手維持平衡。',
-              zh: '浮城既不沉沒，也不上升，只是懸在雲層之間，靠居民的記憶與雙手維持平衡。',
-              en: 'The floating city holds its balance by the hands and memory of its people.',
-              narration: '所有被拆遷的鋼鐵執念聚成巨影——讓它見識香港故事最溫柔也最堅韌的力量！'
+              zh: '西西與也斯、飲江、崑南、蔡炎培並肩而立——所有被拆遷的鋼鐵執念在維港海面凝結成最終巨影！',
+              en: 'Xi Xi stands beside Ye Si, Yin Jiang, Kun Nan, and Choi Yan-pui as the Harbour Phantom rises!',
+              narration: '眾詩友齊聲喝道：「接住半空飛舞的紙鶴與紙飛機，我們的詩句會化作追擊光束重創推土巨影！」'
             }
           ],
           mission: {
             type: 'boss_floating',
-            gimmickTag: '✈️ 顛倒浮城・失重飛翔紙飛機戰',
-            objectiveZh: '每 11 秒浮城翻轉進入「失重漂浮」半空 360° 飛翔對決！接住紙鶴援護星辰，將灰色巨影摺成巨型紙飛機！',
-            objectiveEn: 'Every 11s gravity flips into Zero-G flight! Catch origami stars & fold the Grey Concrete Shadow!',
+            gimmickTag: '✈️ 顛倒浮城・香港詩壇群像援護戰',
+            objectiveZh: '每 11 秒進入「失重飛翔」360° 對決！接住紙鶴召喚香港詩友彈幕援護(-16HP)，將灰色巨影摺成巨型紙飛機！',
+            objectiveEn: 'Zero-G flight every 11s! Catch Origami Cranes for HK Poet Assist strikes (-16 HP) against the Concrete Phantom!',
             bossId: 'xixi',
             bossWraith: 'bulldozer',
             bossLabel: '灰色推土巨影'
           },
           outro: [
             {
-              speaker: '西西 & 也斯',
-              role: '尾聲互動 · 浮城重歸平靜',
+              speaker: '西西 & 香港眾詩人',
+              role: '尾聲大合唱 · 浮城重歸平靜',
               portrait: 'assets/portraits/xixi.jpg',
               stage: 'assets/stages/xixi_floating_city.jpg',
-              actors: [{ id: 'xixi', x: 460, facing: 1 }, { id: 'yeshi', x: 780, facing: -1 }],
+              actors: [{ id: 'xixi', x: 280, facing: 1 }, { id: 'yeshi', x: 490, facing: 1 }, { id: 'yin_jiang', x: 700, facing: 1 }, { id: 'kun_nan', x: 900, facing: -1 }, { id: 'choi_yan_pui', x: 1080, facing: -1 }],
               orig: '記憶不會被推土機抹去，／它只是摺成紙鶴，飛回維港上空。',
               zh: '記憶不會被推土機抹去，它只是摺成紙鶴，飛回維港上空。',
               en: 'Paper cranes glide across the evening sky of the Floating City.',
-              narration: '推土機巨影緩緩摺疊成彩紙天鵝停泊於維港水面。你已解鎖「浮城摺紙師」稱號與粵語賞析卡！'
+              narration: '推土機巨影緩緩摺疊成彩紙天鵝停泊於維港水面，香港眾詩人的笑聲隨海風傳遍大街小巷。你已解鎖「浮城摺紙師」稱號與全詩賞析卡！'
             }
           ]
         }
@@ -815,11 +899,32 @@
     return imgCache[src];
   }
 
-  // Preload bespoke Dementor, Bulldozer, Crystal & Origami sprites
+  // Preload bespoke Dementor, Bulldozer, Crystal, Origami & all Story Props + Cast
   const WRAITH_DEMENTOR_SRC = 'assets/sprites/shadow_dementor.png?v=20261215c';
   const WRAITH_BULLDOZER_SRC = 'assets/sprites/shadow_bulldozer.png?v=20261215c';
   const CRYSTAL_PROP_SRC = 'assets/sprites/obsession_crystal.png?v=20261215e';
   const ORIGAMI_PROP_SRC = 'assets/sprites/origami_crane.png?v=20261215e';
+  const MANUSCRIPT_PROP_SRC = 'assets/sprites/story_manuscript.png?v=20261215_v8';
+  const PLATFORM_PROP_SRC = 'assets/sprites/story_platform.png?v=20261215_v8';
+  const WINE_PROP_SRC = 'assets/sprites/story_wine_gourd.png?v=20261215_v8';
+  const LANTERN_PROP_SRC = 'assets/sprites/story_lantern.png?v=20261215_v8';
+  const PAPER_PLANE_PROP_SRC = 'assets/sprites/story_paper_plane.png?v=20261215_v8';
+  const BUBBLE_PROP_SRC = 'assets/sprites/story_memory_bubble.png?v=20261215_v8';
+  const STORY_CAST_IDS = [
+    'guillaume_apollinaire', 'baudelaire', 'verlaine', 'rimbaud', 'andre_breton',
+    'libai', 'dufu', 'gao_shi',
+    'xixi', 'yeshi', 'yin_jiang', 'kun_nan', 'choi_yan_pui', 'liaowei'
+  ];
+
+  function preloadAllStoryProps() {
+    [WRAITH_DEMENTOR_SRC, WRAITH_BULLDOZER_SRC, CRYSTAL_PROP_SRC, ORIGAMI_PROP_SRC,
+     MANUSCRIPT_PROP_SRC, PLATFORM_PROP_SRC, WINE_PROP_SRC, LANTERN_PROP_SRC,
+     PAPER_PLANE_PROP_SRC, BUBBLE_PROP_SRC].forEach(getImg);
+    STORY_CAST_IDS.forEach(id => {
+      getImg(`assets/sprites/${id}.png?v=20261219`);
+      getImg(`assets/portraits/${id}.jpg?v=20261219`);
+    });
+  }
 
   function sanitizeVerseText(raw) {
     if (!raw) return '';
@@ -1289,8 +1394,7 @@
 
   function initStageState(act, skipIntro) {
     const m = act.mission;
-    getImg(WRAITH_DEMENTOR_SRC);
-    getImg(WRAITH_BULLDOZER_SRC);
+    preloadAllStoryProps();
 
     state = {
       act,
@@ -1395,8 +1499,8 @@
     } else if (m.type === 'boss_mirabeau') {
       state.boss = {
         id: m.bossId || currentStory.heroId,
-        x: 960, y: FLOOR, dir: -1, hp: 200, maxHp: 200,
-        aiT: 0.7, atkT: 0, hitstun: 0, hitFlash: 0, atkDidHit: false
+        x: 960, y: FLOOR, dir: -1, hp: 230, maxHp: 230,
+        aiT: 0.6, atkT: 0, hitstun: 0, hitFlash: 0, atkDidHit: false
       };
       state.bellTimer = 10;
     } else if (m.type === 'wine_rhythm') {
@@ -1433,8 +1537,8 @@
     } else if (m.type === 'boss_changan') {
       state.boss = {
         id: m.bossId || currentStory.heroId,
-        x: 960, y: FLOOR, dir: -1, hp: 210, maxHp: 210,
-        aiT: 0.8, atkT: 0, hitstun: 0, hitFlash: 0, atkDidHit: false
+        x: 960, y: FLOOR, dir: -1, hp: 240, maxHp: 240,
+        aiT: 0.65, atkT: 0, hitstun: 0, hitFlash: 0, atkDidHit: false
       };
       state.bellTimer = 7.5;
     } else if (m.type === 'origami_morph') {
@@ -1469,8 +1573,8 @@
     } else if (m.type === 'boss_floating') {
       state.boss = {
         id: m.bossId || currentStory.heroId,
-        x: 960, y: FLOOR, dir: -1, hp: 210, maxHp: 210,
-        aiT: 0.7, atkT: 0, hitstun: 0, hitFlash: 0, atkDidHit: false
+        x: 960, y: FLOOR, dir: -1, hp: 250, maxHp: 250,
+        aiT: 0.6, atkT: 0, hitstun: 0, hitFlash: 0, atkDidHit: false
       };
       state.bellTimer = 9;
     }
@@ -2488,17 +2592,19 @@
         p.atkHitIds.add(ns.id);
         ns.lit = true; ns.flash = 0.4;
         p.meter = Math.min(100, p.meter + 18);
-        addPopup(ns.x, ns.y - 42, `🌃 點亮「${ns.label}」！`, ns.col);
+        const idx = s.neonSigns.indexOf(ns);
+        const mQuotes = s.act.mission.signQuotes || [];
+        addPopup(ns.x, ns.y - 44, mQuotes[idx] || `🌃 點亮「${ns.label}」！`, ns.col);
         addSparks(ns.x, ns.y, ns.col, 18);
         toneSfx(580 + s.neonSigns.filter(x => x.lit).length * 75, 0.16, 'triangle', 0.14);
       }
     }
 
     s.spawnTimer -= dt;
-    if (s.spawnTimer <= 0 && s.enemies.length < 3) {
-      s.spawnTimer = 2.4;
+    if (s.spawnTimer <= 0 && s.enemies.length < 4) {
+      s.spawnTimer = 1.9;
       const fromL = Math.random() < 0.5;
-      s.enemies.push({ id: Math.random(), x: fromL ? 30 : W - 30, y: FLOOR, dir: fromL ? 1 : -1, hp: 2, spd: 115, flash: 0, kind: 'censor' });
+      s.enemies.push({ id: Math.random(), x: fromL ? 30 : W - 30, y: FLOOR, dir: fromL ? 1 : -1, hp: 2, spd: 138, flash: 0, kind: 'censor' });
     }
     for (let i = s.enemies.length - 1; i >= 0; i--) {
       const e = s.enemies[i];
@@ -2553,11 +2659,16 @@
     for (let i = s.craneStars.length - 1; i >= 0; i--) {
       const st = s.craneStars[i];
       st.y += st.vy * dt;
-      if (Math.hypot(st.x - p.x, st.y - (p.y - 105)) < 68) {
+      if (Math.hypot(st.x - p.x, st.y - (p.y - 105)) < 72) {
         p.hp = Math.min(p.maxHp, p.hp + 12);
         p.meter = Math.min(100, p.meter + 22);
-        addPopup(st.x, st.y - 20, '🦢 紙鶴星辰 +12HP +22%POW', '#ffd86b');
-        addSparks(st.x, st.y, '#ffd86b', 14);
+        const hkAssists = ['也斯援護：街巷詩光！', '飲江援護：紙鶴長鳴！', '崑南援護：現代之門！', '蔡炎培援護：維港星濤！'];
+        const msg = hkAssists[Math.floor(Math.random() * hkAssists.length)];
+        b.hp = Math.max(0, b.hp - 16);
+        b.hitFlash = 0.28;
+        s.projectiles.push({ from: 'player', kind: 'super', x: st.x, y: st.y, vx: (b.x >= st.x ? 1 : -1) * 780, vy: 0, dmg: 16, life: 0.9 });
+        addPopup(st.x, st.y - 24, `🦢 ${msg} (-16 BOSS HP)`, '#ffd86b');
+        addSparks(st.x, st.y, '#ffd86b', 16);
         toneSfx(780, 0.12, 'sine', 0.12);
         s.craneStars.splice(i, 1); continue;
       }
@@ -2815,35 +2926,22 @@
   }
 
   function drawPlatforms(ctx, s) {
+    const platImg = getImg(PLATFORM_PROP_SRC);
     for (const pl of s.platforms) {
       ctx.save();
-      if (pl.style === 'block') {
-        ctx.fillStyle = pl.col || '#5ce1e6';
-        ctx.fillRect(pl.x, pl.y, pl.w, 22);
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
-        ctx.strokeRect(pl.x, pl.y, pl.w, 22);
-        // Toy block studs
-        for (let sx = pl.x + 18; sx < pl.x + pl.w - 14; sx += 34) {
-          ctx.fillStyle = pl.col || '#5ce1e6';
-          ctx.fillRect(sx, pl.y - 7, 18, 7);
-          ctx.strokeRect(sx, pl.y - 7, 18, 7);
-        }
-      } else if (pl.style === 'tang') {
-        ctx.fillStyle = '#3b1c1c';
-        ctx.fillRect(pl.x, pl.y, pl.w, 16);
-        ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2;
-        ctx.strokeRect(pl.x, pl.y, pl.w, 16);
-      } else if (pl.style === 'neon') {
-        ctx.fillStyle = 'rgba(14, 22, 46, 0.92)';
-        ctx.fillRect(pl.x, pl.y, pl.w, 14);
-        ctx.strokeStyle = '#5ce1e6'; ctx.lineWidth = 2.5;
-        ctx.shadowColor = '#5ce1e6'; ctx.shadowBlur = 12;
-        ctx.strokeRect(pl.x, pl.y, pl.w, 14);
+      const glowCol = pl.col || (pl.style === 'tang' ? '#ffd86b' : (pl.style === 'neon' ? '#5ce1e6' : '#c084fc'));
+      ctx.shadowColor = glowCol;
+      ctx.shadowBlur = 14;
+      if (platImg && platImg.complete && platImg.naturalWidth > 0) {
+        ctx.drawImage(platImg, pl.x - 10, pl.y - 12, pl.w + 20, 44);
+        ctx.fillStyle = glowCol;
+        ctx.globalAlpha = 0.25;
+        ctx.fillRect(pl.x + 8, pl.y, pl.w - 16, 4);
       } else {
-        ctx.fillStyle = 'rgba(130, 90, 220, 0.52)';
-        ctx.fillRect(pl.x, pl.y, pl.w, 14);
-        ctx.strokeStyle = '#e0c3ff'; ctx.lineWidth = 2;
-        ctx.strokeRect(pl.x, pl.y, pl.w, 14);
+        ctx.fillStyle = pl.col || '#3b1c1c';
+        ctx.fillRect(pl.x, pl.y, pl.w, 18);
+        ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2;
+        ctx.strokeRect(pl.x, pl.y, pl.w, 18);
       }
       ctx.restore();
     }
@@ -2896,18 +2994,27 @@
 
     // Mechanic-specific world visuals!
     if (s.type === 'seine_catch') {
+      const msImg = getImg(MANUSCRIPT_PROP_SRC);
       for (const pg of s.pages) {
         ctx.save();
         ctx.translate(pg.x, pg.y);
         ctx.rotate(Math.sin(s.t * 4 + pg.sway) * 0.2);
-        ctx.fillStyle = pg.bad ? 'rgba(180, 25, 55, 0.9)' : 'rgba(255, 234, 160, 0.95)';
-        ctx.fillRect(-48, -18, 96, 36);
-        ctx.strokeStyle = pg.bad ? '#ff7a90' : '#fff'; ctx.lineWidth = 2;
-        ctx.strokeRect(-48, -18, 96, 36);
-        ctx.fillStyle = pg.bad ? '#fff' : '#2a1a05';
+        ctx.shadowColor = pg.bad ? '#ff4d6d' : '#ffd86b';
+        ctx.shadowBlur = 14;
+        if (pg.bad) ctx.filter = 'hue-rotate(155deg) saturate(1.8) brightness(0.75)';
+        if (msImg && msImg.complete && msImg.naturalWidth > 0) {
+          ctx.drawImage(msImg, -38, -38, 76, 76);
+        } else {
+          ctx.fillStyle = pg.bad ? 'rgba(180, 25, 55, 0.9)' : 'rgba(255, 234, 160, 0.95)';
+          ctx.fillRect(-44, -18, 88, 36);
+        }
+        ctx.filter = 'none';
+        ctx.fillStyle = pg.bad ? 'rgba(140, 14, 38, 0.88)' : 'rgba(14, 18, 32, 0.82)';
+        ctx.fillRect(-52, 22, 104, 20);
+        ctx.fillStyle = pg.bad ? '#ffb3c1' : '#ffe28a';
         ctx.font = 'bold 12px Georgia, "Noto Sans TC", serif';
         ctx.textAlign = 'center';
-        ctx.fillText(pg.word, 0, 4);
+        ctx.fillText(pg.word, 0, 36);
         ctx.restore();
       }
     }
@@ -2935,13 +3042,21 @@
     }
 
     if (s.type === 'wine_rhythm') {
+      const wineImg = getImg(WINE_PROP_SRC);
       for (const w of s.wineDrops) {
         ctx.save();
-        ctx.font = 'bold 28px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(w.bad ? '📕' : '🍶', w.x, w.y);
+        ctx.translate(w.x, w.y);
+        ctx.shadowColor = w.bad ? '#ff4d6d' : '#80ed99';
+        ctx.shadowBlur = 14;
+        if (w.bad) ctx.filter = 'hue-rotate(150deg) saturate(1.9) brightness(0.7)';
+        if (wineImg && wineImg.complete && wineImg.naturalWidth > 0) {
+          ctx.drawImage(wineImg, -34, -34, 68, 68);
+        }
+        ctx.filter = 'none';
         ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
         ctx.fillStyle = w.bad ? '#ff8fa3' : '#80ed99';
-        ctx.fillText(w.bad ? '俗印' : '玉壺', w.x, w.y + 18);
+        ctx.fillText(w.bad ? '俗世官印' : '長安玉壺', 0, 42);
         ctx.restore();
       }
     }
@@ -2977,7 +3092,6 @@
     }
 
     if (s.type === 'sword_lanterns') {
-      // Golden constellation lines connecting lit lanterns
       const lit = s.lanterns.filter(x => x.lit);
       if (lit.length >= 2) {
         ctx.save();
@@ -2988,34 +3102,43 @@
         ctx.stroke();
         ctx.restore();
       }
+      const lanImg = getImg(LANTERN_PROP_SRC);
       for (const l of s.lanterns) {
         ctx.save();
         if (l.lit) { ctx.shadowColor = '#ffae00'; ctx.shadowBlur = 24; }
-        ctx.fillStyle = l.lit ? '#ffd86b' : 'rgba(60, 68, 92, 0.85)';
-        ctx.beginPath(); ctx.ellipse(l.x, l.y, 24, 30, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = l.lit ? '#fff' : '#8899bb'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = l.lit ? '#421600' : '#cbd5e1'; ctx.font = 'bold 16px serif'; ctx.textAlign = 'center';
-        ctx.fillText(l.lit ? '詩' : '熄', l.x, l.y + 6);
+        else { ctx.globalAlpha = 0.55; ctx.filter = 'grayscale(0.85) brightness(0.65)'; }
+        if (lanImg && lanImg.complete && lanImg.naturalWidth > 0) {
+          ctx.drawImage(lanImg, l.x - 38, l.y - 38, 76, 76);
+        } else {
+          ctx.fillStyle = l.lit ? '#ffd86b' : 'rgba(60, 68, 92, 0.85)';
+          ctx.beginPath(); ctx.ellipse(l.x, l.y, 24, 30, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.filter = 'none'; ctx.globalAlpha = 1;
+        ctx.fillStyle = l.lit ? '#ffe28a' : '#cbd5e1'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(l.lit ? '已亮' : '待點亮', l.x, l.y + 46);
         ctx.restore();
       }
     }
 
     if (s.type === 'origami_morph') {
-      // Draw Ye Si standing in the center (replaces the ugly procedural brown/pink box house!)
       drawPoetFullScale(ctx, makeDrawFighter(m.allyId || 'yeshi', W / 2, FLOOR, 1), s.t, '也斯（守護目標）', false);
-
+      const bubImg = getImg(BUBBLE_PROP_SRC);
       for (const b of s.bubbles) {
         ctx.save();
-        ctx.strokeStyle = '#80ed99'; ctx.lineWidth = 2.5;
-        ctx.fillStyle = 'rgba(128, 237, 153, 0.25)';
-        ctx.beginPath(); ctx.arc(b.x, b.y, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (bubImg && bubImg.complete && bubImg.naturalWidth > 0) {
+          ctx.drawImage(bubImg, b.x - 36, b.y - 36, 72, 72);
+        } else {
+          ctx.strokeStyle = '#80ed99'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(b.x, b.y, 26, 0, Math.PI * 2); ctx.stroke();
+        }
         ctx.fillStyle = '#fff'; ctx.font = 'bold 12px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('記憶泡', b.x, b.y + 4);
+        ctx.fillText('記憶泡', b.x, b.y + 44);
         ctx.restore();
       }
     }
 
     if (s.type === 'sky_blocks') {
+      drawPoetFullScale(ctx, makeDrawFighter(m.allyId || 'kun_nan', 1120, FLOOR, -1), s.t, '崑南（援護詩友）', false);
       if (s.gustActiveT > 0) {
         ctx.save();
         ctx.strokeStyle = 'rgba(168, 230, 255, 0.55)'; ctx.lineWidth = 2;
@@ -3026,15 +3149,17 @@
         }
         ctx.restore();
       }
+      const trImg = getImg(BUBBLE_PROP_SRC);
       for (const tr of s.treasures) {
         ctx.save();
         ctx.shadowColor = '#ffd86b'; ctx.shadowBlur = 18;
-        ctx.fillStyle = 'rgba(20, 26, 48, 0.92)';
-        ctx.fillRect(tr.x - 66, tr.y - 22, 132, 44);
-        ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2.5;
-        ctx.strokeRect(tr.x - 66, tr.y - 22, 132, 44);
-        ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 16px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(tr.label, tr.x, tr.y + 6);
+        if (trImg && trImg.complete && trImg.naturalWidth > 0) {
+          ctx.drawImage(trImg, tr.x - 40, tr.y - 40, 80, 80);
+        }
+        ctx.fillStyle = 'rgba(12, 16, 30, 0.88)';
+        ctx.fillRect(tr.x - 56, tr.y + 34, 112, 22);
+        ctx.fillStyle = '#ffe8a3'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(tr.label, tr.x, tr.y + 49);
         ctx.restore();
       }
     }
@@ -3055,10 +3180,15 @@
     }
 
     if (s.type === 'boss_floating') {
+      const craneImg = getImg(ORIGAMI_PROP_SRC);
       for (const st of s.craneStars) {
         ctx.save();
-        ctx.font = '28px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('🦢', st.x, st.y);
+        if (craneImg && craneImg.complete && craneImg.naturalWidth > 0) {
+          ctx.drawImage(craneImg, st.x - 36, st.y - 36, 72, 72);
+        } else {
+          ctx.font = '28px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('🦢', st.x, st.y);
+        }
         ctx.restore();
       }
     }
@@ -3175,17 +3305,22 @@
   }
 
   function drawCrystal(ctx, c, t, label) {
-    const pulse = Math.sin(t * 5 + c.x) * 6;
+    const pulse = Math.sin(t * 5 + c.x) * 7;
+    const img = getImg(CRYSTAL_PROP_SRC);
     ctx.save();
     ctx.translate(c.x, c.y + pulse);
-    ctx.fillStyle = c.flash > 0 ? '#ffffff' : 'rgba(220, 48, 96, 0.88)';
-    ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 3;
-    ctx.shadowColor = '#ff4d6d'; ctx.shadowBlur = 18;
-    ctx.beginPath();
-    ctx.moveTo(0, -44); ctx.lineTo(28, 0); ctx.lineTo(0, 44); ctx.lineTo(-28, 0);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(`${label} (${c.hp})`, 0, 62);
+    ctx.shadowColor = '#ff4d6d'; ctx.shadowBlur = 20;
+    if (c.flash > 0) ctx.filter = 'brightness(2.2)';
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, -66, -66, 132, 132);
+    } else {
+      ctx.fillStyle = c.flash > 0 ? '#ffffff' : 'rgba(220, 48, 96, 0.88)';
+      ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(28, 0); ctx.lineTo(0, 44); ctx.lineTo(-28, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    ctx.filter = 'none';
+    ctx.fillStyle = '#ffe28a'; ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`▼ ${label} (${c.hp})`, 0, -68);
     ctx.restore();
   }
 
@@ -3195,26 +3330,38 @@
     const isSuper = pr.kind === 'super';
     const isWine = pr.kind === 'wine_wave';
     const col = pr.from === 'parry' ? '#ffd86b' : (isWine ? '#80ed99' : (isPlayer ? (isSuper ? '#ffe28a' : '#5ce1e6') : '#ff4d6d'));
-    const r = isSuper ? 38 : (isWine ? 28 : 16);
-    ctx.shadowColor = col; ctx.shadowBlur = 20;
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = `bold ${isSuper ? 26 : 16}px "Noto Serif TC", serif`;
-    ctx.textAlign = 'center';
-    ctx.fillText(pr.from === 'parry' ? '反' : (isWine ? '醉' : (isPlayer ? '詩' : '彈')), pr.x, pr.y + 6);
+    const planeImg = (currentStory.id === 'floating_city' && isPlayer) ? getImg(PAPER_PLANE_PROP_SRC) : null;
+    ctx.translate(pr.x, pr.y);
+    if (planeImg && planeImg.complete && planeImg.naturalWidth > 0) {
+      ctx.scale(pr.vx >= 0 ? 1 : -1, 1);
+      ctx.shadowColor = col; ctx.shadowBlur = 16;
+      ctx.drawImage(planeImg, -36, -36, 72, 72);
+    } else {
+      const r = isSuper ? 38 : (isWine ? 28 : 16);
+      ctx.shadowColor = col; ctx.shadowBlur = 20;
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = `bold ${isSuper ? 26 : 16}px "Noto Serif TC", serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(pr.from === 'parry' ? '反' : (isWine ? '醉' : (isPlayer ? '詩' : '彈')), 0, 6);
+    }
     ctx.restore();
   }
 
   function drawOrigamiToy(ctx, toy, t) {
+    const img = getImg(toy.kind === 'crane' ? ORIGAMI_PROP_SRC : PAPER_PLANE_PROP_SRC);
     ctx.save();
     ctx.translate(toy.x, toy.y);
-    ctx.rotate(Math.sin(t * 6 + toy.x) * 0.25);
-    ctx.fillStyle = toy.kind === 'crane' ? '#ffd86b' : '#5ce1e6';
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, -18); ctx.lineTo(24, 6); ctx.lineTo(0, 14); ctx.lineTo(-24, 6);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.rotate(Math.sin(t * 6 + toy.x) * 0.22);
+    ctx.globalAlpha = Math.min(1, toy.life);
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, -40, -40, 80, 80);
+    } else {
+      ctx.fillStyle = toy.kind === 'crane' ? '#ffd86b' : '#5ce1e6';
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(24, 6); ctx.lineTo(0, 14); ctx.lineTo(-24, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
     ctx.restore();
   }
 
