@@ -112,6 +112,9 @@
   let crPage = 0;
   let stgPage = 0;
   let quizScope = 'all';
+  let quizMode = 'mixed';
+  let quizSession = { total: 0, right: 0 };
+  let quizUsedHistoryIds = [];
 
   let quizState = {
     score: Number(localStorage.getItem('kop_edu_quiz_score') || 0),
@@ -505,26 +508,340 @@
     draw();
   }
 
-  function buildQuestion() {
-    let pool = getRoster().map(p => ({ poet: p, quote: getQuote(p) })).filter(x => x.quote && (x.quote.zh || x.quote.en));
-    if (quizScope === 'eastasia') {
-      pool = pool.filter(x => resolveRegion(x.poet) === 'eastasia');
-    } else if (quizScope === 'world') {
-      pool = pool.filter(x => resolveRegion(x.poet) !== 'eastasia');
+  function redactBioForQuiz(text, poet) {
+    if (!text) return '';
+    let t = String(text);
+    // Mask courtesy / art names like 字XX、號XX、本名XX、原名XX、筆名XX
+    t = t.replace(/(字|號|自號|本名|原名|筆名|人稱|自稱)[「「『"']?[\u4e00-\u9fffA-Za-z·.\-]{1,10}[」」』"']?/g, '$1「***」');
+    const names = [];
+    if (poet.nameZh) {
+      names.push(poet.nameZh);
+      // Also mask main part before parentheses or middle dot
+      const cleanZh = poet.nameZh.replace(/（.*?）|\(.*?\)/g, '').trim();
+      if (cleanZh.length >= 2) names.push(cleanZh);
+      cleanZh.split(/[·・]/).forEach(part => { if (part.trim().length >= 2) names.push(part.trim()); });
     }
-    if (pool.length < 4) return null;
+    if (poet.name) {
+      names.push(poet.name);
+      poet.name.split(/\s+/).forEach(w => { if (w.length >= 4) names.push(w); });
+    }
+    if (poet.fullName) {
+      poet.fullName.split(/\s+/).forEach(w => { if (w.length >= 3) names.push(w); });
+    }
+    const uniq = Array.from(new Set(names)).sort((a, b) => b.length - a.length);
+    uniq.forEach(nm => {
+      if (!nm || nm.length < 2) return;
+      try {
+        const re = new RegExp(nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        t = t.replace(re, '這位詩人');
+      } catch (e) {}
+    });
+    return t;
+  }
+
+  function formatYearZh(y) {
+    if (y === null || y === undefined || isNaN(y)) return '年代不詳';
+    return y < 0 ? `公元前 ${Math.abs(y)} 年` : `${y} 年`;
+  }
+
+  function pickDistractors(pool, targetId, count, preferRegion) {
+    const others = pool.filter(p => p.id !== targetId);
+    const sameReg = preferRegion ? others.filter(p => resolveRegion(p) === preferRegion) : [];
+    const primary = sameReg.length >= count ? sameReg : others;
     const picked = [];
-    const used = new Set();
-    while (picked.length < 4) {
-      const idx = Math.floor(Math.random() * pool.length);
-      if (!used.has(idx)) {
-        used.add(idx);
-        picked.push(pool[idx]);
+    const used = new Set([targetId]);
+    let guard = 0;
+    while (picked.length < count && guard < 200) {
+      guard++;
+      const arr = picked.length < count && primary.length > picked.length ? primary : others;
+      const cand = arr[Math.floor(Math.random() * arr.length)];
+      if (cand && !used.has(cand.id)) {
+        used.add(cand.id);
+        picked.push(cand);
       }
     }
-    const target = picked[0];
-    const shuffled = picked.slice().sort(() => Math.random() - 0.5);
-    return { target: target.poet, quote: target.quote, options: shuffled.map(x => x.poet) };
+    return picked;
+  }
+
+  function scopedRoster() {
+    let list = getRoster();
+    if (quizScope === 'eastasia') {
+      list = list.filter(p => resolveRegion(p) === 'eastasia');
+    } else if (quizScope === 'world') {
+      list = list.filter(p => resolveRegion(p) !== 'eastasia');
+    }
+    return list;
+  }
+
+  function buildBioQuestion(roster) {
+    const pool = roster.filter(p => (p.bioZh && p.bioZh.length >= 24) || (p.knowledgeZh && p.knowledgeZh.length >= 20));
+    if (pool.length < 4) return null;
+    const target = pool[Math.floor(Math.random() * pool.length)];
+    const distractors = pickDistractors(roster, target.id, 3, resolveRegion(target));
+    const opts = [target, ...distractors].sort(() => Math.random() - 0.5);
+    const rawClue = (target.bioZh && target.bioZh.length >= 24) ? target.bioZh : target.knowledgeZh;
+    const masked = redactBioForQuiz(rawClue, target);
+    const shortClue = masked.length > 135 ? masked.slice(0, 135) + '…' : masked;
+    const fac = factionText(target);
+    const qObj = getQuote(target);
+    const hintParts = [];
+    if (target.country) hintParts.push(`地區：${target.country}`);
+    if (target.years) hintParts.push(`年代：${target.years}`);
+    if (fac) hintParts.push(`流派／群體：${fac}`);
+    if (qObj && qObj.src) hintParts.push(`代表作：${qObj.src}`);
+
+    return {
+      mode: 'bio',
+      badge: '🕵️ 生平線索猜詩人（A–D）',
+      eraTag: target.country ? `${target.flag || ''} ${target.country}${target.years ? ' · ' + target.years : ''}` : (target.years || '人物推理'),
+      promptZh: shortClue,
+      promptEn: 'Read the redacted biography clue and identify the poet from A–D.',
+      hintZh: hintParts.join(' ｜ ') || '留意提示中的時代背景與代表作線索。',
+      answerId: target.id,
+      poetId: target.id,
+      options: opts.map(o => ({
+        id: o.id,
+        labelZh: o.nameZh || o.name,
+        sub: `${o.country || ''} ${o.years ? '(' + o.years + ')' : ''}`.trim()
+      })),
+      explainZh: target.bioZh || target.knowledgeZh || '',
+      extraSource: qObj && qObj.src ? `代表作：${qObj.src}` : (fac ? `流派：${fac}` : '')
+    };
+  }
+
+  function buildHistoryQuestion() {
+    const bank = Array.isArray(window.KOP_HISTORY_QUIZ_BANK) ? window.KOP_HISTORY_QUIZ_BANK : [];
+    let pool = bank.slice();
+    if (quizScope === 'eastasia') pool = pool.filter(q => q.region === 'eastasia');
+    else if (quizScope === 'world') pool = pool.filter(q => q.region !== 'eastasia');
+    if (!pool.length) return null;
+
+    let fresh = pool.filter(q => !quizUsedHistoryIds.includes(q.id));
+    if (!fresh.length) {
+      quizUsedHistoryIds = [];
+      fresh = pool;
+    }
+    const item = fresh[Math.floor(Math.random() * fresh.length)];
+    quizUsedHistoryIds.push(item.id);
+    const shuffledOpts = item.options.slice().sort(() => Math.random() - 0.5);
+
+    return {
+      mode: 'history',
+      badge: '🌍 中外歷史與時代扣連',
+      eraTag: item.eraTag || '歷史專題',
+      promptZh: item.promptZh,
+      promptEn: item.promptEn || '',
+      hintZh: item.hintZh || '結合該歷史事件的年代與文化流派思考。',
+      answerId: item.answerId,
+      poetId: item.poetId || item.answerId,
+      options: shuffledOpts,
+      explainZh: item.explainZh || '',
+      extraSource: `歷史座標：${item.eraTag || ''}`
+    };
+  }
+
+  function buildTimelineQuestion(roster) {
+    const dated = roster
+      .map(p => ({ poet: p, birth: parseBirthYear(p, getDetail(p.id)) }))
+      .filter(x => x.birth !== null && !isNaN(x.birth) && x.birth > -1200 && x.birth < 2015);
+    if (dated.length < 6) return null;
+
+    const subType = Math.random() < 0.5 ? 'contemporary' : 'extreme';
+
+    if (subType === 'contemporary') {
+      // Pick an anchor poet and find 1 close contemporary (within 45 yrs) + 3 distant (>140 yrs apart)
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const anchor = dated[Math.floor(Math.random() * dated.length)];
+        const close = dated.filter(x => x.poet.id !== anchor.poet.id && Math.abs(x.birth - anchor.birth) <= 45);
+        const far = dated.filter(x => x.poet.id !== anchor.poet.id && Math.abs(x.birth - anchor.birth) >= 150);
+        if (close.length >= 1 && far.length >= 3) {
+          const match = close[Math.floor(Math.random() * close.length)];
+          const dist = [];
+          const used = new Set([anchor.poet.id, match.poet.id]);
+          let guard = 0;
+          while (dist.length < 3 && guard < 100) {
+            guard++;
+            const c = far[Math.floor(Math.random() * far.length)];
+            if (!used.has(c.poet.id)) {
+              used.add(c.poet.id);
+              dist.push(c);
+            }
+          }
+          if (dist.length === 3) {
+            const opts = [match, ...dist].sort(() => Math.random() - 0.5);
+            return {
+              mode: 'timeline',
+              badge: '⏳ 跨時空同代人對決',
+              eraTag: `座標年代：${formatYearZh(anchor.birth)}`,
+              promptZh: `以下 A–D 四位詩人中，哪一位與「${anchor.poet.nameZh || anchor.poet.name}」（${anchor.poet.country || ''}，生於 ${formatYearZh(anchor.birth)}）生活年代最為接近（同時代人物）？`,
+              promptEn: `Which poet lived in roughly the same historical era as ${anchor.poet.name}?`,
+              hintZh: `${anchor.poet.nameZh || anchor.poet.name} 出生於 ${formatYearZh(anchor.birth)}，請選出出生年份與之最相近的一位。`,
+              answerId: match.poet.id,
+              poetId: match.poet.id,
+              options: opts.map(x => ({
+                id: x.poet.id,
+                labelZh: x.poet.nameZh || x.poet.name,
+                sub: `${x.poet.flag || ''} ${x.poet.country || ''}`.trim()
+              })),
+              timelineCompare: [anchor, ...opts].sort((a, b) => a.birth - b.birth).map(x => ({
+                nameZh: x.poet.nameZh || x.poet.name,
+                years: x.poet.years || formatYearZh(x.birth),
+                isTarget: x.poet.id === match.poet.id || x.poet.id === anchor.poet.id
+              })),
+              explainZh: `${match.poet.nameZh || match.poet.name} 生於 ${formatYearZh(match.birth)}，與生於 ${formatYearZh(anchor.birth)} 的 ${anchor.poet.nameZh || anchor.poet.name} 僅相差 ${Math.abs(match.birth - anchor.birth)} 年，屬於跨地域的同時代詩人！`
+            };
+          }
+        }
+      }
+    }
+
+    // Fallback or 'extreme': Who was born earliest / latest?
+    const askEarliest = Math.random() < 0.5;
+    const picked = [];
+    const used = new Set();
+    let guard = 0;
+    while (picked.length < 4 && guard < 150) {
+      guard++;
+      const cand = dated[Math.floor(Math.random() * dated.length)];
+      if (!used.has(cand.poet.id) && picked.every(x => Math.abs(x.birth - cand.birth) >= 35)) {
+        used.add(cand.poet.id);
+        picked.push(cand);
+      }
+    }
+    if (picked.length < 4) return null;
+    const sorted = picked.slice().sort((a, b) => a.birth - b.birth);
+    const target = askEarliest ? sorted[0] : sorted[sorted.length - 1];
+    const opts = picked.slice().sort(() => Math.random() - 0.5);
+
+    return {
+      mode: 'timeline',
+      badge: '⏳ 世界文學史年代排序',
+      eraTag: askEarliest ? '溯源挑戰：誰最早？' : '現代挑戰：誰最晚？',
+      promptZh: `以下 A–D 四位中外詩人中，哪一位的出生年代「${askEarliest ? '最早' : '最晚'}」？`,
+      promptEn: `Which of these four poets was born ${askEarliest ? 'earliest' : 'most recently'}?`,
+      hintZh: `正確答案來自「${target.poet.country || '未知地區'}」，流派為「${factionText(target.poet) || target.poet.style || '古典／現代'}」。`,
+      answerId: target.poet.id,
+      poetId: target.poet.id,
+      options: opts.map(x => ({
+        id: x.poet.id,
+        labelZh: x.poet.nameZh || x.poet.name,
+        sub: `${x.poet.flag || ''} ${x.poet.country || ''}`.trim()
+      })),
+      timelineCompare: sorted.map(x => ({
+        nameZh: x.poet.nameZh || x.poet.name,
+        years: x.poet.years || formatYearZh(x.birth),
+        isTarget: x.poet.id === target.poet.id
+      })),
+      explainZh: `${target.poet.nameZh || target.poet.name} 出生於 ${formatYearZh(target.birth)}，是四位詩人中年代${askEarliest ? '最早' : '最晚'}的一位。`
+    };
+  }
+
+  function buildQuoteQuestion(roster) {
+    const pool = roster.map(p => ({ poet: p, quote: getQuote(p) })).filter(x => x.quote && (x.quote.zh || x.quote.en));
+    if (pool.length < 4) return null;
+    const targetObj = pool[Math.floor(Math.random() * pool.length)];
+    const target = targetObj.poet;
+    const distractors = pickDistractors(roster, target.id, 3, resolveRegion(target));
+    const opts = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+    return {
+      mode: 'quote',
+      badge: '✒️ 經典名句猜詩人',
+      eraTag: targetObj.quote.src ? `出處線索：${targetObj.quote.src}` : '代表名句',
+      promptZh: targetObj.quote.zh || targetObj.quote.en,
+      promptEn: targetObj.quote.en && targetObj.quote.en !== targetObj.quote.zh ? targetObj.quote.en : '',
+      hintZh: `作者地區：${target.country || '世界詩壇'} ｜ 年代：${target.years || '未知'} ｜ 流派：${factionText(target) || target.style || ''}`,
+      answerId: target.id,
+      poetId: target.id,
+      options: opts.map(o => ({
+        id: o.id,
+        labelZh: o.nameZh || o.name,
+        sub: `${o.fullName || o.name || ''} ${o.years ? '(' + o.years + ')' : ''}`.trim()
+      })),
+      explainZh: (target.bioZh || '').slice(0, 160) + ((target.bioZh || '').length > 160 ? '…' : ''),
+      extraSource: `出處：${targetObj.quote.src || '代表詩作'}`
+    };
+  }
+
+  function buildLoreQuestion(roster) {
+    // Submode A: Trivia / KnowledgeZh; Submode B: Signature Stage Geography
+    const knowledgePool = roster.filter(p => p.knowledgeZh && p.knowledgeZh.length >= 22);
+    const stagePool = roster.filter(p => p.stage && (p.stage.nameZh || p.stage.loreZh));
+    const useStage = stagePool.length >= 4 && (Math.random() < 0.45 || knowledgePool.length < 4);
+
+    if (useStage) {
+      const target = stagePool[Math.floor(Math.random() * stagePool.length)];
+      const distractors = pickDistractors(roster, target.id, 3, resolveRegion(target));
+      const opts = [target, ...distractors].sort(() => Math.random() - 0.5);
+      const stName = redactBioForQuiz(target.stage.nameZh || target.stage.name || '', target);
+      const stLore = redactBioForQuiz(target.stage.loreZh || target.stage.lore || '', target);
+      return {
+        mode: 'lore',
+        badge: '🗺️ 詩人地誌與專屬舞台',
+        eraTag: target.geo && target.geo.placeZh ? `地理座標：${target.geo.placeZh}` : '靈感舞台',
+        promptZh: `專屬舞台「${stName}」——${stLore}。請問這座充滿文學地誌色彩的舞台屬於哪位詩人？`,
+        promptEn: 'Identify the poet associated with this signature literary stage.',
+        hintZh: `詩人年代：${target.years || '未知'} ｜ 地區：${target.country || ''} ｜ 流派：${factionText(target) || ''}`,
+        answerId: target.id,
+        poetId: target.id,
+        options: opts.map(o => ({
+          id: o.id,
+          labelZh: o.nameZh || o.name,
+          sub: `${o.flag || ''} ${o.country || ''} ${o.years ? '(' + o.years + ')' : ''}`.trim()
+        })),
+        explainZh: target.bioZh || '',
+        extraSource: `專屬舞台：${target.stage.nameZh || target.stage.name || ''}`
+      };
+    }
+
+    if (knowledgePool.length < 4) return null;
+    const target = knowledgePool[Math.floor(Math.random() * knowledgePool.length)];
+    const distractors = pickDistractors(roster, target.id, 3, resolveRegion(target));
+    const opts = [target, ...distractors].sort(() => Math.random() - 0.5);
+    const maskedLore = redactBioForQuiz(target.knowledgeZh, target);
+
+    return {
+      mode: 'lore',
+      badge: '🏛️ 文壇典故與冷知識推理',
+      eraTag: factionText(target) || target.country || '文壇典故',
+      promptZh: maskedLore,
+      promptEn: 'Which poet is described in this literary anecdote?',
+      hintZh: `地區：${target.country || ''} ｜ 年代：${target.years || ''} ｜ 稱號：${target.archetype || ''}`,
+      answerId: target.id,
+      poetId: target.id,
+      options: opts.map(o => ({
+        id: o.id,
+        labelZh: o.nameZh || o.name,
+        sub: `${o.flag || ''} ${o.country || ''} ${o.years ? '(' + o.years + ')' : ''}`.trim()
+      })),
+      explainZh: target.bioZh || target.knowledgeZh || '',
+      extraSource: factionText(target) ? `所屬流派：${factionText(target)}` : ''
+    };
+  }
+
+  function buildQuestion() {
+    const roster = scopedRoster();
+    if (roster.length < 4) return null;
+
+    let modeToUse = quizMode;
+    if (modeToUse === 'mixed') {
+      const weights = ['bio', 'history', 'timeline', 'quote', 'lore', 'bio', 'history'];
+      modeToUse = weights[Math.floor(Math.random() * weights.length)];
+    }
+
+    let q = null;
+    if (modeToUse === 'bio') q = buildBioQuestion(roster);
+    else if (modeToUse === 'history') q = buildHistoryQuestion();
+    else if (modeToUse === 'timeline') q = buildTimelineQuestion(roster);
+    else if (modeToUse === 'quote') q = buildQuoteQuestion(roster);
+    else if (modeToUse === 'lore') q = buildLoreQuestion(roster);
+
+    // Graceful fallback if a specific mode lacks enough items in current filter
+    if (!q) q = buildBioQuestion(roster) || buildQuoteQuestion(roster);
+    if (q) {
+      q.hintUsed = false;
+    }
+    return q;
   }
 
   function renderQuiz(container) {
@@ -538,33 +855,60 @@
       return;
     }
 
+    const letters = ['A', 'B', 'C', 'D'];
+    const accText = quizSession.total > 0 ? `${Math.round((quizSession.right / quizSession.total) * 100)}% (${quizSession.right}/${quizSession.total})` : '—';
+
     container.innerHTML = `
       <div class="edu-toolbar">
+        <select id="edu-quiz-mode" class="edu-select">
+          <option value="mixed" ${quizMode === 'mixed' ? 'selected' : ''}>🎲 綜合隨機挑戰（全 5 類題型）</option>
+          <option value="bio" ${quizMode === 'bio' ? 'selected' : ''}>🕵️ 生平線索猜詩人（A–D 推理）</option>
+          <option value="history" ${quizMode === 'history' ? 'selected' : ''}>🌍 中外歷史與時代扣連（40 專題）</option>
+          <option value="timeline" ${quizMode === 'timeline' ? 'selected' : ''}>⏳ 跨時空同代人＆年代排序</option>
+          <option value="quote" ${quizMode === 'quote' ? 'selected' : ''}>✒️ 經典名句猜詩人</option>
+          <option value="lore" ${quizMode === 'lore' ? 'selected' : ''}>🏛️ 文壇典故與舞台地誌</option>
+        </select>
         <select id="edu-quiz-scope" class="edu-select">
-          <option value="all" ${quizScope === 'all' ? 'selected' : ''}>全部詩人題庫</option>
+          <option value="all" ${quizScope === 'all' ? 'selected' : ''}>全部詩人題庫 (${getRoster().length})</option>
           <option value="eastasia" ${quizScope === 'eastasia' ? 'selected' : ''}>東亞與華語詩人</option>
           <option value="world" ${quizScope === 'world' ? 'selected' : ''}>歐美與世界詩人</option>
         </select>
-        <span style="color:#ffd86b;font-weight:700;font-size:13px">累計積分：${quizState.score} · 連勝：${quizState.streak}</span>
-        <span class="edu-count">已答對詩人：${quizState.unlocked.length} / ${getRoster().length}</span>
+        <span style="color:#ffd86b;font-weight:700;font-size:13px">積分：${quizState.score} · 連勝：${quizState.streak} · 本局命中率：${accText}</span>
+        <span class="edu-count">已解鎖詩人：${quizState.unlocked.length} / ${getRoster().length}</span>
       </div>
       <div class="edu-quiz-box">
-        <div style="font-size:12px;color:#5ce1e6;margin-bottom:6px;font-weight:700">🎯 依代表詩句猜詩人</div>
-        <div class="edu-verse" style="font-size:15px;padding:12px">
-          ${esc(q.quote.zh || q.quote.en)}
-          ${q.quote.en && q.quote.en !== q.quote.zh ? `<span class="edu-verse-en">${esc(q.quote.en)}</span>` : ''}
+        <div class="edu-quiz-meta">
+          <span class="edu-quiz-badge">${esc(q.badge)}</span>
+          ${q.eraTag ? `<span class="edu-quiz-era">${esc(q.eraTag)}</span>` : ''}
+          <button id="edu-quiz-hint-btn" class="edu-tab" style="margin-left:auto;padding:3px 10px;font-size:11.5px">💡 錦囊提示 (H)</button>
         </div>
+        <div class="edu-verse" style="font-size:15px;padding:13px;line-height:1.65">
+          ${esc(q.promptZh)}
+          ${q.promptEn ? `<span class="edu-verse-en">${esc(q.promptEn)}</span>` : ''}
+        </div>
+        <div id="edu-quiz-hint-area"></div>
         <div class="edu-quiz-opts">
-          ${q.options.map(opt => `
-            <button class="edu-quiz-opt" data-id="${esc(opt.id)}">
-              <b>${esc(opt.nameZh || opt.name)}</b>
-              <div style="font-size:11.5px;color:#a8b3cf">${esc(opt.fullName || opt.name || '')} ${opt.years ? `(${esc(opt.years)})` : ''}</div>
+          ${q.options.map((opt, idx) => `
+            <button class="edu-quiz-opt" data-id="${esc(opt.id)}" data-idx="${idx}">
+              <span class="edu-quiz-abcd">${letters[idx] || idx + 1}</span>
+              <div>
+                <b>${esc(opt.labelZh)}</b>
+                <div style="font-size:11.5px;color:#a8b3cf">${esc(opt.sub || '')}</div>
+              </div>
             </button>
           `).join('')}
         </div>
-        <div id="edu-quiz-feedback" style="margin-top:12px;font-size:13px;line-height:1.55"></div>
+        <div id="edu-quiz-feedback" style="margin-top:12px;font-size:13px;line-height:1.6"></div>
+        <div class="edu-quiz-kbd">⌨️ 快捷鍵：按 A / B / C / D（或 1–4）作答 · H 查看提示 · Enter 進入下一題</div>
       </div>
     `;
+
+    document.getElementById('edu-quiz-mode').addEventListener('change', (e) => {
+      quizMode = e.target.value;
+      quizState.currentQ = buildQuestion();
+      quizState.answered = false;
+      renderHub();
+    });
 
     document.getElementById('edu-quiz-scope').addEventListener('change', (e) => {
       quizScope = e.target.value;
@@ -573,50 +917,109 @@
       renderHub();
     });
 
-    container.querySelectorAll('.edu-quiz-opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (quizState.answered) return;
-        quizState.answered = true;
-        const chosen = btn.dataset.id;
-        const targetId = q.target.id;
-        const fb = document.getElementById('edu-quiz-feedback');
+    const hintBtn = document.getElementById('edu-quiz-hint-btn');
+    const hintArea = document.getElementById('edu-quiz-hint-area');
+    function showHint() {
+      if (!q.hintUsed) q.hintUsed = true;
+      hintArea.innerHTML = `<div class="edu-quiz-hint-box">💡 <b>線索提示：</b>${esc(q.hintZh || '仔細比對時代與地區！')}（使用提示答對可得 +5 分）</div>`;
+      hintBtn.disabled = true;
+      hintBtn.style.opacity = '0.5';
+    }
+    hintBtn.addEventListener('click', showHint);
 
-        container.querySelectorAll('.edu-quiz-opt').forEach(b => {
-          if (b.dataset.id === targetId) b.classList.add('correct');
-        });
+    function handleAnswer(btn) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      quizSession.total += 1;
+      const chosen = btn.dataset.id;
+      const targetId = q.answerId;
+      const correctOpt = q.options.find(o => o.id === targetId);
+      const correctName = correctOpt ? correctOpt.labelZh : targetId;
+      const fb = document.getElementById('edu-quiz-feedback');
 
-        let statusHtml = '';
-        if (chosen === targetId) {
-          quizState.score += 10;
-          quizState.streak += 1;
-          if (!quizState.unlocked.includes(targetId)) {
-            quizState.unlocked.push(targetId);
-            localStorage.setItem('kop_edu_unlocked_verses', JSON.stringify(quizState.unlocked));
-          }
-          localStorage.setItem('kop_edu_quiz_score', String(quizState.score));
-          statusHtml = `<div style="color:#3fb950;font-weight:700;margin-bottom:6px">✓ 答對了！這正是 ${esc(q.target.nameZh || targetId)} 的代表詩句（+10 分）。</div>`;
-        } else {
-          btn.classList.add('wrong');
-          quizState.streak = 0;
-          statusHtml = `<div style="color:#f85149;font-weight:700;margin-bottom:6px">✕ 答錯了，正確答案是 ${esc(q.target.nameZh || targetId)}。</div>`;
-        }
-
-        fb.innerHTML = `
-          ${statusHtml}
-          <div style="color:#ffe8a3;margin-bottom:4px">📖 出處：${esc(q.quote.src || '代表詩作')}</div>
-          <div style="color:#d6def0;margin-bottom:10px">${esc((q.target.bioZh || '').slice(0, 140))}${(q.target.bioZh || '').length > 140 ? '…' : ''}</div>
-          <button id="edu-quiz-detail" class="edu-tab" style="margin-right:8px">閱讀詩人完整簡介</button>
-          <button id="edu-next-q" class="edu-tab active">下一題 Next →</button>
-        `;
-
-        document.getElementById('edu-quiz-detail').addEventListener('click', () => openPoetDetail(targetId));
-        document.getElementById('edu-next-q').addEventListener('click', () => {
-          quizState.currentQ = buildQuestion();
-          quizState.answered = false;
-          renderHub();
-        });
+      container.querySelectorAll('.edu-quiz-opt').forEach(b => {
+        if (b.dataset.id === targetId) b.classList.add('correct');
       });
+
+      let statusHtml = '';
+      if (chosen === targetId) {
+        const pts = q.hintUsed ? 5 : 10;
+        quizSession.right += 1;
+        quizState.score += pts;
+        quizState.streak += 1;
+        const unlockId = q.poetId || targetId;
+        if (unlockId && !quizState.unlocked.includes(unlockId)) {
+          quizState.unlocked.push(unlockId);
+          localStorage.setItem('kop_edu_unlocked_verses', JSON.stringify(quizState.unlocked));
+        }
+        localStorage.setItem('kop_edu_quiz_score', String(quizState.score));
+        statusHtml = `<div style="color:#3fb950;font-weight:700;margin-bottom:6px">✓ 答對了！正確答案正是 ${esc(correctName)}（+${pts} 分${quizState.streak >= 3 ? ` · 🔥 ${quizState.streak} 連勝！` : ''}）。</div>`;
+      } else {
+        btn.classList.add('wrong');
+        quizState.streak = 0;
+        statusHtml = `<div style="color:#f85149;font-weight:700;margin-bottom:6px">✕ 答錯了，正確答案是 ${esc(correctName)}。</div>`;
+      }
+
+      const tlHtml = Array.isArray(q.timelineCompare) ? `
+        <div class="edu-quiz-timeline-list">
+          ${q.timelineCompare.map(item => `
+            <div class="edu-quiz-tl-item ${item.isTarget ? 'is-target' : ''}">
+              <b>${esc(item.nameZh)}</b>：${esc(item.years)}
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const linkedPoet = getRoster().find(p => p.id === (q.poetId || targetId));
+
+      fb.innerHTML = `
+        ${statusHtml}
+        ${q.extraSource ? `<div style="color:#ffe8a3;margin-bottom:4px">📖 ${esc(q.extraSource)}</div>` : ''}
+        ${tlHtml}
+        <div style="color:#d6def0;margin-bottom:10px">${esc(q.explainZh || '')}</div>
+        ${linkedPoet ? `<button id="edu-quiz-detail" class="edu-tab" style="margin-right:8px">閱讀 ${esc(linkedPoet.nameZh || linkedPoet.name)} 完整簡介</button>` : ''}
+        <button id="edu-next-q" class="edu-tab active">下一題 Next (Enter) →</button>
+      `;
+
+      const detailBtn = document.getElementById('edu-quiz-detail');
+      if (detailBtn && linkedPoet) {
+        detailBtn.addEventListener('click', () => openPoetDetail(linkedPoet.id));
+      }
+      document.getElementById('edu-next-q').addEventListener('click', () => {
+        quizState.currentQ = buildQuestion();
+        quizState.answered = false;
+        renderHub();
+      });
+    }
+
+    container.querySelectorAll('.edu-quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => handleAnswer(btn));
     });
+
+    // Bind lightweight keyboard shortcuts while quiz tab is active
+    if (window._kopQuizKeyHandler) {
+      window.removeEventListener('keydown', window._kopQuizKeyHandler);
+    }
+    window._kopQuizKeyHandler = function (ev) {
+      const overlay = document.getElementById('edu-hub-overlay');
+      if (!overlay || overlay.style.display === 'none' || activeTab !== 'quiz' || detailPoetId) return;
+      if (ev.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(ev.target.tagName)) return;
+      const k = ev.key.toLowerCase();
+      if (!quizState.answered) {
+        const idxMap = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+        if (k in idxMap) {
+          const btn = container.querySelector(`.edu-quiz-opt[data-idx="${idxMap[k]}"]`);
+          if (btn) { ev.preventDefault(); handleAnswer(btn); }
+        } else if (k === 'h') {
+          ev.preventDefault();
+          showHint();
+        }
+      } else if (k === 'enter') {
+        const nextBtn = document.getElementById('edu-next-q');
+        if (nextBtn) { ev.preventDefault(); nextBtn.click(); }
+      }
+    };
+    window.addEventListener('keydown', window._kopQuizKeyHandler);
   }
 
   function renderStages(container) {
