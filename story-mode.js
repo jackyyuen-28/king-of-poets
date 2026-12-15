@@ -2682,14 +2682,67 @@
   }
 
   function drawPoetFullScale(ctx, fighterObj, t, label, isShadow) {
-    const SPRITES = window.POET_SPRITES;
+    const id = fighterObj.char && fighterObj.char.id;
+    const x = fighterObj.x;
+    const y = fighterObj.y;
+    const facing = fighterObj.facing || 1;
+    const bob = Math.sin(t * 4.2 + x * 0.01) * 3;
+    const img = id ? getImg(`assets/sprites/${id}.png?v=20261219`) : null;
+
+    // Ground contact shadow
     ctx.save();
-    if (isShadow) ctx.filter = 'brightness(0.42) saturate(0.28) hue-rotate(210deg) drop-shadow(0 0 18px #6c4dff)';
-    if (SPRITES && typeof SPRITES.drawChar === 'function') {
-      SPRITES.drawChar(ctx, fighterObj, t, false);
-    } else {
-      ctx.fillStyle = isShadow ? '#3b245e' : '#ffd86b';
-      ctx.fillRect(fighterObj.x - 28, fighterObj.y - 180, 56, 180);
+    const airRatio = Math.max(0.35, 1 - (FLOOR - y) / 420);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+    ctx.beginPath();
+    ctx.ellipse(x, FLOOR + 6, 54 * airRatio, 14 * airRatio, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(x, y + bob);
+    ctx.scale(facing, 1);
+    if (isShadow) {
+      ctx.globalAlpha = 0.84;
+      ctx.filter = 'brightness(0.42) saturate(0.28) hue-rotate(210deg) drop-shadow(0 0 18px #6c4dff)';
+    } else if (fighterObj.hitFlash > 0) {
+      ctx.filter = 'brightness(2.2)';
+    }
+
+    if (img && img.complete && img.naturalWidth > 0) {
+      let frameIdx = 0;
+      if (fighterObj.attack) frameIdx = (fighterObj.attack.kind === 'special' || fighterObj.attack.kind === 'super') ? 3 : 1;
+      else if (fighterObj.hitstun > 0 || fighterObj.blocking) frameIdx = 2;
+
+      const nw = img.naturalWidth;
+      const nh = img.naturalHeight;
+      if (nw > nh * 1.8) {
+        // 4-column horizontal strip (e.g. 1360x340: xixi, yeshi, libai, dufu, apollinaire, baudelaire, verlaine, rimbaud)
+        const cw = Math.floor(nw / 4);
+        ctx.drawImage(img, frameIdx * cw, 0, cw, nh, -148, -288, 296, 296);
+      } else if (nw >= 800 && Math.abs(nw - nh) < 40) {
+        // 2x2 grid (e.g. 1024x1024: gao_shi, andre_breton)
+        const cw = Math.floor(nw / 2);
+        const ch = Math.floor(nh / 2);
+        ctx.drawImage(img, (frameIdx % 2) * cw, Math.floor(frameIdx / 2) * ch, cw, ch, -148, -288, 296, 296);
+      } else {
+        ctx.drawImage(img, -140, -280, 280, 280);
+      }
+    } else if (window.POET_SPRITES && typeof window.POET_SPRITES.drawFighter === 'function') {
+      ctx.restore();
+      ctx.save();
+      if (isShadow) ctx.filter = 'brightness(0.42) saturate(0.28) hue-rotate(210deg)';
+      window.POET_SPRITES.drawFighter(ctx, fighterObj, t, FLOOR);
+    }
+
+    if (fighterObj.blocking) {
+      ctx.filter = 'none';
+      ctx.strokeStyle = '#5ce1e6';
+      ctx.fillStyle = 'rgba(92, 225, 230, 0.22)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(46, -145, 62, -1.15, 1.15);
+      ctx.stroke();
+      ctx.fill();
     }
     ctx.restore();
     if (label) {
