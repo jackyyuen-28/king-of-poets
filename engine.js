@@ -673,6 +673,10 @@ babel_boss: {
       }
     },
     updateBGM(dt, fast, themeKey){
+      if(externalSuspended){
+        if(this.audioEl && !this.audioEl.paused) this.audioEl.pause();
+        return;
+      }
       if(themeKey || !this.curTheme) this.setTheme(themeKey || 'arcade');
       if(this.audioEl){
         if(!this.bgmOn || this.muted){
@@ -971,6 +975,7 @@ babel_boss: {
   let poemCard = null, cine = null, superFX = null, affinityBanner = null, factionBanner = null;
   let shakeT = 0, shakeMag = 0, hitStop = 0;
   let paused = false;
+  let externalSuspended = false;
 
   const keys = {};
   const pressed = {};
@@ -1585,6 +1590,7 @@ babel_boss: {
   });
 
   window.addEventListener('keydown', e=>{
+    if(externalSuspended) return;
     if(listeningBind && !modalOverlay.classList.contains('hidden')){
       e.preventDefault();
       if(e.code !== 'Escape'){
@@ -7148,6 +7154,11 @@ babel_boss: {
 
   let lastT = performance.now();
   function loop(now){
+    if(externalSuspended){
+      lastT = now;
+      requestAnimationFrame(loop);
+      return;
+    }
     let dt = (now - lastT) / 1000;
     lastT = now;
     if(dt > 0.05) dt = 0.05;
@@ -7156,6 +7167,25 @@ babel_boss: {
     render();
     requestAnimationFrame(loop);
   }
+
+  window.KOP_BRIDGE = {
+    suspendForStory(flag){
+      externalSuspended = !!flag;
+      for(const k in keys) delete keys[k];
+      for(const k in pressed) delete pressed[k];
+      if(externalSuspended){
+        if(SND.audioEl && !SND.audioEl.paused){
+          try{ SND.audioEl.pause(); }catch(_){}
+        }
+      } else {
+        paused = false;
+        lastT = performance.now();
+        if(SND.audioEl && SND.bgmOn && !SND.muted && SND.unlocked){
+          try{ SND.audioEl.play().catch(()=>{}); }catch(_){}
+        }
+      }
+    }
+  };
 
   syncTopBar();
   requestAnimationFrame(loop);
