@@ -18,7 +18,7 @@
       heroShort: '阿波利奈爾',
       heroPortrait: 'assets/portraits/guillaume_apollinaire.jpg',
       heroStage: 'assets/stages/guillaume_apollinaire_stage.jpg',
-      bgm: 'assets/bgm/paris_waltz.mp3',
+      bgm: 'assets/bgm/vienna_elegy.mp3',
       rewardTitle: '米拉波橋行者',
       atmosphere: 'rain',
       poemAuthorMeta: '作者：紀堯姆·阿波利奈爾 (1880–1918) · 出處：《醇酒集》(Alcools, 1913)',
@@ -303,7 +303,7 @@
       heroShort: '李白',
       heroPortrait: 'assets/portraits/libai.jpg',
       heroStage: 'assets/stages/changan.jpg',
-      bgm: 'assets/bgm/tang_epic.mp3',
+      bgm: 'assets/bgm/jiangnan_guzheng.mp3',
       rewardTitle: '青蓮劍仙',
       atmosphere: 'moon',
       poemAuthorMeta: '作者：李白 (701–762) · 《月下獨酌》《將進酒》 · 天寶三載（744年）長安—梁宋紀遊',
@@ -546,7 +546,7 @@
       heroShort: '西西',
       heroPortrait: 'assets/portraits/xixi.jpg',
       heroStage: 'assets/stages/xixi_floating_city.jpg',
-      bgm: 'assets/bgm/hk_nocturne.mp3',
+      bgm: 'assets/bgm/nocturne.mp3',
       rewardTitle: '浮城摺紙師',
       atmosphere: 'paper',
       poemAuthorMeta: '作者：西西（1937–2022）× 也斯（梁秉鈞，1949–2013） · 致敬香港都市文學',
@@ -886,7 +886,7 @@
     try {
       bgmEl = new Audio(url);
       bgmEl.loop = true;
-      bgmEl.volume = 0.28;
+      bgmEl.volume = 0.11;
       bgmEl.play().catch(() => {});
     } catch (_) {}
   }
@@ -910,6 +910,62 @@
     for (const k in justKeys) delete justKeys[k];
   }
 
+  let langMode = 'both'; // 'both' | 'zh' | 'en'
+  const NARRATION_EN = {
+    '細雨落在橋欄上。你獨自站在米拉波橋中央低聲唸詩——忽然午夜鐘聲凝固，塞納河水倒流，把《醇酒集》手稿捲入墨色結界！':
+      'Fine rain falls on the iron rail. Standing alone on Pont Mirabeau reciting verse, midnight freezes—the Seine flows backward and pulls your Alcools manuscript into an ink barrier!',
+    '霧氣散開，前方站著正俯身書寫的夏爾·波德萊爾。四周卻緩緩浮現披著破爛黑斗篷的「憂鬱之影」……':
+      'The mist parts to reveal Charles Baudelaire writing ahead—while tattered, hooded Spleen Wraiths drift out of the gloom around him...',
+    '波德萊爾頭也不抬：「年輕人，如果不想被這群低語『徒勞』的黑影吞沒，就在我寫完這首詩前替我把它們趕走吧。」':
+      'Baudelaire does not look up: "Young man, if you refuse to be swallowed by these shadows whispering futility, drive them off before I finish this poem."',
+    '波德萊爾冷笑一聲，把第一頁沾著酒氣的手稿遞給你：「你把痛苦寫得太溫柔了，但流水確實比嘆息誠實。」':
+      'Baudelaire smirks and hands back the first wine-stained page: "You write pain too gently—yet flowing water is indeed more honest than sighs."',
+    '雨夜中魏爾倫與蘭波正被半空的赤紅「執念結晶」束縛，歷史上那聲槍響不斷重演——切勿傷害他們，擊碎結晶並防禦震波！':
+      'In the Brussels rain, Verlaine and Rimbaud are bound by floating crimson Obsession Crystals repeating that fateful gunshot. Do not harm the poets—shatter the crystals and block the shockwaves!',
+    '結晶碎成細雨。蘭波向遠方轉身，魏爾倫緩緩垂下手。你明白了「手臂搭成的橋留不住河水」，取回第二段手稿。':
+      'The crystals dissolve into rain. Rimbaud turns toward distant sands and Verlaine lowers his hand. Understanding that a bridge of arms cannot hold back the river, you reclaim the second page.',
+    '布勒東向你致意：「前輩，你發明的『超現實主義』正在未來燃燒——用破格的連段與必殺技，撕碎這些想刪光無標點詩的審查暗影！」':
+      'Breton salutes you: "Master, the Surrealism you coined burns bright in the future—shatter these Censor Wraiths with Specials or 5+ Hit combos!"',
+    '審查暗影散為紙屑。你笑著抹去《醇酒集》所有標點，帶著第三段手稿重返 1912 年的橋上！':
+      'The censors scatter into scraps. Smiling, you erase every punctuation mark from Alcools and return to the 1912 bridge with the third manuscript.',
+    '橋的另一端站著由未寄情書凝結的自己。戰勝執念，讓塞納河水重新向前流淌！':
+      'At the far end of the bridge stands your own shadow forged from unsent love letters. Overcome your regret and let the Seine flow forward again!',
+    '殘影化作《下雨了》的斜向法文字母雨消散於晨曦。塞納河恢復順流，你已解鎖「米拉波橋行者」稱號與全詩賞析卡！':
+      'The shadow dissolves into diagonal French letter-rain (Il pleut) at dawn. The Seine flows forward again—you unlocked the "Pont Mirabeau Walker" title!',
+    '李白醉步踏入長安酒肆，卻見窗外湧進一群如黑霧幽魂的「仕途幻影」朝正在題詩的杜甫撲去！':
+      'Li Bai steps into a Chang’an tavern, only to see hooded Ambition Wraiths surging through the windows toward Du Fu as he composes verse!',
+    '杜甫拱手一笑：「太白兄劍氣如酒，流言焉能沾身？不如同赴梁宋，與高適兄把酒登高！」':
+      'Du Fu salutes with a smile: "Brother Taibai, your sword-spirit shines like wine. Let us ride east to Liang-Song and drink with Gao Shi!"',
+    '梁宋風雪間浮現「功名執念結晶」，切勿傷到兩位知交，揮劍擊碎結晶並以防禦化解衝擊波！':
+      'Crimson Fame Crystals materialize in the Liang-Song wind. Do not strike your friends—shatter the crystals and guard against the shockwaves!',
+    '結晶碎裂，三人對天長嘯，約定以詩名傳千古。':
+      'The crystals shatter; the three poets laugh to the sky, vowing their verses will echo across the ages.',
+    '陳腐宮廷舊規化作幽影撲來——施展奔放連段與必殺墨浪，粉碎一切枷鎖！':
+      'Rigid court dogma takes spectral form—unleash bold combos and Special ink waves to shatter every chain!',
+    '最後一道關卡，是長安月下那個身穿官袍的執念殘影。':
+      'One final trial remains under the Chang’an moon: your own shadow still clad in court robes.',
+    '月光把你的影子拉長，化為身穿官袍的自己。一劍斬斷虛名，歸於清風明月！':
+      'Moonlight stretches your shadow into an official-robed phantom. Sever worldly vanity with one stroke and return to wind and moon!',
+    '官袍幻影化作漫天盛唐詩字消散。你已解鎖「青蓮劍仙」稱號與粵語賞析卡！':
+      'The phantom dissolves into floating Tang calligraphy. You unlocked the "Green Lotus Sword Immortal" title!',
+    '午後屋邨天井飄進數隻鋼鐵幽靈般的「推土機暗影」！西西對也斯笑道：「你繼續記錄街坊故事，我把它們通通變回紙摺玩具！」':
+      'Spectral iron Bulldozer Wraiths drift into the 1980s estate courtyard! Xi Xi smiles at Ye Si: "Keep writing the neighborhood stories—I will fold them back into paper toys!"',
+    '也斯拾起地上的紙摺巴士，點頭微笑：「鋼鐵只要放進你的故事裡，就重獲溫度了。」':
+      'Ye Si picks up a folded paper bus and smiles: "Once steel enters your story, it regains its warmth."',
+    '圍板周圍浮現 3 顆紅色「拆遷結晶」，請專心擊碎結晶並以防禦擋下推土震波！':
+      'Three crimson Demolition Crystals hover above the construction hoarding. Shatter them and block the shockwaves without harming Ye Si!',
+    '結晶裂成紙鶴飛散，老書攤與涼茶舖重新亮起暖黃燈光。':
+      'The crystals burst into soaring paper cranes as old bookstalls and herbal tea shops glow warm once more.',
+    '商場裡走出面目模糊的「複製暗影」，以想像力連段把它們統統摺成紙風車與紙船！':
+      'Faceless Replica Wraiths march through the mall—use Specials or 5+ Hit combos to fold them into pinwheels and paper boats!',
+    '下一站，前往維港天星碼頭！':
+      'Next stop: the Star Ferry Pier along Victoria Harbour!',
+    '所有被拆遷的鋼鐵執念聚成巨影——讓它見識香港故事最溫柔也最堅韌的力量！':
+      'Every demolished memory condenses into a towering Bulldozer Phantom—show it the gentle resilience of Hong Kong’s stories!',
+    '推土機巨影緩緩摺疊成彩紙天鵝停泊於維港水面。你已解鎖「浮城摺紙師」稱號與粵語賞析卡！':
+      'The colossal phantom folds into a glowing paper swan resting on Victoria Harbour. You unlocked the "Floating City Origami Master" title!'
+  };
+
   function ensureOverlay() {
     let el = document.getElementById('story-overlay');
     if (el) return el;
@@ -923,15 +979,25 @@
           <span id="story-head-label">《${currentStory.titleZh}》· ${currentStory.titleSub}</span>
         </div>
         <div class="story-head-actions">
+          <button id="story-btn-lang" class="story-btn">🌐 語言：中+EN</button>
           <button id="story-btn-hub" class="story-btn">📖 故事總覽</button>
-          <button id="story-btn-edu" class="story-btn">🎓 全詩與史實賞析</button>
-          <button id="story-btn-mute" class="story-btn">🔊 原文朗誦／音樂: ON</button>
-          <button id="story-btn-close" class="story-btn danger">✕ 退出故事 [ESC]</button>
+          <button id="story-btn-edu" class="story-btn">🎓 全詩賞析</button>
+          <button id="story-btn-mute" class="story-btn">🔊 語音／音樂: ON</button>
+          <button id="story-btn-close" class="story-btn danger">✕ 退出 [ESC]</button>
         </div>
       </div>
       <div id="story-body" class="story-body"></div>
     `;
     document.body.appendChild(el);
+
+    document.getElementById('story-btn-lang').addEventListener('click', () => {
+      langMode = langMode === 'both' ? 'zh' : (langMode === 'zh' ? 'en' : 'both');
+      const labels = { both: '🌐 語言：中+EN', zh: '🌐 語言：中文', en: '🌐 Lang: EN' };
+      document.getElementById('story-btn-lang').textContent = labels[langMode];
+      if (state && (state.phase === 'dialogue' || state.phase === 'outro_dialogue')) {
+        showCurrentDialogue(true);
+      }
+    });
 
     document.getElementById('story-btn-close').addEventListener('click', closeStory);
     document.getElementById('story-btn-hub').addEventListener('click', () => {
@@ -1271,7 +1337,7 @@
     rafId = requestAnimationFrame(tick);
   }
 
-  function showCurrentDialogue() {
+  function showCurrentDialogue(silentRefresh) {
     if (!state) return;
     const d = state.dialogueQueue[state.dialogueIdx];
     if (!d) {
@@ -1285,22 +1351,40 @@
     document.getElementById('rpg-name').textContent = d.speaker;
     document.getElementById('rpg-role').textContent = `${d.role} (${state.dialogueIdx + 1}/${state.dialogueQueue.length})`;
     document.getElementById('rpg-orig').textContent = `« ${(d.orig || '').replace(/\n/g, ' / ')} »`;
+
     const zhEl = document.getElementById('rpg-zh');
-    if (currentStory.reciteLang === 'fr') {
-      zhEl.style.display = 'block';
+    const enEl = document.getElementById('rpg-en');
+    const narrEl = document.getElementById('rpg-narr');
+    const narrZh = d.narration || '';
+    const narrEn = d.narrationEn || NARRATION_EN[narrZh] || d.en || '';
+
+    if (langMode === 'zh') {
+      zhEl.style.display = currentStory.reciteLang === 'fr' ? 'block' : 'none';
       zhEl.textContent = d.zh || '';
-    } else {
+      enEl.style.display = 'none';
+      narrEl.textContent = narrZh;
+    } else if (langMode === 'en') {
       zhEl.style.display = 'none';
+      enEl.style.display = 'block';
+      enEl.textContent = d.en || '';
+      narrEl.textContent = narrEn;
+    } else {
+      zhEl.style.display = currentStory.reciteLang === 'fr' ? 'block' : 'none';
+      zhEl.textContent = d.zh || '';
+      enEl.style.display = 'block';
+      enEl.textContent = d.en || '';
+      narrEl.textContent = narrEn && narrEn !== narrZh ? `${narrZh}  /  ${narrEn}` : narrZh;
     }
-    document.getElementById('rpg-en').textContent = d.en || '';
-    document.getElementById('rpg-narr').textContent = d.narration || '';
+
     const nextBtn = document.getElementById('rpg-next');
     if (nextBtn) {
       nextBtn.textContent = (state.dialogueIdx + 1 < state.dialogueQueue.length)
-        ? '繼續 [SPACE] ▶'
-        : (state.phase === 'dialogue' ? '開始任務 [SPACE] ⚔️' : '前往下一幕 [SPACE] ▶');
+        ? (langMode === 'en' ? 'Next [SPACE] ▶' : '繼續 [SPACE] ▶')
+        : (state.phase === 'dialogue'
+          ? (langMode === 'en' ? 'Start Mission [SPACE] ⚔️' : '開始任務 [SPACE] ⚔️')
+          : (langMode === 'en' ? 'Next Act [SPACE] ▶' : '前往下一幕 [SPACE] ▶'));
     }
-    speakVerse(d.orig || d.zh, currentStory.reciteLang);
+    if (!silentRefresh) speakVerse(d.orig || d.zh, currentStory.reciteLang);
   }
 
   function hideDialogueBox() {
@@ -1928,32 +2012,14 @@
         const pf = makeDrawFighter(po.id, po.x, FLOOR, po.dir);
         drawPoetFullScale(ctx, pf, s.t, `${po.name}（勿攻擊）`, false);
       });
-      s.crystals.forEach(c => {
-        ctx.save();
-        ctx.translate(c.x, c.y + Math.sin(s.t * 4 + c.x) * 8);
-        ctx.fillStyle = c.flash > 0 ? '#ffffff' : '#ff4d6d';
-        ctx.beginPath();
-        ctx.moveTo(0, -40); ctx.lineTo(28, 0); ctx.lineTo(0, 40); ctx.lineTo(-28, 0);
-        ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 3; ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(`${m.crystalLabel || '執念結晶'} ${c.hp}/${c.maxHp}`, 0, -48);
-        ctx.restore();
-      });
+      s.crystals.forEach(c => drawCrystal(ctx, c, s.t, m.crystalLabel || '執念結晶'));
     }
 
     // Dementor / Bulldozer Wraith Enemies
     s.enemies.forEach(e => drawWraith(ctx, e, s.t));
 
-    // Origami toys (Story 3)
-    s.origamiToys.forEach(t => {
-      ctx.save();
-      ctx.globalAlpha = Math.min(1, t.life);
-      ctx.font = '44px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(t.icon, t.x, t.y);
-      ctx.restore();
-    });
+    // Folded origami paper cranes / boats (Story 3)
+    s.origamiToys.forEach(t => drawOrigamiToy(ctx, t, s.t));
 
     // Boss (Act 4)
     if (s.boss) {
@@ -1979,23 +2045,13 @@
     drawPoetFullScale(ctx, pf, s.t, p.blocking ? '🛡 防禦中' : currentStory.heroShort, false);
     ctx.restore();
 
-    // Slash arc feedback
-    const mb = playerMeleeBox();
-    if (mb) {
-      ctx.fillStyle = p.atkKind === 'heavy' ? 'rgba(255, 216, 107, 0.24)' : 'rgba(92, 225, 230, 0.22)';
-      ctx.fillRect(mb.x1, mb.y1, mb.x2 - mb.x1, mb.y2 - mb.y1);
+    // Styled crescent ink/gold slash arc (replaces rectangular hitbox!)
+    if (p.atkT > 0 && p.atkKind !== 'roll') {
+      drawSlashArc(ctx, p, s.t);
     }
 
-    // Projectiles
-    s.projectiles.forEach(pr => {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(pr.x, pr.y, pr.kind === 'super' ? 30 : 15, 0, Math.PI * 2);
-      ctx.fillStyle = pr.from === 'player' ? '#5ce1e6' : '#ff4d6d';
-      ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 16;
-      ctx.fill();
-      ctx.restore();
-    });
+    // Styled luminous calligraphy projectiles
+    s.projectiles.forEach(pr => drawProjectile(ctx, pr, s.t));
 
     // Finale letter rain (Il pleut / Tang verse / HK paper cranes)
     if (s.letterRain.length) {
@@ -2017,6 +2073,210 @@
       ctx.fillText(pp.text, pp.x, pp.y);
       ctx.restore();
     });
+
+    // SNK Arcade Fighting-Style HP & MP (POW) HUD
+    drawArcadeHUD(ctx, s);
+  }
+
+  function drawSlashArc(ctx, p) {
+    ctx.save();
+    ctx.translate(p.x + p.dir * 52, p.y - 125);
+    ctx.scale(p.dir, 1);
+    const isHeavy = p.atkKind === 'heavy' || p.atkKind === 'super';
+    const radius = isHeavy ? 105 : 78;
+    const col = isHeavy ? '#ffd86b' : '#5ce1e6';
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = col;
+    ctx.shadowColor = col;
+    ctx.shadowBlur = 18;
+    ctx.lineWidth = isHeavy ? 12 : 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, -1.15, 0.78);
+    ctx.stroke();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = isHeavy ? 4 : 2.5;
+    ctx.beginPath();
+    ctx.arc(4, 0, radius - 5, -0.95, 0.58);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawCrystal(ctx, c, t, label) {
+    const cy = c.y + Math.sin(t * 3.8 + c.x) * 9;
+    ctx.save();
+    ctx.translate(c.x, cy);
+    // Pulsing crimson aura
+    const g = ctx.createRadialGradient(0, 0, 8, 0, 0, 62);
+    g.addColorStop(0, 'rgba(255, 77, 109, 0.55)');
+    g.addColorStop(1, 'rgba(255, 77, 109, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI * 2); ctx.fill();
+
+    // Orbiting dark shards
+    for (let k = 0; k < 3; k++) {
+      const ang = t * 2.4 + k * (Math.PI * 2 / 3);
+      ctx.fillStyle = '#ff9eb1';
+      ctx.beginPath();
+      ctx.arc(Math.cos(ang) * 44, Math.sin(ang) * 20, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Faceted 3D-style crystal prism
+    const fillMain = c.flash > 0 ? '#ffffff' : '#e62e5c';
+    ctx.fillStyle = fillMain;
+    ctx.beginPath();
+    ctx.moveTo(0, -46); ctx.lineTo(30, -8); ctx.lineTo(22, 34); ctx.lineTo(0, 48); ctx.lineTo(-22, 34); ctx.lineTo(-30, -8);
+    ctx.closePath();
+    ctx.fill();
+    // Bright left highlight facet
+    ctx.fillStyle = c.flash > 0 ? '#ffffff' : 'rgba(255, 200, 215, 0.45)';
+    ctx.beginPath();
+    ctx.moveTo(0, -46); ctx.lineTo(-2, 48); ctx.lineTo(-22, 34); ctx.lineTo(-30, -8);
+    ctx.closePath();
+    ctx.fill();
+    // Crack lines when damaged
+    if (c.hp < c.maxHp) {
+      ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(-14, -18); ctx.lineTo(4, 2); ctx.lineTo(-8, 22); ctx.stroke();
+    }
+    ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -46); ctx.lineTo(30, -8); ctx.lineTo(22, 34); ctx.lineTo(0, 48); ctx.lineTo(-22, 34); ctx.lineTo(-30, -8);
+    ctx.closePath(); ctx.stroke();
+
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`${label} ${c.hp}/${c.maxHp}`, 0, -56);
+    ctx.restore();
+  }
+
+  function drawProjectile(ctx, pr, t) {
+    const dir = pr.vx >= 0 ? 1 : -1;
+    const isPlayer = pr.from === 'player';
+    const isSuper = pr.kind === 'super';
+    const col = isPlayer ? (isSuper ? '#ffd86b' : '#5ce1e6') : '#ff4d6d';
+    ctx.save();
+    ctx.translate(pr.x, pr.y);
+    ctx.scale(dir, 1);
+    ctx.globalCompositeOperation = 'lighter';
+    // Tapering comet energy trail
+    const grad = ctx.createLinearGradient(20, 0, isSuper ? -120 : -75, 0);
+    grad.addColorStop(0, col);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(isSuper ? 34 : 20, 0);
+    ctx.quadraticCurveTo(-20, isSuper ? -28 : -16, isSuper ? -120 : -75, 0);
+    ctx.quadraticCurveTo(-20, isSuper ? 28 : 16, isSuper ? 34 : 20, 0);
+    ctx.fill();
+    // Bright core ring
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = isSuper ? 4 : 2.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, isSuper ? 22 : 12, t * 5, t * 5 + Math.PI * 1.5);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawOrigamiToy(ctx, toy, t) {
+    ctx.save();
+    ctx.translate(toy.x, toy.y);
+    ctx.rotate(Math.sin(t * 5 + toy.x) * 0.2);
+    ctx.globalAlpha = Math.min(1, toy.life);
+    ctx.fillStyle = '#fff4d2';
+    ctx.strokeStyle = '#ffd86b';
+    ctx.lineWidth = 2;
+    // Crisp folded origami crane silhouette
+    ctx.beginPath();
+    ctx.moveTo(0, -18); ctx.lineTo(24, -6); ctx.lineTo(6, 8); ctx.lineTo(14, 18);
+    ctx.lineTo(0, 10); ctx.lineTo(-18, 16); ctx.lineTo(-8, 2); ctx.lineTo(-26, -10);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawArcadeHUD(ctx, s) {
+    const p = s.player;
+    const m = s.act.mission;
+    ctx.save();
+
+    // Left: Player Portrait + HP + POW/MP Bar
+    const por = getImg(currentStory.heroPortrait);
+    ctx.fillStyle = 'rgba(8, 12, 24, 0.86)';
+    ctx.fillRect(22, 14, 468, 60);
+    ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2;
+    ctx.strokeRect(22, 14, 468, 60);
+    if (por && por.complete && por.naturalWidth > 0) {
+      ctx.drawImage(por, 26, 18, 52, 52);
+    }
+    ctx.fillStyle = '#ffd86b'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText(`1P · ${currentStory.heroShort}`, 88, 32);
+    // HP bar
+    const hpPct = Math.max(0, Math.min(1, p.hp / p.maxHp));
+    ctx.fillStyle = '#241822'; ctx.fillRect(88, 38, 390, 14);
+    const hpGrad = ctx.createLinearGradient(88, 0, 478, 0);
+    hpGrad.addColorStop(0, '#ff4d6d'); hpGrad.addColorStop(0.5, '#ffd86b'); hpGrad.addColorStop(1, '#52e58e');
+    ctx.fillStyle = hpGrad; ctx.fillRect(88, 38, 390 * hpPct, 14);
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1; ctx.strokeRect(88, 38, 390, 14);
+    // MP / POW bar
+    const mpPct = Math.max(0, Math.min(1, p.meter / 100));
+    ctx.fillStyle = '#111a2e'; ctx.fillRect(88, 56, 310, 10);
+    ctx.fillStyle = mpPct >= 1 ? '#ff70a6' : '#5ce1e6';
+    ctx.fillRect(88, 56, 310 * mpPct, 10);
+    ctx.fillStyle = mpPct >= 1 ? '#ffe28a' : '#a8d8ff';
+    ctx.font = 'bold 11px monospace';
+    ctx.fillText(mpPct >= 1 ? 'MAX READY!' : `POW ${Math.floor(p.meter)}%`, 406, 65);
+
+    // Center: Timer / Act Badge
+    ctx.fillStyle = 'rgba(8, 12, 24, 0.9)';
+    ctx.fillRect(W / 2 - 44, 14, 88, 54);
+    ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2;
+    ctx.strokeRect(W / 2 - 44, 14, 88, 54);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffe28a'; ctx.font = 'bold 26px Impact, sans-serif';
+    const timerVal = s.type === 'protect_ally'
+      ? Math.max(0, Math.ceil(m.duration - s.missionT))
+      : (s.type === 'boss_duel' ? Math.ceil(s.bellTimer) : `A${activeActIdx + 1}`);
+    ctx.fillText(String(timerVal), W / 2, 48);
+    ctx.fillStyle = '#9fb3d9'; ctx.font = 'bold 10px sans-serif';
+    ctx.fillText(s.type === 'boss_duel' ? 'TIDE' : (s.type === 'protect_ally' ? 'TIME' : 'MISSION'), W / 2, 62);
+
+    // Right: Target / Boss / Objective Progress Bar
+    ctx.fillStyle = 'rgba(8, 12, 24, 0.86)';
+    ctx.fillRect(W - 490, 14, 468, 60);
+    ctx.strokeStyle = '#ff6b81'; ctx.lineWidth = 2;
+    ctx.strokeRect(W - 490, 14, 468, 60);
+    let rTitle = 'OBJECTIVE';
+    let rPct = 1;
+    let rSub = '';
+    if (s.type === 'boss_duel' && s.boss) {
+      rTitle = `BOSS · ${m.bossLabel}`;
+      rPct = Math.max(0, s.boss.hp / s.boss.maxHp);
+      rSub = `HP ${s.boss.hp} / ${s.boss.maxHp}`;
+    } else if (s.type === 'protect_ally') {
+      rTitle = `守護 · ${m.allyName.replace('（守護目標）', '')}`;
+      rPct = Math.max(0, (3 - s.interrupts) / 3);
+      rSub = `驅散 ${s.kills}/${m.targetKills} · 耐力 ${3 - s.interrupts}/3`;
+    } else if (s.type === 'no_harm_crystals') {
+      rTitle = `破障 · ${m.crystalLabel}`;
+      rPct = Math.min(1, (s.crystalsBroken + s.blocksDone) / (m.targetCrystals + m.targetBlocks));
+      rSub = `結晶 ${s.crystalsBroken}/${m.targetCrystals} · 防禦 ${s.blocksDone}/${m.targetBlocks}`;
+    } else if (s.type === 'combo_censors') {
+      rTitle = `連段試煉 · ${m.enemyLabel}`;
+      rPct = Math.min(1, s.kills / m.targetKills);
+      rSub = `擊破 ${s.kills}/${m.targetKills} · COMBO ${p.combo}`;
+    }
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ff9eb1'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+    ctx.fillText(rTitle, W - 36, 32);
+    ctx.fillStyle = '#241822'; ctx.fillRect(W - 476, 38, 440, 14);
+    ctx.fillStyle = s.type === 'boss_duel' ? '#ff4d6d' : '#9b6bff';
+    ctx.fillRect(W - 476 + 440 * (1 - rPct), 38, 440 * rPct, 14);
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1; ctx.strokeRect(W - 476, 38, 440, 14);
+    ctx.fillStyle = '#dce3f2'; ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
+    ctx.fillText(rSub, W - 36, 66);
+
+    ctx.restore();
   }
 
   function renderEdu(body) {
