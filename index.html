@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THE KING OF POETS · 當代詩皇爭霸戰 — Contemporary Poetry Arcade Fighter</title>
-<link rel="stylesheet" href="styles.css?v=20261215_0226">
-<link rel="stylesheet" href="responsive-fix.css?v=20261215_0226">
-<link rel="stylesheet" href="edu-hub.css?v=20261215_0226">
+<link rel="stylesheet" href="styles.css?v=20261215_0420">
+<link rel="stylesheet" href="responsive-fix.css?v=20261215_0420">
+<link rel="stylesheet" href="edu-hub.css?v=20261215_0420">
 </head>
 <body>
 <div id="arcade-shell">
@@ -18,6 +18,11 @@
     <div class="top-actions">
       <button id="btn-mode" class="ui-btn" title="Switch 1P vs CPU / 1P vs 2P">Mode: <span id="lbl-mode">1P vs CPU</span></button>
       <button id="btn-diff" class="ui-btn" title="AI Difficulty">AI: <span id="lbl-diff">NORMAL</span></button>
+      <select id="sel-stage-mode" class="ui-btn" title="舞台模式：預設跟隨 1P 第 1 位詩人 / 自由選擇 / 隨機（每次 1P 或 2P 換人自動換場）" style="cursor:pointer">
+        <option value="p1_home">🏟️ 舞台：1P首發主場</option>
+        <option value="free">🏟️ 舞台：自由選擇</option>
+        <option value="random_swap">🎲 舞台：隨機(換人即變)</option>
+      </select>
       <button id="btn-bgm" class="ui-btn" title="Toggle Music (B)">BGM: ON</button>
       <button id="btn-sfx" class="ui-btn" title="Toggle Sound & Voice (M)">SFX: ON</button>
       <button id="btn-jukebox" class="ui-btn" title="Poet Soundtrack Jukebox & SFX Test">♫ Jukebox</button>
@@ -85,70 +90,92 @@
   </footer>
 </div>
 
-<script src="data/poets-26.js?v=20261215_0226"></script>
-<script src="data/poets-24.js?v=20261215_0226"></script>
-<script src="data/poets-24b.js?v=20261215_0226"></script>
-<script src="data/poets-24c.js?v=20261215_0226"></script>
-<script src="data/quotes.js?v=20261215_0226"></script>
-<script src="data/quotes-24c.js?v=20261215_0226"></script>
-<script src="data/stages-26.js?v=20261215_0226"></script>
-<script src="data/stages-hidden.js?v=20261215_0226"></script>
-<script src="data/poet-detail.js?v=20261215_0226"></script>
-<script src="data/detail-24c.js?v=20261215_0226"></script>
-<script src="data/geo-24c.js?v=20261215_0226"></script>
-<script src="data/factions.js?v=20261215_0226"></script>
-<script src="data/factions-24c.js?v=20261215_0226"></script>
-<script src="data/effects.js?v=20261215_0226"></script>
-<script src="data/personality.js?v=20261215_0226"></script>
-<script src="data/personality-24c.js?v=20261215_0226"></script>
-<script src="data/poets-ipnhk.js?v=20261215_0226"></script>
-<script src="data/quotes-ipnhk.js?v=20261215_0226"></script>
-<script src="data/personality-ipnhk.js?v=20261215_0226"></script>
-<script src="data/factions-ipnhk.js?v=20261215_0226"></script>
-<script src="data/detail-ipnhk.js?v=20261215_0226"></script>
-<script src="data/poets-ancient3.js?v=20261215_0226"></script>
-<script src="data/quotes-ancient3.js?v=20261215_0226"></script>
-<script src="data/personality-ancient3.js?v=20261215_0226"></script>
-<script src="data/factions-ancient3.js?v=20261215_0226"></script>
-<script src="data/detail-ancient3.js?v=20261215_0226"></script>
-<script src="data/poets-china48.js?v=20261215_0226"></script>
-<script src="data/quotes-china48.js?v=20261215_0226"></script>
-<script src="data/personality-china48.js?v=20261215_0226"></script>
-<script src="data/factions-china48.js?v=20261215_0226"></script>
-<script src="data/detail-china48.js?v=20261215_0226"></script>
-<script src="data/poets-ancient4.js?v=20261215_0226"></script>
-<script src="data/quotes-ancient4.js?v=20261215_0226"></script>
-<script src="data/stages-ancient4.js?v=20261215_0226"></script>
-<script src="data/detail-ancient4.js?v=20261215_0226"></script>
-<script src="data/poets-western48.js?v=20261215_0226"></script>
-<script src="data/quotes-western48.js?v=20261215_0226"></script>
-<script src="data/stages-western48.js?v=20261215_0226"></script>
-<script src="data/geo-western48.js?v=20261215_0226"></script>
-<script src="data/detail-western48.js?v=20261215_0226"></script>
-<script src="data/poets-pack3-63.js?v=20261215_0226"></script>
-<script src="data/quotes-pack3-63.js?v=20261215_0226"></script>
-<script src="data/stages-pack3-63.js?v=20261215_0226"></script>
-<script src="data/geo-pack3-63.js?v=20261215_0226"></script>
-<script src="data/detail-pack3-63.js?v=20261215_0226"></script>
-<script src="vfx-registry.js?v=20261215_0226"></script>
-<script src="data/pack-loader.js?v=20261215_0226"></script>
-<script src="data/packs/example-template.js?v=20261215_0226"></script>
-<script src="data/packs/pack-world-icons-9.js?v=20261215_0226"></script>
-<script src="data/packs/pack-world-icons-12.js?v=20261215_0226"></script>
-<script src="data/packs/pack-world-icons-12b.js?v=20261215_0226"></script>
-  <script src="data/packs/pack-world-icons-12c.js?v=20261215_0226"></script>
-  <script src="data/packs/pack-road700-b01.js?v=20261215_0226"></script>
-  <script src="data/packs/pack-road700-b02.js?v=20261215_0226"></script>
-  <script src="data/packs/pack-road700-b03.js?v=20261215_0226"></script>
-  <script src="data/packs/pack-road700-b04.js?v=20261215_0226"></script>
-  <script src="data/packs/pack-road700-b05.js?v=20261215_0226"></script>
-<script src="data/world-atlas.js?v=20261215_0226"></script>
-<script src="data.js?v=20261215_0226"></script>
-<script src="stages.js?v=20261215_0226"></script>
-<script src="sprites.js?v=20261215_0226"></script>
-<script src="engine.js?v=20261215_0226"></script>
-<script src="responsive-fix.js?v=20261215_0226"></script>
-<script src="data/quiz-history-bank.js?v=20261215_0226"></script>
-<script src="edu-hub.js?v=20261215_0226"></script>
+<script src="data/poets-26.js?v=20261215_0420"></script>
+<script src="data/poets-24.js?v=20261215_0420"></script>
+<script src="data/poets-24b.js?v=20261215_0420"></script>
+<script src="data/poets-24c.js?v=20261215_0420"></script>
+<script src="data/quotes.js?v=20261215_0420"></script>
+<script src="data/quotes-24c.js?v=20261215_0420"></script>
+<script src="data/stages-26.js?v=20261215_0420"></script>
+<script src="data/stages-hidden.js?v=20261215_0420"></script>
+<script src="data/poet-detail.js?v=20261215_0420"></script>
+<script src="data/detail-24c.js?v=20261215_0420"></script>
+<script src="data/geo-24c.js?v=20261215_0420"></script>
+<script src="data/factions.js?v=20261215_0420"></script>
+<script src="data/factions-24c.js?v=20261215_0420"></script>
+<script src="data/effects.js?v=20261215_0420"></script>
+<script src="data/personality.js?v=20261215_0420"></script>
+<script src="data/personality-24c.js?v=20261215_0420"></script>
+<script src="data/poets-ipnhk.js?v=20261215_0420"></script>
+<script src="data/quotes-ipnhk.js?v=20261215_0420"></script>
+<script src="data/personality-ipnhk.js?v=20261215_0420"></script>
+<script src="data/factions-ipnhk.js?v=20261215_0420"></script>
+<script src="data/detail-ipnhk.js?v=20261215_0420"></script>
+<script src="data/poets-ancient3.js?v=20261215_0420"></script>
+<script src="data/quotes-ancient3.js?v=20261215_0420"></script>
+<script src="data/personality-ancient3.js?v=20261215_0420"></script>
+<script src="data/factions-ancient3.js?v=20261215_0420"></script>
+<script src="data/detail-ancient3.js?v=20261215_0420"></script>
+<script src="data/poets-china48.js?v=20261215_0420"></script>
+<script src="data/quotes-china48.js?v=20261215_0420"></script>
+<script src="data/personality-china48.js?v=20261215_0420"></script>
+<script src="data/factions-china48.js?v=20261215_0420"></script>
+<script src="data/detail-china48.js?v=20261215_0420"></script>
+<script src="data/poets-ancient4.js?v=20261215_0420"></script>
+<script src="data/quotes-ancient4.js?v=20261215_0420"></script>
+<script src="data/stages-ancient4.js?v=20261215_0420"></script>
+<script src="data/detail-ancient4.js?v=20261215_0420"></script>
+<script src="data/poets-western48.js?v=20261215_0420"></script>
+<script src="data/quotes-western48.js?v=20261215_0420"></script>
+<script src="data/stages-western48.js?v=20261215_0420"></script>
+<script src="data/geo-western48.js?v=20261215_0420"></script>
+<script src="data/detail-western48.js?v=20261215_0420"></script>
+<script src="data/poets-pack3-63.js?v=20261215_0420"></script>
+<script src="data/quotes-pack3-63.js?v=20261215_0420"></script>
+<script src="data/stages-pack3-63.js?v=20261215_0420"></script>
+<script src="data/geo-pack3-63.js?v=20261215_0420"></script>
+<script src="data/detail-pack3-63.js?v=20261215_0420"></script>
+<script src="vfx-registry.js?v=20261215_0420"></script>
+<script src="data/pack-loader.js?v=20261215_0420"></script>
+<script src="data/packs/example-template.js?v=20261215_0420"></script>
+<script src="data/packs/pack-world-icons-9.js?v=20261215_0420"></script>
+<script src="data/packs/pack-world-icons-12.js?v=20261215_0420"></script>
+<script src="data/packs/pack-world-icons-12b.js?v=20261215_0420"></script>
+  <script src="data/packs/pack-world-icons-12c.js?v=20261215_0420"></script>
+  <script src="data/packs/pack-road700-b01.js?v=20261215_0420"></script>
+  <script src="data/packs/pack-road700-b02.js?v=20261215_0420"></script>
+  <script src="data/packs/pack-road700-b03.js?v=20261215_0420"></script>
+  <script src="data/packs/pack-road700-b04.js?v=20261215_0420"></script>
+  <script src="data/packs/pack-road700-b05.js?v=20261215_0420"></script>
+  <script src="data/packs/pack-road700-b06.js?v=20261215_0420"></script>
+  <script src="data/packs/pack-road700-b07.js?v=20261215_0420"></script>
+<script src="data/world-atlas.js?v=20261215_0420"></script>
+<script src="data.js?v=20261215_0420"></script>
+<script src="stages.js?v=20261215_0420"></script>
+<script src="sprites.js?v=20261215_0420"></script>
+<script src="engine.js?v=20261215_0420"></script>
+<script src="responsive-fix.js?v=20261215_0420"></script>
+<script src="data/quiz-history-bank.js?v=20261215_0420"></script>
+<script src="data/literary-schools-bank.js?v=20261215_0420"></script>
+<script src="edu-hub.js?v=20261215_0420"></script>
+<script>
+(function kopStageModeInit(){
+  const sel = document.getElementById('sel-stage-mode');
+  if(!sel) return;
+  const sync = () => {
+    if(window.POET_STAGES && window.POET_STAGES.getStageMode){
+      sel.value = window.POET_STAGES.getStageMode();
+    }
+  };
+  sel.addEventListener('change', () => {
+    if(window.POET_STAGES && window.POET_STAGES.setStageMode){
+      window.POET_STAGES.setStageMode(sel.value);
+    }
+    sel.blur();
+  });
+  window.addEventListener('DOMContentLoaded', sync);
+  sync();
+})();
+</script>
 </body>
 </html>

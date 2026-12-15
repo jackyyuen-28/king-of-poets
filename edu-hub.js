@@ -115,6 +115,20 @@
   let quizMode = 'mixed';
   let quizSession = { total: 0, right: 0 };
   let quizUsedHistoryIds = [];
+  let glossaryState = {
+    mode: 'cards',      // 'cards' | 'graph' | 'map' | 'timeline'
+    region: 'all',
+    era: 'all',
+    relFilter: 'all',   // 'all' | 'fusion' | 'rebel' | 'inherit'
+    sort: 'chrono_asc', // 'chrono_asc' | 'chrono_desc' | 'region' | 'influence'
+    query: '',
+    page: 0,
+    focusId: 'high_tang_pastoral',
+    tourId: '',
+    mapZoom: 'world',   // 'world' | 'eastasia'
+    mapShowArcs: true,
+    mapSelectedId: 'high_tang_pastoral'
+  };
 
   let quizState = {
     score: Number(localStorage.getItem('kop_edu_quiz_score') || 0),
@@ -415,29 +429,793 @@
     draw();
   }
 
+  function getSchoolsBank() {
+    if (window.KOP_SCHOOLS_BANK && Array.isArray(window.KOP_SCHOOLS_BANK.schools)) {
+      return window.KOP_SCHOOLS_BANK;
+    }
+    return {
+      regions: [{ id: 'all', label: '🌐 全部地區' }],
+      eras: [{ id: 'all', label: '⏳ 全部時代' }],
+      relationMeta: {
+        inherit: { label: '繼承傳承', badge: '→ 繼承', color: '#38bdf8' },
+        rebel: { label: '反叛對立', badge: '⚡ 反叛', color: '#fb7185' },
+        fusion: { label: '跨界融合', badge: '✦ 跨文化融合', color: '#f59e0b' }
+      },
+      schools: MOVEMENTS.map(m => ({
+        id: m.id, zh: m.zh, en: m.en, region: 'all', era: 'all',
+        yearStart: 0, yearEnd: 2025, eraLabel: m.era, lat: 35, lon: 105,
+        placeZh: '', coreThesisZh: m.descZh, techniquesZh: '',
+        historyContextZh: m.descEn, sampleLineZh: '', keywords: m.keywords || [], relations: []
+      })),
+      byId: {}
+    };
+  }
+
+  const CURATED_TOURS = [
+    {
+      id: 'zen_imagism',
+      title: '🌸 東方空靈→現代意象',
+      subtitle: '盛唐山水禪意如何跨越千年，經日本俳句啟發英美意象派與當代生態詩學',
+      ids: ['tianyuan_tao', 'high_tang_pastoral', 'japan_basho_haikai', 'imagism', 'ecopoetry_contemporary']
+    },
+    {
+      id: 'paris_to_hk',
+      title: '🌃 巴黎象徵→華語都市',
+      subtitle: '從波德萊爾的巴黎街頭到艾略特荒原，再傳入上海、台灣與香港都市書寫',
+      ids: ['french_symbolism', 'high_modernism', 'china_modernist_30s', 'taiwan_modern_schools', 'hong_kong_urban_poetry']
+    },
+    {
+      id: 'fenggu_cantopop',
+      title: '⚔️ 風骨豪氣→粵語江湖',
+      subtitle: '由詩經、建安風骨與盛唐邊塞奔流至蘇辛豪放詞，最終匯入香港黃金時代粵語詞壇',
+      ids: ['shijing_realism', 'jianan_fenggu', 'high_tang_frontier', 'song_haofang', 'hk_cantopop_golden']
+    },
+    {
+      id: 'western_canon',
+      title: '🏛️ 古典神話→十四行詩→現代荒原',
+      subtitle: '西方詩歌三千年主軸：希臘史詩、吟遊騎士、文藝復興、玄學派直至高現代主義',
+      ids: ['ancient_greek_epic_lyric', 'provencal_troubadours', 'dolce_stil_novo', 'renaissance_sonnet', 'metaphysical_poets', 'high_modernism']
+    },
+    {
+      id: 'surreal_global',
+      title: '🌀 潛意識革命→全球先鋒',
+      subtitle: '法國超現實主義如何像星火一樣點燃西班牙、拉美魔幻大陸、台灣創世紀與非洲黑人精神',
+      ids: ['french_symbolism', 'surrealism', 'spanish_gen27', 'latin_american_avantgarde', 'negritude_africa']
+    },
+    {
+      id: 'rebel_pendulum',
+      title: '🔥 反叛復古的永恆擺盪',
+      subtitle: '中國詩史「復古 vs 性靈」的張力：明七子、公安派、袁枚性靈派一路解放至五四白話新詩',
+      ids: ['ming_qizi', 'ming_gongan', 'qing_xingling', 'late_qing_revolution', 'may_fourth_new_poetry']
+    }
+  ];
+
+  const ERA_COLORS = {
+    ancient: '#fbbf24',
+    medieval: '#34d399',
+    early_modern: '#60a5fa',
+    romantic_19c: '#f472b6',
+    modern_early20c: '#a78bfa',
+    postwar_contemporary: '#2dd4bf'
+  };
+
+  function formatYearShort(y) {
+    if (typeof y !== 'number' || Number.isNaN(y)) return '';
+    if (y < 0) return `前${Math.abs(y)}年`;
+    if (y >= 2024) return '當代';
+    return `${y}年`;
+  }
+
   function renderGlossary(container) {
+    const bank = getSchoolsBank();
+    const schools = bank.schools || [];
+    const byId = {};
+    schools.forEach(s => { byId[s.id] = s; });
+
+    // Precompute incoming edges and degree for every school
+    const incomingMap = {};
+    schools.forEach(s => { incomingMap[s.id] = []; });
+    schools.forEach(s => {
+      (s.relations || []).forEach(r => {
+        if (byId[r.target]) {
+          incomingMap[r.target].push({ source: s.id, type: r.type, noteZh: r.noteZh });
+        }
+      });
+    });
+
+    // Precompute roster matching cache for fast rendering
     const roster = getRoster();
-    container.innerHTML = `<div class="edu-grid">${MOVEMENTS.map(m => {
-      const matched = roster.filter(p => {
-        const hay = ((p.nameZh || '') + ' ' + (p.name || '') + ' ' + factionText(p) + ' ' + (p.bioZh || '')).toLowerCase();
-        return m.keywords.some(k => hay.includes(k.toLowerCase()));
-      }).slice(0, 12);
+    const poetHay = roster.map(p => ({
+      poet: p,
+      hay: ((p.nameZh || '') + ' ' + (p.name || '') + ' ' + factionText(p) + ' ' + (p.bioZh || '') + ' ' + (p.knowledgeZh || '')).toLowerCase()
+    }));
+    const matchCache = {};
+    const getMatchedPoets = (school, limit = 10) => {
+      if (!matchCache[school.id]) {
+        const kws = (school.keywords || []).map(k => String(k).toLowerCase()).filter(Boolean);
+        matchCache[school.id] = poetHay
+          .filter(x => kws.some(k => x.hay.includes(k)))
+          .map(x => x.poet);
+      }
+      return limit > 0 ? matchCache[school.id].slice(0, limit) : matchCache[school.id];
+    };
+
+    const regionLabelMap = {};
+    (bank.regions || []).forEach(r => { regionLabelMap[r.id] = r.label; });
+    const eraLabelMap = {};
+    (bank.eras || []).forEach(e => { eraLabelMap[e.id] = e.label; });
+    const relMeta = bank.relationMeta || {
+      inherit: { label: '繼承傳承', badge: '→ 繼承', color: '#38bdf8' },
+      rebel: { label: '反叛對立', badge: '⚡ 反叛', color: '#fb7185' },
+      fusion: { label: '跨界融合', badge: '✦ 跨文化融合', color: '#f59e0b' }
+    };
+
+    const totalRelations = schools.reduce((acc, s) => acc + (s.relations ? s.relations.length : 0), 0);
+
+    container.innerHTML = `
+      <div class="edu-sch-header">
+        <div class="edu-sch-modes" role="tablist">
+          <button class="edu-sch-mode-btn ${glossaryState.mode === 'cards' ? 'active' : ''}" data-mode="cards">📚 流派詞典</button>
+          <button class="edu-sch-mode-btn ${glossaryState.mode === 'graph' ? 'active' : ''}" data-mode="graph">🕸️ 互動影響力星圖</button>
+          <button class="edu-sch-mode-btn ${glossaryState.mode === 'map' ? 'active' : ''}" data-mode="map">🗺️ 世界與東亞地圖</button>
+          <button class="edu-sch-mode-btn ${glossaryState.mode === 'timeline' ? 'active' : ''}" data-mode="timeline">⏳ 跨文明時代對照</button>
+        </div>
+        <div class="edu-sch-stats">收錄 <b>${schools.length}</b> 大詩學流派 · <b>${totalRelations}</b> 條跨時代影響脈絡</div>
+      </div>
+
+      <div class="edu-toolbar edu-sch-toolbar">
+        <input id="edu-sch-search" class="edu-input" placeholder="搜尋流派、詩人、關鍵詞或地點（如：象徵、俳句、香港、李商隱）..." value="${esc(glossaryState.query)}" />
+        <select id="edu-sch-region" class="edu-select" title="按地區篩選">
+          ${(bank.regions || []).map(r => `<option value="${esc(r.id)}" ${glossaryState.region === r.id ? 'selected' : ''}>${esc(r.label)}</option>`).join('')}
+        </select>
+        <select id="edu-sch-era" class="edu-select" title="按時代篩選">
+          ${(bank.eras || []).map(e => `<option value="${esc(e.id)}" ${glossaryState.era === e.id ? 'selected' : ''}>${esc(e.label)}</option>`).join('')}
+        </select>
+        <select id="edu-sch-rel" class="edu-select" title="按影響關係篩選">
+          <option value="all" ${glossaryState.relFilter === 'all' ? 'selected' : ''}>🔗 全部影響關係</option>
+          <option value="fusion" ${glossaryState.relFilter === 'fusion' ? 'selected' : ''}>✦ 含跨文化融合</option>
+          <option value="rebel" ${glossaryState.relFilter === 'rebel' ? 'selected' : ''}>⚡ 含反叛革新</option>
+          <option value="inherit" ${glossaryState.relFilter === 'inherit' ? 'selected' : ''}>→ 含師承延續</option>
+        </select>
+        <select id="edu-sch-sort" class="edu-select" title="排序方式">
+          <option value="chrono_asc" ${glossaryState.sort === 'chrono_asc' ? 'selected' : ''}>⏱️ 年代：由古至今</option>
+          <option value="chrono_desc" ${glossaryState.sort === 'chrono_desc' ? 'selected' : ''}>⏱️ 年代：由今溯古</option>
+          <option value="influence" ${glossaryState.sort === 'influence' ? 'selected' : ''}>🌟 影響力脈絡數</option>
+          <option value="region" ${glossaryState.sort === 'region' ? 'selected' : ''}>🌍 按地區歸類</option>
+        </select>
+        <span id="edu-sch-count" class="edu-count"></span>
+      </div>
+
+      <div id="edu-sch-stage"></div>
+    `;
+
+    const getFiltered = () => {
+      const q = (glossaryState.query || '').trim().toLowerCase();
+      let list = schools.filter(s => {
+        if (glossaryState.region !== 'all' && s.region !== glossaryState.region) return false;
+        if (glossaryState.era !== 'all' && s.era !== glossaryState.era) return false;
+        if (glossaryState.relFilter !== 'all') {
+          const outMatch = (s.relations || []).some(r => r.type === glossaryState.relFilter);
+          const inMatch = (incomingMap[s.id] || []).some(r => r.type === glossaryState.relFilter);
+          if (!outMatch && !inMatch) return false;
+        }
+        if (!q) return true;
+        const hay = [
+          s.zh, s.en, s.placeZh, s.eraLabel, s.coreThesisZh,
+          s.techniquesZh, s.historyContextZh, s.sampleLineZh,
+          (s.keywords || []).join(' ')
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      const regionOrder = {};
+      (bank.regions || []).forEach((r, i) => { regionOrder[r.id] = i; });
+      if (glossaryState.sort === 'chrono_asc') {
+        list.sort((a, b) => (a.yearStart || 0) - (b.yearStart || 0));
+      } else if (glossaryState.sort === 'chrono_desc') {
+        list.sort((a, b) => (b.yearStart || 0) - (a.yearStart || 0));
+      } else if (glossaryState.sort === 'influence') {
+        list.sort((a, b) => {
+          const degA = (a.relations ? a.relations.length : 0) + (incomingMap[a.id] ? incomingMap[a.id].length : 0);
+          const degB = (b.relations ? b.relations.length : 0) + (incomingMap[b.id] ? incomingMap[b.id].length : 0);
+          return degB - degA;
+        });
+      } else if (glossaryState.sort === 'region') {
+        list.sort((a, b) => (regionOrder[a.region] || 99) - (regionOrder[b.region] || 99) || (a.yearStart || 0) - (b.yearStart || 0));
+      }
+      return list;
+    };
+
+    const jumpToGraph = (schoolId, tourId = '') => {
+      glossaryState.mode = 'graph';
+      glossaryState.focusId = schoolId;
+      glossaryState.tourId = tourId;
+      renderGlossary(container);
+    };
+
+    const bindPoetAndSchoolLinks = (rootEl) => {
+      rootEl.querySelectorAll('[data-poet-id]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openPoetDetail(el.dataset.poetId);
+        });
+      });
+      rootEl.querySelectorAll('[data-jump-school]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          jumpToGraph(el.dataset.jumpSchool, '');
+        });
+      });
+    };
+
+    const renderRelationChip = (targetId, type, noteZh, directionLabel) => {
+      const target = byId[targetId];
+      if (!target) return '';
+      const meta = relMeta[type] || relMeta.inherit;
       return `
-        <div class="edu-card">
-          <h4>${esc(m.zh)} <small style="color:#a8b3cf;font-weight:400">${esc(m.en)}</small></h4>
-          <div class="edu-meta">🕰️ ${esc(m.era)}</div>
-          <p style="margin:4px 0;color:#eef3ff">${esc(m.descZh)}</p>
-          <p style="margin:4px 0;color:#b8c2db;font-size:12px">${esc(m.descEn)}</p>
-          <div style="margin-top:6px">
-            ${matched.map(p => `<span class="edu-pill" data-poet-id="${esc(p.id)}">${esc(p.nameZh || p.name)}</span>`).join('')}
+        <button class="edu-rel-chip" data-jump-school="${esc(targetId)}" title="${esc(noteZh || '')}" style="border-color:${meta.color}66;background:${meta.color}18">
+          <span class="edu-rel-badge" style="color:${meta.color}">${esc(directionLabel)} ${esc(meta.badge)}</span>
+          <span class="edu-rel-name">${esc(target.zh)}</span>
+        </button>
+      `;
+    };
+
+    // ── Mode 1: Cards Encyclopedia ──
+    const renderCardsMode = (stage, list) => {
+      const PER_PAGE = 15;
+      const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+      if (glossaryState.page >= totalPages) glossaryState.page = 0;
+      const slice = list.slice(glossaryState.page * PER_PAGE, (glossaryState.page + 1) * PER_PAGE);
+
+      stage.innerHTML = `
+        <div class="edu-sch-grid">
+          ${slice.map(s => {
+            const matched = getMatchedPoets(s, 9);
+            const totalMatched = getMatchedPoets(s, 0).length;
+            const inc = incomingMap[s.id] || [];
+            const out = s.relations || [];
+            const eraCol = ERA_COLORS[s.era] || '#ffd86b';
+            return `
+              <div class="edu-card edu-sch-card">
+                <div class="edu-sch-card-head">
+                  <div>
+                    <h4>${esc(s.zh)}</h4>
+                    <div class="edu-sch-en">${esc(s.en)}</div>
+                  </div>
+                  <button class="edu-sch-graph-btn" data-jump-school="${esc(s.id)}" title="在互動星圖檢視此流派的上下游影響">🕸️ 星圖</button>
+                </div>
+                <div class="edu-meta">
+                  <span class="edu-era-dot" style="background:${eraCol}"></span>
+                  ${esc(s.eraLabel || '')} · 📍 ${esc(s.placeZh || '')}
+                </div>
+                <p class="edu-sch-thesis">${esc(s.coreThesisZh || '')}</p>
+                ${s.techniquesZh ? `<div class="edu-sch-row"><b>技法特徵：</b>${esc(s.techniquesZh)}</div>` : ''}
+                ${s.historyContextZh ? `<div class="edu-sch-row"><b>時代背景：</b>${esc(s.historyContextZh)}</div>` : ''}
+                ${s.sampleLineZh ? `<div class="edu-verse edu-sch-verse">${esc(s.sampleLineZh)}</div>` : ''}
+                ${(inc.length || out.length) ? `
+                  <div class="edu-sch-rels">
+                    ${inc.slice(0, 3).map(r => renderRelationChip(r.source, r.type, r.noteZh, '承自')).join('')}
+                    ${out.slice(0, 4).map(r => renderRelationChip(r.target, r.type, r.noteZh, '啟發')).join('')}
+                  </div>
+                ` : ''}
+                <div class="edu-sch-poets">
+                  ${matched.length
+                    ? matched.map(p => `<span class="edu-pill" data-poet-id="${esc(p.id)}">${esc(p.nameZh || p.name)}</span>`).join('') +
+                      (totalMatched > matched.length ? `<span class="edu-sch-more">+${totalMatched - matched.length}位</span>` : '')
+                    : '<span class="edu-sch-more">代表詞條收錄中</span>'}
+                </div>
+              </div>
+            `;
+          }).join('') || '<div class="edu-card">沒有符合篩選條件的文學流派，請嘗試放寬地區或時代條件。</div>'}
+        </div>
+        ${totalPages > 1 ? `
+          <div class="edu-pager">
+            <button id="edu-sch-prev" ${glossaryState.page === 0 ? 'disabled' : ''}>◀ 上一頁</button>
+            <span>第 ${glossaryState.page + 1} / ${totalPages} 頁</span>
+            <button id="edu-sch-next" ${glossaryState.page >= totalPages - 1 ? 'disabled' : ''}>下一頁 ▶</button>
+          </div>
+        ` : ''}
+      `;
+
+      bindPoetAndSchoolLinks(stage);
+      if (totalPages > 1) {
+        document.getElementById('edu-sch-prev').addEventListener('click', () => { glossaryState.page--; draw(); });
+        document.getElementById('edu-sch-next').addEventListener('click', () => { glossaryState.page++; draw(); });
+      }
+    };
+
+    // ── Mode 2: Interactive Influence Constellation Graph ──
+    const renderGraphMode = (stage, list) => {
+      if (!byId[glossaryState.focusId]) {
+        glossaryState.focusId = (list[0] && list[0].id) || (schools[0] && schools[0].id);
+      }
+      const activeTour = CURATED_TOURS.find(t => t.id === glossaryState.tourId) || null;
+      const focus = byId[glossaryState.focusId];
+      const inc = incomingMap[focus.id] || [];
+      const out = focus.relations || [];
+
+      const W = 900, H = 370;
+      let svgNodes = [];
+      let svgEdges = [];
+
+      if (activeTour) {
+        const ids = activeTour.ids.filter(id => byId[id]);
+        const stepX = ids.length > 1 ? (W - 180) / (ids.length - 1) : 0;
+        ids.forEach((id, idx) => {
+          const s = byId[id];
+          const x = 90 + idx * stepX;
+          const y = H / 2 + (idx % 2 === 0 ? -34 : 34);
+          svgNodes.push({ s, x, y, role: id === focus.id ? 'center' : 'tour', idx });
+        });
+        for (let i = 0; i < ids.length - 1; i++) {
+          const a = ids[i], b = ids[i + 1];
+          const direct = (byId[a].relations || []).find(r => r.target === b);
+          const rev = (byId[b].relations || []).find(r => r.target === a);
+          const type = (direct && direct.type) || (rev && rev.type) || 'fusion';
+          const noteZh = (direct && direct.noteZh) || (rev && rev.noteZh) || '跨時代的詩學回響與精神對話。';
+          svgEdges.push({ from: svgNodes[i], to: svgNodes[i + 1], type, noteZh });
+        }
+      } else {
+        const centerNode = { s: focus, x: W / 2, y: H / 2, role: 'center' };
+        svgNodes.push(centerNode);
+        inc.forEach((r, idx) => {
+          const s = byId[r.source];
+          if (!s) return;
+          const y = inc.length === 1 ? H / 2 : 58 + (idx * (H - 116)) / Math.max(1, inc.length - 1);
+          const node = { s, x: 150, y, role: 'in' };
+          svgNodes.push(node);
+          svgEdges.push({ from: node, to: centerNode, type: r.type, noteZh: r.noteZh });
+        });
+        out.forEach((r, idx) => {
+          const s = byId[r.target];
+          if (!s) return;
+          const y = out.length === 1 ? H / 2 : 58 + (idx * (H - 116)) / Math.max(1, out.length - 1);
+          const node = { s, x: W - 150, y, role: 'out' };
+          svgNodes.push(node);
+          svgEdges.push({ from: centerNode, to: node, type: r.type, noteZh: r.noteZh });
+        });
+      }
+
+      const shortName = (zh) => (zh || '').replace(/（.*?）/g, '').slice(0, 11);
+
+      const svgHtml = `
+        <svg class="edu-graph-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="arr-inherit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+            <marker id="arr-rebel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+            </marker>
+            <marker id="arr-fusion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="rgba(7,12,24,0.85)" stroke="rgba(255,215,100,0.2)" />
+          ${!activeTour ? `
+            <text x="150" y="24" text-anchor="middle" fill="#8fa3c8" font-size="11.5" font-weight="700">上游啟發來源（受誰影響）</text>
+            <text x="${W / 2}" y="24" text-anchor="middle" fill="#ffd86b" font-size="12" font-weight="800">★ 當前聚焦流派</text>
+            <text x="${W - 150}" y="24" text-anchor="middle" fill="#8fa3c8" font-size="11.5" font-weight="700">下游影響後世（啟發或反叛）</text>
+          ` : `
+            <text x="${W / 2}" y="26" text-anchor="middle" fill="#ffd86b" font-size="13" font-weight="800">${esc(activeTour.title)} — 點擊任意節點切換聚焦解碼</text>
+          `}
+          ${svgEdges.map(e => {
+            const meta = relMeta[e.type] || relMeta.inherit;
+            const dx = (e.to.x - e.from.x) * 0.45;
+            const x1 = e.from.x + (e.from.role === 'center' ? 78 : 66);
+            const x2 = e.to.x - (e.to.role === 'center' ? 84 : 72);
+            const y1 = e.from.y, y2 = e.to.y;
+            const dash = e.type === 'fusion' ? '6,4' : (e.type === 'rebel' ? '3,3' : '');
+            const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 8;
+            return `
+              <path d="M ${x1} ${y1} C ${x1 + dx * 0.55} ${y1}, ${x2 - dx * 0.55} ${y2}, ${x2} ${y2}"
+                fill="none" stroke="${meta.color}" stroke-width="2.4" ${dash ? `stroke-dasharray="${dash}"` : ''}
+                marker-end="url(#arr-${e.type in relMeta ? e.type : 'inherit'})" opacity="0.9" />
+              <text x="${mx}" y="${my}" text-anchor="middle" fill="${meta.color}" font-size="10.5" font-weight="700">${esc(meta.badge)}</text>
+            `;
+          }).join('')}
+          ${svgNodes.map(n => {
+            const isCenter = n.role === 'center';
+            const rw = isCenter ? 156 : 132;
+            const rh = isCenter ? 54 : 44;
+            const eraCol = ERA_COLORS[n.s.era] || '#ffd86b';
+            return `
+              <g class="edu-graph-node ${isCenter ? 'is-center' : ''}" data-node-id="${esc(n.s.id)}" style="cursor:pointer">
+                <rect x="${n.x - rw / 2}" y="${n.y - rh / 2}" width="${rw}" height="${rh}" rx="10"
+                  fill="${isCenter ? 'rgba(255,215,100,0.22)' : 'rgba(22,33,56,0.94)'}"
+                  stroke="${isCenter ? '#ffd86b' : eraCol}" stroke-width="${isCenter ? 2.4 : 1.5}" />
+                <text x="${n.x}" y="${n.y - 3}" text-anchor="middle" fill="${isCenter ? '#fff4cc' : '#eef3ff'}" font-size="${isCenter ? 12.5 : 11.5}" font-weight="700">${esc(shortName(n.s.zh))}</text>
+                <text x="${n.x}" y="${n.y + 14}" text-anchor="middle" fill="#a8b8d8" font-size="10">${esc(formatYearShort(n.s.yearStart))} · ${esc((n.s.placeZh || '').split('／')[0].slice(0, 8))}</text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      `;
+
+      const matched = getMatchedPoets(focus, 12);
+
+      stage.innerHTML = `
+        <div class="edu-tour-bar">
+          <span class="edu-tour-label">✨ 經典跨時空脈絡導覽：</span>
+          <button class="edu-tour-btn ${!activeTour ? 'active' : ''}" data-tour-id="">🎯 單流派自由探索</button>
+          ${CURATED_TOURS.map(t => `
+            <button class="edu-tour-btn ${glossaryState.tourId === t.id ? 'active' : ''}" data-tour-id="${esc(t.id)}">${esc(t.title)}</button>
+          `).join('')}
+        </div>
+
+        <div class="edu-graph-controls">
+          <label for="edu-graph-picker" style="font-size:12.5px;color:#cfd7ea">聚焦流派：</label>
+          <select id="edu-graph-picker" class="edu-select" style="min-width:260px">
+            ${(list.length ? list : schools).map(s => `<option value="${esc(s.id)}" ${s.id === focus.id ? 'selected' : ''}>${esc(s.zh)}（${esc(formatYearShort(s.yearStart))}）</option>`).join('')}
+          </select>
+          <div class="edu-graph-legend">
+            <span><i style="background:#38bdf8"></i>→ 繼承傳承</span>
+            <span><i style="background:#fb7185"></i>⚡ 反叛革新</span>
+            <span><i style="background:#f59e0b"></i>✦ 跨文化融合</span>
+          </div>
+        </div>
+
+        ${activeTour ? `<div class="edu-tour-banner">${esc(activeTour.subtitle)}</div>` : ''}
+
+        <div class="edu-graph-wrap">${svgHtml}</div>
+
+        <div class="edu-decoder-card">
+          <div class="edu-decoder-head">
+            <div>
+              <h4>${esc(focus.zh)} <small style="color:#a8b3cf;font-weight:400">${esc(focus.en)}</small></h4>
+              <div class="edu-meta">⏳ ${esc(focus.eraLabel || '')} · 📍 ${esc(focus.placeZh || '')} · ${esc(regionLabelMap[focus.region] || '')}</div>
+            </div>
+          </div>
+          <p style="margin:6px 0 8px;color:#f4ebd9">${esc(focus.coreThesisZh || '')}</p>
+          ${focus.sampleLineZh ? `<div class="edu-verse">${esc(focus.sampleLineZh)}</div>` : ''}
+
+          <div class="edu-decoder-cols">
+            <div class="edu-decoder-col">
+              <div class="edu-detail-label">⬅️ 思想源流：受哪些流派啟發或反叛 (${inc.length})</div>
+              ${inc.length ? inc.map(r => {
+                const srcS = byId[r.source];
+                const meta = relMeta[r.type] || relMeta.inherit;
+                return `
+                  <div class="edu-decoder-item" data-jump-school="${esc(r.source)}">
+                    <div class="edu-decoder-item-top">
+                      <strong style="color:#ffd86b">${esc(srcS ? srcS.zh : r.source)}</strong>
+                      <span class="edu-rel-tag" style="color:${meta.color};border-color:${meta.color}55">${esc(meta.badge)}</span>
+                    </div>
+                    <p>${esc(r.noteZh)}</p>
+                  </div>
+                `;
+              }).join('') : '<div class="edu-sch-more">此流派為早期源頭傳統之一，主要開啟後世脈絡。</div>'}
+            </div>
+
+            <div class="edu-decoder-col">
+              <div class="edu-detail-label">➡️ 後世迴響：深刻影響了哪些流派 (${out.length})</div>
+              ${out.length ? out.map(r => {
+                const dstS = byId[r.target];
+                const meta = relMeta[r.type] || relMeta.inherit;
+                return `
+                  <div class="edu-decoder-item" data-jump-school="${esc(r.target)}">
+                    <div class="edu-decoder-item-top">
+                      <strong style="color:#ffd86b">${esc(dstS ? dstS.zh : r.target)}</strong>
+                      <span class="edu-rel-tag" style="color:${meta.color};border-color:${meta.color}55">${esc(meta.badge)}</span>
+                    </div>
+                    <p>${esc(r.noteZh)}</p>
+                  </div>
+                `;
+              }).join('') : '<div class="edu-sch-more">此流派屬當代仍在演進中的活躍詩潮。</div>'}
+            </div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="edu-detail-label">代表詩人（點擊進入生平與詩句詳情）</div>
+            <div>${matched.map(p => `<span class="edu-pill" data-poet-id="${esc(p.id)}">${esc(p.nameZh || p.name)}</span>`).join('') || '<span class="edu-sch-more">詞條收錄中</span>'}</div>
           </div>
         </div>
       `;
-    }).join('')}</div>`;
 
-    container.querySelectorAll('[data-poet-id]').forEach(el => {
-      el.addEventListener('click', () => openPoetDetail(el.dataset.poetId));
+      stage.querySelectorAll('.edu-tour-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tid = btn.dataset.tourId;
+          glossaryState.tourId = tid;
+          if (tid) {
+            const t = CURATED_TOURS.find(x => x.id === tid);
+            if (t && t.ids.length) glossaryState.focusId = t.ids[Math.floor(t.ids.length / 2)];
+          }
+          renderGraphMode(stage, list);
+        });
+      });
+
+      const picker = document.getElementById('edu-graph-picker');
+      if (picker) {
+        picker.addEventListener('change', () => {
+          glossaryState.focusId = picker.value;
+          glossaryState.tourId = '';
+          renderGraphMode(stage, list);
+        });
+      }
+
+      stage.querySelectorAll('.edu-graph-node').forEach(g => {
+        g.addEventListener('click', () => {
+          glossaryState.focusId = g.dataset.nodeId;
+          renderGraphMode(stage, list);
+        });
+      });
+
+      bindPoetAndSchoolLinks(stage);
+    };
+
+    // ── Mode 3: Interactive World & East Asia Map ──
+    const renderMapMode = (stage, list) => {
+      const W = 900, H = 430;
+      const isEA = glossaryState.mapZoom === 'eastasia';
+      // Equirectangular projection (Global vs East Asia focus box)
+      const proj = (lat, lon) => {
+        if (isEA) {
+          // lon: 95..148, lat: 16..46
+          const x = ((lon - 95) / (148 - 95)) * (W - 60) + 30;
+          const y = ((46 - lat) / (46 - 16)) * (H - 60) + 30;
+          return [x, y];
+        }
+        const x = ((lon + 170) / 350) * (W - 40) + 20;
+        const y = ((75 - lat) / 130) * (H - 40) + 20;
+        return [x, y];
+      };
+
+      const visibleSchools = list.filter(s => {
+        if (typeof s.lat !== 'number' || typeof s.lon !== 'number') return false;
+        if (isEA) return s.lon >= 95 && s.lon <= 148 && s.lat >= 16 && s.lat <= 46;
+        return true;
+      });
+
+      if (!byId[glossaryState.mapSelectedId] || !visibleSchools.some(s => s.id === glossaryState.mapSelectedId)) {
+        glossaryState.mapSelectedId = (visibleSchools[0] && visibleSchools[0].id) || (list[0] && list[0].id) || schools[0].id;
+      }
+      const sel = byId[glossaryState.mapSelectedId];
+
+      // Simplified continent polygons (lon, lat) for crisp dark-gold cartography
+      const continents = [
+        // Eurasia
+        [[-10,36],[-9,44],[2,51],[10,55],[20,60],[30,70],[70,72],[135,66],[142,50],[130,42],[122,31],[114,22],[105,10],[98,16],[88,22],[77,8],[68,24],[56,26],[44,13],[35,31],[26,38],[14,40],[4,43],[-5,36]],
+        // UK & Ireland
+        [[-6,50],[2,51],[0,58],[-6,57]],
+        // Japan
+        [[130,31],[136,34],[141,38],[145,44],[141,45],[138,37],[131,34]],
+        // Taiwan
+        [[120.2,22],[121.9,25.2],[121.4,22.1]],
+        // Africa
+        [[-17,15],[-6,35],[10,37],[32,31],[43,12],[51,11],[40,-10],[33,-26],[18,-34],[12,-15],[9,4],[-8,5],[-17,15]],
+        // North America
+        [[-165,65],[-140,70],[-95,68],[-60,46],[-75,35],[-81,25],[-97,26],[-105,19],[-117,32],[-125,49],[-150,60]],
+        // South America
+        [[-78,9],[-60,8],[-35,-6],[-40,-22],[-58,-38],[-70,-54],[-75,-40],[-81,-5],[-78,9]],
+        // Australia & NZ
+        [[114,-22],[130,-12],[142,-11],[153,-28],[147,-38],[135,-34],[115,-34]],
+        [[167,-46],[178,-37],[174,-35],[166,-45]]
+      ];
+
+      const polyPath = (pts) => pts.map((pt, i) => {
+        const [x, y] = proj(pt[1], pt[0]);
+        return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
+      }).join(' ') + ' Z';
+
+      // Cross-cultural fusion arcs
+      const visibleIds = new Set(visibleSchools.map(s => s.id));
+      const arcs = [];
+      if (glossaryState.mapShowArcs) {
+        visibleSchools.forEach(s => {
+          (s.relations || []).forEach(r => {
+            if (r.type === 'fusion' && visibleIds.has(r.target)) {
+              const t = byId[r.target];
+              const [x1, y1] = proj(s.lat, s.lon);
+              const [x2, y2] = proj(t.lat, t.lon);
+              const mx = (x1 + x2) / 2;
+              const my = Math.min(y1, y2) - Math.min(85, Math.hypot(x2 - x1, y2 - y1) * 0.22);
+              arcs.push({ x1, y1, x2, y2, mx, my, active: s.id === sel.id || t.id === sel.id });
+            }
+          });
+        });
+      }
+
+      // Jitter overlapping pins gently using deterministic spiral offset
+      const placed = [];
+      const pins = visibleSchools.map(s => {
+        let [x, y] = proj(s.lat, s.lon);
+        let tries = 0;
+        while (tries < 14 && placed.some(p => Math.hypot(p.x - x, p.y - y) < 12)) {
+          tries++;
+          const ang = tries * 1.15;
+          const rad = 6 + tries * 1.6;
+          x += Math.cos(ang) * rad * 0.55;
+          y += Math.sin(ang) * rad * 0.55;
+        }
+        placed.push({ x, y });
+        return { s, x, y };
+      });
+
+      const matched = sel ? getMatchedPoets(sel, 10) : [];
+      const selInc = sel ? (incomingMap[sel.id] || []) : [];
+      const selOut = sel ? (sel.relations || []) : [];
+
+      stage.innerHTML = `
+        <div class="edu-map-controls">
+          <div class="edu-map-toggle-group">
+            <button class="edu-tour-btn ${!isEA ? 'active' : ''}" data-map-zoom="world">🌍 全球視野 (${list.length})</button>
+            <button class="edu-tour-btn ${isEA ? 'active' : ''}" data-map-zoom="eastasia">⛩️ 東亞與華語聚焦</button>
+          </div>
+          <label class="edu-map-check">
+            <input type="checkbox" id="edu-map-arcs" ${glossaryState.mapShowArcs ? 'checked' : ''} />
+            ✦ 顯示跨文化融合弧線
+          </label>
+          <div class="edu-map-legend">
+            ${Object.entries(ERA_COLORS).map(([k, col]) => {
+              const shortEra = { ancient: '上古', medieval: '中古唐宋', early_modern: '明清文藝復興', romantic_19c: '19世紀', modern_early20c: '現代主義', postwar_contemporary: '戰後當代' }[k];
+              return `<span><i style="background:${col}"></i>${shortEra}</span>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="edu-map-wrap">
+          <svg class="edu-map-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+            <rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#071020" stroke="rgba(255,215,100,0.22)" />
+            ${[0.2, 0.4, 0.6, 0.8].map(f => `<line x1="0" y1="${H * f}" x2="${W}" y2="${H * f}" stroke="rgba(148,163,184,0.09)" stroke-dasharray="4,4" />`).join('')}
+            ${[0.2, 0.4, 0.6, 0.8].map(f => `<line x1="${W * f}" y1="0" x2="${W * f}" y2="${H}" stroke="rgba(148,163,184,0.09)" stroke-dasharray="4,4" />`).join('')}
+            ${continents.map(c => `<path d="${polyPath(c)}" fill="rgba(30,45,74,0.72)" stroke="rgba(255,215,100,0.24)" stroke-width="1" />`).join('')}
+            ${arcs.map(a => `
+              <path d="M ${a.x1.toFixed(1)} ${a.y1.toFixed(1)} Q ${a.mx.toFixed(1)} ${a.my.toFixed(1)} ${a.x2.toFixed(1)} ${a.y2.toFixed(1)}"
+                fill="none" stroke="#f59e0b" stroke-width="${a.active ? 2.2 : 1.1}" stroke-dasharray="5,4" opacity="${a.active ? 0.95 : 0.35}" />
+            `).join('')}
+            ${pins.map(({ s, x, y }) => {
+              const isSel = sel && s.id === sel.id;
+              const col = ERA_COLORS[s.era] || '#ffd86b';
+              return `
+                <g class="edu-map-pin" data-map-id="${esc(s.id)}" style="cursor:pointer">
+                  ${isSel ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${col}" opacity="0.28" />` : ''}
+                  <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isSel ? 7 : 5}" fill="${col}" stroke="#08101f" stroke-width="1.5" />
+                  <title>${esc(s.zh)}（${esc(s.placeZh)} · ${esc(s.eraLabel)}）</title>
+                  ${(isSel || isEA) ? `<text x="${(x + 8).toFixed(1)}" y="${(y + 3).toFixed(1)}" fill="${isSel ? '#fff4cc' : '#cbd5e1'}" font-size="${isSel ? 11.5 : 9.5}" font-weight="${isSel ? 700 : 500}">${esc(s.zh.replace(/（.*?）/g, '').slice(0, 8))}</text>` : ''}
+                </g>
+              `;
+            }).join('')}
+          </svg>
+        </div>
+
+        ${sel ? `
+          <div class="edu-decoder-card" style="margin-top:10px">
+            <div class="edu-sch-card-head">
+              <div>
+                <h4>📍 ${esc(sel.zh)} <small style="color:#a8b3cf;font-weight:400">${esc(sel.en)}</small></h4>
+                <div class="edu-meta">⏳ ${esc(sel.eraLabel)} · 地點：${esc(sel.placeZh)}（${sel.lat.toFixed(1)}°, ${sel.lon.toFixed(1)}°）</div>
+              </div>
+              <button class="edu-sch-graph-btn" data-jump-school="${esc(sel.id)}">🕸️ 查看影響力星圖</button>
+            </div>
+            <p style="margin:6px 0;color:#f4ebd9">${esc(sel.coreThesisZh)}</p>
+            ${sel.historyContextZh ? `<div class="edu-sch-row"><b>歷史座標：</b>${esc(sel.historyContextZh)}</div>` : ''}
+            ${sel.sampleLineZh ? `<div class="edu-verse">${esc(sel.sampleLineZh)}</div>` : ''}
+            ${(selInc.length || selOut.length) ? `
+              <div class="edu-sch-rels">
+                ${selInc.map(r => renderRelationChip(r.source, r.type, r.noteZh, '承自')).join('')}
+                ${selOut.map(r => renderRelationChip(r.target, r.type, r.noteZh, '啟發')).join('')}
+              </div>
+            ` : ''}
+            <div class="edu-sch-poets" style="margin-top:8px">
+              ${matched.map(p => `<span class="edu-pill" data-poet-id="${esc(p.id)}">${esc(p.nameZh || p.name)}</span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      stage.querySelectorAll('[data-map-zoom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          glossaryState.mapZoom = btn.dataset.mapZoom;
+          renderMapMode(stage, list);
+        });
+      });
+      const arcCb = document.getElementById('edu-map-arcs');
+      if (arcCb) {
+        arcCb.addEventListener('change', () => {
+          glossaryState.mapShowArcs = arcCb.checked;
+          renderMapMode(stage, list);
+        });
+      }
+      stage.querySelectorAll('.edu-map-pin').forEach(pin => {
+        pin.addEventListener('click', () => {
+          glossaryState.mapSelectedId = pin.dataset.mapId;
+          renderMapMode(stage, list);
+        });
+      });
+      bindPoetAndSchoolLinks(stage);
+    };
+
+    // ── Mode 4: Cross-Civilization Parallel Era Timeline ──
+    const renderEraTimelineMode = (stage, list) => {
+      const eastRegions = new Set(['china_classic', 'sinophone_modern', 'east_asia', 'mideast_south_asia']);
+      const eras = (bank.eras || []).filter(e => e.id !== 'all');
+
+      stage.innerHTML = `
+        <div class="edu-era-tl-wrap">
+          ${eras.map(eraObj => {
+            const inEra = list.filter(s => s.era === eraObj.id).sort((a, b) => (a.yearStart || 0) - (b.yearStart || 0));
+            if (!inEra.length) return '';
+            const east = inEra.filter(s => eastRegions.has(s.region));
+            const west = inEra.filter(s => !eastRegions.has(s.region));
+            const col = ERA_COLORS[eraObj.id] || '#ffd86b';
+            const cardHtml = (s) => `
+              <div class="edu-era-item" data-jump-school="${esc(s.id)}">
+                <div class="edu-era-item-top">
+                  <strong>${esc(s.zh)}</strong>
+                  <span>${esc(formatYearShort(s.yearStart))}</span>
+                </div>
+                <div class="edu-era-item-sub">📍 ${esc(s.placeZh || '')}</div>
+                <div class="edu-era-item-desc">${esc((s.coreThesisZh || '').slice(0, 62))}${(s.coreThesisZh || '').length > 62 ? '…' : ''}</div>
+              </div>
+            `;
+            return `
+              <div class="edu-era-band" style="border-left-color:${col}">
+                <div class="edu-era-band-title" style="color:${col}">${esc(eraObj.label)} <small style="color:#94a3b8;font-weight:400">(${inEra.length} 個流派)</small></div>
+                <div class="edu-era-cols">
+                  <div>
+                    <div class="edu-era-col-hd">🏯 華夏、東亞、波斯與南亞 (${east.length})</div>
+                    ${east.map(cardHtml).join('') || '<div class="edu-sch-more">本時代篩選下無東方條目</div>'}
+                  </div>
+                  <div>
+                    <div class="edu-era-col-hd">🏛️ 歐洲、美洲、非洲與大洋洲 (${west.length})</div>
+                    ${west.map(cardHtml).join('') || '<div class="edu-sch-more">本時代篩選下無歐美非條目</div>'}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('') || '<div class="edu-card">沒有符合條件的時代流派。</div>'}
+        </div>
+      `;
+      bindPoetAndSchoolLinks(stage);
+    };
+
+    const draw = () => {
+      const list = getFiltered();
+      const countEl = document.getElementById('edu-sch-count');
+      if (countEl) countEl.textContent = `顯示 ${list.length} / ${schools.length} 個流派`;
+      const stage = document.getElementById('edu-sch-stage');
+      if (!stage) return;
+      if (glossaryState.mode === 'cards') renderCardsMode(stage, list);
+      else if (glossaryState.mode === 'graph') renderGraphMode(stage, list);
+      else if (glossaryState.mode === 'map') renderMapMode(stage, list);
+      else renderEraTimelineMode(stage, list);
+    };
+
+    container.querySelectorAll('.edu-sch-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        glossaryState.mode = btn.dataset.mode;
+        container.querySelectorAll('.edu-sch-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+        draw();
+      });
     });
+
+    document.getElementById('edu-sch-search').addEventListener('input', (e) => {
+      glossaryState.query = e.target.value;
+      glossaryState.page = 0;
+      draw();
+    });
+    document.getElementById('edu-sch-region').addEventListener('change', (e) => {
+      glossaryState.region = e.target.value;
+      glossaryState.page = 0;
+      draw();
+    });
+    document.getElementById('edu-sch-era').addEventListener('change', (e) => {
+      glossaryState.era = e.target.value;
+      glossaryState.page = 0;
+      draw();
+    });
+    document.getElementById('edu-sch-rel').addEventListener('change', (e) => {
+      glossaryState.relFilter = e.target.value;
+      glossaryState.page = 0;
+      draw();
+    });
+    document.getElementById('edu-sch-sort').addEventListener('change', (e) => {
+      glossaryState.sort = e.target.value;
+      glossaryState.page = 0;
+      draw();
+    });
+
+    draw();
   }
 
   function renderCloseReading(container) {

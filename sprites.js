@@ -721,6 +721,9 @@ window.POET_SPRITES = (function(){
 
   function drawFighter(ctx, f, time, floorY){
     const c = f.char;
+    if(window.POET_STAGES && window.POET_STAGES.reportFighter){
+      window.POET_STAGES.reportFighter(f, time);
+    }
     const x = f.x, y = f.y;
 
     // Ground Contact Shadow
@@ -871,8 +874,104 @@ window.POET_SPRITES = (function(){
         ctx.restore();
       }
 
+      // ★ Developer Exclusive (Jacky Yuen / 熒惑): Behind-sprite Yinghuo Mars Orbit & Eclipse Wings (Beyond 4-Frame Limit)
+      if(c.id === 'jacky_yuen'){
+        ctx.save();
+        const isHigh = !!(f.attack && (f.attack.kind === 'special' || f.attack.kind === 'special2' || f.attack.kind === 'super'));
+        const isAtk = !!f.attack;
+        const pulse = 0.72 + 0.28 * Math.sin(time * (isHigh ? 14 : 4.5));
+        // Tilted Mars-Yinghuo astronomical orbit rings behind body
+        ctx.translate(pushX * 0.4, -148 + bobY);
+        ctx.save();
+        ctx.rotate(time * (isHigh ? 2.8 : 0.7));
+        ctx.strokeStyle = isHigh ? `rgba(253, 224, 71, ${0.85 * pulse})` : `rgba(52, 211, 153, ${0.42 * pulse})`;
+        ctx.lineWidth = isHigh ? 3.2 : 1.8;
+        ctx.setLineDash([10, 6]);
+        ctx.beginPath(); ctx.ellipse(0, 0, isHigh ? 128 : 88, isHigh ? 46 : 30, 0.35, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+        ctx.save();
+        ctx.rotate(-time * (isHigh ? 2.2 : 0.55));
+        ctx.strokeStyle = isHigh ? `rgba(251, 113, 133, ${0.82 * pulse})` : `rgba(253, 224, 71, ${0.34 * pulse})`;
+        ctx.lineWidth = isHigh ? 2.8 : 1.5;
+        ctx.beginPath(); ctx.ellipse(0, 0, isHigh ? 116 : 78, isHigh ? 42 : 26, -0.45, 0, Math.PI * 2); ctx.stroke();
+        // Orbiting crimson-gold Mars (熒惑) star orb
+        const oa = time * (isHigh ? 6.5 : 2.2);
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath(); ctx.arc(Math.cos(oa) * (isHigh ? 116 : 78), Math.sin(oa) * (isHigh ? 42 : 26), isHigh ? 7 : 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        // Luminous eclipse-feather light wings flaring during specials/super or heavy attack
+        if(isHigh || (isAtk && f.attack.kind === 'heavy')){
+          ctx.globalCompositeOperation = 'lighter';
+          [-1, 1].forEach(side => {
+            const wg = ctx.createLinearGradient(0, -40, side * 155, -105);
+            wg.addColorStop(0, 'rgba(253, 224, 71, 0.72)');
+            wg.addColorStop(0.5, 'rgba(52, 211, 153, 0.52)');
+            wg.addColorStop(1, 'rgba(251, 113, 133, 0)');
+            ctx.fillStyle = wg;
+            ctx.beginPath();
+            ctx.moveTo(side * 12, -10);
+            ctx.quadraticCurveTo(side * 88, -118 - Math.sin(time * 18) * 14, side * 165, -72);
+            ctx.quadraticCurveTo(side * 110, 12, side * 12, 26);
+            ctx.closePath();
+            ctx.fill();
+          });
+        }
+        ctx.restore();
+      }
+
       ctx.scale(sx, sy);
       ctx.drawImage(rs.img, srcX, srcY, rs.cellW, rs.cellH, -dw/2 + pushX, dyBase + bobY, dw, dh);
+
+      // ★ Developer Exclusive (Jacky Yuen / 熒惑): Foreground Reactive Synaptic FX & Rune Halo
+      if(c.id === 'jacky_yuen'){
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        // Subtle floating synaptic nodes in idle/walk
+        for(let i = 0; i < 4; i++){
+          const a = time * 2.1 + i * 1.57;
+          const nx = Math.cos(a) * 62 + pushX * 0.5;
+          const ny = -142 + Math.sin(a * 1.3) * 76 + bobY;
+          ctx.fillStyle = i % 2 ? 'rgba(52, 211, 153, 0.65)' : 'rgba(253, 224, 71, 0.65)';
+          ctx.beginPath(); ctx.arc(nx, ny, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+        // Extra multi-layer emerald-gold crescent blade slash on light/heavy
+        if(f.attack && (f.attack.kind === 'light' || f.attack.kind === 'heavy')){
+          const spP = Math.min(1, f.attack.t / 0.16);
+          ctx.strokeStyle = f.attack.kind === 'heavy' ? '#fde047' : '#34d399';
+          ctx.lineWidth = f.attack.kind === 'heavy' ? 10 : 6;
+          ctx.globalAlpha = Math.max(0, 0.9 - spP * 0.65);
+          ctx.beginPath();
+          ctx.arc(52 + pushX, -152 + bobY, f.attack.kind === 'heavy' ? 112 : 84, -1.05, 0.85);
+          ctx.stroke();
+        }
+        // Floating poetic rune ring ("熒・惑・詩・鳴") on special/super
+        if(f.attack && (f.attack.kind === 'special' || f.attack.kind === 'special2' || f.attack.kind === 'super')){
+          const runes = ['熒', '惑', '詩', '鳴'];
+          ctx.font = 'bold 18px "Noto Sans TC", serif';
+          ctx.textAlign = 'center';
+          runes.forEach((ch, idx) => {
+            const ra = time * 5.2 + idx * (Math.PI / 2);
+            const rx = Math.cos(ra) * 92 + pushX;
+            const ry = -148 + Math.sin(ra) * 38 + bobY;
+            ctx.fillStyle = idx % 2 ? '#fde047' : '#34d399';
+            ctx.fillText(ch, rx, ry);
+          });
+        }
+        // Hexagonal synaptic shield shimmer on block
+        if(f.blocking){
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for(let h = 0; h < 6; h++){
+            const ha = (h / 6) * Math.PI * 2 + time * 1.5;
+            const hx = 46 + Math.cos(ha) * 52, hy = -145 + Math.sin(ha) * 52;
+            if(h === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+          }
+          ctx.closePath(); ctx.stroke();
+        }
+        ctx.restore();
+      }
 
       // Stylized KOF attack slash smear for energetic attacks
       if(f.attack && f.attack.t >= (f.attack.startup || 0.06) && f.attack.t <= (f.attack.startup || 0.06) + 0.16){

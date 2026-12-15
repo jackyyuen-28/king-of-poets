@@ -1156,9 +1156,9 @@ window.POET_QUOTES_IPNHK = {
   "confidence": "high"
  },
  "jacky_yuen": {
-  "quoteEn": "The long night will not last forever, but blood — blood flows forever.",
-  "quoteZh": "長夜不會永無終結，但是血，血永遠流動。",
-  "source": "〈秘密〉(2019); author-supplied text",
+  "quoteEn": "But our ashes have magic. On a night of full moon, you can set them alight, and you will see a face larger than humanity rise.",
+  "quoteZh": "但我們的骨灰有魔力／你可以在月圓之夜／點燃它們。你會看見那張大於人類的臉孔升起。",
+  "source": "〈骨將鳴——致 Zeyar Lynn〉(2013)",
   "langNote": "原文／譯文",
   "confidence": "high"
  },

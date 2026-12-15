@@ -1008,7 +1008,107 @@ window.POET_STAGES = (function(){
     ctx.restore();
   }
 
+
+  // === 3-MODE STAGE SYSTEM (p1_home default | free | random_swap) ===
+  const STAGE_MODE_KEY = 'kop_stage_mode';
+  let stageMode = 'p1_home';
+  try {
+    const saved = localStorage.getItem(STAGE_MODE_KEY);
+    if(saved === 'p1_home' || saved === 'free' || saved === 'random_swap') stageMode = saved;
+  } catch(e){}
+
+  let _lastFightDrawTime = -1;
+  let _firstP1Char = null;
+  let _curP1Id = null, _curP2Id = null;
+  let _lastPairKey = '';
+  let _randomStage = null;
+  let _stageToast = { text: '', sub: '', until: 0 };
+  let _stageFlashUntil = 0;
+
+  function setStageMode(mode){
+    if(mode !== 'p1_home' && mode !== 'free' && mode !== 'random_swap') return;
+    stageMode = mode;
+    try { localStorage.setItem(STAGE_MODE_KEY, mode); } catch(e){}
+    if(mode === 'random_swap'){
+      _lastPairKey = '';
+    }
+  }
+  function getStageMode(){ return stageMode; }
+
+  function pickRandomStage(excludeId){
+    const list = (window.POET_DATA && window.POET_DATA.STAGES) ? window.POET_DATA.STAGES : [];
+    if(!list.length) return null;
+    let chosen = list[Math.floor(Math.random() * list.length)];
+    for(let tries = 0; tries < 6 && chosen && chosen.id === excludeId && list.length > 1; tries++){
+      chosen = list[Math.floor(Math.random() * list.length)];
+    }
+    if(chosen) ensureStageImage(chosen.id);
+    return chosen;
+  }
+
+  function reportFighter(f, time){
+    if(!f || !f.char) return;
+    const isP1 = (f.isP1 !== undefined) ? f.isP1 : (f.player === 1);
+    // Detect fresh match start when time jumps back or gap > 1.5s from last fight draw
+    if(_lastFightDrawTime >= 0 && (time < _lastFightDrawTime - 0.5 || time - _lastFightDrawTime > 1.5)){
+      _firstP1Char = null;
+      _curP1Id = null; _curP2Id = null;
+      _lastPairKey = '';
+      _randomStage = null;
+    }
+    if(isP1){
+      if(!_firstP1Char) _firstP1Char = f.char;
+      _curP1Id = f.char.id;
+    } else {
+      _curP2Id = f.char.id;
+    }
+    if(stageMode === 'random_swap' && _curP1Id && _curP2Id){
+      const pairKey = _curP1Id + '|' + _curP2Id;
+      if(pairKey !== _lastPairKey){
+        _lastPairKey = pairKey;
+        const prevId = _randomStage ? _randomStage.id : '';
+        _randomStage = pickRandomStage(prevId);
+        if(_randomStage){
+          _stageFlashUntil = time + 0.45;
+          _stageToast = {
+            text: `🎲 隨機換場 · ${_randomStage.nameZh || _randomStage.name}`,
+            sub: _randomStage.poet ? `主場詩人：${_randomStage.poet}` : '',
+            until: time + 2.8
+          };
+        }
+      }
+    }
+  }
+
+  function resolveEffectiveStage(stg, time, isFightRender){
+    if(!isFightRender) return stg;
+    _lastFightDrawTime = time;
+    const stagesList = (window.POET_DATA && window.POET_DATA.STAGES) ? window.POET_DATA.STAGES : [];
+    if(stageMode === 'p1_home' && _firstP1Char && stagesList.length){
+      const hIdx = _firstP1Char.homeStage;
+      if(typeof hIdx === 'number' && stagesList[hIdx]) return stagesList[hIdx];
+    }
+    if(stageMode === 'random_swap'){
+      if(!_randomStage){
+        _randomStage = pickRandomStage(stg ? stg.id : '');
+        if(_randomStage){
+          _stageFlashUntil = time + 0.45;
+          _stageToast = {
+            text: `🎲 隨機舞台 · ${_randomStage.nameZh || _randomStage.name}`,
+            sub: _randomStage.poet ? `主場詩人：${_randomStage.poet}` : '',
+            until: time + 2.8
+          };
+        }
+      }
+      if(_randomStage) return _randomStage;
+    }
+    return stg;
+  }
+
   function drawStage(ctx, stg, time, gState, benchLeft, benchRight){
+    const isFightRender = (benchLeft !== undefined);
+    const activeStg = resolveEffectiveStage(stg, time || 0, isFightRender) || stg;
+    stg = activeStg;
     const img = ensureStageImage(stg.id);
     if(img && img.complete && img.naturalWidth > 0){
       ctx.drawImage(img, 0, 0, W, H);
@@ -1030,6 +1130,35 @@ window.POET_STAGES = (function(){
     vig.addColorStop(0.84, 'rgba(4, 7, 16, 0)');
     vig.addColorStop(1, 'rgba(4, 7, 16, 0.48)');
     ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
+
+    // Random-swap stage transition flash & toast banner
+    if(isFightRender && time < _stageFlashUntil){
+      const alpha = Math.max(0, (_stageFlashUntil - time) / 0.45) * 0.55;
+      ctx.save();
+      ctx.fillStyle = `rgba(255, 245, 210, ${alpha})`;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+    if(isFightRender && _stageToast.text && time < _stageToast.until){
+      const rem = _stageToast.until - time;
+      const a = rem < 0.5 ? rem / 0.5 : 1;
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle = 'rgba(10, 15, 32, 0.86)';
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.82)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(W/2 - 230, 82, 460, 48, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 16px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(_stageToast.text, W/2, 104);
+      if(_stageToast.sub){
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '12px "Noto Sans TC", sans-serif';
+        ctx.fillText(_stageToast.sub, W/2, 122);
+      }
+      ctx.restore();
+    }
   }
 
 
@@ -1064,5 +1193,5 @@ window.POET_STAGES = (function(){
   }
 
   function preloadStage(id){ return ensureStageImage(id); }
-  return { drawStage, drawStageThumbnail, hasPaintedStage, preloadStage, FLOOR };
+  return { drawStage, drawStageThumbnail, hasPaintedStage, preloadStage, setStageMode, getStageMode, reportFighter, FLOOR };
 })();
