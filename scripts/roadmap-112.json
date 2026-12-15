@@ -1,0 +1,802 @@
+{
+  "project": "THE KING OF POETS — Road to 700 Expansion Pipeline",
+  "baseCount": 588,
+  "targetCount": 700,
+  "totalPlanned": 112,
+  "batchSize": 12,
+  "rules": {
+    "noEditFiles": [
+      "data.js",
+      "engine.js"
+    ],
+    "registrationApi": "window.KOP_PACKS.registerPack",
+    "vfxApi": "window.KOP_VFX.registerSuper / registerSpecial",
+    "validator": "node scripts/validate.mjs --bump",
+    "assetSpecs": {
+      "portrait": "512x512 RGB JPEG (96% center-top crop, zero text/border)",
+      "sprite": "1024x1024 RGBA PNG (2x2 painterly 7-head arcade sheet, un-premultiplied chroma-key despill, adaptive-valley split, 86% idle height)",
+      "stage": "1280x720 RGB JPEG (16:9 widescreen)"
+    }
+  },
+  "batches": [
+    {
+      "batchId": "road700-b01",
+      "packFile": "data/packs/pack-road700-b01.js",
+      "milestoneTotal": 600,
+      "status": "completed",
+      "theme": "600 詩人里程碑・盛唐詞聖與諾獎巨匠",
+      "poets": [
+        {
+          "id": "wang_zhihuan",
+          "nameZh": "王之渙",
+          "nameEn": "Wang Zhihuan",
+          "region": "中國古典",
+          "note": "盛唐邊塞絕句之王〈登鸛雀樓〉"
+        },
+        {
+          "id": "qin_guan",
+          "nameZh": "秦觀",
+          "nameEn": "Qin Guan",
+          "region": "中國古典",
+          "note": "北宋婉約詞宗〈鵲橋仙〉"
+        },
+        {
+          "id": "yue_fei",
+          "nameZh": "岳飛",
+          "nameEn": "Yue Fei",
+          "region": "中國古典",
+          "note": "南宋英雄詞〈滿江紅〉"
+        },
+        {
+          "id": "wong_jim",
+          "nameZh": "黃霑",
+          "nameEn": "James Wong (Wong Jim)",
+          "region": "香港詞壇",
+          "note": "香港詞聖〈獅子山下〉〈滄海一聲笑〉"
+        },
+        {
+          "id": "fujiwara_no_teika",
+          "nameZh": "藤原定家",
+          "nameEn": "Fujiwara no Teika",
+          "region": "日本",
+          "note": "《小倉百人一首》編者、中世和歌宗師"
+        },
+        {
+          "id": "kaneko_misuzu",
+          "nameZh": "金子美鈴",
+          "nameEn": "Misuzu Kaneko",
+          "region": "日本",
+          "note": "日本童謠詩人〈我與小鳥和鈴鐺〉"
+        },
+        {
+          "id": "rudyard_kipling",
+          "nameZh": "魯德亞德·吉卜林",
+          "nameEn": "Rudyard Kipling",
+          "region": "英國",
+          "note": "1907 年諾貝爾文學獎得主〈If—〉"
+        },
+        {
+          "id": "salvatore_quasimodo",
+          "nameZh": "薩爾瓦托雷·誇西莫多",
+          "nameEn": "Salvatore Quasimodo",
+          "region": "意大利",
+          "note": "1959 年諾貝爾文學獎得主、隱逸派大師"
+        },
+        {
+          "id": "oscar_wilde",
+          "nameZh": "奧斯卡·王爾德",
+          "nameEn": "Oscar Wilde",
+          "region": "愛爾蘭",
+          "note": "唯美主義才子〈雷丁監獄之歌〉"
+        },
+        {
+          "id": "christopher_marlowe",
+          "nameZh": "克里斯托弗·馬洛",
+          "nameEn": "Christopher Marlowe",
+          "region": "英國",
+          "note": "文藝復興戲劇詩人〈浮士德博士〉"
+        },
+        {
+          "id": "alexander_blok",
+          "nameZh": "亞歷山大·勃洛克",
+          "nameEn": "Alexander Blok",
+          "region": "俄國",
+          "note": "白銀時代象徵主義領袖〈十二個〉"
+        },
+        {
+          "id": "leonard_cohen",
+          "nameZh": "倫納德·科恩",
+          "nameEn": "Leonard Cohen",
+          "region": "加拿大",
+          "note": "殿堂詩人歌者〈Suzanne〉〈Hallelujah〉"
+        }
+      ]
+    },
+    {
+      "batchId": "road700-b02",
+      "packFile": "data/packs/pack-road700-b02.js",
+      "milestoneTotal": 612,
+      "status": "pending",
+      "theme": "初唐四傑、兩宋晏詞與諾獎星光",
+      "poets": [
+        {
+          "id": "luo_binwang",
+          "nameZh": "駱賓王",
+          "nameEn": "Luo Binwang",
+          "region": "中國古典"
+        },
+        {
+          "id": "yan_shu",
+          "nameZh": "晏殊",
+          "nameEn": "Yan Shu",
+          "region": "中國古典"
+        },
+        {
+          "id": "tang_yin",
+          "nameZh": "唐寅",
+          "nameEn": "Tang Yin",
+          "region": "中國古典"
+        },
+        {
+          "id": "tsangyang_gyatso",
+          "nameZh": "倉央嘉措",
+          "nameEn": "Tsangyang Gyatso",
+          "region": "華文／藏族"
+        },
+        {
+          "id": "richard_lam",
+          "nameZh": "林振強",
+          "nameEn": "Richard Lam",
+          "region": "香港詞壇"
+        },
+        {
+          "id": "ki_no_tsurayuki",
+          "nameZh": "紀貫之",
+          "nameEn": "Ki no Tsurayuki",
+          "region": "日本"
+        },
+        {
+          "id": "nelly_sachs",
+          "nameZh": "奈莉·薩克斯",
+          "nameEn": "Nelly Sachs",
+          "region": "德國／瑞典",
+          "note": "1966 諾貝爾文學獎"
+        },
+        {
+          "id": "giosue_carducci",
+          "nameZh": "喬蘇埃·卡爾杜奇",
+          "nameEn": "Giosuè Carducci",
+          "region": "意大利",
+          "note": "1906 諾貝爾文學獎"
+        },
+        {
+          "id": "boccaccio",
+          "nameZh": "薄伽丘",
+          "nameEn": "Giovanni Boccaccio",
+          "region": "意大利"
+        },
+        {
+          "id": "ben_jonson",
+          "nameZh": "本·瓊生",
+          "nameEn": "Ben Jonson",
+          "region": "英國"
+        },
+        {
+          "id": "ralph_waldo_emerson",
+          "nameZh": "拉爾夫·沃爾多·愛默生",
+          "nameEn": "Ralph Waldo Emerson",
+          "region": "美國"
+        },
+        {
+          "id": "nicolas_guillen",
+          "nameZh": "尼古拉斯·紀廉",
+          "nameEn": "Nicolás Guillén",
+          "region": "古巴"
+        }
+      ]
+    },
+    {
+      "batchId": "road700-b03",
+      "packFile": "data/packs/pack-road700-b03.js",
+      "milestoneTotal": 624,
+      "status": "pending",
+      "theme": "苦吟詩宗、超現實先鋒與北歐諾獎",
+      "poets": [
+        {
+          "id": "jia_dao",
+          "nameZh": "賈島",
+          "nameEn": "Jia Dao",
+          "region": "中國古典"
+        },
+        {
+          "id": "meng_jiao",
+          "nameZh": "孟郊",
+          "nameEn": "Meng Jiao",
+          "region": "中國古典"
+        },
+        {
+          "id": "yan_jidao",
+          "nameZh": "晏幾道",
+          "nameEn": "Yan Jidao",
+          "region": "中國古典"
+        },
+        {
+          "id": "qiu_jin",
+          "nameZh": "秋瑾",
+          "nameEn": "Qiu Jin",
+          "region": "近代華文"
+        },
+        {
+          "id": "wyman_wong",
+          "nameZh": "黃偉文",
+          "nameEn": "Wyman Wong",
+          "region": "香港詞壇"
+        },
+        {
+          "id": "ariwara_no_narihira",
+          "nameZh": "在原業平",
+          "nameEn": "Ariwara no Narihira",
+          "region": "日本"
+        },
+        {
+          "id": "saint_john_perse",
+          "nameZh": "聖約翰·佩斯",
+          "nameEn": "Saint-John Perse",
+          "region": "法國",
+          "note": "1960 諾貝爾文學獎"
+        },
+        {
+          "id": "harry_martinson",
+          "nameZh": "哈里·馬丁松",
+          "nameEn": "Harry Martinson",
+          "region": "瑞典",
+          "note": "1974 諾貝爾文學獎"
+        },
+        {
+          "id": "andre_breton",
+          "nameZh": "安德烈·布勒東",
+          "nameEn": "André Breton",
+          "region": "法國"
+        },
+        {
+          "id": "gerard_manley_hopkins",
+          "nameZh": "杰拉德·曼利·霍普金斯",
+          "nameEn": "Gerard Manley Hopkins",
+          "region": "英國"
+        },
+        {
+          "id": "hilda_doolittle",
+          "nameZh": "H.D.（希爾達·杜利特爾）",
+          "nameEn": "H.D. (Hilda Doolittle)",
+          "region": "美國"
+        },
+        {
+          "id": "manuel_bandeira",
+          "nameZh": "曼努埃爾·班德拉",
+          "nameEn": "Manuel Bandeira",
+          "region": "巴西"
+        }
+      ]
+    },
+    {
+      "batchId": "road700-b04",
+      "packFile": "data/packs/pack-road700-b04.js",
+      "milestoneTotal": 636,
+      "status": "pending",
+      "theme": "楓橋夜泊、維多利亞女聲與捷克諾獎",
+      "poets": [
+        {
+          "id": "zhang_ji_tang",
+          "nameZh": "張繼",
+          "nameEn": "Zhang Ji",
+          "region": "中國古典"
+        },
+        {
+          "id": "zhang_jiuling",
+          "nameZh": "張九齡",
+          "nameEn": "Zhang Jiuling",
+          "region": "中國古典"
+        },
+        {
+          "id": "wu_wenying",
+          "nameZh": "吳文英",
+          "nameEn": "Wu Wenying",
+          "region": "中國古典"
+        },
+        {
+          "id": "zheng_banqiao",
+          "nameZh": "鄭板橋",
+          "nameEn": "Zheng Banqiao",
+          "region": "中國古典"
+        },
+        {
+          "id": "bing_xin",
+          "nameZh": "冰心",
+          "nameEn": "Bing Xin",
+          "region": "近代華文"
+        },
+        {
+          "id": "han_yong_un",
+          "nameZh": "韓龍雲",
+          "nameEn": "Han Yong-un",
+          "region": "韓國"
+        },
+        {
+          "id": "jaroslav_seifert",
+          "nameZh": "雅羅斯拉夫·塞弗爾特",
+          "nameEn": "Jaroslav Seifert",
+          "region": "捷克",
+          "note": "1984 諾貝爾文學獎"
+        },
+        {
+          "id": "elizabeth_barrett_browning",
+          "nameZh": "伊麗莎白·巴雷特·勃朗寧",
+          "nameEn": "Elizabeth Barrett Browning",
+          "region": "英國"
+        },
+        {
+          "id": "gerard_de_nerval",
+          "nameZh": "熱拉爾·德·奈瓦爾",
+          "nameEn": "Gérard de Nerval",
+          "region": "法國"
+        },
+        {
+          "id": "miguel_hernandez",
+          "nameZh": "米格爾·埃爾南德斯",
+          "nameEn": "Miguel Hernández",
+          "region": "西班牙"
+        },
+        {
+          "id": "hart_crane",
+          "nameZh": "哈特·克萊恩",
+          "nameEn": "Hart Crane",
+          "region": "美國"
+        },
+        {
+          "id": "cecilia_meireles",
+          "nameZh": "塞西莉亞·梅雷萊斯",
+          "nameEn": "Cecília Meireles",
+          "region": "巴西"
+        }
+      ]
+    },
+    {
+      "batchId": "road700-b05",
+      "packFile": "data/packs/pack-road700-b05.js",
+      "milestoneTotal": 648,
+      "status": "pending",
+      "theme": "六朝風骨、西廂元曲與現代美洲",
+      "poets": [
+        {
+          "id": "bao_zhao",
+          "nameZh": "鮑照",
+          "nameEn": "Bao Zhao",
+          "region": "中國古典"
+        },
+        {
+          "id": "wei_yingwu",
+          "nameZh": "韋應物",
+          "nameEn": "Wei Yingwu",
+          "region": "中國古典"
+        },
+        {
+          "id": "wang_shifu",
+          "nameZh": "王實甫",
+          "nameEn": "Wang Shifu",
+          "region": "中國古典"
+        },
+        {
+          "id": "wang_guowei",
+          "nameZh": "王國維",
+          "nameEn": "Wang Guowei",
+          "region": "中國古典"
+        },
+        {
+          "id": "cheng_kwok_kong",
+          "nameZh": "鄭國江",
+          "nameEn": "Cheng Kwok-kong",
+          "region": "香港詞壇"
+        },
+        {
+          "id": "takamura_kotaro",
+          "nameZh": "高村光太郎",
+          "nameEn": "Kōtarō Takamura",
+          "region": "日本"
+        },
+        {
+          "id": "imru_al_qais",
+          "nameZh": "伊姆魯·蓋斯",
+          "nameEn": "Imru' al-Qais",
+          "region": "阿拉伯"
+        },
+        {
+          "id": "george_herbert",
+          "nameZh": "喬治·赫伯特",
+          "nameEn": "George Herbert",
+          "region": "英國"
+        },
+        {
+          "id": "louis_aragon",
+          "nameZh": "路易·阿拉貢",
+          "nameEn": "Louis Aragon",
+          "region": "法國"
+        },
+        {
+          "id": "yannis_ritsos",
+          "nameZh": "揚尼斯·里索斯",
+          "nameEn": "Yannis Ritsos",
+          "region": "希臘"
+        },
+        {
+          "id": "edna_st_vincent_millay",
+          "nameZh": "埃德娜·聖文森特·米萊",
+          "nameEn": "Edna St. Vincent Millay",
+          "region": "美國"
+        },
+        {
+          "id": "a_d_hope",
+          "nameZh": "A.D. 霍普",
+          "nameEn": "A.D. Hope",
+          "region": "澳洲"
+        }
+      ]
+    },
+    {
+      "batchId": "road700-b06",
+      "packFile": "data/packs/pack-road700-b06.js",
+      "milestoneTotal": 660,
+      "status": "pending",
+      "theme": "蜀箋才女、性靈袁枚與歐陸名師",
+      "poets": [
+        {
+          "id": "xue_tao",
+          "nameZh": "薛濤",
+          "nameEn": "Xue Tao",
+          "region": "中國古典"
+        },
+        {
+          "id": "liu_changqing",
+          "nameZh": "劉長卿",
+          "nameEn": "Liu Changqing",
+          "region": "中國古典"
+        },
+        {
+          "id": "lin_bu",
+          "nameZh": "林逋",
+          "nameEn": "Lin Bu",
+          "region": "中國古典"
+        },
+        {
+          "id": "yuan_mei",
+          "nameZh": "袁枚",
+          "nameEn": "Yuan Mei",
+          "region": "中國古典"
+        },
+        {
+          "id": "lo_ta_yu",
+          "nameZh": "羅大佑",
+          "nameEn": "Lo Ta-yu",
+          "region": "台灣詞壇"
+        },
+        {
+          "id": "otomo_no_yakamochi",
+          "nameZh": "大伴家持",
+          "nameEn": "Ōtomo no Yakamochi",
+          "region": "日本"
+        },
+        {
+          "id": "ko_un",
+          "nameZh": "高銀",
+          "nameEn": "Ko Un",
+          "region": "韓國"
+        },
+        {
+          "id": "john_dryden",
+          "nameZh": "約翰·德萊頓",
+          "nameEn": "John Dryden",
+          "region": "英國"
+        },
+        {
+          "id": "matthew_arnold",
+          "nameZh": "馬修·阿諾德",
+          "nameEn": "Matthew Arnold",
+          "region": "英國"
+        },
+        {
+          "id": "gabriele_dannunzio",
+          "nameZh": "加布里埃萊·鄧南遮",
+          "nameEn": "Gabriele D'Annunzio",
+          "region": "意大利"
+        },
+        {
+          "id": "john_berryman",
+          "nameZh": "約翰·貝里曼",
+          "nameEn": "John Berryman",
+          "region": "美國"
+        },
+        {
+          "id": "w_s_merwin",
+          "nameZh": "W.S. 默溫",
+          "nameEn": "W.S. Merwin",
+          "region": "美國"
+        }
+      ]
+    },
+    {
+      "batchId": "road700-b07",
+      "packFile": "data/packs/pack-road700-b07.js",
+      "milestoneTotal": 672,
+      "status": "pending",
+      "theme": "洛陽紙貴、散文詩星與英法名家",
+      "poets": [
+        {
+          "id": "zuo_si",
+          "nameZh": "左思",
+          "nameEn": "Zuo Si",
+          "region": "中國古典"
+        },
+        {
+          "id": "lu_zhaolin",
+          "nameZh": "盧照鄰",
+          "nameEn": "Lu Zhaolin",
+          "region": "中國古典"
+        },
+        {
+          "id": "he_zhu",
+          "nameZh": "賀鑄",
+          "nameEn": "He Zhu",
+          "region": "中國古典"
+        },
+        {
+          "id": "yu_qian",
+          "nameZh": "于謙",
+          "nameEn": "Yu Qian",
+          "region": "中國古典"
+        },
+        {
+          "id": "zhu_ziqing",
+          "nameZh": "朱自清",
+          "nameEn": "Zhu Ziqing",
+          "region": "近代華文"
+        },
+        {
+          "id": "jonathan_lee",
+          "nameZh": "李宗盛",
+          "nameEn": "Jonathan Lee",
+          "region": "台灣詞壇"
+        },
+        {
+          "id": "yamanoue_no_okura",
+          "nameZh": "山上憶良",
+          "nameEn": "Yamanoue no Okura",
+          "region": "日本"
+        },
+        {
+          "id": "thomas_gray",
+          "nameZh": "托馬斯·格雷",
+          "nameEn": "Thomas Gray",
+          "region": "英國"
+        },
+        {
+          "id": "a_e_housman",
+          "nameZh": "A.E. 豪斯曼",
+          "nameEn": "A.E. Housman",
+          "region": "英國"
+        },
+        {
+          "id": "francis_ponge",
+          "nameZh": "弗朗西斯·龐熱",
+          "nameEn": "Francis Ponge",
+          "region": "法國"
+        },
+        {
+          "id": "theodore_roethke",
+          "nameZh": "西奧多·羅特克",
+          "nameEn": "Theodore Roethke",
+          "region": "美國"
+        },
+        {
+          "id": "charles_simic",
+          "nameZh": "查爾斯·西米克",
+          "nameEn": "Charles Simic",
+          "region": "美國"
+        }
+      ]
+    },
+    {
+      "batchId": "road700-b08",
+      "packFile": "data/packs/pack-road700-b08.js",
+      "milestoneTotal": 684,
+      "status": "pending",
+      "theme": "漢宮秋扇、青山臨江與歐美名家",
+      "poets": [
+        {
+          "id": "ban_jieyu",
+          "nameZh": "班婕妤",
+          "nameEn": "Ban Jieyu",
+          "region": "中國古典"
+        },
+        {
+          "id": "yang_jiong",
+          "nameZh": "楊炯",
+          "nameEn": "Yang Jiong",
+          "region": "中國古典"
+        },
+        {
+          "id": "fan_chengda",
+          "nameZh": "范成大",
+          "nameEn": "Fan Chengda",
+          "region": "中國古典"
+        },
+        {
+          "id": "yang_shen",
+          "nameZh": "楊慎",
+          "nameEn": "Yang Shen",
+          "region": "中國古典"
+        },
+        {
+          "id": "he_qifang",
+          "nameZh": "何其芳",
+          "nameEn": "He Qifang",
+          "region": "近代華文"
+        },
+        {
+          "id": "poon_yuen_leung",
+          "nameZh": "潘源良",
+          "nameEn": "Poon Yuen-leung",
+          "region": "香港詞壇"
+        },
+        {
+          "id": "seo_jeong_ju",
+          "nameZh": "徐廷柱",
+          "nameEn": "Seo Jeong-ju",
+          "region": "韓國"
+        },
+        {
+          "id": "philip_sidney",
+          "nameZh": "菲利普·錫德尼",
+          "nameEn": "Philip Sidney",
+          "region": "英國"
+        },
+        {
+          "id": "siegfried_sassoon",
+          "nameZh": "西格弗里德·薩松",
+          "nameEn": "Siegfried Sassoon",
+          "region": "英國"
+        },
+        {
+          "id": "stefan_george",
+          "nameZh": "斯特凡·格奧爾格",
+          "nameEn": "Stefan George",
+          "region": "德國"
+        },
+        {
+          "id": "robinson_jeffers",
+          "nameZh": "羅賓遜·傑弗斯",
+          "nameEn": "Robinson Jeffers",
+          "region": "美國"
+        },
+        {
+          "id": "robert_hayden",
+          "nameZh": "羅伯特·海登",
+          "nameEn": "Robert Hayden",
+          "region": "美國"
+        }
+      ]
+    },
+    {
+      "batchId": "road700-b09",
+      "packFile": "data/packs/pack-road700-b09.js",
+      "milestoneTotal": 696,
+      "status": "pending",
+      "theme": "江郎才盡、元曲清韻與港台歐陸",
+      "poets": [
+        {
+          "id": "jiang_yan",
+          "nameZh": "江淹",
+          "nameEn": "Jiang Yan",
+          "region": "中國古典"
+        },
+        {
+          "id": "pi_rixiu",
+          "nameZh": "皮日休",
+          "nameEn": "Pi Rixiu",
+          "region": "中國古典"
+        },
+        {
+          "id": "bai_pu",
+          "nameZh": "白樸",
+          "nameEn": "Bai Pu",
+          "region": "中國古典"
+        },
+        {
+          "id": "huang_jingren",
+          "nameZh": "黃景仁",
+          "nameEn": "Huang Jingren",
+          "region": "中國古典"
+        },
+        {
+          "id": "qin_zihao",
+          "nameZh": "覃子豪",
+          "nameEn": "Qin Zihao",
+          "region": "台灣新詩"
+        },
+        {
+          "id": "ma_lang",
+          "nameZh": "馬朗",
+          "nameEn": "Ma Lang",
+          "region": "香港新詩"
+        },
+        {
+          "id": "abu_al_atahiya",
+          "nameZh": "阿布·阿塔希亞",
+          "nameEn": "Abu al-Atahiya",
+          "region": "阿拉伯"
+        },
+        {
+          "id": "joachim_du_bellay",
+          "nameZh": "杜·貝萊",
+          "nameEn": "Joachim du Bellay",
+          "region": "法國"
+        },
+        {
+          "id": "giovanni_pascoli",
+          "nameZh": "喬瓦尼·帕斯科利",
+          "nameEn": "Giovanni Pascoli",
+          "region": "意大利"
+        },
+        {
+          "id": "rafael_alberti",
+          "nameZh": "拉斐爾·阿爾貝蒂",
+          "nameEn": "Rafael Alberti",
+          "region": "西班牙"
+        },
+        {
+          "id": "mark_strand",
+          "nameZh": "馬克·斯特蘭德",
+          "nameEn": "Mark Strand",
+          "region": "美國"
+        },
+        {
+          "id": "rong_zi",
+          "nameZh": "蓉子",
+          "nameEn": "Rong Zi",
+          "region": "台灣新詩"
+        }
+      ]
+    },
+    {
+      "batchId": "road700-b10",
+      "packFile": "data/packs/pack-road700-b10.js",
+      "milestoneTotal": 700,
+      "status": "pending",
+      "theme": "700 位殿堂收官四傑",
+      "poets": [
+        {
+          "id": "shen_yue",
+          "nameZh": "沈約",
+          "nameEn": "Shen Yue",
+          "region": "中國古典"
+        },
+        {
+          "id": "luo_yin",
+          "nameZh": "羅隱",
+          "nameEn": "Luo Yin",
+          "region": "中國古典"
+        },
+        {
+          "id": "zhang_yanghao",
+          "nameZh": "張養浩",
+          "nameEn": "Zhang Yanghao",
+          "region": "中國古典"
+        },
+        {
+          "id": "kun_nan",
+          "nameZh": "崑南",
+          "nameEn": "Kun Nan",
+          "region": "香港新詩"
+        }
+      ]
+    }
+  ]
+}
