@@ -298,8 +298,8 @@
           accentCol: '#a855f7',
           geo: { lat: 25.03, lon: 121.56, placeZh: '台北・香港・華語搖滾詞壇', birth: 1954, death: 2026 },
           faction: { primary: '華語現代搖滾詞曲教父', secondary: '八九十年代港台時代見證者' },
-          bioZh: '華語樂壇最具時代穿透力的創作歌手與詞曲作家，被尊稱為「華語流行音樂教父」。從台灣《之乎者也》以一襲黑衣墨鏡打破校園民歌的溫柔框架，到移居香港創辦音樂工廠、與林夕合作《皇后大道東》並寫下〈東方之珠〉、〈光陰的故事〉、〈童年〉、〈鹿港小鎮〉與〈亞細亞的孤兒〉，以尖銳深沉的詩意筆觸記錄整個大中華現代化浪潮的陣痛與鄉愁。',
-          bio: 'Revered as the "Godfather of Chinese Rock," Taiwanese-born singer-songwriter Lo Ta-yu shattered gentle folk conventions with his 1982 debut "Zhi Hu Zhe Ye." Moving to Hong Kong to found Music Factory, he crafted defining socio-poetic anthems including "Pearl of the Orient," "Queen’s Road East," "Lukang Little Town," and "Story of Time."',
+          bioZh: '華語樂壇最具時代穿透力的創作歌手與詞曲作家，被尊稱為「華語流行音樂教父」。從台灣《之乎者也》以一襲黑衣墨鏡打破校園民歌的溫柔框架，到移居香港創辦音樂工廠、與林夕等香港詞人合作，寫下〈東方之珠〉、〈光陰的故事〉、〈童年〉、〈鹿港小鎮〉等經典名曲，以深沉而關心時局的詩意筆觸記錄港台現代化浪潮的變遷與鄉愁。',
+          bio: 'Revered as the "Godfather of Chinese Rock," Taiwanese-born singer-songwriter Lo Ta-yu shattered gentle folk conventions with his 1982 debut "Zhi Hu Zhe Ye." Moving to Hong Kong to found Music Factory, he crafted defining socio-poetic anthems including "Pearl of the Orient," "Pearl of the Orient," "Lukang Little Town," and "Story of Time."',
           knowledgeZh: '羅大佑在香港成立「音樂工廠」期間，發掘並推動了林夕、黃耀明、袁鳳瑛等香港音樂人，讓粵語與國語流行歌詞跨入更具批判意識與歷史深度的黃金年代。',
           knowledge: 'During his Hong Kong years leading Music Factory, Lo Ta-yu collaborated closely with Lin Xi and Anthony Wong, infusing both Cantopop and Mandopop with sharp historical irony and poetic depth.',
           quote: {
@@ -312,7 +312,7 @@
             light:    { nameZh: '童年・黑板粉筆節拍', name: 'Childhood Acoustic Riff', src: '〈童年〉', poemZh: '池塘邊的榕樹上，知了在聲聲叫著夏天。', poem: 'A crisp acoustic guitar riff kicks off with nostalgic energy.' },
             heavy:    { nameZh: '鹿港小鎮・霓虹失落', name: 'Lukang Little Town Rock', src: '〈鹿港小鎮〉', poemZh: '台北不是我的家，我的家鄉沒有霓虹燈！', poem: 'Raw rock-and-roll chords slam forward with fierce urban critique!' },
             special:  { nameZh: '之乎者也・墨鏡叛逆弦', name: 'Zhi Hu Zhe Ye Chord Wave', src: '〈之乎者也〉', poemZh: '知之為知之，在乎不在乎——黑衣搖滾劃破沉默！', poem: 'Electric-acoustic shockwaves pulse down the neon street!', spType: 'fast_proj', glyph: '弦' },
-            special2: { nameZh: '皇后大道東・世紀鐘聲', name: 'Queen’s Road East Chime', src: '〈皇后大道東〉', poemZh: '皇后大道西又皇后大道東，皇后大道東轉皇后大道中！', poem: 'Iconic Hong Kong rhythmic chords erupt skyward in violet-gold!', spType: 'antiair_pillar', glyph: '珠' },
+            special2: { nameZh: '光陰的故事・流年弦波', name: 'Story of Time Chord', src: '〈光陰的故事〉', poemZh: '流水它帶走光陰的故事，改變了一個人！', poem: 'Timeless acoustic-rock chords erupt skyward in violet-gold!', spType: 'antiair_pillar', glyph: '光' },
             super:    { nameZh: '東方之珠・黑衣搖滾時代音浪', name: 'Pearl of the Orient: Era-Defining Rock', src: '〈東方之珠〉〈光陰的故事〉', poemZh: '讓海風吹拂了五千年——吉他與萬千光陰合唱席捲維港與台北夜空！', poem: 'Five thousand years of sea breeze and golden rock chords shake the twilight skyline!', superType: 'lo_ta_yu_oriental_pearl_rock' }
           },
           stage: {

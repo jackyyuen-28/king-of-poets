@@ -12458,8 +12458,8 @@ window.POET_EXPANSION_IPNHK = [
     "崔健!",
     "CUI JIAN!"
    ],
-   "bio": "Cui Jian (born 2 August 1961, Beijing, to an ethnic-Korean musical family) trained as a classical trumpeter before taking up guitar, and his 1986 performance of Nothing to My Name — rock fused with northwestern xintianyou — at the Workers' Gymnasium is a founding moment of Chinese rock. Rock 'n' Roll on the New Long March (1989) is generally counted China's first rock album; Solution (1991) and Balls Under the Red Flag (1994), often called his magnum opus, deepened the poetic, socially conscious lyric writing later gathered in Poetry Collection of Cui Jian: 1986–2021 (2022), fifty-six lyrics across thirty-five years. Frozen Light (2015) and A Flying Dog (2021), which won the Golden Melody Award for Best Male Mandarin Singer, extended the career into electronic and folk-blues territory.",
-   "bioZh": "崔健（1961年8月2日生於北京，朝鮮族音樂家庭）受古典小號訓練，後改彈結他；1986年在工人體育館唱融合搖滾與西北信天游的《一無所有》，是中國搖滾的奠基時刻。《新長征路上的搖滾》（1989）普遍被視為中國首張搖滾專輯；《解決》（1991）與常被稱為巔峰之作的《紅旗下的蛋》（1994）深化其詩性而具社會意識的歌詞，後收入《崔健诗歌集：1986-2021》（2022），三十五年五十六首。《光凍》（2015）與獲金曲獎最佳國語男歌手的《飛狗》（2021）把生涯延展至電子與民謠藍調領域。",
+   "bio": "Cui Jian (born 2 August 1961, Beijing, to an ethnic-Korean musical family) trained as a classical trumpeter before taking up guitar, and his 1986 performance of Nothing to My Name — rock fused with northwestern xintianyou — at the Workers' Gymnasium is a founding moment of Chinese rock. Rock 'n' Roll on the New Long March (1989) is generally counted China's first rock album; Solution (1991) and his 1990s albums deepened the poetic, socially conscious lyric writing later gathered in Poetry Collection of Cui Jian: 1986–2021 (2022), fifty-six lyrics across thirty-five years. Frozen Light (2015) and A Flying Dog (2021), which won the Golden Melody Award for Best Male Mandarin Singer, extended the career into electronic and folk-blues territory.",
+   "bioZh": "崔健（1961年8月2日生於北京，朝鮮族音樂家庭）受古典小號訓練，後改彈結他；1986年在工人體育館唱融合搖滾與西北信天游的《一無所有》，是中國搖滾的奠基時刻。《新長征路上的搖滾》（1989）普遍被視為中國首張搖滾專輯；《解決》（1991）及九十年代專輯持續深化其詩性而關心時局與社會變遷的歌詞，後收入《崔健詩歌集：1986-2021》（2022），三十五年五十六首。《光凍》（2015）與獲金曲獎最佳國語男歌手的《飛狗》（2021）把生涯延展至電子與民謠藍調領域。",
    "knowledge": "His landmark song 'Nothing to My Name' fused rock and northern Shaanxi folk song into a generational anthem of 1980s China.",
    "knowledgeZh": "《一無所有》把搖滾與信天游熔在一起，成為改革時代的青春宣言。",
    "moves": {
@@ -12501,11 +12501,11 @@ window.POET_EXPANSION_IPNHK = [
      "glyph": "解"
     },
     "special2": {
-     "name": "Balls Under the Red Flag",
-     "nameZh": "紅旗下的蛋",
-     "src": "Balls Under the Red Flag (1994)",
-     "poem": "Under the red flag, an egg: fragile, absurd, about to hatch.",
-     "poemZh": "紅旗下，一顆蛋：脆弱、荒謬、即將孵化。",
+     "name": "Girl in the Flower House",
+     "nameZh": "花房姑娘",
+     "src": "〈花房姑娘〉 (1989)",
+     "poem": "You ask me where I am heading; I point toward the open sea.",
+     "poemZh": "你問我要去向何方，我指著大海的方向。",
      "spType": "mirror_snipe",
      "dmg": 13,
      "color": "#D43A2F",
@@ -13575,7 +13575,7 @@ window.POET_EXPANSION_IPNHK = [
     "CHUNG!"
    ],
    "bio": "Derek Chung Kwok-keung (born 1961, Hong Kong), a University of Hong Kong arts graduate who studied under Lo Hong-lit, has worked as a teacher, journalist, and advertising creative director while writing poetry, essays, fiction, translation, and criticism. His collections trace Hong Kong through everyday objects: Delineation (1997), Doors and Windows, Wind and Rain (2000), A Growing House (2004, Hong Kong Biennial Award first prize), Nothing Unusual (2012, Biennial Award first prize), Umbrellas Open on the Roads (2015), and A Bright House in Residual Rain (2018), sixty-three poems remembering his mother. He received the Hong Kong Arts Development Award for Artist of the Year (Literary Arts) in 2015.",
-   "bioZh": "鍾國強（1961年生於香港）畢業於香港大學文學院，師從羅忼烈，曾任教師、記者與廣告創作總監，兼寫詩、散文、小說、翻譯與評論。詩集以日常物件追蹤城市：《圈定》（1997）《門窗風雨》（2000）《生長的房子》（2004，香港中文文學雙年獎新詩組首獎）《只道尋常》（2012，再獲首獎）《開在馬路上的雨傘》（2015，回應雨傘運動）《雨餘中一座明亮的房子》（2018，六十三首懷念母親）。2015年獲香港藝術發展獎藝術家年獎（文學藝術），小說以筆名鍾逆發表。",
+   "bioZh": "鍾國強（1961年生於香港）畢業於香港大學文學院，師從羅忼烈，曾任教師、記者與廣告創作總監，兼寫詩、散文、小說、翻譯與評論。詩集以日常物件追蹤城市：《圈定》（1997）《門窗風雨》（2000）《生長的房子》（2004，香港中文文學雙年獎新詩組首獎）《只道尋常》（2012，再獲首獎）《開在馬路上的雨傘》（2015，記錄城市街道與時局氛圍）《雨餘中一座明亮的房子》（2018，六十三首懷念母親）。2015年獲香港藝術發展獎藝術家年獎（文學藝術），小說以筆名鍾逆發表。",
    "knowledge": "Affectionately known as Hong Kong's 'neighbourhood poet', he chronicles urban change and personal history through everyday objects.",
    "knowledgeZh": "他被稱為香港的「街坊詩人」，以日常物件寫城市變遷與個人史。",
    "moves": {

@@ -88,7 +88,7 @@ window.POET_PERSONALITY = {
   "mbti": "INFJ",
   "zodiac": "獅子座",
   "zodiacBasis": "生於1949年8月2日",
-  "mbtiNoteZh": "朦朧詩與流亡歲月呈現內斂的道德堅持，意象深沉而克制。",
+  "mbtiNoteZh": "朦朧詩與長年海外漂泊歲月呈現內斂的時局關懷與道德堅持，意象深沉而克制。",
   "relationZh": ""
  },
  "hankang": {

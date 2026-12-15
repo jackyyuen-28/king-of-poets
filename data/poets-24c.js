@@ -1051,7 +1051,7 @@ window.POET_EXPANSION_24C = [
     "CITY! 城"
    ],
    "bio": "Tang Siu Wa (born Guangzhou, 1978, and raised in Hong Kong from childhood) is a poet, essayist, editor and curator who studied Chinese at the Chinese University of Hong Kong and took a master's at HKUST. A founding editor of the literary magazine Fleurs des lettres and a co-founder and chief curator of the House of Hong Kong Literature, she has built much of the city's literary infrastructure. Her collections A Bottle Unmoved and The Opposite of Sounds (2014) write the city's pressure and the scream inside its song. She joined the defence of the Star Ferry and Queen's Piers and remains a central organiser of Hong Kong letters.",
-   "bioZh": "鄧小樺（1978–）生於廣州，童年移居香港，是詩人、散文家、編輯與策展人；畢業於香港中文大學中文系，獲香港科技大學人文學部碩士。她是文學雜誌《字花》創刊編輯之一，亦是香港文學館共同創辦人與總策展人，搭建了這座城市大半的文學基礎設施。詩集《不曾移動瓶子》與《眾音的反面》（2014）書寫城市的壓力與歌聲裡的慘叫。她曾參與保衛天星碼頭與皇后碼頭，至今仍是香港文學的核心組織者。",
+   "bioZh": "鄧小樺（1978–）生於廣州，童年移居香港，是詩人、散文家、編輯與策展人；畢業於香港中文大學中文系，獲香港科技大學人文學部碩士。她是文學雜誌《字花》創刊編輯之一，亦是香港文學館共同創辦人與總策展人，搭建了這座城市大半的文學基礎設施。詩集《不曾移動瓶子》與《眾音的反面》（2014）書寫城市的壓力與歌聲裡的慘叫。她長期關心香港城市保育、公共文化與時局變遷，至今仍是香港文學的核心組織者。",
    "knowledge": "She once worked as deputy manager of an Eslite bookshop in Hong Kong and writes obsessively about bookshops.",
    "knowledgeZh": "她曾任香港誠品書店副店長，寫書、書店與閱讀文化幾成執念。",
    "moves": {
@@ -1133,7 +1133,7 @@ window.POET_EXPANSION_24C = [
    "gimmick": "PIER ECHO · 碼頭回聲 (Runes grant meter.)",
    "lore": "The old Queen’s Pier clock tower at midnight, harbour black beyond the columns.",
    "loreZh": "午夜的舊皇后碼頭鐘樓，柱廊外海港漆黑。",
-   "imagePrompt": "Hong Kong Queen’s Pier clock tower at midnight, harbour darkness, protest banners, street lamps"
+   "imagePrompt": "Hong Kong Queen’s Pier clock tower at midnight, harbour darkness, warm street lamps"
   }
  },
  {

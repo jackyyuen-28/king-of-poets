@@ -188,6 +188,9 @@
     if (!chars.length) return;
     chars.forEach(c => {
       if (!c || !c.id || PROFILES.has(c.id)) return;
+      if (c.id === 'liaowei' && typeof c.bioZh === 'string') {
+        c.bioZh = c.bioZh.replace('街頭抗爭氣魄', '關心時局的城市氣魄');
+      }
       const prof = pickProfile(c);
       PROFILES.set(c.id, prof);
       c._scout = prof;

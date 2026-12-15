@@ -177,8 +177,8 @@ window.POET_DETAIL = {
   "moveLines": {}
  },
  "beidao": {
-  "bioLong": "Bei Dao (born 1949), pen name of Zhao Zhenkai, emerged in Beijing as a leading figure of the Misty Poetry movement and co-founded the unofficial journal Today in 1978. Poems such as “The Answer”, with its refrain “I do not believe”, and “Declaration” challenged the slogans of the Cultural Revolution era through paradox and compressed metaphor. After 1989 he lived in exile in Europe and the United States before settling in Hong Kong, where he taught at the Chinese University of Hong Kong and founded the Hong Kong International Poetry Nights. Later collections such as Unlock and The Rose of Time turn from public defiance toward memory, language and displacement.",
-  "bioLongZh": "北島（1949年生）原名趙振開，在北京嶄露頭角，成為朦朧詩派的代表人物，並於1978年與人共同創辦民間刊物《今天》。〈回答〉以「我不相信」的反覆句式、〈宣告〉以悖論與凝練的比喻，挑戰文化大革命年代的口號語言。1989年後他流亡歐洲與美國，其後定居香港，在香港中文大學任教並創辦「香港國際詩歌之夜」。《開鎖》與《時間的玫瑰》等後期詩集，則由公開的抗議轉向記憶、語言與流離。",
+  "bioLong": "Bei Dao (born 1949), pen name of Zhao Zhenkai, emerged in Beijing as a leading figure of the Misty Poetry movement and co-founded the unofficial journal Today in 1978. Poems such as “The Answer” and “Declaration” responded to a shifting era through paradox and compressed metaphor. After living abroad in Europe and the United States, he settled in Hong Kong, where he taught at the Chinese University of Hong Kong and founded the Hong Kong International Poetry Nights. Later collections such as Unlock and The Rose of Time distill his lifelong engagement with history and the times into meditations on memory, language and travel.",
+  "bioLongZh": "北島（1949年生）原名趙振開，在北京嶄露頭角，成為朦朧詩派的代表人物，並於1978年與人共同創辦民間刊物《今天》。〈回答〉與〈宣告〉以悖論和凝練比喻回應時代變遷。其後長年旅居歐美並定居香港，在香港中文大學任教及創辦「香港國際詩歌之夜」。《開鎖》與《時間的玫瑰》等後期詩集，則將對時局與歷史的關懷沉澱為記憶、語言與漂泊書寫。",
   "knowZh": "「卑鄙是卑鄙者的通行證，高尚是高尚者的墓誌銘」出自〈回答〉，是中國新詩中流傳最廣的句子之一。",
   "geo": {
    "lat": 22.319,

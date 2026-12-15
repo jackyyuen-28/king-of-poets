@@ -463,7 +463,7 @@
     },
     lo_ta_yu: {
       mbti: 'INTJ', zodiac: '巨蟹座', zodiacBasis: '生於1954年7月20日',
-      mbtiNoteZh: '華語流行樂教父，以黑衣墨鏡與犀利冷峻的時代批判寫出〈亞細亞的孤兒〉〈皇后大道東〉。'
+      mbtiNoteZh: '華語流行樂教父，以黑衣墨鏡與深沉關心時局的筆觸寫出〈鹿港小鎮〉〈東方之珠〉〈光陰的故事〉等時代經典。'
     },
     otomo_no_yakamochi: {
       mbti: 'INFP', zodiac: '不詳', zodiacBasis: '日本奈良時代生卒確切月日不詳',
