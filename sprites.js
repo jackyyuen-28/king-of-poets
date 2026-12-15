@@ -945,9 +945,9 @@ window.POET_SPRITES = (function(){
           ctx.arc(52 + pushX, -152 + bobY, f.attack.kind === 'heavy' ? 112 : 84, -1.05, 0.85);
           ctx.stroke();
         }
-        // Floating poetic rune ring ("熒・惑・詩・鳴") on special/super
+        // Floating poetic rune ring ("骨・月・露・詩") on special/super
         if(f.attack && (f.attack.kind === 'special' || f.attack.kind === 'special2' || f.attack.kind === 'super')){
-          const runes = ['熒', '惑', '詩', '鳴'];
+          const runes = ['骨', '月', '露', '詩'];
           ctx.font = 'bold 18px "Noto Sans TC", serif';
           ctx.textAlign = 'center';
           runes.forEach((ch, idx) => {

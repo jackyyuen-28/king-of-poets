@@ -218,7 +218,7 @@
       return Object.assign(base, {
         startup: 0.11, recovery: 0.19,
         onFire(f, o){
-          spawnPopup(f.x, f.y - 205, '桑柔 · 突觸命名', '一千種命名事物的機會', '#34d399', false);
+          spawnPopup(f.x, f.y - 205, '〈蜂巢〉', '六角形的燹火波及所有房屋與花園', '#34d399', false);
           // 3-lane glowing synaptic lightning orbs + mulberry leaf-glyphs
           [-1, 0, 1].forEach((lane, idx) => {
             projectiles.push({
@@ -227,7 +227,7 @@
               vx: (670 + idx * 55) * f.facing, vy: lane * 30,
               dmg: Math.ceil(m.dmg * 0.45), r: 20,
               color: idx === 1 ? '#fde047' : '#10b981',
-              glyph: ['桑', '命', '名'][idx], owner: f, life: 1.8, spin: 18, moveObj: m
+              glyph: ['蜂', '火', '巢'][idx], owner: f, life: 1.8, spin: 18, moveObj: m
             });
           });
           // Cross-synapse rear flank arc near opponent
@@ -236,7 +236,7 @@
             const bdir = o.x > bx ? 1 : -1;
             projectiles.push({
               shape: 'prism', x: bx, y: f.y - 155, vx: bdir * 580, vy: 70,
-              dmg: Math.ceil(m.dmg * 0.5), r: 21, color: '#38bdf8', glyph: '觸', owner: f, life: 1.5, spin: 20, moveObj: m
+              dmg: Math.ceil(m.dmg * 0.5), r: 21, color: '#38bdf8', glyph: '火', owner: f, life: 1.5, spin: 20, moveObj: m
             });
           }
           if(sfx && sfx.orb) sfx.orb();
@@ -249,7 +249,7 @@
       return Object.assign(base, {
         startup: 0.12, recovery: 0.20,
         onFire(f, o){
-          spawnPopup(f.x, f.y - 205, '次生演替 · 夜航', '災前美好，劫後真實', '#f59e0b', false);
+          spawnPopup(f.x, f.y - 205, '〈夜路〉', '惟旺角深夜如晝，我背着賣剩的詩集走向遠方', '#f59e0b', false);
           // Rising anti-air emerald-gold ecological swarm + Mars ember blade
           for(let k = 0; k < 6; k++){
             projectiles.push({
@@ -258,11 +258,11 @@
               vx: (540 + k * 55) * f.facing, vy: -110 + k * 28,
               dmg: Math.ceil(m.dmg * 0.32), r: 19,
               color: k % 2 ? '#fb7185' : '#34d399',
-              glyph: k % 2 ? '熒' : '夜', owner: f, life: 2.0, waveMove: true, moveObj: m
+              glyph: k % 2 ? '河' : '夜', owner: f, life: 2.0, waveMove: true, moveObj: m
             });
           }
           projectiles.push({
-            shape: 'textwave', text: '次生演替',
+            shape: 'textwave', text: '定位千年以後的銀河',
             x: f.x + f.facing * 56, y: f.y - 128, vx: 690 * f.facing, vy: 0,
             dmg: Math.ceil(m.dmg * 0.55), r: 30, grow: true, color: '#fde047', owner: f, life: 1.8, moveObj: m
           });
@@ -279,10 +279,10 @@
         f.buffDmg = Math.max(f.buffDmg, 1.36);
         f.buffTime = 7.0;
         f.buffColor = '#34d399';
-        spawnPopup(f.x, f.y - 235, '★ 熒惑守心 · 骨將鳴 ★', '月圓之夜 · 點燃骨灰 · 大於人類的臉孔升起！', '#fde047', true);
+        spawnPopup(f.x, f.y - 235, '〈骨將鳴〉', '但我們的骨灰有魔力／你可以在月圓之夜點燃它們', '#fde047', true);
 
         // 12-way Mars-Eclipse + Synaptic radial star-burst
-        const glyphs = ['熒', '惑', '骨', '將', '鳴', '突', '觸', '桑', '柔', '夜', '航', '詩'];
+        const glyphs = ['骨', '灰', '月', '蜂', '火', '夜', '河', '露', '路', '鐘', '杖', '詩'];
         for(let k = 0; k < 12; k++){
           const ang = (k / 12) * Math.PI * 2;
           projectiles.push({
@@ -296,7 +296,7 @@
           });
         }
         // 3 cascading luminous verse shockwaves
-        ['熒惑守心', '突觸星火', '骨將鳴'].forEach((t, idx) => {
+        ['但我們的骨灰有魔力', '定位千年以後的銀河', '時間終將殘酷而我們是露水'].forEach((t, idx) => {
           projectiles.push({
             vfxKey: 'saxwave', shape: 'textwave', text: t,
             x: f.x + dir * (44 + idx * 72), y: FLOOR - 95 - idx * 54,

@@ -20493,8 +20493,8 @@ window.POET_EXPANSION_IPNHK = [
    "region": "eastasia",
    "era": "modern",
    "movement": "contemporary",
-   "archetype": "GAME CREATOR · 遊戲開發者 / 熒惑",
-   "style": "SYNAPTIC ARC, YINGHUO ECLIPSE, ECOLOGY",
+   "archetype": "GAME CREATOR · 遊戲開發者・香港詩人",
+   "style": "HONEYCOMB FIRE, NIGHT ROAD, FULL-MOON ASHES",
    "topCol": "#1B7A43",
    "accentCol": "#1B7A43",
    "pantsCol": "#1A202C",
@@ -20515,9 +20515,11 @@ window.POET_EXPANSION_IPNHK = [
     5
    ],
    "words": [
-    "但我們的骨灰有魔力！",
-    "一千種命名事物的機會！",
-    "熒惑守心・骨將鳴！"
+    "但我們的骨灰有魔力",
+    "惟旺角深夜如晝，我背着賣剩的詩集走向遠方",
+    "當城市互相宣戰，六角形的燹火波及所有房屋與花園",
+    "時間終將殘酷而我們是露水，從葉脈蒸發",
+    "在夜的灰燼裏我終於聽見了，這荒謬人間裏唯一一句真真正正的詩"
    ],
    "bio": "Jacky Yuen Man-leuk (born 16 October 1986), pen name Yinghuo, is a Hong Kong poet who also lectures part-time and teaches creative writing. His poems often begin from everyday life, the natural world and experience of the city, in plain language with a questioning, reflective turn. Representative works include 'The Pianist of Kyiv' (2014), 'Sang Rou' (2017, in the collection Wan Bi Sang Rou), 'To the Birds on the Bridge' (2019), 'Secret' (2019), 'Bones Shall Ring — for Zeyar Lynn' (2019), 'After Reading' (from the period of Synaptic Gap), 'Turning Over a Stone' (2026) and 'Night Voyage' (2026, in Secondary Succession). He has received the Hong Kong Arts Development Award for Young Artist (Literary Arts) and the Motie Poetry Award Poet of the Year, and his poems have been translated into several languages.",
    "bioZh": "阮文略，筆名熒惑，1986年10月16日生，香港詩人，兼職講師並教授創意寫作。作品常以身邊日常、自然生態及城市經驗為切入點，語言質樸而具思辨力。代表作包括〈基輔的鋼琴師〉（2014）、〈桑柔〉（2017，收錄於詩集《菀彼桑柔》）、〈致橋上的鳥兒〉（2019）、〈秘密〉（2019）、〈骨將鳴——致 Zeyar Lynn〉（2019）、〈書事了〉（《突觸間隙》時期作品）、〈翻開石頭〉（2026）與〈夜航〉（2026，收錄於詩集《次生演替》）。曾獲香港藝術發展獎青年新秀獎（文學）與磨鐵詩歌獎年度詩人，詩作被譯成多種語言。",
@@ -20538,11 +20540,11 @@ window.POET_EXPANSION_IPNHK = [
      "kb": 76
     },
     "heavy": {
-     "name": "The Pianist of Kyiv",
-     "nameZh": "基輔的鋼琴師",
-     "src": "〈基輔的鋼琴師〉(2014), 《赤地藍圖》",
-     "poem": "Deep in the night, no one can sleep; only some music passes through the wall, planting grass in the crack between two colours.",
-     "poemZh": "深宵了，卻無人能夠安睡，唯有一些音樂／穿過圍牆，在兩色的狹縫間植草",
+     "name": "Yuen Long Old Market",
+     "nameZh": "元朗舊墟",
+     "src": "〈元朗舊墟〉",
+     "poem": "Suddenly a few bronze coins clink to the ground, still glinting with the cold light of another age.",
+     "poemZh": "忽爾幾枚銅錢叮鈴墜地／上面鐫刻著嘉慶通寶，猶在閃爍隔世的寒光",
      "dmg": 14,
      "range": 128,
      "startup": 0.14,
@@ -20551,35 +20553,35 @@ window.POET_EXPANSION_IPNHK = [
      "kb": 220
     },
     "special": {
-     "name": "Sang Rou · Synaptic Naming",
-     "nameZh": "桑柔・突觸命名",
-     "src": "〈桑柔〉(2017), 《菀彼桑柔》",
-     "poem": "On how to raise children among the ruins, there are a thousand answers; you have a thousand chances to name the world anew.",
-     "poemZh": "如何在廢墟生養子女的問題／有一千種解答方式／你有一千種命名事物的機會",
+     "name": "The Honeycomb",
+     "nameZh": "蜂巢",
+     "src": "〈蜂巢〉",
+     "poem": "When cities declare war on one another, hexagonal wildfires sweep across every house and garden.",
+     "poemZh": "當城市互相宣戰，六角形的燹火波及所有房屋與花園",
      "spType": "jacky_synapse_mulberry",
      "dmg": 13,
      "color": "#34d399",
-     "glyph": "桑"
+     "glyph": "蜂"
     },
     "special2": {
-     "name": "Night Voyage · Secondary Succession",
-     "nameZh": "夜航・次生演替",
-     "src": "〈夜航〉(2026), 《次生演替》",
-     "poem": "This world is always divided into before the disaster and after the calamity; before is always beautiful, yet after is what is real.",
-     "poemZh": "這世界總是被劃分為災前和劫後／災前總是美好的／然而劫後才是真實",
+     "name": "Night Road",
+     "nameZh": "夜路",
+     "src": "〈夜路〉, 《生態演替》",
+     "poem": "Only Mong Kok at midnight is bright as day; I walk into the distance carrying unsold books of poetry.",
+     "poemZh": "惟旺角深夜如晝／我背着賣剩的詩集走向遠方",
      "spType": "jacky_secondary_succession",
      "dmg": 14,
      "color": "#f59e0b",
-     "glyph": "熒"
+     "glyph": "夜"
     },
     "super": {
-     "name": "Yinghuo Eclipse · Bones Shall Ring",
-     "nameZh": "熒惑守心・骨將鳴",
+     "name": "Bones Shall Ring",
+     "nameZh": "骨將鳴",
      "src": "〈骨將鳴——致 Zeyar Lynn〉(2013)",
      "poem": "But our ashes have magic. On a night of full moon, you can set them alight, and you will see a face larger than humanity rise.",
      "poemZh": "但我們的骨灰有魔力／你可以在月圓之夜／點燃它們。你會看見那張大於人類的臉孔升起。",
-     "effectDesc": "Developer Exclusive: Full-screen Yinghuo Mars Eclipse rings, synaptic lightning web, 12-way star-burst, triple verse shockwaves, and descending meteors.",
-     "effectDescZh": "開發者專屬超華麗大絕：熒惑火星三重星軌法陣、滿月日蝕、全場青金神經突觸閃電網、十二星符齊射、三重詩句光波與落星審判。",
+     "effectDesc": "Developer Exclusive: Full-moon eclipse halo, hexagonal wildfire lightning web, multi-poem verse waves, and rising ash starlight.",
+     "effectDescZh": "開發者專屬超華麗大絕：滿月星環、六角形燹火閃電網、多首原詩句光波與月圓骨灰星火齊發。",
      "superType": "jacky_yinghuo_eclipse",
      "dmg": 25,
      "color": "#fde047"
