@@ -1119,7 +1119,7 @@
             return `
               <button class="story-sel-tab ${st.id === currentStory.id ? 'active' : ''}" data-pick-story="${st.id}">
                 <b>📖 《${st.titleZh}》 ${stClear ? '★' : ''}</b>
-                <span>${st.heroShort} · ${st.reciteLang === 'zh-HK' ? '粵語朗誦' : '法文朗誦'} · ${st.titleSub}</span>
+                <span>${st.heroShort} · ${st.reciteLang === 'fr' ? '法文朗誦' : '中文（粵語）朗誦'} · ${st.titleSub}</span>
               </button>
             `;
           }).join('')}
@@ -1438,8 +1438,8 @@
       };
       state.bellTimer = 7.5;
     } else if (m.type === 'origami_morph') {
-      state.player.x = 460;
-      state.spawnTimer = 0.6;
+      state.player.x = 360;
+      state.spawnTimer = 1.6;
     } else if (m.type === 'sky_blocks') {
       state.platforms = [
         { x: 140, y: FLOOR - 135, w: 210, baseY: FLOOR - 135, amp: 20, spd: 1.5, ph: 0.0, style: 'block', col: '#ff70a6' },
@@ -1494,49 +1494,58 @@
   function showCurrentDialogue(silentRefresh) {
     if (!state) return;
     const item = state.dialogueQueue[state.dialogueIdx];
-    const box = document.getElementById('story-dialogue-box');
+    const box = document.getElementById('story-rpg-box') || document.getElementById('story-dialogue-box');
     if (!item || !box) return;
     box.classList.remove('hidden');
 
     if (item.stage) state.bgSrc = item.stage;
 
-    const por = document.getElementById('sd-portrait');
-    por.src = item.portrait || currentStory.heroPortrait;
-    document.getElementById('sd-speaker').textContent = item.speaker || '';
-    document.getElementById('sd-orig').textContent = item.orig || '';
+    const por = document.getElementById('rpg-portrait') || document.getElementById('sd-portrait');
+    if (por) por.src = item.portrait || currentStory.heroPortrait;
+    const spEl = document.getElementById('rpg-name') || document.getElementById('sd-speaker');
+    if (spEl) spEl.textContent = item.speaker || '';
+    const roleEl = document.getElementById('rpg-role');
+    if (roleEl) roleEl.textContent = `${item.role || ''} (${state.dialogueIdx + 1}/${state.dialogueQueue.length})`;
+    const origEl = document.getElementById('rpg-orig') || document.getElementById('sd-orig');
+    if (origEl) origEl.textContent = item.orig ? `« ${item.orig.replace(/\n/g, ' / ')} »` : '';
 
-    const zhEl = document.getElementById('sd-zh');
-    const enEl = document.getElementById('sd-en');
-    zhEl.textContent = item.zh || '';
-    enEl.textContent = item.en || '';
+    const zhEl = document.getElementById('rpg-zh') || document.getElementById('sd-zh');
+    const enEl = document.getElementById('rpg-en') || document.getElementById('sd-en');
+    const narrEl = document.getElementById('rpg-narr');
+    const narrZh = item.narration || '';
+    const narrEn = item.narrationEn || NARRATION_EN[narrZh] || item.en || '';
 
-    if (langMode === 'zh') {
-      zhEl.style.display = currentStory.reciteLang === 'fr' ? 'block' : 'none';
-      enEl.style.display = 'none';
-    } else if (langMode === 'en') {
-      zhEl.style.display = 'none';
-      enEl.style.display = item.en ? 'block' : 'none';
-    } else {
-      zhEl.style.display = currentStory.reciteLang === 'fr' ? 'block' : 'none';
-      enEl.style.display = item.en ? 'block' : 'none';
+    if (zhEl) {
+      zhEl.textContent = item.zh || '';
+      zhEl.style.display = (currentStory.reciteLang === 'fr' && langMode !== 'en') ? 'block' : 'none';
+    }
+    if (enEl) {
+      enEl.textContent = item.en || '';
+      enEl.style.display = (langMode !== 'zh' && item.en) ? 'block' : 'none';
+    }
+    if (narrEl) {
+      narrEl.textContent = langMode === 'en' ? narrEn : (langMode === 'zh' ? narrZh : (narrEn && narrEn !== narrZh ? `${narrZh} / ${narrEn}` : narrZh));
     }
 
-    const rBtn = document.getElementById('sd-recite');
-    rBtn.style.display = item.recite ? 'inline-block' : 'none';
+    const rBtn = document.getElementById('rpg-replay') || document.getElementById('sd-recite');
+    const reciteText = item.recite || item.orig || item.zh;
+    if (rBtn) rBtn.style.display = reciteText ? 'inline-block' : 'none';
 
-    const nextBtn = document.getElementById('sd-next');
+    const nextBtn = document.getElementById('rpg-next') || document.getElementById('sd-next');
     const isLast = state.dialogueIdx >= state.dialogueQueue.length - 1;
-    nextBtn.textContent = !isLast
-      ? (langMode === 'en' ? 'Next [SPACE] ▶' : '繼續 [SPACE] ▶')
-      : (state.phase === 'dialogue'
-        ? (langMode === 'en' ? 'Start Mission [SPACE] ⚔️' : '開始任務 [SPACE] ⚔️')
-        : (langMode === 'en' ? 'Next Act [SPACE] ▶' : '前往下一幕 [SPACE] ▶'));
+    if (nextBtn) {
+      nextBtn.textContent = !isLast
+        ? (langMode === 'en' ? 'Next [SPACE] ▶' : '繼續 [SPACE] ▶')
+        : (state.phase === 'dialogue'
+          ? (langMode === 'en' ? 'Start Mission [SPACE] ⚔️' : '開始任務 [SPACE] ⚔️')
+          : (langMode === 'en' ? 'Next Act [SPACE] ▶' : '前往下一幕 [SPACE] ▶'));
+    }
 
-    if (!silentRefresh && item.recite) speakVerse(item.recite, currentStory.reciteLang);
+    if (!silentRefresh && reciteText) speakVerse(reciteText, currentStory.reciteLang);
   }
 
   function hideDialogueBox() {
-    const box = document.getElementById('story-dialogue-box');
+    const box = document.getElementById('story-rpg-box') || document.getElementById('story-dialogue-box');
     if (box) box.classList.add('hidden');
   }
 
@@ -2669,13 +2678,18 @@
   }
 
   function updateHudText() {
-    const objEl = document.getElementById('stage-obj-text');
-    const progEl = document.getElementById('stage-prog-text');
+    const objEl = document.getElementById('story-hud-obj') || document.getElementById('stage-obj-text');
+    const progEl = document.getElementById('story-hud-sub') || document.getElementById('stage-prog-text');
     if (!objEl || !progEl || !state) return;
     const s = state; const m = s.act.mission; const p = s.player;
     if (s.phase === 'dialogue' || s.phase === 'outro_dialogue') {
       objEl.textContent = s.phase === 'dialogue' ? '📖 劇情朗誦與對話（按空白鍵繼續）' : '✨ 任務達成！尾聲朗誦';
       progEl.textContent = `${m.gimmickTag || ''} · 第 ${activeActIdx + 1} 幕`;
+      return;
+    }
+    if (s.failed) {
+      objEl.textContent = '✕ 任務失敗 · 請按右上角「↺ 重開此幕」再戰';
+      progEl.textContent = s.failReason || '';
       return;
     }
     objEl.textContent = langMode === 'en' ? m.objectiveEn : m.objectiveZh;
@@ -2759,16 +2773,17 @@
     ctx.restore();
     if (label) {
       ctx.save();
-      ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+      ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center';
-      const w = Math.max(76, ctx.measureText(label).width + 20);
-      ctx.fillStyle = 'rgba(8, 12, 24, 0.84)';
-      ctx.fillRect(fighterObj.x - w / 2, fighterObj.y - 266, w, 24);
+      const w = Math.max(68, ctx.measureText(label).width + 18);
+      const ly = Math.min(H - 30, FLOOR + 14);
+      ctx.fillStyle = 'rgba(8, 12, 24, 0.82)';
+      ctx.fillRect(fighterObj.x - w / 2, ly, w, 22);
       ctx.strokeStyle = isShadow ? '#a48aff' : '#ffd86b';
       ctx.lineWidth = 1.5;
-      ctx.strokeRect(fighterObj.x - w / 2, fighterObj.y - 266, w, 24);
+      ctx.strokeRect(fighterObj.x - w / 2, ly, w, 22);
       ctx.fillStyle = isShadow ? '#e0d4ff' : '#ffe28a';
-      ctx.fillText(label, fighterObj.x, fighterObj.y - 249);
+      ctx.fillText(label, fighterObj.x, ly + 15);
       ctx.restore();
     }
   }
@@ -2986,15 +3001,8 @@
     }
 
     if (s.type === 'origami_morph') {
-      // Fertile Town Model House in Center
-      ctx.save();
-      ctx.fillStyle = '#3b2416'; ctx.fillRect(W / 2 - 52, FLOOR - 78, 104, 78);
-      ctx.fillStyle = '#ff70a6';
-      ctx.beginPath(); ctx.moveTo(W / 2 - 66, FLOOR - 78); ctx.lineTo(W / 2, FLOOR - 126); ctx.lineTo(W / 2 + 66, FLOOR - 78); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#ffd86b'; ctx.fillRect(W / 2 - 14, FLOOR - 42, 28, 42);
-      ctx.font = 'bold 13px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('🏠 肥土鎮模型屋', W / 2, FLOOR - 134);
-      ctx.restore();
+      // Draw Ye Si standing in the center (replaces the ugly procedural brown/pink box house!)
+      drawPoetFullScale(ctx, makeDrawFighter(m.allyId || 'yeshi', W / 2, FLOOR, 1), s.t, '也斯（守護目標）', false);
 
       for (const b of s.bubbles) {
         ctx.save();
@@ -3329,7 +3337,7 @@
             <div class="story-edu-card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
                 <h4 style="margin:0">${st.label}</h4>
-                <button class="story-btn" data-recite="${idx}">${currentStory.reciteLang === 'zh-HK' ? '🔊 粵語朗誦' : '🔊 朗誦法文'}</button>
+                <button class="story-btn" data-recite="${idx}">${currentStory.reciteLang === 'fr' ? '🔊 朗誦法文' : '🔊 中文（粵語）朗誦'}</button>
               </div>
               <div class="story-sub-fr" style="font-size:14.5px;margin-bottom:6px">${st.orig.replace(/\n/g, '<br>')}</div>
               <div style="color:#fff;font-weight:700;margin-bottom:4px">${st.zh}</div>
