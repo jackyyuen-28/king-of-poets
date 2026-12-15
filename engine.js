@@ -758,7 +758,23 @@ babel_boss: {
     return s;
   }
 
-  function say(text, preferredLang){
+  function pickGenderVoice(pool, gender){
+    if(!pool || !pool.length) return null;
+    const isMale = n => /\b(paul|henri|thomas|remy|nicolas|daniel|claude|antoine|alain|guillaume|wanlung|danny|yunxi|yunjian|yunyang|kangkang|keita|ichiro|hyunsu|david|mark|george|james|ryan|guy|male|man)\b|男/i.test(n || '');
+    const isFemale = n => /\b(denise|hortense|julie|amelie|audrey|celine|marie|hiugaai|hiumaan|tracy|sin-ji|xiaoxiao|xiaoyi|nanami|haruka|ayumi|sunhi|zira|hazel|susan|jenny|aria|female|woman)\b|女/i.test(n || '');
+    if(gender === 'female'){
+      return pool.find(v => isFemale(v.name)) || pool.find(v => !isMale(v.name)) || pool[0];
+    }
+    return pool.find(v => isMale(v.name)) || pool.find(v => !isFemale(v.name)) || pool[0];
+  }
+
+  function isFemalePoet(c){
+    if(!c) return false;
+    const meta = [c.id, c.name, c.nameZh, c.fullName, c.bio, c.desc].filter(Boolean).join(' ');
+    return /\b(xixi|xi\s*xi|sappho|dickinson|plath|angelou|szymborska|akhmatova|tsvetaeva|gluck|bishop|carson|gorman|harjo|limon|oliver|sexton|atwood|rich|rossetti|mistral|pizarnik|liqzhao|li_qingzhao|yu_xuanji|cai_wenji|lin_huiyin|shu_ting|zhai_yongming|xia_yu|yu_xiuhua|hankang|kimhyesoon|yosano_akiko|murasaki|hwang_jini|ho_xuan_huong|sor_juana|pizan|wheatley|bradstreet|harper|lazarus|farrokhzad|al_khansa|kabir|mirabai)\b|女詩人|女作家|她/i.test(meta);
+  }
+
+  function say(text, preferredLang, gender){
     if(SND.muted || !('speechSynthesis' in window) || !text) return;
     try{
       const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
@@ -781,23 +797,13 @@ babel_boss: {
         if(!hasZh) return;
         raw = raw.replace(/[A-Za-z]+/g, ' ');
         targetMode = 'zh-mandarin';
+      } else if(pl){
+        targetMode = pl.split('-')[0];
       } else {
-        if(hasEn && !hasZh){
-          targetMode = 'en';
-        } else if(hasZh && !hasEn){
-          targetMode = 'zh-mandarin';
-        } else if(hasEn && hasZh){
-          const enCount = (raw.match(/[A-Za-z]/g) || []).length;
-          if(enCount >= 4){
-            raw = raw.replace(/[\u4e00-\u9fff]+/g, ' ');
-            targetMode = 'en';
-          } else {
-            raw = raw.replace(/[A-Za-z]+/g, ' ');
-            targetMode = 'zh-mandarin';
-          }
-        } else {
-          return;
-        }
+        if(hasEn && !hasZh) targetMode = 'en';
+        else if(hasZh && !hasEn) targetMode = 'zh-mandarin';
+        else if(hasEn && hasZh) targetMode = (raw.match(/[A-Za-z]/g) || []).length >= 4 ? 'en' : 'zh-mandarin';
+        else return;
       }
 
       const clean = sanitizeSpeechText(raw);
@@ -805,47 +811,77 @@ babel_boss: {
       if(targetMode === 'en' && !/[A-Za-z]/.test(clean)) return;
       if(targetMode.startsWith('zh') && !/[\u4e00-\u9fff]/.test(clean)) return;
 
-      let matchVoice = null;
+      let pool = [];
       if(targetMode === 'en'){
-        matchVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        pool = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
       } else if(targetMode === 'zh-hk'){
-        matchVoice = voices.find(v => {
+        pool = voices.filter(v => {
           const l = (v.lang || '').toLowerCase();
           const n = v.name || '';
           return l.includes('hk') || l.startsWith('yue') || /cantonese|粵|香港/i.test(n);
         });
       } else if(targetMode === 'zh-mandarin'){
-        matchVoice = voices.find(v => {
+        pool = voices.filter(v => {
           const l = (v.lang || '').toLowerCase();
           const n = v.name || '';
           return l.startsWith('zh') && !l.includes('hk') && !l.startsWith('yue') && !/cantonese|粵|香港/i.test(n);
         });
+      } else {
+        pool = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(targetMode));
       }
+      const matchVoice = pickGenderVoice(pool, gender);
       if(!matchVoice) return;
 
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(clean);
       u.voice = matchVoice;
       u.lang = matchVoice.lang;
-      u.volume = 0.75;
-      u.rate = 1.02;
+      u.volume = 0.78;
+      u.rate = 1.0;
+      u.pitch = gender === 'female' ? 1.05 : (gender === 'male' ? 0.86 : 1.0);
       speechSynthesis.speak(u);
     }catch(e){}
   }
 
-  function getPoetSpeechLang(c){
-    if(!c) return 'en';
+  function isChinesePoet(c){
+    if(!c) return false;
     const meta = [c.id, c.country, c.region, c.faction, c.era, c.bio, c.bgmTheme, c.homeStage].filter(Boolean).join(' ');
+    return /香港|澳門|中國|台灣|臺灣|華語|華夏|古典|唐|宋|漢|魏|晉|先秦|清|明|元|hong\s*kong|macau|macao|china|taiwan|sinophone|changan|hk_|tang_epic|jiangnan_guzheng|taiwan_ink|haizi_dawn/i.test(meta);
+  }
+
+  function getPoetNativeLang(c){
+    if(!c) return 'en';
+    const meta = [c.id, c.country, c.region, c.faction, c.bgmTheme, c.homeStage].filter(Boolean).join(' ');
     if(/香港|澳門|hong\s*kong|macau|macao|hk_nocturne|hk_/i.test(meta)) return 'zh-HK';
-    if(/中國|台灣|臺灣|華語|華夏|古典|唐|宋|漢|魏|晉|先秦|清|明|元|china|taiwan|sinophone|changan|tang_epic|jiangnan_guzheng|taiwan_ink|haizi_dawn/i.test(meta)) return 'zh-CN';
+    if(isChinesePoet(c)) return 'zh-CN';
+    if(/日本|japan|edo|haiku|basho|tanikawa|komachi|chuya|buson|akiko|takuboku/i.test(meta)) return 'ja';
+    if(/韓國|朝鮮|korea|seoul|hankang|kimhyesoon|yun_dongju|hwang_jini/i.test(meta)) return 'ko';
+    if(/法國|france|paris|apollinaire|baudelaire|verlaine|rimbaud|breton|hugo|mallarme|villon|ronsard|eluard|bonnefoy/i.test(meta)) return 'fr';
+    if(/德國|奧地利|germany|austria|rilke|goethe|heine|holderlin|schiller|celan|novalis/i.test(meta)) return 'de';
+    if(/西班牙|智利|秘魯|阿根廷|墨西哥|古巴|哥倫比亞|spain|chile|peru|argentina|mexico|cuba|lorca|neruda|vallejo|borges|paz|machado|marti|dario/i.test(meta)) return 'es';
+    if(/葡萄牙|巴西|portugal|brazil|pessoa|camoes|bilac|matos/i.test(meta)) return 'pt';
+    if(/義大利|意大利|italy|dante|petrarch|montale|leopardi|tasso|ariosto/i.test(meta)) return 'it';
+    if(/俄國|俄羅斯|蘇聯|russia|pushkin|akhmatova|tsvetaeva|mandelstam|mayakovsky|brodsky|pasternak|lermontov/i.test(meta)) return 'ru';
+    if(/阿拉伯|敘利亞|巴勒斯坦|黎巴嫩|arab|syria|palestine|adonis|darwish|qabbani|mutanabbi|gibran/i.test(meta)) return 'ar';
     return 'en';
   }
 
   function sayPoetVerse(c, enText, zhText){
-    const lang = getPoetSpeechLang(c);
-    if(lang === 'zh-HK') say(zhText, 'zh-HK');
-    else if(lang === 'zh-CN') say(zhText, 'zh-CN');
-    else say(enText, 'en');
+    const gender = isFemalePoet(c) ? 'female' : 'male';
+    // Rule: All Chinese poems (ancient/modern China, HK, Macao) -> Cantonese; all others -> English
+    if(isChinesePoet(c) && zhText){
+      say(zhText, 'zh-HK', gender);
+    } else if(enText){
+      say(enText, 'en', gender);
+    }
+  }
+
+  function sayPoetName(c){
+    if(!c) return;
+    const gender = isFemalePoet(c) ? 'female' : 'male';
+    const lang = getPoetNativeLang(c);
+    const nameText = (lang.startsWith('zh') && (c.nameZh || c.name)) ? (c.nameZh || c.name) : (c.fullName || c.name);
+    say(nameText, lang, gender);
   }
   try{ if('speechSynthesis' in window) speechSynthesis.getVoices(); }catch(e){}
 
@@ -4519,7 +4555,7 @@ babel_boss: {
       if(p1Team.length < 3){
         if(p1Team.includes(chosen.id)){ sfx.deny(); return; }
         p1Team.push(chosen.id);
-        sfx.select(); say(chosen.fullName);
+        sfx.select(); sayPoetName(chosen);
         if(p1Team.length === 3 && !manualP2){
           p2Team = [];
           const leadOpp = previewOpponent();
@@ -4535,7 +4571,7 @@ babel_boss: {
       } else if(manualP2 && p2Team.length < 3){
         if(p2Team.includes(chosen.id)){ sfx.deny(); return; }
         p2Team.push(chosen.id);
-        sfx.select(); say(chosen.fullName);
+        sfx.select(); sayPoetName(chosen);
         if(p2Team.length === 3){
           stageCursor = D.charById(p1Team[0]).homeStage || 0;
           stagePage = Math.floor(stageCursor / 12);
@@ -4546,13 +4582,13 @@ babel_boss: {
       if(p1Team.length === 0){
         p1Team = [chosen.id];
         arcadeStageNum = 0;
-        sfx.select(); say(chosen.fullName);
+        sfx.select(); sayPoetName(chosen);
         if(!manualP2){
           buildArcadeOpponent(0);
         }
       } else if(manualP2){
         p2Team = [chosen.id];
-        sfx.select(); say(chosen.fullName);
+        sfx.select(); sayPoetName(chosen);
         stageCursor = D.charById(p1Team[0]).homeStage || 0;
         stagePage = Math.floor(stageCursor / 12);
         scene = 'stageSelect';
@@ -4563,12 +4599,12 @@ babel_boss: {
       towerMaxHp = 100 + rank.hpBonus;
       towerCarryHp = towerMaxHp;
       towerRelics = [];
-      sfx.select(); say(chosen.fullName);
+      sfx.select(); sayPoetName(chosen);
       startTowerFloor(1);
     } else {
       // Quick 1v1
       if(p1Team.length === 0){
-        p1Team = [chosen.id]; sfx.select(); say(chosen.fullName);
+        p1Team = [chosen.id]; sfx.select(); sayPoetName(chosen);
         if(!manualP2){
           let opp = previewOpponent();
           if(opp.id === chosen.id) opp = rerollPreviewOpponent([chosen.id]);
@@ -4578,7 +4614,7 @@ babel_boss: {
           scene = 'stageSelect';
         }
       } else {
-        p2Team = [chosen.id]; sfx.select(); say(chosen.fullName);
+        p2Team = [chosen.id]; sfx.select(); sayPoetName(chosen);
         stageCursor = D.charById(p1Team[0]).homeStage || 0;
         stagePage = Math.floor(stageCursor / 12);
         scene = 'stageSelect';

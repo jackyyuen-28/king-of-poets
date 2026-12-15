@@ -295,10 +295,10 @@
     {
       id: 'changan_moon',
       titleZh: '長安月下',
-      titleSub: 'Under the Chang’an Moon · 國語詩韻篇',
-      reciteLang: 'zh-CN',
+      titleSub: 'Under the Chang’an Moon · 粵語詩韻篇',
+      reciteLang: 'zh-HK',
       voiceGender: 'male',
-      reciteBtnLabel: '🔊 重聽國語朗誦 / Replay Mandarin',
+      reciteBtnLabel: '🔊 重聽粵語朗誦 / Replay Cantonese',
       heroId: 'libai',
       heroShort: '李白',
       heroPortrait: 'assets/portraits/libai.jpg',
