@@ -13,6 +13,7 @@
       titleZh: '米拉波橋下的鐘聲',
       titleSub: 'Sous le Pont Mirabeau',
       reciteLang: 'fr',
+      voiceGender: 'male',
       reciteBtnLabel: '🔊 重聽法文原文 / Replay FR',
       heroId: 'guillaume_apollinaire',
       heroShort: '阿波利奈爾',
@@ -298,6 +299,7 @@
       titleZh: '長安月下',
       titleSub: 'Under the Chang’an Moon · 粵語詩韻篇',
       reciteLang: 'zh-HK',
+      voiceGender: 'male',
       reciteBtnLabel: '🔊 重聽粵語朗誦 / Replay Cantonese',
       heroId: 'libai',
       heroShort: '李白',
@@ -541,6 +543,7 @@
       titleZh: '浮城誌異',
       titleSub: 'Chronicles of the Floating City · 粵語香港篇',
       reciteLang: 'zh-HK',
+      voiceGender: 'female',
       reciteBtnLabel: '🔊 重聽粵語朗誦 / Replay Cantonese',
       heroId: 'xixi',
       heroShort: '西西',
@@ -815,9 +818,11 @@
     return imgCache[src];
   }
 
-  // Preload bespoke Dementor & Bulldozer wraith sprites
+  // Preload bespoke Dementor, Bulldozer, Crystal & Origami sprites
   const WRAITH_DEMENTOR_SRC = 'assets/sprites/shadow_dementor.png?v=20261215c';
   const WRAITH_BULLDOZER_SRC = 'assets/sprites/shadow_bulldozer.png?v=20261215c';
+  const CRYSTAL_PROP_SRC = 'assets/sprites/obsession_crystal.png?v=20261215e';
+  const ORIGAMI_PROP_SRC = 'assets/sprites/origami_crane.png?v=20261215e';
 
   function sanitizeVerseText(raw) {
     if (!raw) return '';
@@ -828,25 +833,41 @@
     return /[A-Za-zÀ-ÿ\u4e00-\u9fff]/.test(s) ? s : '';
   }
 
-  function findStrictVoice(lang) {
+  function findStrictVoice(lang, gender) {
     if (!('speechSynthesis' in window) || !speechSynthesis.getVoices) return null;
     const voices = speechSynthesis.getVoices() || [];
     if (!voices.length) return null;
-    if (lang === 'fr') return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('fr')) || null;
-    if (lang === 'zh-HK') {
-      return voices.find(v => {
+    let pool = [];
+    if (lang === 'fr') {
+      pool = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+    } else if (lang === 'zh-HK') {
+      pool = voices.filter(v => {
         const l = (v.lang || '').toLowerCase();
         const n = v.name || '';
         return l.includes('hk') || l.startsWith('yue') || /cantonese|粵|香港/i.test(n);
-      }) || null;
+      });
     }
-    return null;
+    if (!pool.length) return null;
+    const isMaleName = n => /\b(paul|henri|thomas|remy|nicolas|daniel|claude|antoine|alain|guillaume|wanlung|danny|male|man)\b|男/i.test(n || '');
+    const isFemaleName = n => /\b(denise|hortense|julie|amelie|audrey|celine|marie|hiugaai|hiumaan|tracy|sin-ji|female|woman)\b|女/i.test(n || '');
+    if (gender === 'male') {
+      const explicitMale = pool.find(v => isMaleName(v.name));
+      if (explicitMale) return explicitMale;
+      const nonFemale = pool.find(v => !isFemaleName(v.name));
+      if (nonFemale) return nonFemale;
+    } else if (gender === 'female') {
+      const explicitFemale = pool.find(v => isFemaleName(v.name));
+      if (explicitFemale) return explicitFemale;
+    }
+    return pool[0];
   }
 
   function speakVerse(text, lang) {
     if (voiceMuted || !('speechSynthesis' in window) || !text) return;
     try {
-      const voice = findStrictVoice(lang || currentStory.reciteLang);
+      const useLang = lang || currentStory.reciteLang;
+      const gender = currentStory.voiceGender || 'male';
+      const voice = findStrictVoice(useLang, gender);
       if (!voice) return;
       const clean = sanitizeVerseText(text);
       if (!clean) return;
@@ -854,8 +875,9 @@
       const u = new SpeechSynthesisUtterance(clean);
       u.voice = voice;
       u.lang = voice.lang;
-      u.rate = lang === 'zh-HK' ? 0.92 : 0.94;
-      u.volume = 0.88;
+      u.rate = useLang === 'zh-HK' ? 0.90 : 0.92;
+      u.pitch = gender === 'male' ? 0.84 : 1.04;
+      u.volume = 0.9;
       speechSynthesis.speak(u);
     } catch (_) {}
   }
@@ -1171,12 +1193,14 @@
           <canvas id="story-canvas" width="${W}" height="${H}"></canvas>
 
           <div id="story-rpg-box" class="story-rpg-box hidden">
-            <img id="rpg-portrait" class="story-rpg-portrait" src="" alt="">
-            <div class="story-rpg-text">
+            <div class="story-rpg-top">
+              <img id="rpg-portrait" class="story-rpg-portrait" src="" alt="">
               <div class="story-rpg-speaker">
                 <b id="rpg-name"></b>
                 <span id="rpg-role"></span>
               </div>
+            </div>
+            <div class="story-rpg-text">
               <div id="rpg-orig" class="story-sub-fr"></div>
               <div id="rpg-zh" class="story-sub-zh"></div>
               <div id="rpg-en" class="story-sub-en"></div>
@@ -1184,7 +1208,7 @@
               <div class="story-rpg-actions">
                 <button id="rpg-replay" class="story-btn">${currentStory.reciteBtnLabel}</button>
                 <div style="display:flex;gap:8px">
-                  <button id="rpg-skip" class="story-btn">略過對話 ⏭</button>
+                  <button id="rpg-skip" class="story-btn">略過 ⏭</button>
                   <button id="rpg-next" class="story-btn gold">繼續 [SPACE] ▶</button>
                 </div>
               </div>
@@ -1303,16 +1327,19 @@
     };
 
     if (m.type === 'no_harm_crystals') {
+      // Easy ground-attack / short-hop height so players immediately see & hit all 3 crystals
       state.crystals = [
-        { id: 'c1', x: 350, y: 370, hp: 3, maxHp: 3, flash: 0 },
-        { id: 'c2', x: 640, y: 330, hp: 3, maxHp: 3, flash: 0 },
-        { id: 'c3', x: 930, y: 370, hp: 3, maxHp: 3, flash: 0 }
+        { id: 'c1', x: 380, y: FLOOR - 135, hp: 3, maxHp: 3, flash: 0 },
+        { id: 'c2', x: 640, y: FLOOR - 145, hp: 3, maxHp: 3, flash: 0 },
+        { id: 'c3', x: 900, y: FLOOR - 135, hp: 3, maxHp: 3, flash: 0 }
       ];
       const pair = m.poetPair || [];
+      // Poets stand firmly on left & right flanks (no awkward skating/sliding!)
       state.poets = [
-        { id: pair[0].id, name: pair[0].name, x: 470, dir: 1 },
-        { id: pair[1].id, name: pair[1].name, x: 810, dir: -1 }
+        { id: pair[0].id, name: pair[0].name, x: 165, dir: 1 },
+        { id: pair[1].id, name: pair[1].name, x: 1115, dir: -1 }
       ];
+      state.player.x = 520;
     } else if (m.type === 'boss_duel') {
       state.boss = {
         id: m.bossId || currentStory.heroId,
@@ -1609,63 +1636,66 @@
     const s = state; const m = s.act.mission; const p = s.player;
     s.spawnTimer -= dt;
     if (s.spawnTimer <= 0) {
-      s.spawnTimer = 2.1;
+      s.spawnTimer = 2.4;
       const shooter = s.poets[Math.floor(Math.random() * s.poets.length)];
       const dirToP = p.x >= shooter.x ? 1 : -1;
-      s.projectiles.push({ from: 'obsession', x: shooter.x, y: FLOOR - 125, vx: dirToP * 420, life: 3.0 });
+      s.projectiles.push({ from: 'obsession', x: shooter.x + dirToP * 40, y: FLOOR - 125, vx: dirToP * 340, life: 3.5, warned: false });
     }
+    // Poets stand firmly in place facing the player (zero sliding!)
     s.poets.forEach(po => {
-      po.x += po.dir * 105 * dt;
-      if (po.x < 180) po.dir = 1;
-      if (po.x > W - 180) po.dir = -1;
+      po.dir = p.x >= po.x ? 1 : -1;
     });
 
     const mb = playerMeleeBox();
     for (const po of s.poets) {
       const pid = 'poet_' + po.name;
-      if (mb && !p.atkHitIds.has(pid) && boxHits(mb, po.x, FLOOR - 120, 50)) {
+      if (mb && !p.atkHitIds.has(pid) && boxHits(mb, po.x, FLOOR - 120, 48)) {
         p.atkHitIds.add(pid);
         s.poetHits++;
-        addPopup(po.x, FLOOR - 260, `不可傷害 ${po.name}！`, '#ff6b81');
-        toneSfx(150, 0.18, 'sawtooth', 0.12);
+        addPopup(po.x, FLOOR - 260, `勿攻擊 ${po.name}！請打中間紅晶`, '#ffd86b');
+        toneSfx(180, 0.14, 'triangle', 0.1);
       }
     }
     for (let i = s.crystals.length - 1; i >= 0; i--) {
       const c = s.crystals[i];
       if (c.flash > 0) c.flash -= dt;
       let hit = false;
-      if (mb && !p.atkHitIds.has(c.id) && boxHits(mb, c.x, c.y, 54)) {
+      if (mb && !p.atkHitIds.has(c.id) && boxHits(mb, c.x, c.y, 70)) {
         p.atkHitIds.add(c.id);
         c.hp -= (p.atkKind === 'heavy' || p.atkKind === 'special' || p.atkKind === 'super') ? 2 : 1;
         hit = true;
       }
       for (let j = s.projectiles.length - 1; j >= 0; j--) {
         const pr = s.projectiles[j];
-        if (pr.from === 'player' && Math.hypot(pr.x - c.x, pr.y - c.y) < 68) {
+        if (pr.from === 'player' && Math.hypot(pr.x - c.x, pr.y - c.y) < 82) {
           c.hp -= 2; s.projectiles.splice(j, 1); hit = true;
         }
       }
-      if (hit) { c.flash = 0.2; p.meter = Math.min(100, p.meter + 15); toneSfx(780, 0.12, 'triangle', 0.12); }
+      if (hit) { c.flash = 0.2; p.meter = Math.min(100, p.meter + 18); toneSfx(780, 0.12, 'triangle', 0.12); }
       if (c.hp <= 0) {
         s.crystalsBroken++;
-        addPopup(c.x, c.y - 45, '結晶碎裂！', '#5ce1e6');
+        addPopup(c.x, c.y - 65, `紅晶碎裂！(${s.crystalsBroken}/3)`, '#5ce1e6');
         s.crystals.splice(i, 1);
       }
     }
     for (let i = s.projectiles.length - 1; i >= 0; i--) {
       const pr = s.projectiles[i];
       if (pr.from !== 'obsession') continue;
-      if (Math.abs(pr.x - p.x) < 46 && Math.abs(pr.y - (p.y - 120)) < 110) {
+      if (!pr.warned && Math.abs(pr.x - p.x) < 250 && s.blocksDone < m.targetBlocks) {
+        pr.warned = true;
+        addPopup(p.x, p.y - 265, '🛡 按住 S / ↓ 防禦紅球！', '#8be99a');
+      }
+      if (Math.abs(pr.x - p.x) < 58 && Math.abs(pr.y - (p.y - 120)) < 120) {
         if (p.invuln > 0) { addPopup(p.x, p.y - 240, '幻影閃過！', '#b8c4e0'); continue; }
         s.projectiles.splice(i, 1);
         if (p.blocking) {
-          s.blocksDone++; p.meter = Math.min(100, p.meter + 15);
-          addPopup(p.x, p.y - 240, `成功化解 (${s.blocksDone}/3)`, '#8be99a');
-          toneSfx(540, 0.1, 'triangle', 0.11);
+          s.blocksDone++; p.meter = Math.min(100, p.meter + 20); p.hp = Math.min(p.maxHp, p.hp + 8);
+          addPopup(p.x, p.y - 240, `✓ 成功防禦 (${s.blocksDone}/${m.targetBlocks}) +HP`, '#8be99a');
+          toneSfx(540, 0.1, 'triangle', 0.12);
         } else {
-          p.hp = Math.max(0, p.hp - 14); p.hitstun = 0.22; p.hitFlash = 0.2;
-          addPopup(p.x, p.y - 240, '受到執念衝擊！', '#ff6b81');
-          toneSfx(180, 0.15, 'sawtooth', 0.12);
+          p.hp = Math.max(0, p.hp - 10); p.hitstun = 0.18; p.hitFlash = 0.18;
+          addPopup(p.x, p.y - 240, '按住 S 可防禦！', '#ff6b81');
+          toneSfx(180, 0.14, 'sawtooth', 0.11);
         }
       }
     }
@@ -1854,7 +1884,9 @@
       const left = Math.max(0, Math.ceil(m.duration - s.missionT));
       sub.textContent = `剩餘：${left}s ｜ 已驅散：${s.kills}/${m.targetKills} ｜ 詩人受擾：${s.interrupts}/3 ｜ 氣槽：${Math.floor(p.meter)}%`;
     } else if (s.type === 'no_harm_crystals') {
-      sub.textContent = `HP：${p.hp}% ｜ 碎裂結晶：${s.crystalsBroken}/${m.targetCrystals} ｜ 防禦衝擊波：${s.blocksDone}/${m.targetBlocks} ｜ 誤傷詩人：${s.poetHits}`;
+      const cOk = s.crystalsBroken >= m.targetCrystals ? '✓' : '①';
+      const bOk = s.blocksDone >= m.targetBlocks ? '✓' : '②';
+      sub.textContent = `${cOk} 打碎紅晶：${s.crystalsBroken}/${m.targetCrystals}（按 J/K/L）  ｜  ${bOk} 按住 S 防禦紅球：${s.blocksDone}/${m.targetBlocks}`;
     } else if (s.type === 'combo_censors') {
       sub.textContent = `HP：${p.hp}% ｜ 已擊破：${s.kills}/${m.targetKills} ｜ 連段：${p.combo} Hit ｜ 氣槽：${Math.floor(p.meter)}%`;
     } else if (s.type === 'boss_duel') {
@@ -2103,50 +2135,33 @@
   }
 
   function drawCrystal(ctx, c, t, label) {
-    const cy = c.y + Math.sin(t * 3.8 + c.x) * 9;
+    const cy = c.y + Math.sin(t * 3.8 + c.x) * 10;
+    const img = getImg(CRYSTAL_PROP_SRC);
     ctx.save();
     ctx.translate(c.x, cy);
-    // Pulsing crimson aura
-    const g = ctx.createRadialGradient(0, 0, 8, 0, 0, 62);
-    g.addColorStop(0, 'rgba(255, 77, 109, 0.55)');
+
+    // Pulsing crimson ground halo & aura
+    const g = ctx.createRadialGradient(0, 0, 12, 0, 0, 88);
+    g.addColorStop(0, 'rgba(255, 77, 109, 0.45)');
     g.addColorStop(1, 'rgba(255, 77, 109, 0)');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, 88, 0, Math.PI * 2); ctx.fill();
 
-    // Orbiting dark shards
-    for (let k = 0; k < 3; k++) {
-      const ang = t * 2.4 + k * (Math.PI * 2 / 3);
-      ctx.fillStyle = '#ff9eb1';
-      ctx.beginPath();
-      ctx.arc(Math.cos(ang) * 44, Math.sin(ang) * 20, 4, 0, Math.PI * 2);
-      ctx.fill();
+    if (c.flash > 0) ctx.filter = 'brightness(2.4)';
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, -74, -74, 148, 148);
+    } else {
+      ctx.fillStyle = '#e62e5c';
+      ctx.beginPath(); ctx.moveTo(0, -46); ctx.lineTo(30, 0); ctx.lineTo(0, 46); ctx.lineTo(-30, 0); ctx.closePath(); ctx.fill();
     }
+    ctx.filter = 'none';
 
-    // Faceted 3D-style crystal prism
-    const fillMain = c.flash > 0 ? '#ffffff' : '#e62e5c';
-    ctx.fillStyle = fillMain;
-    ctx.beginPath();
-    ctx.moveTo(0, -46); ctx.lineTo(30, -8); ctx.lineTo(22, 34); ctx.lineTo(0, 48); ctx.lineTo(-22, 34); ctx.lineTo(-30, -8);
-    ctx.closePath();
-    ctx.fill();
-    // Bright left highlight facet
-    ctx.fillStyle = c.flash > 0 ? '#ffffff' : 'rgba(255, 200, 215, 0.45)';
-    ctx.beginPath();
-    ctx.moveTo(0, -46); ctx.lineTo(-2, 48); ctx.lineTo(-22, 34); ctx.lineTo(-30, -8);
-    ctx.closePath();
-    ctx.fill();
-    // Crack lines when damaged
-    if (c.hp < c.maxHp) {
-      ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.moveTo(-14, -18); ctx.lineTo(4, 2); ctx.lineTo(-8, 22); ctx.stroke();
-    }
-    ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(0, -46); ctx.lineTo(30, -8); ctx.lineTo(22, 34); ctx.lineTo(0, 48); ctx.lineTo(-22, 34); ctx.lineTo(-30, -8);
-    ctx.closePath(); ctx.stroke();
-
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 14px "Noto Sans TC", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(`${label} ${c.hp}/${c.maxHp}`, 0, -56);
+    // Clear bouncing target arrow so players immediately know to strike it!
+    const arrowBob = Math.sin(t * 7) * 5;
+    ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffe28a';
+    ctx.fillText(`▼ 攻擊打碎！(${c.hp}/${c.maxHp})`, 0, -78 + arrowBob);
     ctx.restore();
   }
 
@@ -2179,19 +2194,17 @@
   }
 
   function drawOrigamiToy(ctx, toy, t) {
+    const img = getImg(ORIGAMI_PROP_SRC);
     ctx.save();
     ctx.translate(toy.x, toy.y);
-    ctx.rotate(Math.sin(t * 5 + toy.x) * 0.2);
+    ctx.rotate(Math.sin(t * 5 + toy.x) * 0.16);
     ctx.globalAlpha = Math.min(1, toy.life);
-    ctx.fillStyle = '#fff4d2';
-    ctx.strokeStyle = '#ffd86b';
-    ctx.lineWidth = 2;
-    // Crisp folded origami crane silhouette
-    ctx.beginPath();
-    ctx.moveTo(0, -18); ctx.lineTo(24, -6); ctx.lineTo(6, 8); ctx.lineTo(14, 18);
-    ctx.lineTo(0, 10); ctx.lineTo(-18, 16); ctx.lineTo(-8, 2); ctx.lineTo(-26, -10);
-    ctx.closePath();
-    ctx.fill(); ctx.stroke();
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, -48, -48, 96, 96);
+    } else {
+      ctx.fillStyle = '#fff4d2';
+      ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(24, -6); ctx.lineTo(0, 10); ctx.lineTo(-24, -6); ctx.closePath(); ctx.fill();
+    }
     ctx.restore();
   }
 
