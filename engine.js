@@ -4652,8 +4652,11 @@ babel_boss: {
       sfx.select(); scene='vault'; vaultPage=0;
     });
 
-    addBtn(56, 272, 660, 34, '🌍 WORLD MAP · 世界詩人地圖（按時代與地點選詩人）[G]', '', '#80ed99', ()=>{
+    addBtn(56, 272, 324, 34, '🌍 WORLD MAP · 世界詩人地圖 [G]', '', '#80ed99', ()=>{
       sfx.select(); mapReturn = 'title'; scene = 'worldMap';
+    });
+    addBtn(392, 272, 324, 34, '📖 STORY MODE · 詩歌故事模式（3 大篇章）', '', '#ffd166', ()=>{
+      sfx.select(); if(window.StoryMode) window.StoryMode.open();
     });
     // Featured Contemporary Poet Card
     drawPanel(56, 314, 660, 358, 'rgba(8, 13, 28, 0.91)', feat.accentCol);

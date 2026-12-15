@@ -1,3 +1,33 @@
+/* Prevent responsive-fix height clipping from hiding wrapped topbar buttons */
+#topbar {
+  height: auto !important;
+  min-height: 36px;
+}
+
+.story-selector-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+.story-sel-tab {
+  background: rgba(16, 20, 34, 0.9);
+  border: 1px solid rgba(255, 215, 100, 0.28);
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-align: left;
+  color: #e6dcc6;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.story-sel-tab:hover { background: rgba(255, 215, 100, 0.14); }
+.story-sel-tab.active {
+  background: linear-gradient(135deg, rgba(224, 172, 45, 0.24), rgba(176, 116, 16, 0.18));
+  border-color: #ffd86b;
+  box-shadow: 0 0 14px rgba(255, 215, 100, 0.2);
+}
+.story-sel-tab b { color: #ffd86b; font-size: 14.5px; display: block; }
+.story-sel-tab span { color: #a8b6d4; font-size: 12px; }
+
 /* Story Mode Overlay — Parisian Noir & Gold Arcade Style */
 #story-overlay {
   position: fixed;
