@@ -91,8 +91,9 @@
     const id = String(c.id || c.name || 'poet');
     const h = hashStr(id);
 
-    // 1. Authoritative Personality & Zodiac directly from window.POET_PERSONALITY
-    const reg = (window.POET_PERSONALITY && window.POET_PERSONALITY[id]) ? window.POET_PERSONALITY[id] : null;
+    // 1. Authoritative Personality & Zodiac directly from authoritative registry (bypasses Proxy)
+    const regSrc = rawPersonalityRegistry || window.POET_PERSONALITY;
+    const reg = (regSrc && regSrc[id]) ? regSrc[id] : null;
 
     // Zodiac: strictly documented birthdate only; otherwise UNKNOWN_ZODIAC (never randomly hashed!)
     const rawZodiacZh = reg && reg.zodiac ? String(reg.zodiac).trim() : '不詳';
@@ -182,6 +183,7 @@
   }
 
   // Sync balanced 5-axis stats onto POET_DATA.CHARS so engine.js uses real speed & move damage differentiation
+  let rawPersonalityRegistry = null;
   const PROFILES = new Map();
   function initAllProfiles() {
     const chars = getChars();
@@ -278,6 +280,7 @@
   // ── Floating Dock on Character Select ──────────────────────────────────────
   let dockEl = null;
   let currentPoetId = null;
+  let lastOpponentId = null;
 
   function renderDock(poetId) {
     if (!dockEl) return;
@@ -334,36 +337,76 @@
     });
     openFullBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      openScoutModal(currentPoetId);
+      openScoutModal(currentPoetId, lastOpponentId);
     });
 
-    const syncVis = () => {
-      const ov = document.getElementById('select-overlay');
-      if (!ov) return;
-      const hidden = ov.classList.contains('hidden') || getComputedStyle(ov).display === 'none';
-      dockEl.style.display = hidden ? 'none' : 'block';
-    };
-    const ov = document.getElementById('select-overlay');
-    if (ov) {
-      new MutationObserver(syncVis).observe(ov, { attributes: true, attributeFilter: ['class', 'style'] });
-      syncVis();
+    // Start hidden on Title screen; auto-shows when Canvas Character Select or Poet Detail renders
+    dockEl.style.display = 'none';
+    installCanvasSelectTracker();
+  }
+
+  // Zero-engine-edit live sync with <canvas> Character Select & Poet Detail:
+  // engine.js renderSelect() reads window.POET_PERSONALITY[sel.id] consecutively on every frame
+  // (personalityOf + elementOf + personalityBigLabel), followed by rightC.id for the rival/2P.
+  // Wrapping window.POET_PERSONALITY in a transparent Proxy lets us track the exact hovered poet
+  // in real time and auto-hide the dock during Title screen or active combat.
+  let trackerInstalled = false;
+  function installCanvasSelectTracker() {
+    if (trackerInstalled) return;
+    if (!window.POET_PERSONALITY || typeof window.POET_PERSONALITY !== 'object') return;
+    trackerInstalled = true;
+
+    rawPersonalityRegistry = window.POET_PERSONALITY;
+    let lastReadProp = null;
+    let framePairs = [];
+    let idleFrames = 0;
+
+    window.POET_PERSONALITY = new Proxy(rawPersonalityRegistry, {
+      get(target, prop, receiver) {
+        if (typeof prop === 'string' && PROFILES.has(prop)) {
+          if (prop === lastReadProp) {
+            if (framePairs.length === 0 || framePairs[framePairs.length - 1] !== prop) {
+              framePairs.push(prop);
+            }
+          } else {
+            lastReadProp = prop;
+          }
+        }
+        return Reflect.get(target, prop, receiver);
+      }
+    });
+
+    function tick() {
+      if (framePairs.length > 0) {
+        const activeId = framePairs[0];
+        idleFrames = 0;
+        if (dockEl && dockEl.style.display !== 'block') {
+          dockEl.style.display = 'block';
+        }
+        if (activeId !== currentPoetId) {
+          renderDock(activeId);
+        }
+        if (framePairs.length >= 2 && framePairs[1] !== activeId) {
+          lastOpponentId = framePairs[1];
+        } else if (framePairs.length === 1) {
+          lastOpponentId = null;
+        }
+      } else {
+        idleFrames++;
+        if (idleFrames > 12 && dockEl && dockEl.style.display !== 'none') {
+          dockEl.style.display = 'none';
+        }
+      }
+      framePairs = [];
+      lastReadProp = null;
+      if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(tick);
+      }
     }
 
-    const selPoet = document.getElementById('sel-poet');
-    if (selPoet) {
-      const readSel = () => {
-        const idx = parseInt(selPoet.value, 10);
-        const chars = getChars();
-        if (!isNaN(idx) && chars[idx]) {
-          renderDock(chars[idx].id);
-        } else if (selPoet.value && PROFILES.has(selPoet.value)) {
-          renderDock(selPoet.value);
-        }
-      };
-      selPoet.addEventListener('change', readSel);
-      setTimeout(readSel, 350);
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(tick);
     }
-    renderDock('jacky_yuen');
   }
 
   // ── Full Interactive Scout & 1v1 Radar Comparison Modal ────────────────────
@@ -371,9 +414,12 @@
   let modalPoetId = 'jacky_yuen';
   let comparePoetId = '';
 
-  function openScoutModal(poetId) {
+  function openScoutModal(poetId, opponentId) {
     if (!modalEl) buildModal();
     if (poetId && PROFILES.has(poetId)) modalPoetId = poetId;
+    if (opponentId && PROFILES.has(opponentId) && opponentId !== modalPoetId) {
+      comparePoetId = opponentId;
+    }
     modalEl.classList.add('open');
     renderModalList();
     renderModalDetail();
@@ -574,7 +620,7 @@
     initAllProfiles();
     mountDock();
     const topBtn = document.getElementById('btn-scout-hub');
-    if (topBtn) topBtn.addEventListener('click', () => openScoutModal(currentPoetId));
+    if (topBtn) topBtn.addEventListener('click', () => openScoutModal(currentPoetId, lastOpponentId));
   }
 
   if (document.readyState === 'loading') {
